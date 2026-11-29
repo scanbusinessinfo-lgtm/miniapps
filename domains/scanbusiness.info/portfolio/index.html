@@ -387,12 +387,12 @@ section.wrap{padding-top:120px}
 .refl{position:absolute;left:20%;right:20%;top:63%;height:14%;mix-blend-mode:screen;pointer-events:none;
   background:radial-gradient(50% 60% at 50% 30%,rgba(255,200,120,.5),transparent 70%);animation:floorPulse 4.5s ease-in-out infinite}
 .card3d{position:absolute}
-.card3d .bob{position:absolute;inset:0;animation:bob 6s ease-in-out infinite}
+.card3d .bob{position:absolute;inset:0;transform-origin:50% 100%;animation:bob 6s ease-in-out infinite}
 .card3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .card3d::before{content:"";position:absolute;inset:4% 8%;border-radius:12%;background:radial-gradient(closest-side,rgba(255,180,90,.55),transparent 75%);filter:blur(18px);
   opacity:calc(.25 + var(--gl,0)*.6);animation:glowP 3.2s ease-in-out infinite}
 .card3d:nth-child(2)::before{animation-delay:-1.1s}.card3d.c::before{animation-delay:-2.2s}
-@keyframes bob{50%{transform:translateY(-1.6%)}}
+@keyframes bob{50%{transform:scale(1.018)}}
 @keyframes glowP{50%{filter:blur(24px) brightness(1.4)}}
 
 .skyd{transform-origin:50% 50%}
@@ -408,6 +408,12 @@ section.wrap{padding-top:120px}
 .card3d:hover .tag3d b{color:#170a00}
 @media (max-width:620px){.tag3d{font-size:9px;padding:.4em .7em}}
 .seam{pointer-events:none}
+
+.fl{transform-origin:50% 0}
+.card3d img{-webkit-box-reflect:below -3% linear-gradient(transparent 72%,rgba(255,255,255,.22))}
+.card3d::after{content:"";position:absolute;left:4%;right:4%;bottom:-3%;height:7%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(closest-side,rgba(255,200,120,.75),rgba(255,150,60,.25) 55%,transparent 80%);animation:glowP 3.2s ease-in-out infinite}
+.tag3d{top:104%}
 </style>
 </head>
 <body>
@@ -505,11 +511,11 @@ section.wrap{padding-top:120px}
         <div class="depth skyd" data-z=".22"><div class="skyk"><img class="full" data-src="sky" alt=""></div><i class="sun"></i>
             <div class="clouds2"><i class="cloud" style="top:6%;animation-duration:70s;animation-delay:-10s"></i><i class="cloud" style="top:22%;width:38%;animation-duration:95s;animation-delay:-50s;opacity:.35"></i><i class="cloud" style="top:40%;width:30%;animation-duration:80s;animation-delay:-30s;opacity:.3"></i></div></div>
         <div class="world" id="world">
-          <div class="depth" data-z="2.4"><img class="fl" data-src="floor" alt=""><i class="lamp" style="left:17.8%"></i><i class="lamp" style="left:83%"></i><i class="refl"></i></div>
+          <div class="depth" data-z="1"><img class="fl" id="floorImg" data-src="floor" alt=""><i class="lamp" style="left:17.8%"></i><i class="lamp" style="left:83%"></i><i class="refl"></i></div>
           <div class="depth" data-z="1">
-            <a class="card3d" href="https://royal-property.pro/pattaya/love-it-wongamat-beach/" target="_blank" rel="noopener" style="left:10%;top:28.2%;width:23.5%;height:37.8%"><div class="bob" style="animation-delay:-1.2s"><img data-src="left" alt="Love It Wongamat Beach"><span class="tag3d">Love It Wongamat Beach <b>↗</b></span></div></a>
-            <a class="card3d" href="https://royal-property.pro/pattaya/the-riviera-palm-beach/" target="_blank" rel="noopener" style="left:63%;top:27.8%;width:28.5%;height:38.2%"><div class="bob" style="animation-delay:-3.4s"><img data-src="right" alt="The Riviera Palm Beach"><span class="tag3d">The Riviera Palm Beach <b>↗</b></span></div></a>
-            <a class="card3d c" href="https://royal-property.pro/pattaya/once-wongamat/" target="_blank" rel="noopener" style="left:36.5%;top:28.8%;width:27.1%;height:37.2%"><div class="bob"><img data-src="center" alt="Once Wongamat"><span class="tag3d">Once Wongamat <b>↗</b></span></div></a>
+            <a class="card3d" href="https://royal-property.pro/pattaya/love-it-wongamat-beach/" target="_blank" rel="noopener" style="left:10%;top:31.6%;width:23.5%;height:37.8%"><div class="bob" style="animation-delay:-1.2s"><img data-src="left" alt="Love It Wongamat Beach"><span class="tag3d">Love It Wongamat Beach <b>↗</b></span></div></a>
+            <a class="card3d" href="https://royal-property.pro/pattaya/the-riviera-palm-beach/" target="_blank" rel="noopener" style="left:63%;top:31.2%;width:28.5%;height:38.2%"><div class="bob" style="animation-delay:-3.4s"><img data-src="right" alt="The Riviera Palm Beach"><span class="tag3d">The Riviera Palm Beach <b>↗</b></span></div></a>
+            <a class="card3d c" href="https://royal-property.pro/pattaya/once-wongamat/" target="_blank" rel="noopener" style="left:36.5%;top:32.2%;width:27.1%;height:37.2%"><div class="bob"><img data-src="center" alt="Once Wongamat"><span class="tag3d">Once Wongamat <b>↗</b></span></div></a>
           </div>
         </div>
       </div>
@@ -928,7 +934,7 @@ document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',(
   const L=document.getElementById('curL'), R=document.getElementById('curR'), seam=document.getElementById('seam');
   const logoSt=document.getElementById('logoStage'), logoBox=document.getElementById('logoBox');
   const scene=document.getElementById('scene'), world=document.getElementById('world'), amb=stage.querySelector('.amb');
-  const depths=[...world.querySelectorAll('.depth')], cards=[...world.querySelectorAll('.card3d')];
+  const depths=[...world.querySelectorAll('.depth')], cards=[...world.querySelectorAll('.card3d')], floorImg=document.getElementById('floorImg');
   const cl=v=>Math.max(0,Math.min(1,v)), lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   const seg=(p,a,b)=>ease(cl((p-a)/(b-a)));
   let total=1, dustOn=0;
@@ -965,6 +971,7 @@ document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',(
     amb.style.opacity=(si*.9).toFixed(3);
     const z=lerp(1,mob?1.05:1.13,wk);          // лёгкий шаг вперёд: все три карточки остаются в кадре
     [...scene.querySelectorAll('.depth')].forEach(d=>{ const k=+d.dataset.z; d.style.transform=`scale(${Math.pow(z,k)})`; });
+    floorImg.style.transform=`scaleY(${(1+(z-1)*3.2).toFixed(4)})`;   // ближний пол «набегает» под ноги, дальний край стоит под карточками
     const gl=lerp(.15,1,wk);
     cards.forEach(c=>c.style.setProperty('--gl',gl.toFixed(3)));
   }
