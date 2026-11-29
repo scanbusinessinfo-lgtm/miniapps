@@ -414,6 +414,11 @@ section.wrap{padding-top:120px}
 .card3d::after{content:"";position:absolute;left:4%;right:4%;bottom:-3%;height:7%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
   background:radial-gradient(closest-side,rgba(255,200,120,.75),rgba(255,150,60,.25) 55%,transparent 80%);animation:glowP 3.2s ease-in-out infinite}
 .tag3d{top:104%}
+
+.scene-logo{position:absolute;left:50%;top:clamp(74px,9%,120px);transform:translateX(-50%);width:min(26%,300px);height:auto;z-index:3;opacity:.72;pointer-events:none;
+  filter:drop-shadow(0 2px 14px rgba(60,20,0,.35));animation:logoFloat 7s ease-in-out infinite}
+@keyframes logoFloat{50%{transform:translate(-50%,-4px);opacity:.8}}
+@media (max-width:960px){.scene-logo{width:46%;top:clamp(70px,9%,110px)}}
 </style>
 </head>
 <body>
@@ -510,6 +515,7 @@ section.wrap{padding-top:120px}
       <div class="scene" id="scene">
         <div class="depth skyd" data-z=".22"><div class="skyk"><img class="full" data-src="sky" alt=""></div><i class="sun"></i>
             <div class="clouds2"><i class="cloud" style="top:6%;animation-duration:70s;animation-delay:-10s"></i><i class="cloud" style="top:22%;width:38%;animation-duration:95s;animation-delay:-50s;opacity:.35"></i><i class="cloud" style="top:40%;width:30%;animation-duration:80s;animation-delay:-30s;opacity:.3"></i></div></div>
+        <img class="scene-logo" data-src="logo" alt="Royal Property">
         <div class="world" id="world">
           <div class="depth" data-z="1"><img class="fl" id="floorImg" data-src="floor" alt=""><i class="lamp" style="left:17.8%"></i><i class="lamp" style="left:83%"></i><i class="refl"></i></div>
           <div class="depth" data-z="1">
@@ -966,7 +972,7 @@ document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',(
     const fw=lerp(w0,maxW,ex), fh=lerp(h0,vh,ex);
     const fx=(vw-fw)/2, fy=lerp(62+(vh-62-h0)/2,0,ex)+lerp(30,0,si);
     Object.assign(scene.style,{width:fw+'px',height:fh+'px',left:fx+'px',top:fy+'px',opacity:si.toFixed(3),borderRadius:lerp(18,mob?0:14,ex)+'px'});
-    const ww=fw, wh=ww/AR, wt=wh>fh?(fh-wh)*.6:fh-wh;
+    const ww=fw, wh=ww/AR, wt=wh>fh?(fh-wh)*.3:fh-wh;
     Object.assign(world.style,{width:ww+'px',height:wh+'px',left:'0px',top:wt+'px'});
     amb.style.opacity=(si*.9).toFixed(3);
     const z=lerp(1,mob?1.05:1.13,wk);          // лёгкий шаг вперёд: все три карточки остаются в кадре
