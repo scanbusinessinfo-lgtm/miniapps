@@ -450,6 +450,10 @@ section.wrap{padding-top:120px}
 @keyframes camFloat{50%{transform:translateY(-1.8%) rotate(-.8deg)}}
 .pglint{position:absolute;inset:0;-webkit-mask:var(--pcam) center/100% 100% no-repeat;mask:var(--pcam) center/100% 100% no-repeat;pointer-events:none;mix-blend-mode:screen;
   background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.75) 48%,transparent 58%) 0 0/280% 100% no-repeat;animation:shine 4.8s ease-in-out infinite;animation-delay:-1.5s}
+
+.pcam-link{position:absolute;left:3%;top:4%;width:94%;height:92%;border-radius:12%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pcam:has(.pcam-link:hover) img{filter:brightness(1.12) drop-shadow(0 0 22px rgba(255,190,90,.7))}
+.pcam img{transition:filter .35s}
 </style>
 </head>
 <body>
@@ -564,7 +568,7 @@ section.wrap{padding-top:120px}
           <div class="ptext pl2" style="left:17.8%;top:13.53%;width:66.9%"><img data-src="pt2" alt="Смотреть"><i class="pshine" data-mask="pt2"></i><i class="tw" style="left:12%;top:40%;animation-delay:0s"></i><i class="tw" style="left:30%;top:62%;animation-delay:-0.7s"></i><i class="tw" style="left:50%;top:38%;animation-delay:-1.3s"></i><i class="tw" style="left:68%;top:64%;animation-delay:-0.4s"></i><i class="tw" style="left:86%;top:42%;animation-delay:-1.8s"></i><i class="tw" style="left:42%;top:70%;animation-delay:-2.2s"></i></div>
           <div class="ptext pl3" style="left:17.8%;top:21.03%;width:66.9%"><img data-src="pt3" alt="презентацию"><i class="pshine" data-mask="pt3"></i></div>
           <div class="ptext pl4" style="left:17.8%;top:29.68%;width:66.9%"><img data-src="pt4" alt="объекта онлайн"><a class="pbtn" id="pbtn" href="#services" aria-label="Смотреть объекты онлайн"></a></div>
-          <div class="pcam" style="left:10.34%;top:44.37%;width:79.41%"><img data-src="pcam" alt="Презентация объекта"><i class="pglint"></i></div>
+          <div class="pcam" style="left:10.34%;top:44.37%;width:79.41%"><img data-src="pcam" alt="Презентация объекта"><i class="pglint"></i><a class="pcam-link" href="#services" aria-label="Смотреть объекты онлайн"></a></div>
         </div>
       </div>
       <div class="logo-stage" id="logoStage"><canvas id="dust"></canvas><div class="logo-box" id="logoBox"><img data-src="logo" alt="Royal Property"><span class="shine"></span></div></div>
@@ -1030,11 +1034,11 @@ document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',(
     cards.forEach(c=>c.style.setProperty('--gl',gl.toFixed(3)));
   }
   addEventListener('scroll',update,{passive:true});
-  document.getElementById('pbtn').addEventListener('click',e=>{
+  document.querySelectorAll('#pbtn,.pcam-link').forEach(el=>el.addEventListener('click',e=>{
     e.preventDefault();
     const top=wrap.getBoundingClientRect().top+scrollY+total*.78;   // сцена с тремя карточками
     scrollTo({top,behavior:'smooth'});
-  });
+  }));
   addEventListener('resize',layout); layout();
 
   /* золотая пыльца */
