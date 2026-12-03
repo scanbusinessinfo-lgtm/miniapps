@@ -6,7 +6,7 @@
 <title>Royal Property — каталог недвижимости</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --royal-gold:#AE976D; --royal-champagne:#DEBE8A; --royal-beige:#C6A879;
@@ -16,9 +16,9 @@
   --line:rgba(222,190,138,.18); --muted:rgba(247,243,235,.62);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--royal-dark-blue);color:var(--royal-ivory);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+body{background:radial-gradient(120% 60% at 50% 0%,#14427a 0%,#0C2A4D 35%,#081C35 75%) fixed,var(--royal-dark-blue);color:var(--royal-ivory);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.serif{font-family:"Playfair Display",Georgia,serif}
 .gold-text{background:var(--royal-gold-gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(8,28,53,.97),rgba(8,28,53,.9));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -30,21 +30,32 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(8
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--muted);white-space:nowrap}
-.tab.on{background:var(--royal-gold-gradient);border-color:transparent;color:var(--royal-dark-blue);font-weight:600}
+.tab.on{background:var(--royal-gold-gradient);border-color:transparent;color:var(--royal-dark-blue);font-weight:600;box-shadow:0 6px 18px -8px rgba(255,215,138,.7)}
 .tab sup{opacity:.6;margin-left:2px}
 .filters{display:flex;gap:8px;padding:0 16px 12px}
 .filters select{flex:1;min-width:0;appearance:none;background:rgba(255,255,255,.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23DEBE8A' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:12px;color:var(--royal-ivory);font:inherit;font-size:13.5px;padding:9px 28px 9px 12px}
 .filters select option{background:var(--royal-sapphire)}
 
-.hero{margin:16px 16px 6px}
-.hero h1{font-size:28px;font-weight:600;line-height:1.05}
-.hero p{color:var(--muted);font-size:13.5px;margin-top:6px}
+.hero{position:relative;margin:18px 16px 8px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.hero::before{content:"";position:absolute;inset:-40px -16px auto;height:180px;background:radial-gradient(50% 60% at 50% 40%,rgba(255,215,138,.18),transparent 70%);pointer-events:none}
+.hero .num{font-family:"Playfair Display",serif;font-weight:600;font-size:86px;line-height:.85;background:var(--royal-gold-gradient);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(255,215,138,.25))}
+.hero .kick{font-family:"Playfair Display",serif;font-style:italic;font-size:15px;color:var(--royal-champagne)}
+.hero h1{font-size:22px;font-weight:600;line-height:1.15;color:var(--royal-ivory);margin-top:2px}
+.hero p{color:var(--muted);font-size:12.5px;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:7px 16px;border-radius:999px;background:var(--royal-gold-gradient);color:var(--royal-dark-blue);font-weight:600;font-size:13px;box-shadow:0 0 0 1px rgba(255,240,214,.5) inset,0 8px 22px -8px rgba(255,215,138,.65)}
 .count{margin:10px 16px 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--royal-beige)}
 
 .list{display:grid;gap:14px;padding:8px 16px 110px}
 @media (min-width:720px){.list{grid-template-columns:1fr 1fr}}
-.card{background:linear-gradient(180deg,var(--royal-sapphire),#0a2240);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
+.card{position:relative;background:linear-gradient(160deg,rgba(25,70,130,.55),rgba(10,34,64,.85) 55%);border:1px solid rgba(160,200,255,.28);border-radius:20px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 40px -20px rgba(0,0,0,.8);padding:12px}
+.card::before{content:"";position:absolute;left:10%;right:10%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,240,214,.9),transparent)}
+.chead{display:flex;align-items:center;gap:12px;padding:2px 4px 10px}
+.chead .no{font-family:"Playfair Display",serif;font-weight:600;font-size:40px;line-height:.9;background:var(--royal-gold-gradient);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:12px;border-right:1px solid rgba(222,190,138,.5)}
+.chead .ctitle{margin:0;font-family:"Playfair Display",serif;font-weight:500;font-size:17px;line-height:1.2}
+.chead .loc{margin-top:2px}
 .gal{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3;background:#0b2340}
+.card .gwrap{border-radius:14px;overflow:hidden;border:2px solid transparent;background:linear-gradient(#0b2340,#0b2340) padding-box,var(--royal-gold-gradient) border-box;box-shadow:0 0 22px -4px rgba(255,215,138,.45)}
+.card .gwrap .gal{border-radius:12px}
 .gal::-webkit-scrollbar{display:none}
 .gal img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
 .badge{position:absolute;left:12px;top:12px;z-index:2;font-size:11px;font-weight:600;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:rgba(8,28,53,.78);border:1px solid rgba(222,190,138,.4);color:var(--royal-champagne);backdrop-filter:blur(4px)}
@@ -52,11 +63,12 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(8
 .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}
 .dots i.on{background:var(--royal-champagne);width:16px;border-radius:4px}
 .gwrap{position:relative}
-.cbody{padding:14px 14px 16px}
+.cbody{padding:12px 4px 4px}
 .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.price b{font-size:21px;font-weight:600}
+.price b{font-size:16px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--royal-gold-gradient);color:var(--royal-dark-blue);-webkit-text-fill-color:var(--royal-dark-blue);box-shadow:0 0 0 1px rgba(255,240,214,.5) inset,0 6px 18px -8px rgba(255,215,138,.7)}
 .price span{font-size:12.5px;color:var(--muted)}
 .ctitle{font-size:16px;font-weight:600;margin-top:4px;line-height:1.3}
+.sheet{background:radial-gradient(120% 50% at 50% 0%,#14427a,#081C35 70%)}
 .loc{font-size:13px;color:var(--royal-beige);margin-top:3px}
 .specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .specs span{font-size:12px;padding:4px 9px;border-radius:8px;background:rgba(222,190,138,.1);border:1px solid var(--line);color:var(--royal-ivory)}
@@ -108,7 +120,7 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(8
   </div>
 </header>
 
-<div class="hero"><h1 class="serif gold-text" id="hTitle"></h1><p id="hSub"></p></div>
+<div class="hero"><div class="num" id="hNum">0</div><div><div class="kick" id="hKick"></div><h1 class="serif" id="hTitle"></h1><p id="hSub"></p><button class="pill" id="hPill"></button></div></div>
 <div class="count" id="count"></div>
 <main class="list" id="list"><div class="skel"></div><div class="skel"></div></main>
 
@@ -125,19 +137,19 @@ const tg=window.Telegram&&Telegram.WebApp;
 try{tg.ready();tg.expand();tg.setHeaderColor('#081C35');tg.setBackgroundColor('#081C35');}catch(e){}
 
 const T={
- ru:{title:'Недвижимость в Таиланде',sub:'Виллы, новостройки и вторичный рынок в Паттайе и на Пхукете',all:'Все',villa:'Виллы',newbuild:'Новостройки',resale:'Вторичный рынок',
+ ru:{kick:'объектов в каталоге',title:'Недвижимость в Таиланде',sub:'Виллы, новостройки и вторичный рынок в Паттайе и на Пхукете',all:'Все',villa:'Виллы',newbuild:'Новостройки',resale:'Вторичный рынок',
    allCities:'Все города',allDist:'Все районы',sortDef:'По умолчанию',sortAsc:'Сначала дешевле',sortDesc:'Сначала дороже',found:n=>`${n} ${pl(n,['объект','объекта','объектов'])}`,
    from:'от',lead:'Оставить заявку',more:'Подробнее',site:'На сайте',wa:'WhatsApp',tgm:'Telegram',close:'Закрыть',
    formT:'Заявка на объект',formG:'Подбор недвижимости',name:'Ваше имя',phone:'Телефон или WhatsApp',comment:'Комментарий',commentPh:'Бюджет, сроки, вопросы',send:'Отправить',sending:'Отправляем…',
    need:'Укажите имя или телефон',fail:'Не получилось отправить. Напишите нам в WhatsApp.',okT:'Спасибо! Заявка отправлена',okS:'Менеджер Royal Property свяжется с вами в ближайшее время.',empty:'По этим фильтрам ничего не нашлось',
    pick:'Подобрать объект',note:'Описания объектов — на русском языке, как на сайте royal-property.pro'},
- en:{title:'Real estate in Thailand',sub:'Villas, new developments and resale in Pattaya and Phuket',all:'All',villa:'Villas',newbuild:'New developments',resale:'Resale',
+ en:{kick:'properties in catalog',title:'Real estate in Thailand',sub:'Villas, new developments and resale in Pattaya and Phuket',all:'All',villa:'Villas',newbuild:'New developments',resale:'Resale',
    allCities:'All cities',allDist:'All areas',sortDef:'Default',sortAsc:'Price: low to high',sortDesc:'Price: high to low',found:n=>`${n} ${n===1?'property':'properties'}`,
    from:'from',lead:'Send request',more:'Details',site:'Website',wa:'WhatsApp',tgm:'Telegram',close:'Close',
    formT:'Request for this property',formG:'Find a property',name:'Your name',phone:'Phone or WhatsApp',comment:'Comment',commentPh:'Budget, timing, questions',send:'Send',sending:'Sending…',
    need:'Enter your name or phone',fail:'Could not send. Please message us on WhatsApp.',okT:'Thank you! Request sent',okS:'A Royal Property manager will contact you shortly.',empty:'Nothing matches these filters',
    pick:'Find a property',note:'Property descriptions are in Russian, as on royal-property.pro'},
- th:{title:'อสังหาริมทรัพย์ในประเทศไทย',sub:'วิลล่า โครงการใหม่ และคอนโดมือสองในพัทยาและภูเก็ต',all:'ทั้งหมด',villa:'วิลล่า',newbuild:'โครงการใหม่',resale:'มือสอง',
+ th:{kick:'โครงการในแคตตาล็อก',title:'อสังหาริมทรัพย์ในประเทศไทย',sub:'วิลล่า โครงการใหม่ และคอนโดมือสองในพัทยาและภูเก็ต',all:'ทั้งหมด',villa:'วิลล่า',newbuild:'โครงการใหม่',resale:'มือสอง',
    allCities:'ทุกเมือง',allDist:'ทุกย่าน',sortDef:'ค่าเริ่มต้น',sortAsc:'ราคาต่ำไปสูง',sortDesc:'ราคาสูงไปต่ำ',found:n=>`${n} รายการ`,
    from:'เริ่มต้น',lead:'ส่งคำขอ',more:'รายละเอียด',site:'เว็บไซต์',wa:'WhatsApp',tgm:'Telegram',close:'ปิด',
    formT:'สนใจโครงการนี้',formG:'ให้เราช่วยหาโครงการ',name:'ชื่อของคุณ',phone:'โทรศัพท์หรือ WhatsApp',comment:'ความคิดเห็น',commentPh:'งบประมาณ ระยะเวลา คำถาม',send:'ส่ง',sending:'กำลังส่ง…',
@@ -168,7 +180,7 @@ function t(k){return T[L][k]}
 function render(){
   document.documentElement.lang=L;
   document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
-  hTitle.textContent=t('title'); hSub.textContent=t('sub');
+  hTitle.textContent=t('title'); hSub.textContent=t('sub'); hKick.textContent=t('kick'); hPill.textContent=t('pick'); hNum.textContent=DATA.length||'';
   fabLead.textContent=t('pick'); fabWa.textContent=t('wa');
   const cats=['all','villa','newbuild','resale'];
   tabs.innerHTML=cats.map(c=>`<button class="tab${c===cat?' on':''}" data-c="${c}">${t(c)}<sup>${c==='all'?DATA.length:DATA.filter(x=>x.cat===c).length}</sup></button>`).join('');
@@ -182,17 +194,16 @@ function render(){
   let items=base.filter(x=>(!fc||x.city===fc)&&(!fd||x.district===fd));
   if(fs==='asc')items=[...items].sort((a,b)=>a.usd-b.usd); if(fs==='desc')items=[...items].sort((a,b)=>b.usd-a.usd);
   count.textContent=t('found')(items.length);
-  list.innerHTML=items.length?items.map(card).join(''):`<div class="empty">${t('empty')}</div>`;
+  list.innerHTML=items.length?items.map((x,i)=>card(x,i)).join(''):`<div class="empty">${t('empty')}</div>`;
   list.querySelectorAll('.gal').forEach(dotsFor);
 }
-function card(x){
+function card(x,i){
   const imgs=x.images.slice(0,5);
   return `<article class="card" data-id="${x.id}">
+    <div class="chead"><span class="no">${String(i+1).padStart(2,'0')}</span><div><div class="ctitle">${esc(x.title)}</div><div class="loc">${esc(city(x.city))}${x.district?', '+esc(dist(x.district)):''}</div></div></div>
     <div class="gwrap"><span class="badge">${t(x.cat)}</span><div class="gal">${imgs.map((u,i)=>`<img src="${esc(u)}" alt="${esc(x.title)}" loading="${i?'lazy':'eager'}" referrerpolicy="no-referrer">`).join('')}</div>${imgs.length>1?`<div class="dots">${imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
     <div class="cbody">
-      <div class="price"><b class="gold-text">${t('from')} ${fmtUsd(x.usd)}</b><span>≈ ${fmtThb(x.thb)}</span></div>
-      <div class="ctitle">${esc(x.title)}</div>
-      <div class="loc">${esc(city(x.city))}${x.district?', '+esc(dist(x.district)):''}</div>
+      <div class="price"><b>${t('from')} ${fmtUsd(x.usd)}</b><span>≈ ${fmtThb(x.thb)}</span></div>
       ${x.specs.length?`<div class="specs">${x.specs.map(s=>`<span>${esc(specTr(s))}</span>`).join('')}</div>`:''}
       ${x.desc?`<div class="cdesc">${esc(x.desc)}</div>`:''}
       <div class="cact"><button class="btn btn-line" data-more="${x.id}">${t('more')}</button><button class="btn btn-gold" data-lead="${x.id}">${t('lead')}</button></div>
@@ -209,9 +220,9 @@ function close(){sheet.classList.remove('on');bg.classList.remove('on');try{tg.B
 bg.onclick=close; try{tg.BackButton.onClick(close)}catch(e){}
 
 function detail(x){
-  open(`<div class="gwrap"><button class="x" data-close aria-label="${t('close')}">✕</button><div class="gal">${x.images.map(u=>`<img src="${esc(u)}" alt="" referrerpolicy="no-referrer">`).join('')}</div>${x.images.length>1?`<div class="dots">${x.images.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
+  open(`<div class="gwrap" style="border-bottom:2px solid #DEBE8A;box-shadow:0 8px 30px -10px rgba(255,215,138,.5)"><button class="x" data-close aria-label="${t('close')}">✕</button><div class="gal">${x.images.map(u=>`<img src="${esc(u)}" alt="" referrerpolicy="no-referrer">`).join('')}</div>${x.images.length>1?`<div class="dots">${x.images.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
   <div class="sbody">
-    <div class="price"><b class="gold-text">${t('from')} ${fmtUsd(x.usd)}</b><span>≈ ${fmtThb(x.thb)}</span></div>
+    <div class="price"><b>${t('from')} ${fmtUsd(x.usd)}</b><span>≈ ${fmtThb(x.thb)}</span></div>
     <h2 class="serif" style="margin-top:6px">${esc(x.title)}</h2>
     <div class="loc">${t(x.cat)} · ${esc(city(x.city))}${x.district?', '+esc(dist(x.district)):''}</div>
     ${x.specs.length?`<div class="specs">${x.specs.map(s=>`<span>${esc(specTr(s))}</span>`).join('')}</div>`:''}
@@ -261,6 +272,7 @@ document.addEventListener('click',e=>{
   const card=e.target.closest('.card'); if(card&&!e.target.closest('a,button')){detail(DATA.find(x=>x.id==card.dataset.id))}
 });
 fabLead.onclick=e=>{e.preventDefault();leadForm(null)};
+hPill.onclick=()=>leadForm(null);
 fCity.onchange=()=>{fc=fCity.value;fd='';render()};
 fDist.onchange=()=>{fd=fDist.value;render()};
 fSort.onchange=()=>{fs=fSort.value;render()};
