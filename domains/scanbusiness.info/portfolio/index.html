@@ -487,6 +487,8 @@ section.wrap{padding-top:120px}
 </head>
 <body>
 
+<div class="neon" id="neon" aria-hidden="true"><span class="pct" id="neonPct">0%</span><div class="track"><div class="ticks"></div><div class="fill" id="neonFill"></div><div class="head" id="neonHead"></div></div><span class="lbl">до конца блока</span></div>
+
 <nav>
   <div class="nav-in">
     <a href="#top" class="logo">Андрей Измайлов <span>· AI & Digital</span></a>
@@ -1060,6 +1062,22 @@ document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',(
   })();
 })();
 
+
+
+/* NEON SCALE: показывает, сколько осталось до конца блока «Обо мне» (без остановки прокрутки) */
+(function(){
+  const sec=document.getElementById('about'), neon=document.getElementById('neon'),
+        fill=document.getElementById('neonFill'), head=document.getElementById('neonHead'), pct=document.getElementById('neonPct');
+  function upd(){
+    const vh=innerHeight, r=sec.getBoundingClientRect();
+    const start=vh*.6, end=vh*.4;                       // начало: верх блока на 60% экрана; конец: низ блока на 40%
+    const p=Math.max(0,Math.min(1,(start-r.top)/(start-end+r.height)));
+    neon.classList.toggle('on', r.top<start && r.bottom>end);
+    fill.style.height=(p*100)+'%'; head.style.top=(p*100)+'%'; pct.textContent=Math.round(p*100)+'%';
+  }
+  let raf=0; addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;upd()})},{passive:true});
+  addEventListener('resize',upd); upd();
+})();
 
 /* REVEAL */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
