@@ -483,6 +483,23 @@ section.wrap{padding-top:120px}
 .about-slot .me-photo{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
   opacity:0;transform:scale(.82);filter:grayscale(.15) contrast(1.05);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .portrait.in .about-slot .me-photo{opacity:.65;transform:none}
+
+/* ===== производительность ===== */
+.paused,.paused *{animation-play-state:paused!important}
+@keyframes glowP{50%{opacity:.55}}
+.card3d::before{filter:blur(16px);will-change:opacity}
+.lamp,.refl,.sun{mix-blend-mode:normal;opacity:.75}
+.card3d::after{mix-blend-mode:normal;opacity:.8}
+.skyk{will-change:transform}
+.depth{backface-visibility:hidden}
+@media (max-width:960px),(hover:none){
+  .clouds2,.clouds{display:none}
+  .card3d img{-webkit-box-reflect:none}
+  .card3d::before{filter:none;background:radial-gradient(closest-side,rgba(255,180,90,.4),transparent 70%)}
+  .pbg-sweep{display:none}
+  .pbg{animation:none}
+  .vamb,.show .amb{filter:blur(24px) brightness(.55)}
+}
 </style>
 </head>
 <body>
@@ -966,10 +983,12 @@ document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',(
   let total=1, dustOn=0;
   function layout(){ total=(innerWidth<=960?4800:5800); wrap.style.height=(innerHeight+total)+'px'; update(); }
   let ps=0, target=0, looping=false;
+  const SMOOTH=matchMedia('(hover:none)').matches?0.35:0.18;
+  const vis=(el,o)=>{ const on=o>0.004; if(el._on!==on){ el._on=on; el.style.visibility=on?'visible':'hidden'; el.classList.toggle('paused',!on);} };
   function readTarget(){ const r=wrap.getBoundingClientRect(); target=cl(-r.top/total); }
   function update(){ readTarget(); if(!looping){looping=true;requestAnimationFrame(tick);} }
   function tick(){
-    ps+= (target-ps)*0.11;                          // плавная инерция
+    ps+= (target-ps)*SMOOTH;                        // лёгкая инерция (на телефоне почти без задержки)
     if(Math.abs(target-ps)<0.0004) ps=target;
     render(ps);
     if(ps!==target) requestAnimationFrame(tick); else looping=false;
@@ -984,27 +1003,27 @@ document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',(
     const li=seg(p,.07,.13), lo=seg(p,.19,.23);
     // 2а. «новый 3» — пять вилл
     const vi=seg(p,.22,.28), vo=seg(p,.4,.45), vv=vi*(1-vo);
-    villas.style.opacity=vv.toFixed(3);
+    villas.style.opacity=vv.toFixed(3); vis(villas,vv);
     vbox.style.transform=`translate(-50%,-46%) translateY(${lerp(30,0,vi)}px) scale(${lerp(.95,1,vi)*lerp(1,1.06,vo)})`;
     vcards.forEach((c,i)=>{ const k=seg(p,.25+i*.025,.31+i*.025);
       c.style.opacity=k.toFixed(3); c.style.transform=`translateY(${lerp(28,0,k)}%) rotateX(${lerp(-22,0,k)}deg) scale(${lerp(.86,1,k)})`;
       c.firstElementChild.style.setProperty('--vg',k.toFixed(3)); });
-    logoSt.style.opacity=(li*(1-lo)).toFixed(3);
+    logoSt.style.opacity=(li*(1-lo)).toFixed(3); vis(logoSt,li*(1-lo));
     logoBox.style.transform=`scale(${lerp(.88,1,li)*lerp(1,1.12,lo)})`;
     dustOn=li*(1-lo);
     // 3. сцена появляется карточкой, затем раскрывается на весь экран, и мы «шагаем» к карточкам
     // 2б. промо-блок «Смотреть презентацию»
     const pi=seg(p,.44,.5), po=seg(p,.56,.61), pv=pi*(1-po);
-    promo.style.opacity=pv.toFixed(3); promo.classList.toggle('live',pv>.6);
+    promo.style.opacity=pv.toFixed(3); promo.classList.toggle('live',pv>.6); vis(promo,pv);
     pbox.style.transform=`translate(-50%,-46%) translateY(${lerp(30,0,pi)}px) scale(${lerp(.94,1,pi)*lerp(1,1.08,po)})`;
     const si=seg(p,.6,.68), ex=seg(p,.66,.76), wk=seg(p,.68,1);
     let h0=Math.min(vh-90, (vw*.92)/AR), w0=h0*AR;
     const mob=vw<=960, maxW=mob?vw:Math.min(vw,vh*AR*1.35);
     const fw=lerp(w0,maxW,ex), fh=lerp(h0,vh,ex);
     const fx=(vw-fw)/2, fy=lerp(62+(vh-62-h0)/2,0,ex)+lerp(30,0,si);
-    Object.assign(scene.style,{width:fw+'px',height:fh+'px',left:fx+'px',top:fy+'px',opacity:si.toFixed(3),borderRadius:lerp(18,mob?0:14,ex)+'px'});
+    { const k=[fw|0,fh|0,fx|0,fy|0].join(); if(scene._k!==k){ scene._k=k; Object.assign(scene.style,{width:fw+'px',height:fh+'px',left:fx+'px',top:fy+'px',borderRadius:lerp(18,mob?0:14,ex)+'px'}); } scene.style.opacity=si.toFixed(3); vis(scene,si); }
     const ww=fw, wh=ww/AR, wt=wh>fh?(fh-wh)*.3:fh-wh;
-    Object.assign(world.style,{width:ww+'px',height:wh+'px',left:'0px',top:wt+'px'});
+    { const k=[ww|0,wh|0,wt|0].join(); if(world._k!==k){ world._k=k; Object.assign(world.style,{width:ww+'px',height:wh+'px',left:'0px',top:wt+'px'}); } }
     amb.style.opacity=(si*.9).toFixed(3);
     const z=lerp(1,mob?1.05:1.13,wk);          // лёгкий шаг вперёд: все три карточки остаются в кадре
     [...scene.querySelectorAll('.depth')].forEach(d=>{ const k=+d.dataset.z; d.style.transform=`scale(${Math.pow(z,k)})`; });
