@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Royal Property — каталог недвижимости</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --royal-gold:#AE976D; --royal-champagne:#DEBE8A; --royal-beige:#C6A879;
+  --royal-dark-blue:#081C35; --royal-sapphire:#0C2A4D; --royal-black:#111111; --royal-ivory:#F7F3EB;
+  --royal-white:#FFFFFF; --royal-copper:#943E22; --royal-amber:#E8A35C; --royal-glow:#FFD78A;
+  --royal-gold-gradient:linear-gradient(135deg,#AE976D,#DEBE8A,#FFF0D6,#AE976D);
+  --line:rgba(222,190,138,.18); --muted:rgba(247,243,235,.62);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--royal-dark-blue);color:var(--royal-ivory);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.gold-text{background:var(--royal-gold-gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(8,28,53,.97),rgba(8,28,53,.9));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
+.top img{height:34px;width:auto;display:block}
+.langs{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{font-size:12px;font-weight:600;padding:5px 9px;border-radius:999px;color:var(--muted)}
+.langs button.on{background:var(--royal-gold-gradient);color:var(--royal-dark-blue)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.tab.on{background:var(--royal-gold-gradient);border-color:transparent;color:var(--royal-dark-blue);font-weight:600}
+.tab sup{opacity:.6;margin-left:2px}
+.filters{display:flex;gap:8px;padding:0 16px 12px}
+.filters select{flex:1;min-width:0;appearance:none;background:rgba(255,255,255,.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23DEBE8A' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:12px;color:var(--royal-ivory);font:inherit;font-size:13.5px;padding:9px 28px 9px 12px}
+.filters select option{background:var(--royal-sapphire)}
+
+.hero{margin:16px 16px 6px}
+.hero h1{font-size:28px;font-weight:600;line-height:1.05}
+.hero p{color:var(--muted);font-size:13.5px;margin-top:6px}
+.count{margin:10px 16px 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--royal-beige)}
+
+.list{display:grid;gap:14px;padding:8px 16px 110px}
+@media (min-width:720px){.list{grid-template-columns:1fr 1fr}}
+.card{background:linear-gradient(180deg,var(--royal-sapphire),#0a2240);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
+.gal{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3;background:#0b2340}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.badge{position:absolute;left:12px;top:12px;z-index:2;font-size:11px;font-weight:600;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:rgba(8,28,53,.78);border:1px solid rgba(222,190,138,.4);color:var(--royal-champagne);backdrop-filter:blur(4px)}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:2;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}
+.dots i.on{background:var(--royal-champagne);width:16px;border-radius:4px}
+.gwrap{position:relative}
+.cbody{padding:14px 14px 16px}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font-size:21px;font-weight:600}
+.price span{font-size:12.5px;color:var(--muted)}
+.ctitle{font-size:16px;font-weight:600;margin-top:4px;line-height:1.3}
+.loc{font-size:13px;color:var(--royal-beige);margin-top:3px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.specs span{font-size:12px;padding:4px 9px;border-radius:8px;background:rgba(222,190,138,.1);border:1px solid var(--line);color:var(--royal-ivory)}
+.cdesc{font-size:13.5px;color:var(--muted);margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cact{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 12px;border-radius:12px;font-weight:600;font-size:14px;text-decoration:none}
+.btn-gold{background:var(--royal-gold-gradient);color:var(--royal-dark-blue);box-shadow:0 8px 22px -10px rgba(255,215,138,.6)}
+.btn-line{border:1px solid rgba(222,190,138,.45);color:var(--royal-champagne)}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+
+.fab{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:15;display:flex;gap:8px}
+.fab a{flex:1}
+.fab .btn-line{background:rgba(8,28,53,.92);backdrop-filter:blur(6px)}
+
+.sheet-bg{position:fixed;inset:0;background:rgba(3,10,22,.72);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:92vh;overflow-y:auto;background:var(--royal-dark-blue);border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.sheet.on{transform:none}
+.grab{width:42px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin:10px auto 0}
+.x{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(8,28,53,.8);border:1px solid var(--line);font-size:18px;z-index:3}
+.sbody{padding:16px}
+.sbody h2{font-size:24px;font-weight:600;line-height:1.15}
+.sbody .desc{color:var(--royal-ivory);opacity:.85;margin-top:12px;font-size:14.5px}
+.row-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.row-btns .full{grid-column:1/-1}
+.form label{display:block;font-size:12.5px;color:var(--royal-beige);margin:14px 0 6px}
+.form input,.form textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;color:var(--royal-ivory);font:inherit;padding:12px}
+.form textarea{min-height:80px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--royal-champagne)}
+.err{color:var(--royal-amber);font-size:13px;margin-top:8px;min-height:18px}
+.ok{text-align:center;padding:30px 10px}
+.ok .ic{font-size:44px}
+.note{font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center}
+.skel{height:300px;border-radius:18px;background:linear-gradient(90deg,#0c2a4d,#12355e,#0c2a4d);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <img src="logo.png" alt="Royal Property">
+    <div class="langs" id="langs"><button data-l="ru">RU</button><button data-l="en">EN</button><button data-l="th">TH</button></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="filters">
+    <select id="fCity"></select>
+    <select id="fDist"></select>
+    <select id="fSort"></select>
+  </div>
+</header>
+
+<div class="hero"><h1 class="serif gold-text" id="hTitle"></h1><p id="hSub"></p></div>
+<div class="count" id="count"></div>
+<main class="list" id="list"><div class="skel"></div><div class="skel"></div></main>
+
+<div class="fab"><a class="btn btn-gold" id="fabLead" href="#"></a><a class="btn btn-line" id="fabWa" href="https://api.whatsapp.com/send?phone=66809207777" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<div class="sheet-bg" id="bg"></div>
+<section class="sheet" id="sheet" aria-modal="true" role="dialog"><div class="grab"></div><div id="sheetIn"></div></section>
+
+<script>
+const API='https://roqmejclibyyjlnxshzu.supabase.co/functions/v1/royal-bot/lead';
+const WA='https://api.whatsapp.com/send?phone=66809207777';
+const TG_MGR='https://t.me/royalproperty_pattaya';
+const tg=window.Telegram&&Telegram.WebApp;
+try{tg.ready();tg.expand();tg.setHeaderColor('#081C35');tg.setBackgroundColor('#081C35');}catch(e){}
+
+const T={
+ ru:{title:'Недвижимость в Таиланде',sub:'Виллы, новостройки и вторичный рынок в Паттайе и на Пхукете',all:'Все',villa:'Виллы',newbuild:'Новостройки',resale:'Вторичный рынок',
+   allCities:'Все города',allDist:'Все районы',sortDef:'По умолчанию',sortAsc:'Сначала дешевле',sortDesc:'Сначала дороже',found:n=>`${n} ${pl(n,['объект','объекта','объектов'])}`,
+   from:'от',lead:'Оставить заявку',more:'Подробнее',site:'На сайте',wa:'WhatsApp',tgm:'Telegram',close:'Закрыть',
+   formT:'Заявка на объект',formG:'Подбор недвижимости',name:'Ваше имя',phone:'Телефон или WhatsApp',comment:'Комментарий',commentPh:'Бюджет, сроки, вопросы',send:'Отправить',sending:'Отправляем…',
+   need:'Укажите имя или телефон',fail:'Не получилось отправить. Напишите нам в WhatsApp.',okT:'Спасибо! Заявка отправлена',okS:'Менеджер Royal Property свяжется с вами в ближайшее время.',empty:'По этим фильтрам ничего не нашлось',
+   pick:'Подобрать объект',note:'Описания объектов — на русском языке, как на сайте royal-property.pro'},
+ en:{title:'Real estate in Thailand',sub:'Villas, new developments and resale in Pattaya and Phuket',all:'All',villa:'Villas',newbuild:'New developments',resale:'Resale',
+   allCities:'All cities',allDist:'All areas',sortDef:'Default',sortAsc:'Price: low to high',sortDesc:'Price: high to low',found:n=>`${n} ${n===1?'property':'properties'}`,
+   from:'from',lead:'Send request',more:'Details',site:'Website',wa:'WhatsApp',tgm:'Telegram',close:'Close',
+   formT:'Request for this property',formG:'Find a property',name:'Your name',phone:'Phone or WhatsApp',comment:'Comment',commentPh:'Budget, timing, questions',send:'Send',sending:'Sending…',
+   need:'Enter your name or phone',fail:'Could not send. Please message us on WhatsApp.',okT:'Thank you! Request sent',okS:'A Royal Property manager will contact you shortly.',empty:'Nothing matches these filters',
+   pick:'Find a property',note:'Property descriptions are in Russian, as on royal-property.pro'},
+ th:{title:'อสังหาริมทรัพย์ในประเทศไทย',sub:'วิลล่า โครงการใหม่ และคอนโดมือสองในพัทยาและภูเก็ต',all:'ทั้งหมด',villa:'วิลล่า',newbuild:'โครงการใหม่',resale:'มือสอง',
+   allCities:'ทุกเมือง',allDist:'ทุกย่าน',sortDef:'ค่าเริ่มต้น',sortAsc:'ราคาต่ำไปสูง',sortDesc:'ราคาสูงไปต่ำ',found:n=>`${n} รายการ`,
+   from:'เริ่มต้น',lead:'ส่งคำขอ',more:'รายละเอียด',site:'เว็บไซต์',wa:'WhatsApp',tgm:'Telegram',close:'ปิด',
+   formT:'สนใจโครงการนี้',formG:'ให้เราช่วยหาโครงการ',name:'ชื่อของคุณ',phone:'โทรศัพท์หรือ WhatsApp',comment:'ความคิดเห็น',commentPh:'งบประมาณ ระยะเวลา คำถาม',send:'ส่ง',sending:'กำลังส่ง…',
+   need:'กรุณากรอกชื่อหรือเบอร์โทร',fail:'ส่งไม่สำเร็จ กรุณาติดต่อทาง WhatsApp',okT:'ขอบคุณ! ส่งคำขอแล้ว',okS:'ผู้จัดการ Royal Property จะติดต่อกลับโดยเร็ว',empty:'ไม่พบรายการที่ตรงกับตัวกรอง',
+   pick:'ให้เราช่วยหา',note:'รายละเอียดโครงการเป็นภาษารัสเซีย เช่นเดียวกับเว็บไซต์ royal-property.pro'}
+};
+const CITY={ru:{'Паттайя':'Паттайя','Пхукет':'Пхукет'},en:{'Паттайя':'Pattaya','Пхукет':'Phuket'},th:{'Паттайя':'พัทยา','Пхукет':'ภูเก็ต'}};
+const DIST_EN={'Джомтьен':'Jomtien','На Джомтьен':'Na Jomtien','НаКлуа':'Naklua','Вонгамат':'Wongamat','Пратумнак':'Pratumnak','Центр':'Central Pattaya','Таппрая':'Thappraya','Кози бич':'Cosy Beach'};
+const DIST_TH={'Джомтьен':'จอมเทียน','На Джомтьен':'นาจอมเทียน','НаКлуа':'นาเกลือ','Вонгамат':'วงศ์อมาตย์','Пратумнак':'พระตำหนัก','Центр':'พัทยากลาง'};
+function pl(n,f){n=Math.abs(n)%100;const a=n%10;return n>10&&n<20?f[2]:a>1&&a<5?f[1]:a===1?f[0]:f[2]}
+const fmtUsd=n=>'$'+Math.round(n).toLocaleString('en-US').replace(/,/g,' ');
+const fmtThb=n=>Math.round(n).toLocaleString('en-US').replace(/,/g,' ')+' ฿';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const city=c=>CITY[L][c]||c, dist=d=>L==='en'?(DIST_EN[d]||d):L==='th'?(DIST_TH[d]||DIST_EN[d]||d):d;
+const specTr=s=>{if(L==='ru')return s;const m={en:[[/(\d+)\s*спал\S*/,'$1 bd'],[/студия/i,'studio'],[/Ванные\s*(\d+)/,'$1 bath'],[/Этаж\s*(.+)/,'floor $1'],[/м2/,'m²']],th:[[/(\d+)\s*спал\S*/,'$1 ห้องนอน'],[/студия/i,'สตูดิโอ'],[/Ванные\s*(\d+)/,'$1 ห้องน้ำ'],[/Этаж\s*(.+)/,'ชั้น $1'],[/м2/,'ตร.ม.']]}[L];let r=s;m.forEach(([a,b])=>r=r.replace(a,b));return r};
+
+const qs=new URLSearchParams(location.search);
+let L=(qs.get('lang')||((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code)||navigator.language||'ru')).slice(0,2);
+if(!T[L])L=['uk','be','kk'].includes(L)?'ru':'en';
+try{const s=localStorage.getItem('royal_lang');if(s&&T[s]&&!qs.get('lang'))L=s}catch(e){}
+let DATA=[],cat='all',fc='',fd='',fs='def';
+
+async function load(){
+  try{const r=await fetch('data.json?v=1');DATA=(await r.json()).items}catch(e){DATA=[]}
+  render();
+}
+function t(k){return T[L][k]}
+function render(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  hTitle.textContent=t('title'); hSub.textContent=t('sub');
+  fabLead.textContent=t('pick'); fabWa.textContent=t('wa');
+  const cats=['all','villa','newbuild','resale'];
+  tabs.innerHTML=cats.map(c=>`<button class="tab${c===cat?' on':''}" data-c="${c}">${t(c)}<sup>${c==='all'?DATA.length:DATA.filter(x=>x.cat===c).length}</sup></button>`).join('');
+  const base=DATA.filter(x=>cat==='all'||x.cat===cat);
+  const cities=[...new Set(['Паттайя','Пхукет',...DATA.map(x=>x.city)])];
+  fCity.innerHTML=`<option value="">${t('allCities')}</option>`+cities.map(c=>`<option value="${esc(c)}"${c===fc?' selected':''}>${esc(city(c))}</option>`).join('');
+  const dists=[...new Set(base.filter(x=>!fc||x.city===fc).map(x=>x.district).filter(Boolean))];
+  if(fd&&!dists.includes(fd))fd='';
+  fDist.innerHTML=`<option value="">${t('allDist')}</option>`+dists.map(d=>`<option value="${esc(d)}"${d===fd?' selected':''}>${esc(dist(d))}</option>`).join('');
+  fSort.innerHTML=[['def','sortDef'],['asc','sortAsc'],['desc','sortDesc']].map(([v,k])=>`<option value="${v}"${v===fs?' selected':''}>${t(k)}</option>`).join('');
+  let items=base.filter(x=>(!fc||x.city===fc)&&(!fd||x.district===fd));
+  if(fs==='asc')items=[...items].sort((a,b)=>a.usd-b.usd); if(fs==='desc')items=[...items].sort((a,b)=>b.usd-a.usd);
+  count.textContent=t('found')(items.length);
+  list.innerHTML=items.length?items.map(card).join(''):`<div class="empty">${t('empty')}</div>`;
+  list.querySelectorAll('.gal').forEach(dotsFor);
+}
+function card(x){
+  const imgs=x.images.slice(0,5);
+  return `<article class="card" data-id="${x.id}">
+    <div class="gwrap"><span class="badge">${t(x.cat)}</span><div class="gal">${imgs.map((u,i)=>`<img src="${esc(u)}" alt="${esc(x.title)}" loading="${i?'lazy':'eager'}" referrerpolicy="no-referrer">`).join('')}</div>${imgs.length>1?`<div class="dots">${imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
+    <div class="cbody">
+      <div class="price"><b class="gold-text">${t('from')} ${fmtUsd(x.usd)}</b><span>≈ ${fmtThb(x.thb)}</span></div>
+      <div class="ctitle">${esc(x.title)}</div>
+      <div class="loc">${esc(city(x.city))}${x.district?', '+esc(dist(x.district)):''}</div>
+      ${x.specs.length?`<div class="specs">${x.specs.map(s=>`<span>${esc(specTr(s))}</span>`).join('')}</div>`:''}
+      ${x.desc?`<div class="cdesc">${esc(x.desc)}</div>`:''}
+      <div class="cact"><button class="btn btn-line" data-more="${x.id}">${t('more')}</button><button class="btn btn-gold" data-lead="${x.id}">${t('lead')}</button></div>
+    </div></article>`;
+}
+function dotsFor(g){
+  const d=g.parentElement.querySelectorAll('.dots i'); if(!d.length)return;
+  g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);d.forEach((e,k)=>e.classList.toggle('on',k===i))},{passive:true});
+}
+
+/* bottom sheet */
+function open(html){sheetIn.innerHTML=html;sheet.classList.add('on');bg.classList.add('on');sheet.scrollTop=0;try{tg.BackButton.show()}catch(e){}}
+function close(){sheet.classList.remove('on');bg.classList.remove('on');try{tg.BackButton.hide()}catch(e){}}
+bg.onclick=close; try{tg.BackButton.onClick(close)}catch(e){}
+
+function detail(x){
+  open(`<div class="gwrap"><button class="x" data-close aria-label="${t('close')}">✕</button><div class="gal">${x.images.map(u=>`<img src="${esc(u)}" alt="" referrerpolicy="no-referrer">`).join('')}</div>${x.images.length>1?`<div class="dots">${x.images.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>
+  <div class="sbody">
+    <div class="price"><b class="gold-text">${t('from')} ${fmtUsd(x.usd)}</b><span>≈ ${fmtThb(x.thb)}</span></div>
+    <h2 class="serif" style="margin-top:6px">${esc(x.title)}</h2>
+    <div class="loc">${t(x.cat)} · ${esc(city(x.city))}${x.district?', '+esc(dist(x.district)):''}</div>
+    ${x.specs.length?`<div class="specs">${x.specs.map(s=>`<span>${esc(specTr(s))}</span>`).join('')}</div>`:''}
+    ${x.desc?`<div class="desc">${esc(x.desc)}</div>`:''}
+    ${L!=='ru'&&x.desc?`<div class="note" style="text-align:left">${t('note')}</div>`:''}
+    <div class="row-btns">
+      <button class="btn btn-gold full" data-lead="${x.id}">${t('lead')}</button>
+      <a class="btn btn-line" href="${WA}&text=${encodeURIComponent((L==='ru'?'Здравствуйте! Интересует объект: ':'Hello! I am interested in: ')+x.title+' '+x.url)}" target="_blank" rel="noopener">${t('wa')}</a>
+      <a class="btn btn-line" href="${TG_MGR}" target="_blank" rel="noopener">${t('tgm')}</a>
+      <a class="btn btn-line full" href="${esc(x.url)}" target="_blank" rel="noopener">${t('site')} ↗</a>
+    </div>
+  </div>`);
+  sheetIn.querySelectorAll('.gal').forEach(dotsFor);
+}
+function leadForm(x){
+  const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+  open(`<button class="x" data-close aria-label="${t('close')}">✕</button><div class="sbody form">
+    <h2 class="serif">${x?t('formT'):t('formG')}</h2>
+    ${x?`<div class="loc" style="margin-top:4px">${esc(x.title)} · ${t('from')} ${fmtUsd(x.usd)}</div>`:''}
+    <label>${t('name')}</label><input id="lName" autocomplete="name" value="${esc(u?[u.first_name,u.last_name].filter(Boolean).join(' '):'')}">
+    <label>${t('phone')}</label><input id="lPhone" type="tel" autocomplete="tel" placeholder="+66 …">
+    <label>${t('comment')}</label><textarea id="lCom" placeholder="${t('commentPh')}"></textarea>
+    <div class="err" id="lErr"></div>
+    <button class="btn btn-gold" style="width:100%;margin-top:6px" id="lSend">${t('send')}</button>
+  </div>`);
+  lName.oninput=lPhone.oninput=()=>lErr.textContent='';
+  lSend.onclick=async()=>{
+    const name=lName.value.trim(), phone=lPhone.value.trim();
+    if(!name&&!phone){lErr.textContent=t('need');return}
+    lSend.disabled=true; lSend.textContent=t('sending');
+    try{
+      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,comment:lCom.value.trim(),lang:L,listing_title:x?x.title:'',listing_url:x?x.url:'',initData:tg?tg.initData:''})});
+      const j=await r.json(); if(!j.ok)throw 0;
+      try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}
+      sheetIn.innerHTML=`<button class="x" data-close aria-label="${t('close')}">✕</button><div class="sbody ok"><div class="ic">✅</div><h2 class="serif" style="margin-top:10px">${t('okT')}</h2><p style="color:var(--muted);margin-top:8px">${t('okS')}</p><button class="btn btn-line" style="margin-top:18px;width:100%" data-close>${t('close')}</button></div>`;
+    }catch(e){lErr.textContent=t('fail');lSend.disabled=false;lSend.textContent=t('send')}
+  };
+}
+
+/* events */
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-c]'); if(c){cat=c.dataset.c;render();scrollTo({top:0,behavior:'smooth'});return}
+  const m=e.target.closest('[data-more]'); if(m){detail(DATA.find(x=>x.id==m.dataset.more));return}
+  const l=e.target.closest('[data-lead]'); if(l){leadForm(DATA.find(x=>x.id==l.dataset.lead));return}
+  if(e.target.closest('[data-close]')){close();return}
+  const lb=e.target.closest('#langs button'); if(lb){L=lb.dataset.l;try{localStorage.setItem('royal_lang',L)}catch(e){};render();return}
+  const card=e.target.closest('.card'); if(card&&!e.target.closest('a,button')){detail(DATA.find(x=>x.id==card.dataset.id))}
+});
+fabLead.onclick=e=>{e.preventDefault();leadForm(null)};
+fCity.onchange=()=>{fc=fCity.value;fd='';render()};
+fDist.onchange=()=>{fd=fDist.value;render()};
+fSort.onchange=()=>{fs=fSort.value;render()};
+load();
+</script>
+</body>
+</html>
