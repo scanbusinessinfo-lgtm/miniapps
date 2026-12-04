@@ -527,6 +527,14 @@ section.wrap{padding-top:120px}
   100%{transform:translate(-4%,2%) rotate(0)}}
 .tgglint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
   background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%) 0 0/300% 100% no-repeat;animation:vsweep 6s ease-in-out infinite}
+
+/* «новый 3» на телефоне — на весь экран: картинка во всю ширину прижата к низу, сверху продолжается её же синий фон */
+@media (max-width:960px){
+  .villas{background:radial-gradient(90% 45% at 50% 38%,rgba(70,130,230,.35),transparent 70%),linear-gradient(180deg,#012456 0%,#012e69 60%)}
+  .vamb{display:none}
+  .vbox{left:0;right:0;top:auto;bottom:0;width:100vw;height:auto;aspect-ratio:1122/1402;border-radius:0;box-shadow:none;transform-origin:50% 100%}
+  .vbox::before{content:"";position:absolute;left:0;right:0;top:0;height:8%;z-index:3;background:linear-gradient(180deg,#012e69,rgba(1,46,105,0));pointer-events:none}
+}
 </style>
 </head>
 <body>
@@ -1035,7 +1043,7 @@ document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',(
     // 2а. «новый 3» — пять вилл
     const vi=seg(p,.22,.28), vo=seg(p,.4,.45), vv=vi*(1-vo);
     villas.style.opacity=vv.toFixed(3); vis(villas,vv);
-    vbox.style.transform=`translate(-50%,-46%) translateY(${lerp(30,0,vi)}px) scale(${lerp(.95,1,vi)*lerp(1,1.06,vo)})`;
+    vbox.style.transform=(innerWidth<=960?'':'translate(-50%,-46%) ')+`translateY(${lerp(30,0,vi)}px) scale(${lerp(.95,1,vi)*lerp(1,1.06,vo)})`;
     vcards.forEach((c,i)=>{ const k=seg(p,.25+i*.025,.31+i*.025);
       c.style.opacity=k.toFixed(3); c.style.transform=`translateY(${lerp(28,0,k)}%) rotateX(${lerp(-22,0,k)}deg) scale(${lerp(.86,1,k)})`;
       c.firstElementChild.style.setProperty('--vg',k.toFixed(3)); });
