@@ -471,7 +471,11 @@ section.wrap{padding-top:120px}
   background:linear-gradient(115deg,transparent 38%,rgba(255,240,200,.55) 48%,rgba(255,255,255,.85) 50%,rgba(255,240,200,.5) 52%,transparent 62%) 0 0/300% 100% no-repeat;
   animation:vsweep 5.5s ease-in-out infinite}
 @keyframes vsweep{0%{background-position:140% 0}55%,100%{background-position:-60% 0}}
-.v5{position:absolute;border-radius:4% / 16%;overflow:hidden;pointer-events:none}
+.v5{position:absolute;border-radius:4% / 16%;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .3s}
+.v5:hover{box-shadow:0 0 0 2px rgba(255,215,138,.8),0 0 30px rgba(255,190,90,.5)}
+.villas.live{pointer-events:auto}
+a.vcard{display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a.vcard:hover .vin{box-shadow:0 0 0 2px rgba(255,215,138,.85),0 0 30px rgba(255,190,90,.55)}
 .v5 .vglint{animation-duration:6.5s;animation-delay:-2.5s}
 .vfive{position:absolute;pointer-events:none;mix-blend-mode:screen;border-radius:20%;
   background:linear-gradient(110deg,transparent 35%,rgba(255,235,180,.7) 50%,transparent 65%) 0 0/300% 100% no-repeat;animation:vsweep 4.2s ease-in-out infinite;animation-delay:-1s;
@@ -665,8 +669,8 @@ nav.nav-hide{transform:translateY(calc(-100% - 20px));opacity:0}
         <img class="vamb" data-src="vtop" alt="">
         <div class="vbox" id="vbox">
           <div class="vpart vtop"><img data-src="vtop" alt="Royal Property — купить виллу выгодно"><i class="vbtn" style="left:51.07%;top:81.31%;width:39.22%;height:15.74%"></i></div>
-          <div class="vpart vmid"><div class="vcard" style="left:4.01%;top:1.44%;width:45.45%;height:48.29%"><div class="vin" style="animation-delay:0.0s"><img data-src="v1" alt=""><i class="vglint" style="animation-delay:0.0s"></i></div></div><div class="vcard" style="left:50.71%;top:1.44%;width:45.37%;height:48.29%"><div class="vin" style="animation-delay:-1.4s"><img data-src="v2" alt=""><i class="vglint" style="animation-delay:-0.9s"></i></div></div><div class="vcard" style="left:4.01%;top:51.53%;width:45.45%;height:46.68%"><div class="vin" style="animation-delay:-2.8s"><img data-src="v3" alt=""><i class="vglint" style="animation-delay:-1.8s"></i></div></div><div class="vcard" style="left:50.71%;top:51.53%;width:45.37%;height:46.68%"><div class="vin" style="animation-delay:-4.199999999999999s"><img data-src="v4" alt=""><i class="vglint" style="animation-delay:-2.7s"></i></div></div></div>
-          <div class="vpart vbot"><img data-src="vbot" alt="Виллы премиум-сегмента"><div class="v5" style="left:17.83%;top:2.04%;width:78.34%;height:36.11%"><i class="vglint"></i></div></div>
+          <div class="vpart vmid"><a class="vcard" href="https://royal-property.pro/pattaya/villa-costera-wongamat/" target="_blank" rel="noopener" aria-label="Villa Costera Wongamat" style="left:4.01%;top:1.44%;width:45.45%;height:48.29%"><div class="vin" style="animation-delay:0.0s"><img data-src="v1" alt=""><i class="vglint" style="animation-delay:0.0s"></i></div></a><a class="vcard" href="https://royal-property.pro/pattaya/villa-astera-jomtien/" target="_blank" rel="noopener" aria-label="Villa Astera Jomtien" style="left:50.71%;top:1.44%;width:45.37%;height:48.29%"><div class="vin" style="animation-delay:-1.4s"><img data-src="v2" alt=""><i class="vglint" style="animation-delay:-0.9s"></i></div></a><a class="vcard" href="https://royal-property.pro/pattaya/villa-solara/" target="_blank" rel="noopener" aria-label="Villa Solara" style="left:4.01%;top:51.53%;width:45.45%;height:46.68%"><div class="vin" style="animation-delay:-2.8s"><img data-src="v3" alt=""><i class="vglint" style="animation-delay:-1.8s"></i></div></a><a class="vcard" href="https://royal-property.pro/pattaya/pyche-villa-pattaya/" target="_blank" rel="noopener" aria-label="PYCHE Villa Pattaya" style="left:50.71%;top:51.53%;width:45.37%;height:46.68%"><div class="vin" style="animation-delay:-4.199999999999999s"><img data-src="v4" alt=""><i class="vglint" style="animation-delay:-2.7s"></i></div></a></div>
+          <div class="vpart vbot"><img data-src="vbot" alt="Виллы премиум-сегмента"><a class="v5" href="https://royal-property.pro/pattaya/rekha-villa-pattaya/" target="_blank" rel="noopener" aria-label="REKHA Villa Pattaya" style="left:17.83%;top:2.04%;width:78.34%;height:36.11%"><i class="vglint"></i></a></div>
         </div>
       </div>
       <!-- «новый 1» -->
@@ -1064,7 +1068,7 @@ document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',(
     const li=seg(p,.07,.13), lo=seg(p,.19,.23);
     // 2а. «новый 3» — пять вилл
     const vi=seg(p,.22,.28), vo=seg(p,.4,.45), vv=vi*(1-vo);
-    villas.style.opacity=vv.toFixed(3); vis(villas,vv);
+    villas.style.opacity=vv.toFixed(3); vis(villas,vv); villas.classList.toggle('live',vv>.6);
     vbox.style.transform=(innerWidth<=960?'':'translate(-50%,-46%) ')+`translateY(${lerp(30,0,vi)}px) scale(${lerp(.95,1,vi)*lerp(1,1.06,vo)})`;
     vcards.forEach((c,i)=>{ const k=seg(p,.25+i*.025,.31+i*.025);
       c.style.opacity=k.toFixed(3); c.style.transform=`translateY(${lerp(28,0,k)}%) rotateX(${lerp(-22,0,k)}deg) scale(${lerp(.86,1,k)})`;
