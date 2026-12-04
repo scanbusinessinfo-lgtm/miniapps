@@ -104,6 +104,11 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(8
 .note{font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center}
 .skel{height:300px;border-radius:18px;background:linear-gradient(90deg,#0c2a4d,#12355e,#0c2a4d);background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
+
+/* цифры: обычные (lining) цифры и запас снизу, чтобы золотой градиент не обрезал хвосты */
+.hero .num,.chead .no,.price b{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+.hero .num{line-height:1.05;padding:.04em .02em .08em}
+.chead .no{line-height:1.1;padding-top:.04em;padding-bottom:.08em}
 </style>
 </head>
 <body>
