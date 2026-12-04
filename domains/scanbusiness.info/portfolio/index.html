@@ -780,14 +780,12 @@ section.wrap{padding-top:120px}
       <div class="brief card">
         <div class="eyebrow">Бриф за минуту</div>
         <h3>Что нужно вашему бизнесу?</h3>
-        <p class="sub">Отметьте услуги, опишите задачу и отправьте в WhatsApp или скопируйте для Telegram.</p>
+        <p class="sub">Отметьте услуги, опишите задачу и отправьте в WhatsApp.</p>
         <div class="opts" id="opts"></div>
         <textarea id="briefText" placeholder="Например: ресторан в Паттайе, хотим принимать заказы доставки через Telegram и поднять рейтинг в Google Maps"></textarea>
         <div class="b-actions">
           <a class="btn-or" id="waBtn" href="https://wa.me/79638333129" target="_blank" rel="noopener">Отправить в WhatsApp →</a>
-          <button class="btn-gh" id="copyBtn" type="button">Скопировать текст</button>
         </div>
-        <div class="b-msg" id="bMsg"></div>
       </div>
     </div>
     <div class="foot">
@@ -975,7 +973,7 @@ const opts=['Сайт','Telegram-бот','Mini App','AI-ассистент','А�
 const oEl=document.getElementById('opts');
 oEl.innerHTML=opts.map(o=>`<button type="button">${o}</button>`).join('');
 oEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){b.classList.toggle('on');upd();}});
-const ta=document.getElementById('briefText'),wa=document.getElementById('waBtn'),msg=document.getElementById('bMsg');
+const ta=document.getElementById('briefText'),wa=document.getElementById('waBtn');
 function text(){
   const sel=[...oEl.querySelectorAll('.on')].map(b=>b.textContent);
   let t='Здравствуйте, Андрей! ';
@@ -985,10 +983,7 @@ function text(){
 }
 function upd(){wa.href='https://wa.me/79638333129?text='+encodeURIComponent(text());}
 ta.addEventListener('input',upd);upd();
-document.getElementById('copyBtn').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(text());msg.textContent='Текст скопирован. Отправьте его в Telegram @izmaylov_th';}
-  catch(e){ta.focus();ta.select();msg.textContent='Скопируйте текст вручную и отправьте в Telegram @izmaylov_th';}
-});
+
 
 /* NAV */
 document.getElementById('burger').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('show'));
