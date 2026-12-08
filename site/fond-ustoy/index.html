@@ -11,7 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0B0A12}
+body{margin:0;background:#F3F5F8}
+.foot .nl{color:#4B5565}.foot .nl:hover{color:#101828}
 a{color:#EDE7DA}a:hover{color:#FFFFFF}
 .nl{color:#CFC8BB;text-decoration:none;font-size:14px;letter-spacing:.01em}.nl:hover{color:#FFFFFF}
 .pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
@@ -27,7 +28,7 @@ input,textarea{font:inherit;font-size:16px}
 .hdr{padding:16px!important;gap:12px!important}.hcta{display:none!important}.burger{display:flex}
 #menu{display:none!important}#menu.open{display:flex!important;order:3;flex:1 1 100%!important;flex-direction:column;gap:0!important;padding:8px 18px;border-radius:20px;background:rgba(14,12,24,.94);border:1px solid rgba(255,255,255,.12)}
 #menu.open .nl{font-size:17px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-.hero{min-height:0!important}.hero>img{width:250vw!important;height:125vw!important;inset:auto!important;top:-30vw!important;right:0!important;object-position:center!important}.hero>div[aria-hidden]{background:linear-gradient(180deg,rgba(11,10,18,.6) 0,rgba(11,10,18,0) 110px,rgba(11,10,18,0) 58vw,#0B0A12 92vw)!important}.heroin{padding:calc(78vw - 70px) 16px 44px!important;gap:28px!important}.h1{font-size:46px!important}
+.hero{min-height:0!important}.hero>img{width:250vw!important;height:125vw!important;inset:auto!important;top:-30vw!important;right:0!important;object-position:center!important}.hero>div[aria-hidden]{background:linear-gradient(180deg,rgba(11,10,18,.6) 0,rgba(11,10,18,0) 110px,rgba(11,10,18,0) 58vw,#0E1430 92vw)!important}.heroin{padding:calc(78vw - 70px) 16px 44px!important;gap:28px!important}.h1{font-size:46px!important}
 .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}.stat{padding:22px 4px!important}.statn{font-size:38px!important}.stat>div+div{font-size:12px!important}
 .sec{padding-top:72px!important}.join{margin-top:72px!important}.joinin{padding:64px 16px!important;gap:32px!important}.jform{padding:22px!important}
 .pban{aspect-ratio:auto!important;min-height:0!important;padding-top:56.25%}.pban>img{bottom:auto!important;height:auto!important;aspect-ratio:16/9}.pban>div[aria-hidden]{display:none}.pplay{width:56px!important;height:56px!important;top:14px!important;left:auto!important;right:14px;transform:none!important}
@@ -43,12 +44,12 @@ input,textarea{font:inherit;font-size:16px}
 <style>html{scroll-behavior:smooth}form button{font:inherit}</style>
 </head>
 <body>
-<div style="font-family: Manrope, system-ui, sans-serif; color: #EDE7DA; background: #0B0A12; overflow-x: clip">
+<div style="font-family: Manrope, system-ui, sans-serif; color: #1F2937; background: #F3F5F8; overflow-x: clip">
 
 <!-- HERO -->
-<section id="top" class="hero" style="position: relative; min-height: 820px; display: flex; flex-direction: column">
+<section id="top" class="hero" style="position: relative; background: #0E1430; min-height: 820px; display: flex; flex-direction: column">
 <img src="img/hero.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,10,18,.92) 0%, rgba(11,10,18,.55) 45%, rgba(11,10,18,.1) 75%), linear-gradient(0deg, #0B0A12 0%, rgba(11,10,18,0) 30%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,14,30,.72) 0%, rgba(11,14,30,.35) 45%, rgba(11,14,30,0) 75%), linear-gradient(0deg, rgba(11,14,30,.45) 0%, rgba(11,14,30,0) 30%)"></div>
 <header class="hdr" style="position: relative; max-width: 1280px; width: 100%; margin: 0 auto; padding: 28px max(5vw, 16px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px">
 <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
 <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 29 L14 7 L19 16 L22 11 L31 29 Z" fill="none" stroke="#EDE7DA" stroke-width="1.6"></path><path d="M14 7 L16.8 12.4 L11.3 12.4 Z" fill="#FF5A36"></path></svg>
@@ -83,18 +84,18 @@ input,textarea{font:inherit;font-size:16px}
 
 <!-- STATS -->
 <section aria-label="Коротко о фонде" style="max-width: 1280px; margin: 0 auto; padding: 0 max(5vw, 16px)">
-<div class="stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid #2A2738; border-bottom: 1px solid #2A2738">
-<div class="stat" style="padding: 34px 8px"><div class="statn" style="font-family: 'Cormorant Garamond', serif; font-size: 60px; line-height: 1; color: #FFFFFF">20+</div><div style="margin-top: 8px; font-size: 15px; color: #A9A2B6">лет помощи вместе с «Устой-М»</div></div>
-<div class="stat" style="padding: 34px 8px"><div class="statn" style="font-family: 'Cormorant Garamond', serif; font-size: 60px; line-height: 1; color: #FFFFFF">6</div><div style="margin-top: 8px; font-size: 15px; color: #A9A2B6">направлений: от спорта до городской среды</div></div>
-<div class="stat" style="padding: 34px 8px"><div class="statn" style="font-family: 'Cormorant Garamond', serif; font-size: 60px; line-height: 1; color: #FFFFFF">2</div><div style="margin-top: 8px; font-size: 15px; color: #A9A2B6">попечителя с мировым именем</div></div>
+<div class="stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid #DDE2EA; border-bottom: 1px solid #DDE2EA">
+<div class="stat" style="padding: 34px 8px"><div class="statn" style="font-family: 'Cormorant Garamond', serif; font-size: 60px; line-height: 1; color: #101828">20+</div><div style="margin-top: 8px; font-size: 15px; color: #5B6474">лет помощи вместе с «Устой-М»</div></div>
+<div class="stat" style="padding: 34px 8px"><div class="statn" style="font-family: 'Cormorant Garamond', serif; font-size: 60px; line-height: 1; color: #101828">6</div><div style="margin-top: 8px; font-size: 15px; color: #5B6474">направлений: от спорта до городской среды</div></div>
+<div class="stat" style="padding: 34px 8px"><div class="statn" style="font-family: 'Cormorant Garamond', serif; font-size: 60px; line-height: 1; color: #101828">2</div><div style="margin-top: 8px; font-size: 15px; color: #5B6474">попечителя с мировым именем</div></div>
 </div>
 </section>
 
 <!-- PROJECT: streaming style -->
 <section id="projects" class="sec" style="max-width: 1280px; margin: 0 auto; padding: 110px max(5vw, 16px) 0">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #FFFFFF">Проекты фонда</h2>
-<a href="#" style="font-size: 15px; color: #FFB49E">Все проекты →</a>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #101828">Проекты фонда</h2>
+<a href="#" style="font-size: 15px; color: #D9452B">Все проекты →</a>
 </div>
 <article style="border-radius: 32px; overflow: hidden; background: #17121F">
 <div class="pban" style="position: relative; aspect-ratio: 16 / 9; min-height: 380px">
@@ -122,7 +123,7 @@ input,textarea{font:inherit;font-size:16px}
 
 <!-- DIRECTIONS: bento -->
 <section id="directions" class="sec" style="max-width: 1280px; margin: 0 auto; padding: 110px max(5vw, 16px) 0">
-<h2 style="margin: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #FFFFFF">Что мы поддерживаем</h2>
+<h2 style="margin: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #101828">Что мы поддерживаем</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
 <a href="#" class="tile tbig" style="min-height: 460px">
 <img loading="lazy" src="img/banner.jpg" alt="" style="object-position: 100% center">
@@ -141,20 +142,20 @@ input,textarea{font:inherit;font-size:16px}
 </a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-top: 16px">
-<div style="padding: 28px; border-radius: 24px; background: #17141F; border: 1px solid #2A2738; display: flex; flex-direction: column; gap: 12px">
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#BFE3EA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-4.5-6-10a6 6 0 0 1 12 0c0 5.5-6 10-6 10z"></path><path d="M9 21h6"></path><path d="M4 21h16"></path></svg>
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1.05; color: #FFFFFF">Городская среда</span>
-<span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Парки, скверы, спортивные площадки и креативные общественные пространства для комфортной жизни.</span>
+<div style="padding: 28px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E3E7EE; display: flex; flex-direction: column; gap: 12px">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F6F86" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-4.5-6-10a6 6 0 0 1 12 0c0 5.5-6 10-6 10z"></path><path d="M9 21h6"></path><path d="M4 21h16"></path></svg>
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1.05; color: #101828">Городская среда</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4B5565">Парки, скверы, спортивные площадки и креативные общественные пространства для комфортной жизни.</span>
 </div>
-<div style="padding: 28px; border-radius: 24px; background: #17141F; border: 1px solid #2A2738; display: flex; flex-direction: column; gap: 12px">
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#BFE3EA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"></path></svg>
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1.05; color: #FFFFFF">Помощь в трудной ситуации</span>
-<span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Поддержка жителей края, оказавшихся в трудной жизненной ситуации.</span>
+<div style="padding: 28px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E3E7EE; display: flex; flex-direction: column; gap: 12px">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F6F86" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1.05; color: #101828">Помощь в трудной ситуации</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4B5565">Поддержка жителей края, оказавшихся в трудной жизненной ситуации.</span>
 </div>
-<div style="padding: 28px; border-radius: 24px; background: #17141F; border: 1px solid #2A2738; display: flex; flex-direction: column; gap: 12px">
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#BFE3EA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><path d="M16 11l2 2 4-4"></path></svg>
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1.05; color: #FFFFFF">Волонтёрство</span>
-<span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Содействие добровольческой деятельности и социальной рекламе.</span>
+<div style="padding: 28px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E3E7EE; display: flex; flex-direction: column; gap: 12px">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F6F86" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><path d="M16 11l2 2 4-4"></path></svg>
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1.05; color: #101828">Волонтёрство</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4B5565">Содействие добровольческой деятельности и социальной рекламе.</span>
 </div>
 </div>
 </section>
@@ -162,26 +163,26 @@ input,textarea{font:inherit;font-size:16px}
 <!-- HOW WE HELP -->
 <section id="help" class="sec" style="max-width: 1280px; margin: 0 auto; padding: 120px max(5vw, 16px) 0">
 <div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; margin-bottom: 24px">
-<h2 style="margin: 0; flex: 1 1 400px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #FFFFFF">Как мы помогаем</h2>
-<p style="margin: 0; flex: 1 1 400px; font-size: 17px; line-height: 1.6; color: #BDB6C8">Привлекаем спонсорскую и благотворительную помощь и направляем её на программы и проекты — вместе с государственными, муниципальными и общественными организациями.</p>
+<h2 style="margin: 0; flex: 1 1 400px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #101828">Как мы помогаем</h2>
+<p style="margin: 0; flex: 1 1 400px; font-size: 17px; line-height: 1.6; color: #4B5565">Привлекаем спонсорскую и благотворительную помощь и направляем её на программы и проекты — вместе с государственными, муниципальными и общественными организациями.</p>
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); column-gap: 40px">
-<li style="padding: 26px 0; border-top: 1px solid #2A2738; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #FFFFFF">Финансовая помощь НКО</span><span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Поддерживаем некоммерческие организации с проектами в спорте, культуре и здоровом образе жизни.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #2A2738; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #FFFFFF">Оборудование и инвентарь</span><span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Закупаем и передаём оборудование и материалы для спортивных и культурных мероприятий.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #2A2738; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #FFFFFF">Мероприятия</span><span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Фестивали, концерты, турниры, марафоны, мастер-классы, кинопоказы, выставки и форумы.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #2A2738; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #FFFFFF">Благоустройство</span><span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Содействуем обустройству парков, скверов и спортивных площадок.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #2A2738; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #FFFFFF">Креативные пространства</span><span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Разрабатываем и запускаем новые общественные пространства для творчества и досуга.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #2A2738; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #FFFFFF">Конкурсы мастерства</span><span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Проводим конкурсы профессионального мастерства и популяризируем профессии.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #2A2738; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #FFFFFF">Стажировки и практики</span><span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Строим партнёрства с компаниями и учебными заведениями для программ стажировок.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #2A2738; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #FFFFFF">Издания и медиа</span><span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Книги, фильмы, видео, социальная реклама и сувенирная продукция о проектах фонда.</span></li>
+<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Финансовая помощь НКО</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Поддерживаем некоммерческие организации с проектами в спорте, культуре и здоровом образе жизни.</span></li>
+<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Оборудование и инвентарь</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Закупаем и передаём оборудование и материалы для спортивных и культурных мероприятий.</span></li>
+<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Мероприятия</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Фестивали, концерты, турниры, марафоны, мастер-классы, кинопоказы, выставки и форумы.</span></li>
+<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Благоустройство</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Содействуем обустройству парков, скверов и спортивных площадок.</span></li>
+<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Креативные пространства</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Разрабатываем и запускаем новые общественные пространства для творчества и досуга.</span></li>
+<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Конкурсы мастерства</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Проводим конкурсы профессионального мастерства и популяризируем профессии.</span></li>
+<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Стажировки и практики</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Строим партнёрства с компаниями и учебными заведениями для программ стажировок.</span></li>
+<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Издания и медиа</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Книги, фильмы, видео, социальная реклама и сувенирная продукция о проектах фонда.</span></li>
 </ul>
 </section>
 
 <!-- TRUSTEES: 3D frames -->
 <section id="trustees" class="sec" style="max-width: 1280px; margin: 0 auto; padding: 120px max(5vw, 16px) 0">
 <div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; margin-bottom: 40px">
-<h2 style="margin: 0; flex: 1 1 400px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #FFFFFF">Попечительский совет</h2>
-<p style="margin: 0; flex: 1 1 400px; font-size: 17px; line-height: 1.6; color: #BDB6C8">Два титана культуры передают привет Камчатке и обещают приехать — вдохновиться её просторами и создать что-то вместе с местными творцами.</p>
+<h2 style="margin: 0; flex: 1 1 400px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #101828">Попечительский совет</h2>
+<p style="margin: 0; flex: 1 1 400px; font-size: 17px; line-height: 1.6; color: #4B5565">Два титана культуры передают привет Камчатке и обещают приехать — вдохновиться её просторами и создать что-то вместе с местными творцами.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 56px">
 <article style="display: flex; flex-direction: column; gap: 22px">
@@ -201,7 +202,7 @@ input,textarea{font:inherit;font-size:16px}
 </div>
 </div>
 </div>
-<div style="text-align: center"><h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 36px; color: #FFFFFF">Никас Сафронов</h3><p style="margin: 6px 0 0; font-size: 15px; color: #A9A2B6">Художник · обращение к Камчатке, 2:17</p></div>
+<div style="text-align: center"><h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 36px; color: #101828">Никас Сафронов</h3><p style="margin: 6px 0 0; font-size: 15px; color: #5B6474">Художник · обращение к Камчатке, 2:17</p></div>
 </article>
 <article style="display: flex; flex-direction: column; gap: 22px">
 <div style="perspective: 1400px; display: flex; justify-content: center; padding: 10px 0 20px">
@@ -220,28 +221,28 @@ input,textarea{font:inherit;font-size:16px}
 </div>
 </div>
 </div>
-<div style="text-align: center"><h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 36px; color: #FFFFFF">Стивен Сигал</h3><p style="margin: 6px 0 0; font-size: 15px; color: #A9A2B6">Актёр, мастер боевых искусств · обращение, 1:05</p></div>
-<blockquote style="margin: 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; line-height: 1.3; color: #FFB49E">«Я горжусь тем, что являюсь членом совета фонда «Устой»»</blockquote>
+<div style="text-align: center"><h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 36px; color: #101828">Стивен Сигал</h3><p style="margin: 6px 0 0; font-size: 15px; color: #5B6474">Актёр, мастер боевых искусств · обращение, 1:05</p></div>
+<blockquote style="margin: 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; line-height: 1.3; color: #D9452B">«Я горжусь тем, что являюсь членом совета фонда «Устой»»</blockquote>
 </article>
 </div>
 </section>
 
 <!-- HISTORY: banner strips -->
 <section id="about" class="sec" style="max-width: 1280px; margin: 0 auto; padding: 120px max(5vw, 16px) 0">
-<h2 style="margin: 0 0 14px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #FFFFFF">Почему появился фонд</h2>
-<p style="margin: 0 0 40px; max-width: 720px; font-size: 17px; line-height: 1.65; color: #BDB6C8">Столько добрых историй накопилось, что стало ясно: пора делать помощь системной, масштабной и постоянной. Основатель фонда — Михаил Ломакин. [Короткая биография]</p>
+<h2 style="margin: 0 0 14px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #101828">Почему появился фонд</h2>
+<p style="margin: 0 0 40px; max-width: 720px; font-size: 17px; line-height: 1.65; color: #4B5565">Столько добрых историй накопилось, что стало ясно: пора делать помощь системной, масштабной и постоянной. Основатель фонда — Михаил Ломакин. [Короткая биография]</p>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<div class="strip" style="display: flex; border-radius: 22px; overflow: hidden; min-height: 120px; background: #1B1726">
+<div class="strip" style="display: flex; border-radius: 22px; overflow: hidden; min-height: 120px; background: #FFFFFF; box-shadow: 0 1px 0 #E3E7EE, 0 10px 30px rgba(16,24,40,.06)">
 <div class="sdate" style="flex: none; width: 150px; display: flex; align-items: center; justify-content: center; background: #EDE7DA; color: #0B0A12; font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600">20+ лет</div>
-<div class="stext" style="flex: 1; padding: 26px 32px; display: flex; flex-direction: column; justify-content: center; gap: 4px"><span style="font-weight: 700; font-size: 19px; color: #FFFFFF">«Устой-М» помогает людям</span><span style="font-size: 15px; color: #BDB6C8">Юные спортсмены, талантливые музыканты, ребята, которым нужна опора</span></div>
+<div class="stext" style="flex: 1; padding: 26px 32px; display: flex; flex-direction: column; justify-content: center; gap: 4px"><span style="font-weight: 700; font-size: 19px; color: #101828">«Устой-М» помогает людям</span><span style="font-size: 15px; color: #4B5565">Юные спортсмены, талантливые музыканты, ребята, которым нужна опора</span></div>
 </div>
 <div class="strip" style="display: flex; border-radius: 22px; overflow: hidden; min-height: 120px; background: #FF5A36">
 <div class="sdate" style="flex: none; width: 150px; display: flex; align-items: center; justify-content: center; background: #0B0A12; color: #FFFFFF; font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600">2026</div>
 <div class="stext" style="flex: 1; padding: 26px 32px; display: flex; flex-direction: column; justify-content: center; gap: 4px"><span style="font-weight: 700; font-size: 19px; color: #FFFFFF">Старт фонда «Устой»</span><span style="font-size: 15px; color: #FFE7DF">Премьера сериала «Камчатский блюз» в Петропавловске</span></div>
 </div>
-<div class="strip" style="display: flex; border-radius: 22px; overflow: hidden; min-height: 120px; background: #1B1726">
+<div class="strip" style="display: flex; border-radius: 22px; overflow: hidden; min-height: 120px; background: #FFFFFF; box-shadow: 0 1px 0 #E3E7EE, 0 10px 30px rgba(16,24,40,.06)">
 <div class="sdate" style="flex: none; width: 150px; display: flex; align-items: center; justify-content: center; background: #BFE3EA; color: #0B0A12; font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600">Дальше</div>
-<div class="stext" style="flex: 1; padding: 26px 32px; display: flex; flex-direction: column; justify-content: center; gap: 4px"><span style="font-weight: 700; font-size: 19px; color: #FFFFFF">Системная поддержка молодёжи, культуры и спорта</span><span style="font-size: 15px; color: #BDB6C8">Новые проекты вместе с попечителями и местными творцами</span></div>
+<div class="stext" style="flex: 1; padding: 26px 32px; display: flex; flex-direction: column; justify-content: center; gap: 4px"><span style="font-weight: 700; font-size: 19px; color: #101828">Системная поддержка молодёжи, культуры и спорта</span><span style="font-size: 15px; color: #4B5565">Новые проекты вместе с попечителями и местными творцами</span></div>
 </div>
 </div>
 
@@ -249,22 +250,22 @@ input,textarea{font:inherit;font-size:16px}
 
 <!-- TRANSPARENCY -->
 <section id="transparency" class="sec" style="max-width: 1280px; margin: 0 auto; padding: 120px max(5vw, 16px) 0">
-<h2 style="margin: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #FFFFFF">Откуда средства и куда они идут</h2>
+<h2 style="margin: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #101828">Откуда средства и куда они идут</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 40px 64px">
 <div style="flex: 1 1 420px">
-<h3 style="margin: 0 0 22px; font-size: 15px; font-weight: 600; color: #BFE3EA">Источники средств фонда</h3>
+<h3 style="margin: 0 0 22px; font-size: 15px; font-weight: 600; color: #1F6F86">Источники средств фонда</h3>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
-<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: #E2DCD0"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #BFE3EA"></span>Взносы учредителя фонда</li>
-<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: #E2DCD0"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #BFE3EA"></span>Пожертвования граждан и компаний — в том числе целевые, деньгами или вещами</li>
-<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: #E2DCD0"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #BFE3EA"></span>Благотворительные кампании, мероприятия, лотереи и аукционы по закону</li>
-<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: #E2DCD0"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #BFE3EA"></span>Доход от уставной деятельности: аренда имущества, реклама на мероприятиях фонда</li>
-<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: #E2DCD0"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #BFE3EA"></span>Труд волонтёров</li>
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: #374151"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #1F6F86"></span>Взносы учредителя фонда</li>
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: #374151"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #1F6F86"></span>Пожертвования граждан и компаний — в том числе целевые, деньгами или вещами</li>
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: #374151"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #1F6F86"></span>Благотворительные кампании, мероприятия, лотереи и аукционы по закону</li>
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: #374151"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #1F6F86"></span>Доход от уставной деятельности: аренда имущества, реклама на мероприятиях фонда</li>
+<li style="display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: #374151"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: #1F6F86"></span>Труд волонтёров</li>
 </ul>
 </div>
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
-<div style="padding: 24px 26px; border-radius: 20px; background: #17141F; border: 1px solid #2A2738"><div style="font-weight: 700; font-size: 17px; color: #FFFFFF">Только на уставные цели</div><div style="margin-top: 6px; font-size: 15px; line-height: 1.55; color: #BDB6C8">Всё имущество фонда — его собственность: оно отражается на балансе по закону о бухучёте и тратится только на цели из устава.</div></div>
-<div style="padding: 24px 26px; border-radius: 20px; background: #17141F; border: 1px solid #2A2738"><div style="font-weight: 700; font-size: 17px; color: #FFFFFF">Вне политики</div><div style="margin-top: 6px; font-size: 15px; line-height: 1.55; color: #BDB6C8">Фонд не тратит средства и имущество на поддержку политических партий, движений, групп и кампаний.</div></div>
-<div style="padding: 24px 26px; border-radius: 20px; background: #17141F; border: 1px solid #2A2738"><div style="font-weight: 700; font-size: 17px; color: #FFFFFF">Открытые документы</div><div style="margin-top: 6px; font-size: 15px; line-height: 1.55; color: #BDB6C8">Устав и отчёты фонда опубликованы на сайте.<br><a href="#contacts" style="color: #FFB49E">Смотреть документы →</a></div></div>
+<div style="padding: 24px 26px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E3E7EE"><div style="font-weight: 700; font-size: 17px; color: #101828">Только на уставные цели</div><div style="margin-top: 6px; font-size: 15px; line-height: 1.55; color: #4B5565">Всё имущество фонда — его собственность: оно отражается на балансе по закону о бухучёте и тратится только на цели из устава.</div></div>
+<div style="padding: 24px 26px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E3E7EE"><div style="font-weight: 700; font-size: 17px; color: #101828">Вне политики</div><div style="margin-top: 6px; font-size: 15px; line-height: 1.55; color: #4B5565">Фонд не тратит средства и имущество на поддержку политических партий, движений, групп и кампаний.</div></div>
+<div style="padding: 24px 26px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E3E7EE"><div style="font-weight: 700; font-size: 17px; color: #101828">Открытые документы</div><div style="margin-top: 6px; font-size: 15px; line-height: 1.55; color: #4B5565">Устав и отчёты фонда опубликованы на сайте.<br><a href="#contacts" style="color: #D9452B">Смотреть документы →</a></div></div>
 </div>
 </div>
 </section>
@@ -272,20 +273,20 @@ input,textarea{font:inherit;font-size:16px}
 <!-- NEWS -->
 <section id="news" class="sec" style="max-width: 1280px; margin: 0 auto; padding: 120px max(5vw, 16px) 0">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #FFFFFF">Новости</h2>
-<a href="#" style="font-size: 15px; color: #FFB49E">Telegram-канал фонда →</a>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #101828">Новости</h2>
+<a href="#" style="font-size: 15px; color: #D9452B">Telegram-канал фонда →</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px">
-<a href="#" style="padding: 30px; border-radius: 24px; background: #17141F; border: 1px solid #2A2738; text-decoration: none; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; color: #A9A2B6">[дата]</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.1; color: #FFFFFF">Старт дан! Фонд «Устой» в деле</span><span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Фонд начал работу с премьеры сериала «Камчатский блюз».</span></a>
-<a href="#" style="padding: 30px; border-radius: 24px; background: #17141F; border: 1px solid #2A2738; text-decoration: none; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; color: #A9A2B6">[дата]</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.1; color: #FFFFFF">Сафронов и Сигал — в Попечительском совете</span><span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Оба передают привет Камчатке и собираются в гости.</span></a>
-<a href="#" style="padding: 30px; border-radius: 24px; background: #17141F; border: 1px solid #2A2738; text-decoration: none; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; color: #A9A2B6">[дата]</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.1; color: #FFFFFF">20 лет добрых дел «Устой-М»</span><span style="font-size: 15px; line-height: 1.55; color: #BDB6C8">Истории ребят, которых поддержала компания. [Текст от фонда]</span></a>
+<a href="#" style="padding: 30px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E3E7EE; text-decoration: none; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; color: #5B6474">[дата]</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.1; color: #101828">Старт дан! Фонд «Устой» в деле</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Фонд начал работу с премьеры сериала «Камчатский блюз».</span></a>
+<a href="#" style="padding: 30px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E3E7EE; text-decoration: none; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; color: #5B6474">[дата]</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.1; color: #101828">Сафронов и Сигал — в Попечительском совете</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Оба передают привет Камчатке и собираются в гости.</span></a>
+<a href="#" style="padding: 30px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E3E7EE; text-decoration: none; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; color: #5B6474">[дата]</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.1; color: #101828">20 лет добрых дел «Устой-М»</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Истории ребят, которых поддержала компания. [Текст от фонда]</span></a>
 </div>
 </section>
 
 <!-- JOIN -->
 <section id="join" class="join" style="position: relative; margin-top: 120px; overflow: hidden">
 <img loading="lazy" src="img/youth.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 70%">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(11,10,18,.62)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,20,48,.72) 0%, rgba(14,20,48,.4) 100%)"></div>
 <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 110px max(5vw, 16px); display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center" class="joinin">
 <div style="flex: 1 1 420px">
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(44px, 5.4vw, 76px); line-height: .98; color: #FFFFFF; text-wrap: balance">Создадим что-то <i style="color: #FFB49E">вместе</i></h2>
@@ -311,11 +312,11 @@ input,textarea{font:inherit;font-size:16px}
 
 <!-- FOOTER -->
 <footer id="contacts" class="foot" style="max-width: 1280px; margin: 0 auto; padding: 72px max(5vw, 16px) 36px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px; padding-bottom: 44px; border-bottom: 1px solid #2A2738">
-<div><div style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #FFFFFF">Устой</div><p style="margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: #A9A2B6">Благотворительный фонд поддержки спорта, культуры, молодых талантов и городской среды Камчатки</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 600; font-size: 15px; color: #FFFFFF; margin-bottom: 4px">Документы</span><a class="nl" href="#">Устав фонда</a><a class="nl" href="#">Отчёты</a><a class="nl" href="#">Политика обработки ПД</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #CFC8BB"><span style="font-weight: 600; font-size: 15px; color: #FFFFFF; margin-bottom: 4px">Контакты</span><span>Петропавловск-Камчатский, [адрес]</span><span>[телефон] · [e-mail]</span></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 600; font-size: 15px; color: #FFFFFF; margin-bottom: 4px">Соцсети</span><a class="nl" href="#">Telegram</a><a class="nl" href="#">ВКонтакте</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px; padding-bottom: 44px; border-bottom: 1px solid #DDE2EA">
+<div><div style="font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #101828">Устой</div><p style="margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: #5B6474">Благотворительный фонд поддержки спорта, культуры, молодых талантов и городской среды Камчатки</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 600; font-size: 15px; color: #101828; margin-bottom: 4px">Документы</span><a class="nl" href="#">Устав фонда</a><a class="nl" href="#">Отчёты</a><a class="nl" href="#">Политика обработки ПД</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #4B5565"><span style="font-weight: 600; font-size: 15px; color: #101828; margin-bottom: 4px">Контакты</span><span>Петропавловск-Камчатский, [адрес]</span><span>[телефон] · [e-mail]</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 600; font-size: 15px; color: #101828; margin-bottom: 4px">Соцсети</span><a class="nl" href="#">Telegram</a><a class="nl" href="#">ВКонтакте</a></div>
 </div>
 <p style="margin: 22px 0 0; font-size: 13px; color: #8E879C">© 2026 Благотворительный фонд «Устой» · [ОГРН / ИНН] · Фото на макете сгенерированы для примера</p>
 </footer>
