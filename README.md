@@ -7,6 +7,7 @@
 - `site/leads/` — кабинет лидов из Google Maps (парсер — функция Supabase `gmaps-scanner`, проект la-ban-vietnam-compass; открывать с `?t=ТОКЕН`)
 - `site/edh/` — сайт клуба Every Day Holiday (Паттайя), черновик
 - `site/zhimolost/` — сайт «Жимолость» (кислородные коктейли, Петропавловск-Камчатский)
+- `site/fond-ustoy/` — сайт благотворительного фонда «Устой» (Камчатка), демо для клиента → https://app.scanbusiness.info/fond-ustoy/
 - `domains/scanbusiness.info/portfolio/` — портфолио Андрея Измайлова → https://scanbusiness.info/portfolio/
 - `site/realdream/` — демо RealDream Estate, Пхукет (@PHUKET_REAL_ESTATE_AGENCY_bot), бот — функция Supabase `realdream-bot` (проект la-ban-vietnam-compass)
 - `site/bikes/` — прокат байков «Ветер» (@DEMO_RENTALBOT), админка в `site/bikes/admin/`. API — RPC `bike_*` и функции `bike-bot`, `bike-upload` в Supabase (проект la-ban-vietnam-compass)
