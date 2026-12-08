@@ -86,7 +86,8 @@ input,textarea{font:inherit;font-size:16px}
 <div class="stage">
 <img class="ly sky" id="skyN" src="../img/v2/sky_night.webp" alt="">
 <img class="ly sky" id="skyD" src="../img/v2/sky_dawn.webp" alt="" style="opacity:0">
-<div class="ly word" id="word" aria-hidden="true">УСТОЙ</div>
+<canvas class="ly" id="stars" aria-hidden="true" style="inset:0;width:100%;height:100%"></canvas>
+<div class="ly word" id="word" aria-hidden="true" style="opacity:0">УСТОЙ</div>
 <div class="ly land" id="land">
 <div class="ocean"><div class="dw" id="oceanD"></div><img class="refl" id="refl" src="../img/v2/volcano.webp" alt=""><div class="shim"></div><div class="hz"></div></div>
 <img class="volc" id="volc" src="../img/v2/volcano.webp" alt="Заснеженный вулкан Камчатки над океаном">
@@ -389,7 +390,7 @@ function frame(){
   const fogOut=ease(cl(p,.05,.5)), dawn=ease(cl(p,.4,.85)), reveal=ease(cl(p,.0,.6)), ui=ease(cl(p,.62,.85));
   skyD.style.opacity=dawn;
   word.style.transform=`translate(calc(-50% + ${(.5-p)*40}vw),${(1-reveal)*6}vh)`;
-  word.style.opacity=(.15+.75*cl(p,.02,.35)).toFixed(3);
+  word.style.opacity=(.9*ease(cl(p,.3,.44))).toFixed(3);P=p;
   const s=1.22-.22*reveal;
   land.style.transform=`translateY(${(1-reveal)*5}vh) scale(${s})`;
   const flt=`brightness(${.55+.5*reveal+.05*dawn}) sepia(${.22*dawn}) saturate(${.85+.25*dawn})`;volc.style.filter=flt;refl.style.filter=flt+' blur(2px)';oceanD.style.opacity=dawn;
@@ -399,6 +400,31 @@ function frame(){
   pw.style.opacity=ui; pw.style.transform=`translateY(${(1-ui)*40}px)`; pw.style.pointerEvents=ui>.5?'auto':'none';
   hint.style.opacity=1-cl(p,0,.12);
 }
+let P=0;
+/* stars that gather into the word */
+const cv=$('stars'),cx=cv.getContext('2d');let pts=[],W=0,H=0,dpr=1;
+function sample(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+ const cs=getComputedStyle(word),fs=parseFloat(cs.fontSize),ls=parseFloat(cs.letterSpacing)||0,txt=word.textContent;
+ const oc=document.createElement('canvas'),o=oc.getContext('2d');o.font=`500 ${fs}px "Cormorant Garamond", serif`;
+ let tw=0;const ws=[...txt].map(ch=>{const w=o.measureText(ch).width;tw+=w+ls;return w});
+ oc.width=Math.ceil(tw);oc.height=Math.ceil(fs*1.1);o.font=`500 ${fs}px "Cormorant Garamond", serif`;o.textBaseline='middle';o.fillStyle='#fff';
+ let x=0;[...txt].forEach((ch,i)=>{o.fillText(ch,x,oc.height/2);x+=ws[i]+ls});
+ const d=o.getImageData(0,0,oc.width,oc.height).data,step=Math.max(3,Math.round(fs/34)),cand=[];
+ for(let y=0;y<oc.height;y+=step)for(let xx=0;xx<oc.width;xx+=step){if(d[(y*oc.width+xx)*4+3]>128)cand.push([xx,y])}
+ const max=W<700?1000:2200;for(let i=cand.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[cand[i],cand[j]]=[cand[j],cand[i]]}
+ pts=cand.slice(0,max).map(([tx,ty])=>({tx,ty,sx:Math.random()*W,sy:Math.random()*H*.62,d:Math.random(),r:(W<700?.7:.9)+Math.random()*(W<700?1.3:1.6),tw:Math.random()*6.28}));
+ pts.ow=oc.width;pts.oh=oc.height}
+function draw(t){if(!pts.length)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ const rb=word.getBoundingClientRect(),sb=cv.getBoundingClientRect(),ox=rb.left-sb.left,oy=rb.top-sb.top+(rb.height-pts.oh)/2;
+ const fade=1-ease(cl(P,.42,.6));if(fade<=0)return;
+ for(const q of pts){const k=ease(cl(P,.02+q.d*.14,.26+q.d*.14));const x=q.sx+(ox+q.tx-q.sx)*k,y=q.sy+(oy+q.ty-q.sy)*k;
+  const tw=.55+.45*Math.sin(t/420+q.tw);const a=(k<1?(.35+.65*tw):(.6+.4*tw))*fade*(rm?0:1);
+  cx.fillStyle=`rgba(255,255,255,${a*.18})`;cx.beginPath();cx.arc(x,y,q.r*2.6,0,6.283);cx.fill();
+  cx.fillStyle=`rgba(255,255,255,${a})`;cx.fillRect(x-q.r/2,y-q.r/2,q.r,q.r)}}
+let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:0}).observe(sc);
+function loop(t){if(vis)draw(t);requestAnimationFrame(loop)}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{frame();sample();requestAnimationFrame(loop)});
+addEventListener('resize',()=>{clearTimeout(window._rs);window._rs=setTimeout(sample,200)});
 let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{frame();ticking=false})}},{passive:true});
 addEventListener('resize',frame);frame();
 }</script>
