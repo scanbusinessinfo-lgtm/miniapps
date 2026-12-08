@@ -48,7 +48,7 @@ input,textarea{font:inherit;font-size:16px}
 <style>html{scroll-behavior:smooth}form button{font:inherit}</style>
 
 <style>
-.scene{position:relative;height:330vh;background:#070B1C}
+.scene{position:relative;height:370vh;background:#070B1C}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .stage>.ly{position:absolute;will-change:transform,opacity}
 .sky{inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
@@ -67,12 +67,23 @@ input,textarea{font:inherit;font-size:16px}
 .pwrap{left:0;right:0;bottom:7vh;display:flex;justify-content:flex-start;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 .pwrap .hpanel{max-width:600px!important;padding:34px 38px 32px!important;background:linear-gradient(135deg,rgba(12,18,44,.62),rgba(12,18,44,.38))!important}
 .pwrap .h1{font-size:clamp(40px,5vw,76px)!important}
+.kambg{inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(16,34,70,.86),rgba(5,10,26,.94) 75%);pointer-events:none}
+.kam{left:50%;top:52%;height:min(64vh,600px);aspect-ratio:0.7552;transform:translate(-50%,-50%);pointer-events:none}
+.kam svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 2px rgba(8,18,40,.55)) drop-shadow(0 0 12px rgba(140,200,255,.55))}
+#kpath{stroke-dasharray:var(--kl,3000);stroke-dashoffset:var(--kl,3000);animation:kdraw 3s cubic-bezier(.6,.1,.3,1) .3s forwards}
+@keyframes kdraw{to{stroke-dashoffset:0}}
+.kdot,.klab,.kname{opacity:0;animation:kin .8s ease 2.6s forwards}
+.kring{opacity:0;transform-box:fill-box;transform-origin:center;animation:kin .8s ease 2.6s forwards,kpulse 2s ease-out 3.4s infinite}
+@keyframes kin{to{opacity:1}}@keyframes kpulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(4);opacity:0}}
+.klab{font:600 15px Manrope,sans-serif;fill:#fff;letter-spacing:.02em;paint-order:stroke;stroke:rgba(8,18,40,.55);stroke-width:3px}
+.kname{font:500 40px 'Cormorant Garamond',serif;fill:#fff;letter-spacing:.42em;paint-order:stroke;stroke:rgba(8,18,40,.35);stroke-width:3px}
+@media(prefers-reduced-motion:reduce){#kpath{animation:none;stroke-dashoffset:0}.kdot,.kring,.klab,.kname{animation:none;opacity:1}}
 .hint{left:50%;bottom:4vh;transform:translateX(-50%);color:#E6E9F0;font-size:13px;letter-spacing:.08em;display:flex;flex-direction:column;align-items:center;gap:8px}
 .hint i{width:1px;height:42px;background:linear-gradient(#fff,rgba(255,255,255,0));animation:drip 1.6s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .cmp{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(14,20,48,.85);backdrop-filter:blur(10px);font:600 13px Manrope,sans-serif}
 .cmp a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px}.cmp a.on{background:#FF5A36}
-@media(max-width:760px){.scene{height:280vh}.scene{--vw:170vw;--pw:250vw;--pb:22vh}.mist{height:72%}.word{font-size:17vw;top:30%;letter-spacing:.18em;padding-left:.18em}.fog{width:260vw;left:-80vw;bottom:14vh}.fogb{height:30vh}
+@media(max-width:760px){.scene{height:315vh}.scene{--vw:170vw;--pw:250vw;--pb:22vh}.mist{height:72%}.word{font-size:17vw;top:30%;letter-spacing:.18em;padding-left:.18em}.fog{width:260vw;left:-80vw;bottom:14vh}.fogb{height:30vh}
  .pwrap{bottom:3vh;padding:0 12px}.pwrap .hpanel{padding:22px 20px!important}.pwrap .h1{font-size:40px!important}.pwrap p{font-size:15px!important}.pwrap .hpanel>p:first-child{display:none}.pwrap .pill{min-height:44px;padding:0 18px;font-size:14px}.stage .hdr{margin-top:12px!important}.hint{bottom:2vh}}
 @media(prefers-reduced-motion:reduce){.scene{height:auto}.stage{position:relative}.hint{display:none}}
 </style>
@@ -97,6 +108,15 @@ input,textarea{font:inherit;font-size:16px}
 <img class="ly fog" id="fog1" src="../img/v2/fog.webp" alt="">
 <img class="ly fog" id="fog2" src="../img/v2/fog.webp" alt="" style="transform:scaleX(-1)">
 <div class="ly fogb" aria-hidden="true"></div>
+<div class="ly kambg" id="kambg" aria-hidden="true"></div>
+<div class="ly kam" id="kam" aria-hidden="true"><svg viewBox="-40 -10 469 621" preserveAspectRatio="xMidYMid meet">
+<defs><linearGradient id="kfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".16" stop-color="#fff" stop-opacity="1"/></linearGradient>
+<mask id="kmask" maskUnits="userSpaceOnUse" x="-40" y="-10" width="469" height="621"><rect x="-40" y="-10" width="469" height="621" fill="url(#kfade)"/></mask></defs>
+<g mask="url(#kmask)"><path id="kpath" d="M254.1,0.0 L253.3,1.0 L249.5,0.0 L245.6,1.0 L242.6,7.0 L237.9,11.0 L232.5,10.0 L229.5,14.0 L222.5,15.0 L221.0,18.0 L216.4,21.0 L214.1,21.0 L212.5,26.0 L214.1,28.0 L214.1,31.0 L212.5,34.0 L207.1,39.0 L201.0,43.0 L198.7,43.0 L190.2,56.0 L186.3,60.0 L180.9,63.0 L178.6,68.0 L175.6,70.0 L171.7,70.0 L169.4,72.0 L165.6,72.0 L163.2,80.0 L160.2,84.0 L154.8,86.0 L147.8,95.0 L147.1,98.0 L144.8,97.0 L143.2,99.0 L143.2,101.0 L139.4,106.0 L140.9,108.0 L140.9,111.0 L138.6,115.0 L136.3,115.0 L136.3,117.0 L125.5,130.0 L123.2,131.0 L117.8,140.0 L111.6,144.0 L109.3,147.0 L105.5,148.0 L95.5,157.0 L93.2,161.0 L80.8,167.0 L73.9,166.0 L72.4,164.0 L67.8,169.0 L67.8,173.0 L64.7,177.0 L60.1,179.0 L51.6,178.0 L48.5,174.0 L43.1,177.0 L41.6,180.0 L45.4,184.0 L48.5,193.0 L48.5,200.0 L41.6,215.0 L37.7,220.0 L33.1,219.0 L33.1,224.0 L31.6,227.0 L22.3,233.0 L21.6,235.0 L20.0,235.0 L14.6,243.0 L6.2,279.0 L3.9,283.0 L3.1,303.0 L1.5,314.0 L0.0,318.0 L0.0,335.0 L1.5,340.0 L3.9,367.0 L5.4,371.0 L10.0,400.0 L12.3,407.0 L13.1,418.0 L15.4,428.0 L20.0,476.0 L27.7,500.0 L30.8,516.0 L32.3,562.0 L33.1,566.0 L35.4,567.0 L39.3,572.0 L38.5,577.0 L40.0,578.0 L40.0,585.0 L37.0,591.0 L43.1,582.0 L54.7,571.0 L59.3,563.0 L63.1,562.0 L63.9,557.0 L66.2,553.0 L75.5,548.0 L80.1,542.0 L81.6,537.0 L90.9,525.0 L91.6,516.0 L93.9,515.0 L94.7,510.0 L100.1,505.0 L99.3,503.0 L100.1,500.0 L98.6,498.0 L98.6,491.0 L97.0,490.0 L97.0,488.0 L99.3,487.0 L100.9,484.0 L100.9,482.0 L98.6,481.0 L97.8,478.0 L100.1,477.0 L102.4,470.0 L99.3,469.0 L97.8,471.0 L95.5,470.0 L97.0,462.0 L100.9,460.0 L103.9,464.0 L103.9,469.0 L106.3,470.0 L111.6,462.0 L116.3,458.0 L124.0,454.0 L128.6,454.0 L130.9,450.0 L137.1,449.0 L140.9,453.0 L149.4,458.0 L148.6,449.0 L147.1,448.0 L145.5,441.0 L143.2,440.0 L143.2,436.0 L147.1,434.0 L144.8,424.0 L143.2,423.0 L143.2,411.0 L147.1,402.0 L147.1,398.0 L152.5,390.0 L156.3,388.0 L162.5,380.0 L169.4,374.0 L178.6,369.0 L186.3,368.0 L188.6,370.0 L188.6,372.0 L191.0,375.0 L196.3,373.0 L206.4,373.0 L211.0,366.0 L213.3,365.0 L214.8,362.0 L218.7,359.0 L219.4,353.0 L217.1,351.0 L214.8,345.0 L210.2,340.0 L206.4,328.0 L205.6,320.0 L206.4,309.0 L209.4,301.0 L211.8,298.0 L213.3,291.0 L215.6,288.0 L215.6,286.0 L217.9,284.0 L217.9,279.0 L223.3,274.0 L233.3,270.0 L236.4,270.0 L244.1,281.0 L250.2,283.0 L253.3,277.0 L260.3,273.0 L260.3,264.0 L257.2,258.0 L256.4,240.0 L244.9,243.0 L241.0,238.0 L243.3,225.0 L243.3,221.0 L241.0,216.0 L241.0,204.0 L245.6,198.0 L251.8,196.0 L252.6,192.0 L255.6,190.0 L256.4,188.0 L255.6,185.0 L258.0,183.0 L258.0,180.0 L255.6,176.0 L249.5,176.0 L238.7,168.0 L234.8,169.0 L232.5,172.0 L231.8,178.0 L225.6,178.0 L220.2,175.0 L216.4,170.0 L214.8,165.0 L215.6,162.0 L214.8,158.0 L219.4,143.0 L225.6,131.0 L233.3,120.0 L241.0,116.0 L244.9,110.0 L251.0,106.0 L245.6,100.0 L246.4,97.0 L251.0,96.0 L255.6,99.0 L256.4,102.0 L254.9,103.0 L257.2,101.0 L256.4,97.0 L251.8,95.0 L251.0,90.0 L254.1,88.0 L260.3,88.0 L260.3,82.0 L255.6,76.0 L255.6,71.0 L262.6,68.0 L261.0,59.0 L265.7,52.0 L269.5,51.0 L271.8,53.0 L273.3,49.0 L278.7,44.0 L292.6,46.0 L293.4,45.0 L292.6,41.0 L294.1,39.0 L299.5,39.0 L302.6,43.0 L307.2,46.0 L309.5,51.0 L310.3,57.0 L312.6,57.0 L314.9,54.0 L318.0,54.0 L322.6,45.0 L320.3,44.0 L321.9,40.0 L328.8,34.0 L339.6,30.0 L343.4,26.0 L348.8,24.0 L348.8,0.0" fill="rgba(255,255,255,.05)" stroke="#F2F8FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g>
+<circle class="kdot" cx="103.5" cy="463.2" r="4.5" fill="#FF5A36"/><circle class="kring" cx="103.5" cy="463.2" r="4.5" fill="none" stroke="#FF5A36" stroke-width="1.5"/>
+<text x="117.5" y="467.2" class="klab">Петропавловск-Камчатский</text>
+<text x="147" y="278" text-anchor="middle" transform="rotate(-63 147 278)" class="kname">КАМЧАТКА</text>
+</svg></div>
 <div class="ly hint" id="hint" aria-hidden="true">ЛИСТАЙТЕ ВНИЗ<i></i></div>
 <div class="ly pwrap" id="pwrap" style="opacity:0">
 <div class="glass2 hpanel" style="flex: 1 1 560px; max-width: 760px; padding: 48px 48px 44px; border-radius: 34px">
@@ -383,12 +403,14 @@ document.querySelectorAll('button[data-video]').forEach(b=>b.addEventListener('c
 }</script>
 <script>{
 const sc=document.querySelector('.scene'),$=id=>document.getElementById(id);
-const skyD=$('skyD'),word=$('word'),volc=$('volc'),land=$('land'),tb=$('tb'),seafill=$('seafill'),mist=$('mist'),f1=$('fog1'),f2=$('fog2'),pw=$('pwrap'),hint=$('hint'),kick=$('kick'),hdr=document.querySelector('.stage .hdr');
+const skyD=$('skyD'),word=$('word'),volc=$('volc'),land=$('land'),tb=$('tb'),seafill=$('seafill'),mist=$('mist'),f1=$('fog1'),f2=$('fog2'),pw=$('pwrap'),hint=$('hint'),kam=$('kam'),kambg=$('kambg'),kick=$('kick'),hdr=document.querySelector('.stage .hdr');
 const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(){
   const r=sc.getBoundingClientRect(),total=sc.offsetHeight-innerHeight;
-  const p=rm?1:Math.min(1,Math.max(0,-r.top/total));
+  const raw=rm?1:Math.min(1,Math.max(0,-r.top/total));
+  const ko=cl(raw,0,.11);kam.style.opacity=(1-ease(ko)).toFixed(3);kam.style.transform=`translate(-50%,-50%) scale(${1+.18*ko})`;kam.style.visibility=ko>=1?'hidden':'visible';kambg.style.opacity=(1-ease(cl(raw,0,.1))).toFixed(3);kambg.style.visibility=raw>=.1?'hidden':'visible';
+  const p=cl(raw,.1,1);
   const fogOut=ease(cl(p,.05,.5)), dawn=ease(cl(p,.4,.85)), reveal=ease(cl(p,.0,.6)), ui=ease(cl(p,.62,.85));
   skyD.style.opacity=dawn;
   word.style.opacity=(.9*ease(cl(p,.3,.44))).toFixed(3);P=p;
@@ -404,9 +426,9 @@ function frame(){
     word.style.top=top+'px';word.style.transform='translateX(-50%)';
     kick.style.top=(top-kh-10)+'px';kick.style.opacity=(ease(cl(p,.36,.5))).toFixed(3); }
   pw.style.opacity=ui; pw.style.transform=`translateY(${(1-ui)*40}px)`; pw.style.pointerEvents=ui>.5?'auto':'none';
-  hint.style.opacity=1-cl(p,0,.12);
+  hint.style.opacity=1-cl(raw,0,.08);
 }
-let P=0;
+let P=0;{const kp=document.getElementById('kpath');if(kp){const L=Math.ceil(kp.getTotalLength());kp.style.setProperty('--kl',L)}}
 /* stars that gather into the word */
 const cv=$('stars'),cx=cv.getContext('2d');let pts=[],W=0,H=0,dpr=1;
 function sample(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
