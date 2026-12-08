@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Заявки — фонд «Устой»</title>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F8;--card:#FFFFFF;--ink:#101828;--muted:#5B6474;--line:#E3E7EE;--teal:#1F6F86;--teal-l:#E8F3F5;--coral:#E2522F}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:#0E1430;color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+header img{height:40px;display:block}
+header h1{margin:0;font:600 26px/1 'Cormorant Garamond',serif;flex:1}
+.hbtn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.14)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.tab b{min-width:24px;padding:1px 8px;border-radius:999px;background:var(--bg);font-size:13px;text-align:center}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}.tab.on b{background:rgba(255,255,255,.2)}
+.tab .nw{background:var(--coral);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{flex:1 1 220px;min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.list{display:grid;gap:12px;padding-bottom:60px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:10px}
+.app.is-new{border-color:#F3B4A3;box-shadow:inset 4px 0 0 var(--coral)}
+.top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.cat{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--teal-l);color:var(--teal)}
+.date{font-size:13px;color:var(--muted)}
+.id{font-size:13px;color:var(--muted);margin-left:auto}
+.name{font-weight:700;font-size:18px}
+.contact a{color:var(--teal);font-weight:600;word-break:break-all}
+.msg{white-space:pre-wrap;color:#344054;background:var(--bg);border-radius:12px;padding:12px 14px}
+.msg:empty{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.st{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;font-weight:600}
+.st.on[data-s=new]{background:var(--coral);color:#fff;border-color:var(--coral)}
+.st.on[data-s=work]{background:#B7791F;color:#fff;border-color:#B7791F}
+.st.on[data-s=done]{background:#2F855A;color:#fff;border-color:#2F855A}
+.st.on[data-s=spam]{background:#667085;color:#fff;border-color:#667085}
+.del{margin-left:auto;min-height:36px;padding:0 12px;border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px}
+.del:hover{color:var(--coral)}
+.note{width:100%;min-height:42px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);background:#FCFCFD;resize:vertical;font-size:14px}
+.empty{padding:60px 20px;text-align:center;color:var(--muted)}
+.login{max-width:420px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:grid;gap:14px}
+.login h2{margin:0;font:600 30px/1.1 'Cormorant Garamond',serif}
+.login input{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-size:16px}
+.login button{min-height:48px;border:0;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
+.err{color:var(--coral);font-size:14px;min-height:20px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media(max-width:600px){header h1{display:none}header .wrap{gap:8px}header .hl{height:32px;margin-right:auto}.hbtn{min-height:38px;padding:0 12px;font-size:13px}.lg{display:none}.id{margin-left:0}.app{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<img class="hl" src="../img/logo_white.png" alt="Устой — благотворительный фонд">
+<h1>Заявки</h1>
+<button class="hbtn" id="refresh" type="button" hidden>Обновить</button>
+<button class="hbtn" id="csv" type="button" hidden><span class="lg">Скачать </span>CSV</button>
+<button class="hbtn" id="logout" type="button" hidden>Выйти</button>
+</div></header>
+
+<main class="wrap">
+<section id="loginBox" class="login" hidden>
+<h2>Вход в админку</h2>
+<p style="margin:0;color:var(--muted)">Вставьте ключ доступа, который вам выдали, или откройте ссылку с ключом.</p>
+<label for="key" style="font-size:14px;font-weight:600">Ключ доступа</label>
+<input id="key" type="password" autocomplete="current-password">
+<button id="enter" type="button">Войти</button>
+<div class="err" id="loginErr" role="alert"></div>
+</section>
+
+<section id="app" hidden>
+<nav class="tabs" id="tabs" aria-label="Категории"></nav>
+<div class="bar">
+<div id="statuses" style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-label="Статус"></div>
+<input class="search" id="q" type="search" placeholder="Поиск по имени, контакту, тексту" aria-label="Поиск">
+</div>
+<div class="list" id="list" aria-live="polite"></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>{
+const SB='https://roqmejclibyyjlnxshzu.supabase.co/rest/v1/rpc/';
+const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvcW1lamNsaWJ5eWpsbnhzaHp1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxMzQ5OTcsImV4cCI6MjEwMTcxMDk5N30.Y4FhKvSa8b515buVumv3UTzX6mLti1aEmbrL38Jnvuc';
+const CATS=[['all','Все'],['nko','НКО и коллективы'],['company','Компании'],['edu','Учебные заведения'],['volunteer','Волонтёры'],['private','Частные лица']];
+const CATNAME=Object.fromEntries(CATS);
+const STS=[['active','Новые и в работе'],['new','Новые'],['work','В работе'],['done','Закрытые'],['spam','Спам'],['any','Все']];
+const STNAME={new:'Новая',work:'В работе',done:'Закрыта',spam:'Спам'};
+const $=id=>document.getElementById(id);
+let token='',rows=[],cat='all',st='active',q='';
+
+function store(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200)}
+async function rpc(fn,body){const r=await fetch(SB+fn,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok){const t=await r.text();const e=new Error(t);e.forbidden=/forbidden/.test(t);throw e}return r.json()}
+
+function contactLink(c){c=c.trim();
+  if(/^@[\w\d_]{3,}$/.test(c))return 'https://t.me/'+c.slice(1);
+  if(/^(https?:\/\/)?t\.me\//i.test(c))return c.startsWith('http')?c:'https://'+c;
+  const d=c.replace(/[^\d+]/g,'');if(d.replace('+','').length>=7)return 'tel:'+d;
+  if(/^\S+@\S+\.\S+$/.test(c))return 'mailto:'+c;return null}
+function fmt(d){return new Date(d).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+
+function filtered(){const s=q.toLowerCase();return rows.filter(r=>(cat==='all'||r.category===cat)&&
+  (st==='any'||(st==='active'?(r.status==='new'||r.status==='work'):r.status===st))&&
+  (!s||(r.name+' '+r.contact+' '+r.message+' '+r.note).toLowerCase().includes(s)))}
+
+function renderTabs(){const t=$('tabs');t.textContent='';
+  CATS.forEach(([k,n])=>{const inCat=rows.filter(r=>k==='all'||r.category===k);const nw=inCat.filter(r=>r.status==='new').length;
+    const b=document.createElement('button');b.type='button';b.className='tab'+(cat===k?' on':'');b.setAttribute('aria-pressed',cat===k);
+    b.append(n);const c=document.createElement('b');c.textContent=nw?('+'+nw):inCat.length;if(nw)c.className='nw';c.title=nw?'новых':'всего';b.append(c);
+    b.onclick=()=>{cat=k;render()};t.append(b)});
+  const sEl=$('statuses');sEl.textContent='';
+  STS.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.className='chip'+(st===k?' on':'');b.textContent=n;b.setAttribute('aria-pressed',st===k);b.onclick=()=>{st=k;render()};sEl.append(b)});
+  const total=rows.filter(r=>r.status==='new').length;document.title=(total?'('+total+') ':'')+'Заявки — фонд «Устой»'}
+
+function card(r){const a=document.createElement('article');a.className='app'+(r.status==='new'?' is-new':'');
+  const top=document.createElement('div');top.className='top';
+  const c=document.createElement('span');c.className='cat';c.textContent=CATNAME[r.category]||r.category;
+  const d=document.createElement('span');d.className='date';d.textContent=fmt(r.created_at);
+  const i=document.createElement('span');i.className='id';i.textContent='№ '+r.id;top.append(c,d,i);
+  const nm=document.createElement('div');nm.className='name';nm.textContent=r.name;
+  const ct=document.createElement('div');ct.className='contact';const href=contactLink(r.contact);
+  if(href){const l=document.createElement('a');l.href=href;l.target='_blank';l.rel='noopener';l.textContent=r.contact;ct.append(l)}else ct.textContent=r.contact;
+  const m=document.createElement('div');m.className='msg';m.textContent=r.message||'';
+  const acts=document.createElement('div');acts.className='acts';
+  ['new','work','done','spam'].forEach(s=>{const b=document.createElement('button');b.type='button';b.className='st'+(r.status===s?' on':'');b.dataset.s=s;b.textContent=STNAME[s];b.setAttribute('aria-pressed',r.status===s);
+    b.onclick=()=>update(r,{p_status:s});acts.append(b)});
+  const del=document.createElement('button');del.type='button';del.className='del';del.textContent='Удалить';
+  del.onclick=async()=>{if(!confirm('Удалить заявку № '+r.id+' безвозвратно?'))return;try{await rpc('fond_admin_delete',{p_token:token,p_id:r.id});rows=rows.filter(x=>x.id!==r.id);render();toast('Заявка удалена')}catch(e){toast('Не удалось удалить')}};
+  acts.append(del);
+  const n=document.createElement('textarea');n.className='note';n.placeholder='Заметка для команды (сохраняется сама)';n.value=r.note||'';n.setAttribute('aria-label','Заметка к заявке № '+r.id);
+  n.onchange=()=>update(r,{p_note:n.value},true);
+  a.append(top,nm,ct,m,acts,n);return a}
+
+function render(){renderTabs();const l=$('list');l.textContent='';const f=filtered();
+  if(!f.length){const e=document.createElement('div');e.className='empty';e.textContent=rows.length?'В этом разделе заявок нет':'Заявок пока нет. Они появятся здесь, как только кто-то отправит форму на сайте.';l.append(e);return}
+  f.forEach(r=>l.append(card(r)))}
+
+async function update(r,patch,quiet){try{const u=await rpc('fond_admin_update',Object.assign({p_token:token,p_id:r.id,p_status:null,p_note:null},patch));
+  Object.assign(r,u);if(!quiet)render();toast(quiet?'Заметка сохранена':'Статус: '+STNAME[u.status])}catch(e){toast('Не удалось сохранить')}}
+
+async function fetchAll(silent){try{const prevNew=rows.filter(r=>r.status==='new').length;rows=await rpc('fond_admin_list',{p_token:token});
+  $('loginBox').hidden=true;$('app').hidden=false;['refresh','csv','logout'].forEach(id=>$(id).hidden=false);render();
+  const nowNew=rows.filter(r=>r.status==='new').length;if(silent&&nowNew>prevNew)toast('Новая заявка!');return true}
+  catch(e){if(e.forbidden){store('fond_admin_t',null);showLogin(token?'Ключ не подошёл':'')}else if(!silent)toast('Нет связи с сервером');return false}}
+
+function showLogin(msg){$('app').hidden=true;['refresh','csv','logout'].forEach(id=>$(id).hidden=true);$('loginBox').hidden=false;$('loginErr').textContent=msg||'';$('key').focus()}
+
+let timer=null;const startPoll=()=>{if(!timer)timer=setInterval(()=>fetchAll(true),60000)};
+$('enter').onclick=async()=>{token=$('key').value.trim();if(!token)return;if(await fetchAll()){store('fond_admin_t',token);startPoll()}};
+$('key').onkeydown=e=>{if(e.key==='Enter')$('enter').click()};
+$('refresh').onclick=()=>fetchAll().then(ok=>ok&&toast('Обновлено'));
+$('logout').onclick=()=>{store('fond_admin_t',null);token='';rows=[];showLogin()};
+$('q').oninput=e=>{q=e.target.value;render()};
+$('csv').onclick=()=>{const f=filtered();const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[['№','Дата','Категория','Имя','Контакт','Сообщение','Статус','Заметка'].map(esc).join(';')].concat(f.map(r=>[r.id,fmt(r.created_at),CATNAME[r.category],r.name,r.contact,r.message,STNAME[r.status],r.note].map(esc).join(';')));
+  const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zayavki-fond-ustoy.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+
+const urlT=new URLSearchParams(location.search).get('t');
+if(urlT){token=urlT;store('fond_admin_t',urlT);history.replaceState(null,'',location.pathname)}else token=load('fond_admin_t')||'';
+if(token){fetchAll().then(ok=>{if(ok)startPoll()})}else showLogin();
+}</script>
+</body>
+</html>
