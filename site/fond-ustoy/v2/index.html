@@ -53,7 +53,7 @@ input,textarea{font:inherit;font-size:16px}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .stage>.ly{position:absolute;will-change:transform,opacity}
 .sky{inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.kick{left:50%;top:0;transform:translateX(-50%);white-space:nowrap;font:600 clamp(11px,1.1vw,15px)/1 Manrope,sans-serif;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 1px 12px rgba(0,0,0,.35);pointer-events:none}
+.kick{left:50%;top:0;transform:translateX(-50%);white-space:nowrap;font:600 clamp(11px,1.1vw,15px)/1 var(--bf,Manrope),sans-serif;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 1px 12px rgba(0,0,0,.35);pointer-events:none}
 .word{left:50%;top:10%;white-space:nowrap;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:min(12vw,190px);line-height:1;letter-spacing:.3em;padding-left:.3em;color:rgba(255,255,255,.92);text-shadow:0 0 60px rgba(120,180,255,.25);pointer-events:none;user-select:none}
 .scene{--vw:min(90vw,1220px)}
 .land{left:0;right:0;bottom:0;height:100%;transform-origin:50% 100%}
@@ -76,13 +76,13 @@ input,textarea{font:inherit;font-size:16px}
 .kdot,.klab,.kname{opacity:0;animation:kin .8s ease 2.6s forwards}
 .kring{opacity:0;transform-box:fill-box;transform-origin:center;animation:kin .8s ease 2.6s forwards,kpulse 2s ease-out 3.4s infinite}
 @keyframes kin{to{opacity:1}}@keyframes kpulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(4);opacity:0}}
-.klab{font:600 15px Manrope,sans-serif;fill:#fff;letter-spacing:.02em;paint-order:stroke;stroke:rgba(8,18,40,.55);stroke-width:3px}
+.klab{font:600 15px var(--bf,Manrope),sans-serif;fill:#fff;letter-spacing:.02em;paint-order:stroke;stroke:rgba(8,18,40,.55);stroke-width:3px}
 .kname{font:500 40px 'Cormorant Garamond',serif;fill:#fff;letter-spacing:.42em;paint-order:stroke;stroke:rgba(8,18,40,.35);stroke-width:3px}
 @media(prefers-reduced-motion:reduce){#kpath{animation:none;stroke-dashoffset:0}.kdot,.kring,.klab,.kname{animation:none;opacity:1}}
 .hint{left:50%;bottom:4vh;transform:translateX(-50%);color:#E6E9F0;font-size:13px;letter-spacing:.08em;display:flex;flex-direction:column;align-items:center;gap:8px}
 .hint i{width:1px;height:42px;background:linear-gradient(#fff,rgba(255,255,255,0));animation:drip 1.6s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.cmp{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(14,20,48,.85);backdrop-filter:blur(10px);font:600 13px Manrope,sans-serif}
+.cmp{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(14,20,48,.85);backdrop-filter:blur(10px);font:600 13px var(--bf,Manrope),sans-serif}
 .cmp a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px}.cmp a.on{background:#FF5A36}
 @media(max-width:760px){.scene{height:315vh}.scene{--vw:170vw;--pw:250vw;--pb:22vh}.mist{height:72%}.word{font-size:17vw;top:30%;letter-spacing:.18em;padding-left:.18em}.fog{width:260vw;left:-80vw;bottom:14vh}.fogb{height:30vh}
  .pwrap{bottom:3vh;padding:0 12px}.pwrap .hpanel{padding:22px 20px!important}.pwrap .h1{font-size:40px!important}.pwrap p{font-size:15px!important}.pwrap .hpanel>p:first-child{display:none}.pwrap .pill{min-height:44px;padding:0 18px;font-size:14px}.stage .hdr{margin-top:12px!important}.hint{bottom:2vh}}
@@ -98,9 +98,19 @@ input,textarea{font:inherit;font-size:16px}
 #directions .tile.rv.in:hover img{transform:scale(1.04)}
 @media(prefers-reduced-motion:reduce){#directions .rv,#directions .rw{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Golos+Text:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=PT+Sans:wght@400;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.fsw{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 230px);overflow-x:auto;scrollbar-width:none;padding:6px;border-radius:999px;background:rgba(14,20,48,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.fsw::-webkit-scrollbar{display:none}
+.fsw span{flex:none;padding:0 8px 0 10px;font:600 12px/1 system-ui,sans-serif;color:#9CA3AF}
+.fsw button{flex:none;min-height:34px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#fff;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+.fsw button.on{background:#FF5A36}
+.fsw button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@media(max-width:760px){.fsw{left:8px;right:auto;bottom:70px;max-width:calc(100vw - 16px)}}
+</style>
 </head>
 <body>
-<div style="font-family: Manrope, system-ui, sans-serif; color: #1F2937; background: #F3F5F8; overflow-x: clip">
+<div style="font-family: var(--bf,Manrope), system-ui, sans-serif; color: #1F2937; background: #F3F5F8; overflow-x: clip">
 
 <!-- HERO: scroll scene -->
 <section id="top" class="scene" aria-label="Фонд «Устой»">
@@ -395,7 +405,7 @@ function openTrailer(e){e.preventDefault();e.stopPropagation();
  ov.innerHTML='<div style="position:relative;width:min(1100px,100%)"><button type="button" aria-label="Закрыть" style="position:absolute;right:0;top:-56px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer">✕</button><div class="tbox" style="aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000"><video src="../video/trailer.mp4" poster="../img/banner.jpg" controls autoplay playsinline style="width:100%;height:100%;display:block;background:#000"></video></div></div>';
  const close=()=>{ov.remove();document.removeEventListener('keydown',esc)};const esc=k=>{if(k.key==='Escape')close()};
  ov.addEventListener('click',k=>{if(k.target===ov)close()});ov.querySelector('button').addEventListener('click',close);document.addEventListener('keydown',esc);
- const v=ov.querySelector('video');v.addEventListener('error',()=>{const tb=ov.querySelector('.tbox');tb.style.aspectRatio='auto';tb.style.background='#17121F';tb.innerHTML='<img src="../img/banner.jpg" alt="" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"><div style="padding:22px 24px 26px;color:#fff;font:16px/1.5 Manrope,sans-serif"><b style="font-size:19px">Трейлер скоро появится</b><br><span style="color:#CFC8BB">Фильм «Камчатский блюз» уже доступен в онлайн-кинотеатрах Иви, Wink и Okko.</span></div>'},true);
+ const v=ov.querySelector('video');v.addEventListener('error',()=>{const tb=ov.querySelector('.tbox');tb.style.aspectRatio='auto';tb.style.background='#17121F';tb.innerHTML='<img src="../img/banner.jpg" alt="" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"><div style="padding:22px 24px 26px;color:#fff;font:16px/1.5 var(--bf,Manrope),sans-serif"><b style="font-size:19px">Трейлер скоро появится</b><br><span style="color:#CFC8BB">Фильм «Камчатский блюз» уже доступен в онлайн-кинотеатрах Иви, Wink и Okko.</span></div>'},true);
  document.body.appendChild(ov);ov.querySelector('button').focus();}
 document.querySelectorAll('[data-trailer]').forEach(a=>a.addEventListener('click',openTrailer));
 const menu=document.getElementById('menu'),bg=document.querySelector('.burger');
@@ -483,5 +493,10 @@ if(sec&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: 
   if(h){const ho=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){h.querySelectorAll('.rw').forEach(w=>w.classList.add('in'));ho.disconnect()}}),{threshold:.4});ho.observe(h)}
 }}</script>
 <nav class="cmp" aria-label="Сравнение версий"><a href="../">Основная</a><a class="on" href="./">Версия 2</a></nav>
+<nav class="fsw" aria-label="Шрифт текста"><span>Шрифт</span><button type="button" data-f='Manrope' style="font-family:Manrope,sans-serif" aria-pressed="false">Manrope</button><button type="button" data-f='Inter' style="font-family:Inter,sans-serif" aria-pressed="false">Inter</button><button type="button" data-f='"Golos Text"' style="font-family:"Golos Text",sans-serif" aria-pressed="false">Golos Text</button><button type="button" data-f='Roboto' style="font-family:Roboto,sans-serif" aria-pressed="false">Roboto</button><button type="button" data-f='"PT Sans"' style="font-family:"PT Sans",sans-serif" aria-pressed="false">PT Sans</button><button type="button" data-f='"Open Sans"' style="font-family:"Open Sans",sans-serif" aria-pressed="false">Open Sans</button></nav>
+<script>{const r=document.documentElement,bs=[...document.querySelectorAll('.fsw button')];
+function set(f){r.style.setProperty('--bf',f);bs.forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});try{localStorage.setItem('ustoy_bf',f)}catch(e){}}
+bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.f)));
+let f='Manrope';try{f=localStorage.getItem('ustoy_bf')||f}catch(e){}set(f);}</script>
 </body>
 </html>
