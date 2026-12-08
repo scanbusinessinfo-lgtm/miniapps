@@ -98,6 +98,33 @@ input,textarea{font:inherit;font-size:16px}
 #directions .tile.rv.in:hover img{transform:scale(1.04)}
 @media(prefers-reduced-motion:reduce){#directions .rv,#directions .rw{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
 </style>
+<style>
+.aih{position:relative;margin-top:120px;background:linear-gradient(180deg,#F3F5F8 0%,#E6E8EB 14%,#E9EBEE 86%,#F3F5F8 100%);overflow:hidden}
+.aiwrap{max-width:1280px;margin:0 auto;padding:100px max(5vw,16px) 110px}
+.aitop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px 48px}
+.aikick{margin:0 0 18px;font:600 13px Manrope,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#6B7280}
+.aitxt h2{margin:0;font:500 clamp(46px,6vw,88px)/.95 'Cormorant Garamond',serif;color:#111827;letter-spacing:-.01em}
+.aidesc{margin:26px 0 0;max-width:520px;font:17px/1.65 Manrope,sans-serif;color:#4B5565}
+.aisph{position:relative;aspect-ratio:1;width:min(100%,560px);justify-self:center}
+.aisph img{position:absolute;left:20%;top:12%;width:60%;height:auto;filter:drop-shadow(0 40px 40px rgba(17,24,39,.18));will-change:transform,filter}
+.aiglow{position:absolute;left:18%;top:14%;width:64%;height:64%;border-radius:50%;background:radial-gradient(circle,rgba(255,140,60,.55),rgba(255,140,60,0) 68%);filter:blur(30px);opacity:0}
+#aisp{position:absolute;inset:-10%;width:120%;height:120%;pointer-events:none}
+.aigrid{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.aic{position:relative;padding:22px 22px 26px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.45));border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(17,24,39,.06),inset 0 1px 0 #fff;opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .4s;transition-delay:var(--d)}
+.aic.in{opacity:1;transform:none}
+.aic:hover{box-shadow:0 22px 44px rgba(17,24,39,.12),inset 0 1px 0 #fff;transform:translateY(-6px)}
+.aii{width:110px;height:110px;margin:0 0 10px -4px}
+.aii{display:flex;align-items:center;justify-content:center}.aii img{max-width:86%;max-height:86%;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(17,24,39,.16));animation:aibob 5s ease-in-out infinite;animation-delay:var(--b)}
+@keyframes aibob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-3deg)}}
+.aic:hover .aii img{animation-duration:1.6s}
+.ain{font:600 12px Manrope,sans-serif;letter-spacing:.22em;color:#9CA3AF}
+.aic h3{margin:8px 0 0;font:700 18px/1.3 Manrope,sans-serif;color:#111827}
+.aic p{margin:8px 0 0;font:14.5px/1.55 Manrope,sans-serif;color:#4B5565}
+@media(max-width:1000px){.aigrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.aih{margin-top:72px}.aiwrap{padding:64px 16px 72px}.aitop{grid-template-columns:minmax(0,1fr)}.aisph{width:min(82%,320px);order:-1;margin-bottom:0}.aigrid{margin-top:32px;gap:12px}.aic{padding:16px 16px 20px;border-radius:22px}.aii{width:84px;height:84px}.aic h3{font-size:16px}.aic p{font-size:13.5px}}
+@media(max-width:420px){.aigrid{grid-template-columns:minmax(0,1fr)}.aic{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:14px;align-items:start}.aii{grid-row:span 3;margin:0}.aic h3{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.aic{opacity:1;transform:none;transition:none}.aii img{animation:none}}
+</style>
 </head>
 <body>
 <div style="font-family: Manrope, system-ui, sans-serif; color: #1F2937; background: #F3F5F8; overflow-x: clip">
@@ -225,22 +252,32 @@ input,textarea{font:inherit;font-size:16px}
 </div>
 </section>
 
-<!-- HOW WE HELP -->
-<section id="help" class="sec" style="max-width: 1280px; margin: 0 auto; padding: 120px max(5vw, 16px) 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; margin-bottom: 24px">
-<h2 style="margin: 0; flex: 1 1 400px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #101828">Как мы помогаем</h2>
-<p style="margin: 0; flex: 1 1 400px; font-size: 17px; line-height: 1.6; color: #4B5565">Привлекаем спонсорскую и благотворительную помощь и направляем её на программы и проекты — вместе с государственными, муниципальными и общественными организациями.</p>
+<!-- HOW WE HELP: AI-agency style -->
+<section id="help" class="aih">
+<div class="aiwrap">
+<div class="aitop">
+<div class="aitxt">
+<p class="aikick">Как мы работаем</p>
+<h2>Как мы помогаем</h2>
+<p class="aidesc">Привлекаем спонсорскую и благотворительную помощь и направляем её на программы и проекты — вместе с государственными, муниципальными и общественными организациями.</p>
 </div>
-<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); column-gap: 40px">
-<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Финансовая помощь НКО</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Поддерживаем некоммерческие организации с проектами в спорте, культуре и здоровом образе жизни.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Оборудование и инвентарь</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Закупаем и передаём оборудование и материалы для спортивных и культурных мероприятий.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Мероприятия</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Фестивали, концерты, турниры, марафоны, мастер-классы, кинопоказы, выставки и форумы.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Благоустройство</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Содействуем обустройству парков, скверов и спортивных площадок.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Креативные пространства</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Разрабатываем и запускаем новые общественные пространства для творчества и досуга.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Конкурсы мастерства</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Проводим конкурсы профессионального мастерства и популяризируем профессии.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Стажировки и практики</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Строим партнёрства с компаниями и учебными заведениями для программ стажировок.</span></li>
-<li style="padding: 26px 0; border-top: 1px solid #DDE2EA; display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700; font-size: 18px; color: #101828">Издания и медиа</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Книги, фильмы, видео, социальная реклама и сувенирная продукция о проектах фонда.</span></li>
+<div class="aisph" id="aisph">
+<span class="aiglow" id="aiglow" aria-hidden="true"></span>
+<img src="../img/ai/sphere.webp" alt="" id="aiball">
+<canvas id="aisp" aria-hidden="true"></canvas>
+</div>
+</div>
+<ul class="aigrid">
+<li class="aic" style="--d:0.00s"><div class="aii"><img src="../img/ai/i1.webp" alt="" loading="lazy" style="--b:0.0s"></div><span class="ain">01</span><h3>Финансовая помощь НКО</h3><p>Поддерживаем некоммерческие организации с проектами в спорте, культуре и здоровом образе жизни.</p></li>
+<li class="aic" style="--d:0.08s"><div class="aii"><img src="../img/ai/i2.webp" alt="" loading="lazy" style="--b:0.6s"></div><span class="ain">02</span><h3>Оборудование и инвентарь</h3><p>Закупаем и передаём оборудование и материалы для спортивных и культурных мероприятий.</p></li>
+<li class="aic" style="--d:0.16s"><div class="aii"><img src="../img/ai/i3.webp" alt="" loading="lazy" style="--b:1.2s"></div><span class="ain">03</span><h3>Мероприятия</h3><p>Фестивали, концерты, турниры, марафоны, мастер-классы, кинопоказы, выставки и форумы.</p></li>
+<li class="aic" style="--d:0.24s"><div class="aii"><img src="../img/ai/i4.webp" alt="" loading="lazy" style="--b:1.8s"></div><span class="ain">04</span><h3>Благоустройство</h3><p>Содействуем обустройству парков, скверов и спортивных площадок.</p></li>
+<li class="aic" style="--d:0.32s"><div class="aii"><img src="../img/ai/i5.webp" alt="" loading="lazy" style="--b:0.0s"></div><span class="ain">05</span><h3>Креативные пространства</h3><p>Разрабатываем и запускаем новые общественные пространства для творчества и досуга.</p></li>
+<li class="aic" style="--d:0.40s"><div class="aii"><img src="../img/ai/i6.webp" alt="" loading="lazy" style="--b:0.6s"></div><span class="ain">06</span><h3>Конкурсы мастерства</h3><p>Проводим конкурсы профессионального мастерства и популяризируем профессии.</p></li>
+<li class="aic" style="--d:0.48s"><div class="aii"><img src="../img/ai/i7.webp" alt="" loading="lazy" style="--b:1.2s"></div><span class="ain">07</span><h3>Стажировки и практики</h3><p>Строим партнёрства с компаниями и учебными заведениями для программ стажировок.</p></li>
+<li class="aic" style="--d:0.56s"><div class="aii"><img src="../img/ai/i8.webp" alt="" loading="lazy" style="--b:1.8s"></div><span class="ain">08</span><h3>Издания и медиа</h3><p>Книги, фильмы, видео, социальная реклама и сувенирная продукция о проектах фонда.</p></li>
 </ul>
+</div>
 </section>
 
 <!-- TRUSTEES: 3D frames -->
@@ -483,5 +520,28 @@ if(sec&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: 
   if(h){const ho=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){h.querySelectorAll('.rw').forEach(w=>w.classList.add('in'));ho.disconnect()}}),{threshold:.4});ho.observe(h)}
 }}</script>
 <nav class="cmp" aria-label="Сравнение версий"><a href="../">Основная</a><a class="on" href="./">Версия 2</a></nav>
+<script>{
+const sec=document.getElementById('help');if(sec){
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+sec.querySelectorAll('.aic').forEach(c=>rm?c.classList.add('in'):io.observe(c));
+const ball=document.getElementById('aiball'),glow=document.getElementById('aiglow'),box=document.getElementById('aisph'),cv=document.getElementById('aisp'),cx=cv.getContext('2d');
+let W=0,H=0,dpr=1,sp=[],heat=0,vis=false;
+const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a))),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
+function frame(){const r=box.getBoundingClientRect(),vh=innerHeight;const t=cl(vh-r.top,0,vh*.9+r.height*.4);heat=ease(cl(t,.25,.85));
+ ball.style.transform=`scale(${.78+.22*ease(t)}) rotate(${(1-t)*-14}deg)`;
+ ball.style.filter=`saturate(${.15+.85*heat}) brightness(${.92+.12*heat}) contrast(${1+.08*heat})`;
+ glow.style.opacity=(heat*.9).toFixed(3);glow.style.transform=`scale(${.7+.5*heat})`}
+function tick(){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ if(vis&&heat>.05){const n=Math.round(heat*(W<500?2:4));for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*1.6;const v=1+Math.random()*2.6*heat;
+   sp.push({x:W*(.42+Math.random()*.16),y:H*(.4+Math.random()*.14),vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,r:.8+Math.random()*2.2})}}
+ sp=sp.filter(q=>q.l>0);for(const q of sp){q.x+=q.vx+Math.sin(q.l*12)*.3;q.y+=q.vy;q.vy*=.985;q.l-=.014;
+   const g=Math.max(0,q.l);cx.fillStyle=`rgba(255,${Math.round(120+100*g)},${Math.round(40*g)},${g*.9})`;cx.beginPath();cx.arc(q.x,q.y,q.r*g+.3,0,6.283);cx.fill()}
+ requestAnimationFrame(tick)}
+new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:0}).observe(box);
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{frame();tk=false})}},{passive:true});
+addEventListener('resize',()=>{size();frame()});size();frame();if(!rm)requestAnimationFrame(tick);
+}}</script>
 </body>
 </html>
