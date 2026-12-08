@@ -36,7 +36,7 @@ input,textarea{font:inherit;font-size:16px}
 .pinfo{padding:22px 18px 28px!important}
 .tbig{min-height:400px!important}.tsm{min-height:320px!important}.tin{padding:24px!important}
 .cr{transform:rotateY(5deg) rotateX(2deg)!important;width:100%!important}.cl{transform:rotateY(-5deg) rotateX(2deg)!important;width:100%!important}
-.strip{min-height:96px!important}.sdate{width:92px!important;font-size:24px!important;text-align:center}.stext{padding:16px 18px!important}
+.tl{grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin-left:8px!important}.tli{border-top:0!important;border-left:2px solid #D3E2E7;padding:0 0 30px 28px!important}.tli:last-child{padding-bottom:4px!important}.tld{left:-9px!important;top:6px!important}
 .foot{padding-top:56px!important}
 }
 
@@ -223,20 +223,23 @@ input,textarea{font:inherit;font-size:16px}
 <section id="about" class="sec" style="max-width: 1280px; margin: 0 auto; padding: 120px max(5vw, 16px) 0">
 <h2 style="margin: 0 0 14px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #101828">Почему появился фонд</h2>
 <p style="margin: 0 0 40px; max-width: 720px; font-size: 17px; line-height: 1.65; color: #4B5565">Столько добрых историй накопилось, что стало ясно: пора делать помощь системной, масштабной и постоянной. Основатель фонда — Михаил Ломакин. [Короткая биография]</p>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<div class="strip" style="display: flex; border-radius: 22px; overflow: hidden; min-height: 120px; background: #FFFFFF; box-shadow: 0 1px 0 #E3E7EE, 0 10px 30px rgba(16,24,40,.06)">
-<div class="sdate" style="flex: none; width: 150px; display: flex; align-items: center; justify-content: center; background: #EDE7DA; color: #0B0A12; font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600">20+ лет</div>
-<div class="stext" style="flex: 1; padding: 26px 32px; display: flex; flex-direction: column; justify-content: center; gap: 4px"><span style="font-weight: 700; font-size: 19px; color: #101828">«Устой-М» помогает людям</span><span style="font-size: 15px; color: #4B5565">Юные спортсмены, талантливые музыканты, ребята, которым нужна опора</span></div>
-</div>
-<div class="strip" style="display: flex; border-radius: 22px; overflow: hidden; min-height: 120px; background: #FF5A36">
-<div class="sdate" style="flex: none; width: 150px; display: flex; align-items: center; justify-content: center; background: #0B0A12; color: #FFFFFF; font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600">2026</div>
-<div class="stext" style="flex: 1; padding: 26px 32px; display: flex; flex-direction: column; justify-content: center; gap: 4px"><span style="font-weight: 700; font-size: 19px; color: #FFFFFF">Старт фонда «Устой»</span><span style="font-size: 15px; color: #FFE7DF">Премьера фильма «Камчатский блюз» в Петропавловске</span></div>
-</div>
-<div class="strip" style="display: flex; border-radius: 22px; overflow: hidden; min-height: 120px; background: #FFFFFF; box-shadow: 0 1px 0 #E3E7EE, 0 10px 30px rgba(16,24,40,.06)">
-<div class="sdate" style="flex: none; width: 150px; display: flex; align-items: center; justify-content: center; background: #BFE3EA; color: #0B0A12; font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600">Дальше</div>
-<div class="stext" style="flex: 1; padding: 26px 32px; display: flex; flex-direction: column; justify-content: center; gap: 4px"><span style="font-weight: 700; font-size: 19px; color: #101828">Системная поддержка молодёжи, культуры и спорта</span><span style="font-size: 15px; color: #4B5565">Новые проекты вместе с попечителями и местными творцами</span></div>
-</div>
-</div>
+<ol class="tl" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<li class="tli" style="position: relative; display: flex; flex-direction: column; padding-top: 30px; border-top: 2px solid #D3E2E7">
+<span aria-hidden="true" class="tld" style="position: absolute; left: 0; top: -9px; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; background: #F3F5F8; border: 2px solid #1F6F86"></span>
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 36px; line-height: 1; color: #1F6F86">20+ лет</div>
+<div style="flex: 1; margin-top: 14px; padding: 22px 24px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E3E7EE"><div style="font-weight: 700; font-size: 18px; line-height: 1.35; color: #101828">«Устой-М» помогает людям</div><div style="margin-top: 8px; font-size: 15px; line-height: 1.55; color: #4B5565">Юные спортсмены, талантливые музыканты, ребята, которым нужна опора</div></div>
+</li>
+<li class="tli" style="position: relative; display: flex; flex-direction: column; padding-top: 30px; border-top: 2px solid #D3E2E7">
+<span aria-hidden="true" class="tld" style="position: absolute; left: 0; top: -9px; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; background: #1F6F86; border: 2px solid #1F6F86; box-shadow: 0 0 0 6px rgba(31,111,134,.16)"></span>
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 36px; line-height: 1; color: #1F6F86">2026</div>
+<div style="flex: 1; margin-top: 14px; padding: 22px 24px; border-radius: 20px; background: #E8F3F5; border: 1px solid #CDE4E9"><div style="font-weight: 700; font-size: 18px; line-height: 1.35; color: #101828">Старт фонда «Устой»</div><div style="margin-top: 8px; font-size: 15px; line-height: 1.55; color: #4B5565">Премьера фильма «Камчатский блюз» в Петропавловске-Камчатском</div></div>
+</li>
+<li class="tli" style="position: relative; display: flex; flex-direction: column; padding-top: 30px; border-top: 2px solid #D3E2E7">
+<span aria-hidden="true" class="tld" style="position: absolute; left: 0; top: -9px; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; background: #F3F5F8; border: 2px solid #1F6F86"></span>
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 36px; line-height: 1; color: #1F6F86">Дальше</div>
+<div style="flex: 1; margin-top: 14px; padding: 22px 24px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E3E7EE"><div style="font-weight: 700; font-size: 18px; line-height: 1.35; color: #101828">Системная поддержка</div><div style="margin-top: 8px; font-size: 15px; line-height: 1.55; color: #4B5565">Спорт, культура, молодые таланты и городская среда — вместе с попечителями и местными творцами</div></div>
+</li>
+</ol>
 
 </section>
 
