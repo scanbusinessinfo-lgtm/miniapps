@@ -59,10 +59,6 @@ input,textarea{font:inherit;font-size:16px}
 .scene{--pw:max(100vw,1100px);--pb:6vh}
 .volc{position:absolute;left:50%;width:var(--vw);transform:translateX(-50%);bottom:calc(var(--pb) + var(--pw) / 6 - 3px)}
 .tb{position:absolute;left:50%;bottom:var(--pb);width:var(--pw);transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 78%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 78%,rgba(0,0,0,0) 100%)}
-.seaimg{display:block;width:100%}
-.orcaw{position:absolute;left:50.755%;top:33.585%;width:16.792%;height:53.962%;overflow:hidden}
-#orca{display:block;width:100%;height:100%;transform-origin:20% 100%;will-change:transform}
-.ripple{position:absolute;left:51%;top:84%;width:17%;height:7%;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 8px rgba(255,255,255,.35);opacity:0;pointer-events:none}
 .seafill{position:absolute;left:0;right:0;bottom:0;height:calc(var(--pb) + var(--pw) / 6 * .45);background:linear-gradient(180deg,#9FB0C4 0%,#B9C5D3 45%,#DDE3EA 80%,#F3F5F8 100%)}
 .mist{left:0;right:0;bottom:0;height:62%;background:linear-gradient(0deg,rgba(214,222,234,.97) 0%,rgba(214,222,234,.9) 50%,rgba(214,222,234,0) 100%);pointer-events:none}
 .fog{bottom:-8vh;width:170vw;left:-35vw;pointer-events:none}
@@ -106,9 +102,7 @@ input,textarea{font:inherit;font-size:16px}
 <div class="ly land" id="land">
 <img class="volc" id="volc" src="../img/v2/volcano.webp" alt="Заснеженный вулкан Камчатки">
 <div class="seafill" id="seafill"></div>
-<div class="tb" id="tb"><img class="seaimg" src="../img/v2/ocean.webp" alt="Тихий океан у берегов Камчатки, косатка над водой">
-<div class="orcaw"><img id="orca" src="../img/v2/orca.webp" alt=""></div>
-<span class="ripple" id="ripple" aria-hidden="true"></span><span class="ripple r2" id="ripple2" aria-hidden="true"></span></div>
+<img class="tb" id="tb" src="../img/v2/ocean.webp" alt="Тихий океан у берегов Камчатки, плавник косатки над водой">
 </div>
 <div class="ly mist" id="mist" aria-hidden="true"></div>
 <img class="ly fog" id="fog1" src="../img/v2/fog.webp" alt="">
@@ -409,7 +403,7 @@ document.querySelectorAll('button[data-video]').forEach(b=>b.addEventListener('c
 }</script>
 <script>{
 const sc=document.querySelector('.scene'),$=id=>document.getElementById(id);
-const skyD=$('skyD'),word=$('word'),volc=$('volc'),land=$('land'),tb=$('tb'),seafill=$('seafill'),orca=$('orca'),rip=$('ripple'),rip2=$('ripple2'),mist=$('mist'),f1=$('fog1'),f2=$('fog2'),pw=$('pwrap'),hint=$('hint'),kam=$('kam'),kambg=$('kambg'),kick=$('kick'),hdr=document.querySelector('.stage .hdr');
+const skyD=$('skyD'),word=$('word'),volc=$('volc'),land=$('land'),tb=$('tb'),seafill=$('seafill'),mist=$('mist'),f1=$('fog1'),f2=$('fog2'),pw=$('pwrap'),hint=$('hint'),kam=$('kam'),kambg=$('kambg'),kick=$('kick'),hdr=document.querySelector('.stage .hdr');
 const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(){
@@ -417,7 +411,7 @@ function frame(){
   const raw=rm?1:Math.min(1,Math.max(0,-r.top/total));
   const ko=cl(raw,0,.11);kam.style.opacity=(1-ease(ko)).toFixed(3);kam.style.transform=`translate(-50%,-50%) scale(${1+.18*ko})`;kam.style.visibility=ko>=1?'hidden':'visible';kambg.style.opacity=(1-ease(cl(raw,0,.1))).toFixed(3);kambg.style.visibility=raw>=.1?'hidden':'visible';
   const p=cl(raw,.1,1);
-  const fogOut=ease(cl(p,.05,.5)), dawn=ease(cl(p,.4,.85)), reveal=ease(cl(p,.0,.6)), ui=ease(cl(p,.66,.88));
+  const fogOut=ease(cl(p,.05,.5)), dawn=ease(cl(p,.4,.85)), reveal=ease(cl(p,.0,.6)), ui=ease(cl(p,.62,.85));
   skyD.style.opacity=dawn;
   word.style.opacity=(.9*ease(cl(p,.3,.44))).toFixed(3);P=p;
   const s=1.22-.22*reveal;
@@ -431,10 +425,6 @@ function frame(){
     let top=vr.top-sr.top-wh*.86-gap; top=Math.max(top,hb+kh+22);
     word.style.top=top+'px';word.style.transform='translateX(-50%)';
     kick.style.top=(top-kh-10)+'px';kick.style.opacity=(ease(cl(p,.36,.5))).toFixed(3); }
-  { const s=ease(cl(p,.48,.64)); orca.style.transform=`translate(${s*7}%,${s*104}%) rotate(${s*5}deg)`;
-    const r=cl(p,.52,.8),r2=cl(p,.58,.9);
-    rip.style.opacity=(Math.sin(Math.PI*r)*.75).toFixed(3);rip.style.transform=`scale(${.5+1.3*r})`;
-    rip2.style.opacity=(Math.sin(Math.PI*r2)*.5).toFixed(3);rip2.style.transform=`scale(${.4+1.6*r2})`; }
   pw.style.opacity=ui; pw.style.transform=`translateY(${(1-ui)*40}px)`; pw.style.pointerEvents=ui>.5?'auto':'none';
   hint.style.opacity=1-cl(raw,0,.08);
 }
