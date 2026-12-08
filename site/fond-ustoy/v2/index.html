@@ -52,13 +52,14 @@ input,textarea{font:inherit;font-size:16px}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .stage>.ly{position:absolute;will-change:transform,opacity}
 .sky{inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.kick{left:50%;top:0;transform:translateX(-50%);white-space:nowrap;font:600 clamp(11px,1.1vw,15px)/1 Manrope,sans-serif;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 1px 12px rgba(0,0,0,.35);pointer-events:none}
 .word{left:50%;top:10%;white-space:nowrap;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:min(12vw,190px);line-height:1;letter-spacing:.3em;padding-left:.3em;color:rgba(255,255,255,.92);text-shadow:0 0 60px rgba(120,180,255,.25);pointer-events:none;user-select:none}
 .scene{--vw:min(90vw,1220px)}
 .land{left:0;right:0;bottom:0;height:100%;transform-origin:50% 100%}
 .scene{--pw:max(100vw,1100px);--pb:6vh}
 .volc{position:absolute;left:50%;width:var(--vw);transform:translateX(-50%);bottom:calc(var(--pb) + var(--pw) / 6 - 3px)}
-.tb{position:absolute;left:50%;bottom:var(--pb);width:var(--pw);transform:translateX(-50%)}
-.seafill{position:absolute;left:0;right:0;bottom:0;height:calc(var(--pb) + 2px);background:linear-gradient(180deg,#A9B6C8 0%,#6F86A6 40%,#33496B 100%)}
+.tb{position:absolute;left:50%;bottom:var(--pb);width:var(--pw);transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 78%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 78%,rgba(0,0,0,0) 100%)}
+.seafill{position:absolute;left:0;right:0;bottom:0;height:calc(var(--pb) + var(--pw) / 6 * .45);background:linear-gradient(180deg,#9FB0C4 0%,#B9C5D3 45%,#DDE3EA 80%,#F3F5F8 100%)}
 .mist{left:0;right:0;bottom:0;height:62%;background:linear-gradient(0deg,rgba(214,222,234,.97) 0%,rgba(214,222,234,.9) 50%,rgba(214,222,234,0) 100%);pointer-events:none}
 .fog{bottom:-8vh;width:170vw;left:-35vw;pointer-events:none}
 .fogb{left:0;right:0;bottom:0;height:12vh;background:linear-gradient(0deg,#F3F5F8 8%,rgba(243,245,248,0))}
@@ -85,6 +86,7 @@ input,textarea{font:inherit;font-size:16px}
 <img class="ly sky" id="skyN" src="../img/v2/sky_night.webp" alt="">
 <img class="ly sky" id="skyD" src="../img/v2/sky_dawn.webp" alt="" style="opacity:0">
 <canvas class="ly" id="stars" aria-hidden="true" style="inset:0;width:100%;height:100%"></canvas>
+<div class="ly kick" id="kick" aria-hidden="true" style="opacity:0">Фонд «Устой»</div>
 <div class="ly word" id="word" aria-hidden="true" style="opacity:0">УСТОЙ</div>
 <div class="ly land" id="land">
 <img class="volc" id="volc" src="../img/v2/volcano.webp" alt="Заснеженный вулкан Камчатки">
@@ -381,7 +383,7 @@ document.querySelectorAll('button[data-video]').forEach(b=>b.addEventListener('c
 }</script>
 <script>{
 const sc=document.querySelector('.scene'),$=id=>document.getElementById(id);
-const skyD=$('skyD'),word=$('word'),volc=$('volc'),land=$('land'),tb=$('tb'),seafill=$('seafill'),mist=$('mist'),f1=$('fog1'),f2=$('fog2'),pw=$('pwrap'),hint=$('hint');
+const skyD=$('skyD'),word=$('word'),volc=$('volc'),land=$('land'),tb=$('tb'),seafill=$('seafill'),mist=$('mist'),f1=$('fog1'),f2=$('fog2'),pw=$('pwrap'),hint=$('hint'),kick=$('kick'),hdr=document.querySelector('.stage .hdr');
 const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(){
@@ -389,7 +391,6 @@ function frame(){
   const p=rm?1:Math.min(1,Math.max(0,-r.top/total));
   const fogOut=ease(cl(p,.05,.5)), dawn=ease(cl(p,.4,.85)), reveal=ease(cl(p,.0,.6)), ui=ease(cl(p,.62,.85));
   skyD.style.opacity=dawn;
-  word.style.transform=`translate(-50%,${(1-ease(cl(p,.15,.5)))*5}vh)`;
   word.style.opacity=(.9*ease(cl(p,.3,.44))).toFixed(3);P=p;
   const s=1.22-.22*reveal;
   land.style.transform=`translateY(${(1-reveal)*5}vh) scale(${s})`;
@@ -397,6 +398,11 @@ function frame(){
   f1.style.transform=`translate(${-fogOut*45}vw,${-18+fogOut*26}vh)`;
   f2.style.transform=`translate(${fogOut*45}vw,${-14+fogOut*24}vh) scaleX(-1)`;
   f1.style.opacity=f2.style.opacity=1-.55*fogOut;
+  { const vr=volc.getBoundingClientRect(),sr=sc.querySelector('.stage').getBoundingClientRect(),hb=hdr.getBoundingClientRect().bottom-sr.top,
+      wh=word.offsetHeight,kh=kick.offsetHeight,gap=Math.max(8,innerHeight*.018);
+    let top=vr.top-sr.top-wh*.86-gap; top=Math.max(top,hb+kh+22);
+    word.style.top=top+'px';word.style.transform='translateX(-50%)';
+    kick.style.top=(top-kh-10)+'px';kick.style.opacity=(ease(cl(p,.36,.5))).toFixed(3); }
   pw.style.opacity=ui; pw.style.transform=`translateY(${(1-ui)*40}px)`; pw.style.pointerEvents=ui>.5?'auto':'none';
   hint.style.opacity=1-cl(p,0,.12);
 }
