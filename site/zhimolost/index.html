@@ -253,18 +253,41 @@ html[data-theme=__off] .bstart{background:#0f1f3acc;color:#fff}
 .bstart.hide{display:none}
 .home{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);width:clamp(80px,16%,120px);height:22px;border-radius:50%;background:#7fbf5a;box-shadow:inset 0 -4px 0 #5f9e3e;z-index:0}
 /* platformer */
-.pg-wrap{position:relative;border-radius:var(--r);overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px #1f164830;background:#9fd3ff;max-width:1100px;margin:0 auto}
+.pg-shell{max-width:1100px;margin:0 auto}
+.pg-wrap{position:relative;border-radius:var(--r);overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px #1f164830;background:#9fd3ff}
 #pg-canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;outline:none;touch-action:none}
-.pg-over{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;background:#ffffffb8;color:#1f1648;padding:16px}
-.pg-over img{width:96px;animation:bob 3s ease-in-out infinite}
-.pg-over h3{font-size:clamp(22px,3vw,32px);margin:0}.pg-over p{margin:0;max-width:44ch;font-size:16px}
+.pg-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(4px,1.5vw,12px);background:#ffffffc4;color:#1f1648;padding:10px}
+.pg-over img{width:clamp(44px,10vw,96px);animation:bob 3s ease-in-out infinite}
+.pg-over h3{font-size:clamp(17px,3vw,32px);margin:0}.pg-over p{margin:0;max-width:44ch;font-size:clamp(13px,1.6vw,16px);line-height:1.35}
+.pg-over .tc{display:none}
+@media(hover:none),(pointer:coarse){.pg-over .pc{display:none}.pg-over .tc{display:inline}}
+.pg-play{font-size:clamp(18px,2.4vw,22px);padding:12px 34px;animation:pgpulse 1.6s ease-in-out infinite}
+@keyframes pgpulse{50%{transform:scale(1.07)}}
 .pg-over.hide{display:none}
-.pg-pad{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1100px;margin:16px auto 0;user-select:none;-webkit-user-select:none}
-.pg-pad div{display:flex;gap:12px}
-.pg-pad button{width:76px;height:76px;border-radius:50%;border:0;background:var(--berry);color:#fff;font:900 26px Nunito,sans-serif;box-shadow:0 6px 0 #2a1f6e;touch-action:none;cursor:pointer}
-.pg-pad button.jmp{width:auto;padding:0 30px;border-radius:40px;background:var(--cheek);box-shadow:0 6px 0 #c94a68;font-size:20px}
-.pg-pad button.on{transform:translateY(4px);box-shadow:0 2px 0 #2a1f6e}
-@media(hover:hover) and (pointer:fine){.pg-pad{display:none}}
+.pg-fs{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:12px;border:0;background:#1f1648b0;color:#fff;cursor:pointer;display:grid;place-items:center;z-index:3}
+.pg-fs svg{width:24px;height:24px}
+.pg-rot{display:none}
+.pg-pad{display:none}
+@media(hover:none),(pointer:coarse){
+ .pg-shell{position:relative}
+ .pg-pad{position:absolute;left:4px;right:4px;bottom:10px;padding:0 10px;margin:0;z-index:2;pointer-events:none;justify-content:space-between;align-items:center;user-select:none;-webkit-user-select:none}
+ .pg-shell.playing .pg-pad{display:flex}
+ .pg-pad div{display:flex;gap:10px}
+ .pg-pad button{pointer-events:auto;width:54px;height:54px;border-radius:50%;border:2px solid #ffffffc0;background:#ffffff38;color:#fff;font:900 20px Nunito,sans-serif;text-shadow:0 1px 3px #0007;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);touch-action:none;-webkit-tap-highlight-color:transparent;transition:transform .08s,background .08s}
+ .pg-pad button.jmp{width:auto;padding:0 22px;border-radius:30px;background:#ff6f8e4d;font-size:16px}
+ .pg-pad button.on{background:#ffffff80;transform:scale(.92)}
+}
+/* full screen */
+.pg-shell.full{position:fixed;inset:0;z-index:1000;max-width:none;background:#0f0a24;display:flex;align-items:center;justify-content:center;margin:0}
+.pg-shell.full .pg-wrap{border:0;border-radius:0;box-shadow:none;width:min(100vw,calc(100dvh * 16 / 9));max-height:100dvh}
+.pg-shell.full .pg-pad{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));padding:0 max(22px,env(safe-area-inset-left)) 0 max(22px,env(safe-area-inset-right));z-index:4}
+.pg-shell.full .pg-pad button{width:74px;height:74px;font-size:26px}
+.pg-shell.full .pg-pad button.jmp{width:auto;height:74px;padding:0 30px;font-size:20px}
+.pg-fs{top:10px;bottom:auto}
+@media(orientation:portrait){.pg-shell.full .pg-rot{display:flex;position:fixed;inset:0;z-index:5;background:#1f1648f2;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:20px;text-align:center;padding:20px}.pg-shell.full .pg-rot svg{width:84px;animation:pgrot 1.6s ease-in-out infinite}}
+@keyframes pgrot{50%{transform:rotate(-90deg)}}
+html.pg-lock,html.pg-lock body{overflow:hidden}
+html.pg-lock .buddy{display:none}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;transform:none}
@@ -544,20 +567,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
  <div class="wrap">
   <div class="rv"><h2>Игра: Ягодка и Медвежья гора</h2>
    <p class="lead muted">Беги к вулканам, собирай жимолость и прыгай медвежатам на макушку! Ударь головой по фиолетовому ящику снизу — из него выпадут ягодки. В конце пути тебя ждёт Большой Медведь: прыгни ему на голову три раза.</p></div>
-  <div class="pg-wrap rv" id="pg-wrap">
+  <div class="pg-shell rv" id="pg-shell">
+  <div class="pg-wrap" id="pg-wrap">
    <canvas id="pg-canvas" width="960" height="540" tabindex="0" aria-label="Игра-платформер «Ягодка и Медвежья гора»"></canvas>
+   <button type="button" class="pg-fs" id="pg-fs" aria-label="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    <div class="pg-over" id="pg-over">
     <img src="img/logo.webp" alt="">
     <h3 id="pg-title">Ягодка и Медвежья гора</h3>
-    <p id="pg-text">На компьютере: стрелки или A / D — бежать, пробел или стрелка вверх — прыжок. На телефоне — кнопки под игрой.</p>
-    <button class="btn p" id="pg-btn" type="button">Начать игру</button>
+    <p id="pg-text"><span class="pc">Стрелки или A / D — бежать, пробел — прыжок.</span><span class="tc">Кнопки ◀ ▶ — бежать, «Прыжок» — прыгать.</span></p>
+    <button class="btn p pg-play" id="pg-btn" type="button">▶ Играть</button>
    </div>
+   <div class="pg-rot" id="pg-rot"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="44" rx="5" fill="none" stroke="#fff" stroke-width="4"/><path d="M50 40a20 20 0 0 1-14 16M48 56l-12 0 4-10" fill="none" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/></svg><b>Поверни телефон горизонтально</b></div>
   </div>
   <div class="pg-pad" aria-label="Кнопки управления">
    <div><button type="button" data-pg="left" aria-label="Влево">◀</button><button type="button" data-pg="right" aria-label="Вправо">▶</button></div>
    <button type="button" data-pg="jump" class="jmp" aria-label="Прыжок">Прыжок</button>
   </div>
- </div>
+  </div>
+  </div>
 </section>
 
 <!-- KIDS RIDDLES -->
