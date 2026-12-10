@@ -252,6 +252,19 @@ html[data-theme=__off] .bstart{background:#0f1f3acc;color:#fff}
 .bstart img{width:110px;animation:bob 3s ease-in-out infinite}
 .bstart.hide{display:none}
 .home{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);width:clamp(80px,16%,120px);height:22px;border-radius:50%;background:#7fbf5a;box-shadow:inset 0 -4px 0 #5f9e3e;z-index:0}
+/* platformer */
+.pg-wrap{position:relative;border-radius:var(--r);overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px #1f164830;background:#9fd3ff;max-width:1100px;margin:0 auto}
+#pg-canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;outline:none;touch-action:none}
+.pg-over{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;background:#ffffffb8;color:#1f1648;padding:16px}
+.pg-over img{width:96px;animation:bob 3s ease-in-out infinite}
+.pg-over h3{font-size:clamp(22px,3vw,32px);margin:0}.pg-over p{margin:0;max-width:44ch;font-size:16px}
+.pg-over.hide{display:none}
+.pg-pad{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1100px;margin:16px auto 0;user-select:none;-webkit-user-select:none}
+.pg-pad div{display:flex;gap:12px}
+.pg-pad button{width:76px;height:76px;border-radius:50%;border:0;background:var(--berry);color:#fff;font:900 26px Nunito,sans-serif;box-shadow:0 6px 0 #2a1f6e;touch-action:none;cursor:pointer}
+.pg-pad button.jmp{width:auto;padding:0 30px;border-radius:40px;background:var(--cheek);box-shadow:0 6px 0 #c94a68;font-size:20px}
+.pg-pad button.on{transform:translateY(4px);box-shadow:0 2px 0 #2a1f6e}
+@media(hover:hover) and (pointer:fine){.pg-pad{display:none}}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;transform:none}
@@ -271,7 +284,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
    <a href="#what">Коктейль</a><a href="#benefit">Польза</a><a href="#safety">Безопасность</a><a href="#schools">Садам и школам</a><a href="#faq">Родителям</a><a href="#mats">Плакаты</a><a href="#contact">Контакты</a>
   </nav>
   <nav class="k" aria-label="Разделы">
-   <a href="#what">Из чего пенка</a><a href="#play">Пузырьки</a><a href="#bear">Медведь</a><a href="#riddles">Загадки</a><a href="#rules">Мои правила</a>
+   <a href="#what">Из чего пенка</a><a href="#play">Пузырьки</a><a href="#bear">Медведь</a><a href="#mountain">Гора</a><a href="#riddles">Загадки</a><a href="#rules">Мои правила</a>
   </nav>
   <div class="sw" role="group" aria-label="Версия сайта">
    <button type="button" data-set="adult" aria-pressed="true">Взрослым</button>
@@ -526,6 +539,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
  </div>
 </section>
 
+<!-- KIDS PLATFORMER -->
+<section class="band k softb" id="mountain" data-say="mountain">
+ <div class="wrap">
+  <div class="rv"><h2>Игра: Ягодка и Медвежья гора</h2>
+   <p class="lead muted">Беги к вулканам, собирай жимолость и прыгай медвежатам на макушку! Ударь головой по фиолетовому ящику снизу — из него выпадут ягодки. В конце пути тебя ждёт Большой Медведь: прыгни ему на голову три раза.</p></div>
+  <div class="pg-wrap rv" id="pg-wrap">
+   <canvas id="pg-canvas" width="960" height="540" tabindex="0" aria-label="Игра-платформер «Ягодка и Медвежья гора»"></canvas>
+   <div class="pg-over" id="pg-over">
+    <img src="img/logo.webp" alt="">
+    <h3 id="pg-title">Ягодка и Медвежья гора</h3>
+    <p id="pg-text">На компьютере: стрелки или A / D — бежать, пробел или стрелка вверх — прыжок. На телефоне — кнопки под игрой.</p>
+    <button class="btn p" id="pg-btn" type="button">Начать игру</button>
+   </div>
+  </div>
+  <div class="pg-pad" aria-label="Кнопки управления">
+   <div><button type="button" data-pg="left" aria-label="Влево">◀</button><button type="button" data-pg="right" aria-label="Вправо">▶</button></div>
+   <button type="button" data-pg="jump" class="jmp" aria-label="Прыжок">Прыжок</button>
+  </div>
+ </div>
+</section>
+
 <!-- KIDS RIDDLES -->
 <section class="band k" id="riddles" data-say="riddles">
  <div class="wrap">
@@ -645,10 +679,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 const root=document.documentElement;
 const SAY={
  adult:{hero:'Здравствуйте! Я — символ «Жимолости» и друг ваших детей.',what:'Всего три ингредиента — состав видно целиком.',benefit:'Жимолость поспевает на Камчатке самой первой.',safety:'Каждый ребёнок — только с согласия родителей и медика.',schools:'Воспитателям ничего не нужно готовить — всё делаем мы.',launch:'Начнём с пилотной недели — это просто.',faq:'Остались вопросы? Напишите нам!',scheme:'Вся «Жимолость» — на одной схеме!',mats:'Эти плакаты можно распечатать для стенда.',school:'На перемене — ягодная пенка всем классом!',contact:'Оставьте заявку — я уже жду встречи с ребятами!',tap:['Нажмите «Детям» — там я играю!','Я сделан из ягодного настроения.','Пенка — это не лекарство, а радость.']},
- kids:{hero:'Привет! Нажми на меня — я прыгаю!',what:'Ягодки + корешок + пузырьки = облачко!',kbenefit:'Листай мои картинки!',play:'Лопай пузырьки — я считаю очки!',bear:'Осторожно, тут ходит мишка!',riddles:'Отгадаешь все загадки?',rules:'Мой ручки — и будет праздник!',contact:'Покажи сайт маме!',tap:['Хи-хи, щекотно!','Ура-а-а!','Давай играть!','Я самая весёлая ягодка!','Ещё разок!']}
+ kids:{hero:'Привет! Нажми на меня — я прыгаю!',what:'Ягодки + корешок + пузырьки = облачко!',kbenefit:'Листай мои картинки!',play:'Лопай пузырьки — я считаю очки!',bear:'Осторожно, тут ходит мишка!',mountain:'Побежали к вулканам!',riddles:'Отгадаешь все загадки?',rules:'Мой ручки — и будет праздник!',contact:'Покажи сайт маме!',tap:['Хи-хи, щекотно!','Ура-а-а!','Давай играть!','Я самая весёлая ягодка!','Ещё разок!']}
 };
 const say=document.getElementById('say'),bimg=document.getElementById('bimg');
 let mode='adult',cur='',hideT;
+window.zhSpeak=(x)=>speak(x);
 function speak(t){say.textContent=t;say.classList.remove('off');clearTimeout(hideT);hideT=setTimeout(()=>say.classList.add('off'),5200)}
 function setMode(m,first){
  const go=()=>{mode=m;root.dataset.mode=m;
@@ -820,5 +855,6 @@ fm.addEventListener('submit',async e=>{e.preventDefault();const data=Object.from
  fm.classList.add('sent')});
 }
 </script>
+<script src="game.js"></script>
 </body>
 </html>
