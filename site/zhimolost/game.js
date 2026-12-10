@@ -4,6 +4,7 @@ const cv=document.getElementById('pg-canvas');if(!cv)return;
 const ctx=cv.getContext('2d'),W=960,H=540,GY=460;
 const wrap=document.getElementById('pg-wrap'),ov=document.getElementById('pg-over'),ovT=document.getElementById('pg-title'),ovP=document.getElementById('pg-text'),ovB=document.getElementById('pg-btn');
 const hero=new Image();hero.src='img/logo.webp';
+const LM=[['deer',420,.74],['bears',980,.74],['rocks',1560,1],['stela',2080,.7],['apostles',2560,.68]].map(([n,x,s])=>{const o={n,x,s};if(n!=='rocks'){o.img=new Image();o.img.src='img/lm-'+n+'.webp'}return o});
 const say=window.zhSpeak||function(){};
 
 /* ---------- level ---------- */
@@ -23,7 +24,7 @@ function build(){
  STUMP.forEach(([x,y,w,h])=>solids.push({x,y,w,h,k:'s'}));
  solids.push({x:ARENA-40,y:0,w:40,h:GY-110,k:'wall',off:true});
  solids.push({x:AEND,y:0,w:60,h:GY,k:'rock'});
- crates=CRATE.map(([x,y])=>({x,y,w:44,h:44,used:false,bump:0}));crates.forEach(c=>solids.push(c));
+ crates=CRATE.map(([x,y],i)=>({x,y,w:44,h:44,used:false,bump:0,m:i===1||i===3}));crates.forEach(c=>solids.push(c));
  berries=[];
  const row=(x,y,n,dx=36)=>{for(let i=0;i<n;i++)berries.push({x:x+i*dx,y,got:false})};
  row(300,410,4);row(520,300,4);row(830,240,3);row(1140,300,5);row(1560,410,3);row(1720,290,4);row(1965,210,4);row(2320,290,5);
@@ -58,7 +59,7 @@ function moveBody(o,isPlayer){
 }
 function groundAhead(o){const fx=o.vx>0?o.x+o.w+2:o.x-2,fy=o.y+o.h+4;return solids.some(s=>!s.off&&fx>=s.x&&fx<=s.x+s.w&&fy>=s.y&&fy<=s.y+s.h)}
 function bumpCrate(c){c.used=true;c.bump=10;
- if(!P.big){shrooms.push({x:c.x+5,y:c.y-2,w:34,h:32,vx:1.8,vy:0,rise:24});sfx.grow0();say('Гриб! Поймай его — станешь больше!')}
+ if(c.m&&!P.big){shrooms.push({x:c.x+5,y:c.y-2,w:34,h:32,vx:1.8,vy:0,rise:24});sfx.grow0();say('Гриб! Поймай его — станешь больше!')}
  else{for(let i=0;i<3;i++){berries.push({x:c.x+8+i*12,y:c.y-30-i*18,got:false,pop:20+i*6})}sfx.berry()}}
 function setSize(big){const s=big?BIG:SMALL;const fx=P.x+P.w/2,fy=P.y+P.h;P.big=big;P.w=s.w;P.h=s.h;P.x=fx-s.w/2;P.y=fy-s.h;
  if(big){for(const q of solids){if(!q.off&&hit(P,q)&&q.y<P.y+P.h-4){P.y=q.y+q.h}}}}
@@ -168,6 +169,17 @@ function bg(){
  for(let k=-1;k<3;k++){const X=o2+k*900;ctx.fillStyle='#9bd77a';ctx.beginPath();ctx.ellipse(X+220,GY+10,320,110,0,Math.PI,0);ctx.ellipse(X+700,GY+20,300,90,0,Math.PI,0);ctx.fill();
   [[X+160,GY-80],[X+640,GY-60]].forEach(([bx,by])=>{ctx.fillStyle='#4caf50';ctx.beginPath();ctx.arc(bx,by,26,0,7);ctx.arc(bx+26,by+6,22,0,7);ctx.arc(bx-24,by+8,20,0,7);ctx.fill();ctx.fillStyle='#3d47b8';[[-10,2],[8,-6],[22,10],[-20,14]].forEach(([dx,dy])=>{ctx.beginPath();ctx.ellipse(bx+dx,by+dy,4,7,0,0,7);ctx.fill()})})}
 }
+function drawRocks(X){const B=GY+4;
+ ctx.fillStyle='#5aa9e6';rr(X-70,B-56,440,70,30);ctx.fill();ctx.fillStyle='#8cc8f2';for(let i=0;i<6;i++){ctx.fillRect(X-40+i*70+((t*.3+i*13)%20),B-40+(i%2)*14,30,3)}
+ const rock=(x,w,h,lean)=>{ctx.fillStyle='#857c94';ctx.beginPath();ctx.moveTo(x,B-40);ctx.lineTo(x+lean,B-40-h);ctx.quadraticCurveTo(x+lean+w*.5,B-48-h,x+w*.9+lean*.4,B-40-h*.82);ctx.lineTo(x+w,B-40);ctx.fill();
+  ctx.fillStyle='#a29ab0';ctx.beginPath();ctx.moveTo(x+w*.35,B-40);ctx.lineTo(x+lean+w*.3,B-40-h*.95);ctx.quadraticCurveTo(x+lean+w*.55,B-46-h,x+w*.9+lean*.4,B-40-h*.82);ctx.lineTo(x+w,B-40);ctx.fill();
+  ctx.fillStyle='#e8e4ee';for(let i=0;i<9;i++){ctx.beginPath();ctx.arc(x+w*.25+((i*37)%(w*.6)),B-60-((i*53)%(h*.8)),2.2,0,7);ctx.fill()}
+  ctx.fillStyle='#4f8f4a';rr(x-2,B-46,w+4,10,4);ctx.fill();ctx.strokeStyle='#4a3f70';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,B-40);ctx.lineTo(x+lean,B-40-h);ctx.quadraticCurveTo(x+lean+w*.5,B-48-h,x+w*.9+lean*.4,B-40-h*.82);ctx.lineTo(x+w,B-40);ctx.stroke()};
+ rock(X,62,190,8);rock(X+130,70,170,-6);rock(X+290,34,120,4);
+ ctx.fillStyle='#fff';rr(X+225,B-48,24,7,3);ctx.fill();ctx.fillStyle='#ff6f8e';ctx.fillRect(X+236,B-58,2,10)}
+function drawLandmarks(){LM.forEach(L=>{const X=L.x-cam*.35;if(X<-500||X>W+60)return;
+ if(L.n==='rocks'){drawRocks(X);return}
+ const im=L.img;if(!im.complete||!im.naturalWidth)return;const h=im.naturalHeight*L.s,w=im.naturalWidth*L.s;ctx.drawImage(im,X,GY+6-h,w,h)})}
 function drawSolid(s){
  const x=s.x-cam;if(x>W||x+s.w<0)return;
  if(s.k==='g'){ctx.fillStyle='#8a5a2c';ctx.fillRect(x,s.y,s.w,s.h);ctx.fillStyle='#6f4520';for(let i=s.x-(s.x%40);i<s.x+s.w;i+=40){ctx.beginPath();ctx.arc(i-cam+20,s.y+50+((i/40)%3)*14,4,0,7);ctx.fill()}
@@ -238,7 +250,7 @@ function hud(){
 }
 function draw(){
  ctx.save();if(shake)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
- bg();solids.forEach(drawSolid);berries.forEach(drawBerry);
+ bg();drawLandmarks();solids.forEach(drawSolid);berries.forEach(drawBerry);
  // checkpoint flags
  CHECK.slice(1).forEach(c=>{const x=c-cam;if(x<-30||x>W)return;ctx.fillStyle='#8a5a2c';ctx.fillRect(x,GY-90,5,90);ctx.fillStyle=checkpoint>=c?'#4caf50':'#ffffff';ctx.beginPath();ctx.moveTo(x+5,GY-90);ctx.lineTo(x+40,GY-78);ctx.lineTo(x+5,GY-66);ctx.fill()});
  bears.forEach(drawBear);drawBoss();shrooms.forEach(drawShroom);drawJar();drawPlayer();foxes.forEach(drawFox);
