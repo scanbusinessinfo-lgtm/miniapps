@@ -59,7 +59,7 @@ function moveBody(o,isPlayer){
 }
 function groundAhead(o){const fx=o.vx>0?o.x+o.w+2:o.x-2,fy=o.y+o.h+4;return solids.some(s=>!s.off&&fx>=s.x&&fx<=s.x+s.w&&fy>=s.y&&fy<=s.y+s.h)}
 function bumpCrate(c){c.used=true;c.bump=10;
- if(c.m&&!P.big){shrooms.push({x:c.x+5,y:c.y-2,w:34,h:32,vx:1.8,vy:0,rise:24});sfx.grow0();say('Гриб! Поймай его — станешь больше!')}
+ if(c.m&&!P.big){shrooms.push({x:c.x+2,y:c.y-2,w:40,h:44,vx:1.8,vy:0,rise:24});sfx.grow0();say('Кислородный коктейль! Поймай его — станешь больше!')}
  else{for(let i=0;i<3;i++){berries.push({x:c.x+8+i*12,y:c.y-30-i*18,got:false,pop:20+i*6})}sfx.berry()}}
 function setSize(big){const s=big?BIG:SMALL;const fx=P.x+P.w/2,fy=P.y+P.h;P.big=big;P.w=s.w;P.h=s.h;P.x=fx-s.w/2;P.y=fy-s.h;
  if(big){for(const q of solids){if(!q.off&&hit(P,q)&&q.y<P.y+P.h-4){P.y=q.y+q.h}}}}
@@ -128,7 +128,7 @@ function step(){
  if(jar){jar.a++;if(hit(P,jar)){state='win';sfx.win();showOver('Победа! Банка жимолости твоя!',`Собрано ягод: ${score}. Большой Медведь больше не прячет жимолость!`,'Играть ещё раз');say('Ты настоящий герой Камчатки!')}}
  // mushrooms
  shrooms.forEach(m=>{if(m.rise>0){m.y-=1.4;m.rise--;return}moveBody(m,false);if(m.y>H+60)m.gone=true;
-  if(!m.gone&&hit(P,m)){m.gone=true;if(!P.big){setSize(true);sfx.grow();say('Ура! Ягодка выросла! Теперь один удар не страшен.')}else{score+=5;sfx.berry()}burst(m.x+16,m.y+10,'#ffc83d',14)}});
+  if(!m.gone&&hit(P,m)){m.gone=true;if(!P.big){setSize(true);sfx.grow();say('Ура! Коктейль придал сил — ягодка выросла!')}else{score+=5;sfx.berry()}burst(m.x+16,m.y+10,'#ffc83d',14)}});
  shrooms=shrooms.filter(m=>!m.gone);
  // fox
  if(!bossIntro&&state==='play'){if(--foxT<=0){const dir=Math.random()<.7?-1:1;foxes.push({dir,x:dir<0?cam+W+80:cam-140,y:GY-34,w:60,h:32,vx:dir*7.6,warn:70,ph:0});foxT=520+Math.random()*420;sfx.fox();say('Осторожно, лиса! Перепрыгни её!')}}
@@ -218,10 +218,15 @@ function drawBoss(){const B=boss;if(!bossIntro&&!B.dead&&Math.abs(B.x-cam)>W+200
  if(B.stun>0){for(let i=0;i<3;i++){const a=t*.1+i*2.1;ctx.fillStyle='#ffc83d';ctx.beginPath();ctx.arc(x+Math.cos(a)*40,B.y-10+Math.sin(a)*8,6,0,7);ctx.fill()}}
  if(bossIntro&&B.alive){ctx.fillStyle='#1f164899';rr(W/2-160,58,320,22,11);ctx.fill();ctx.fillStyle='#ff6f8e';rr(W/2-156,62,312*B.hp/3,14,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 15px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('Большой Медведь',W/2,50)}
 }
-function drawShroom(m){const x=m.x-cam,y=m.y;if(x<-50||x>W+50)return;
- ctx.fillStyle='#fff3dc';rr(x+9,y+14,16,18,6);ctx.fill();ctx.fillStyle='#2a1a10';ctx.beginPath();ctx.arc(x+14,y+22,1.8,0,7);ctx.arc(x+20,y+22,1.8,0,7);ctx.fill();
- ctx.fillStyle='#c0702a';ctx.beginPath();ctx.ellipse(x+17,y+12,18,13,0,Math.PI,0);ctx.lineTo(x+35,y+14);ctx.lineTo(x-1,y+14);ctx.fill();
- ctx.fillStyle='#e39a4e';ctx.beginPath();ctx.ellipse(x+11,y+5,5,3,-.4,0,7);ctx.fill();ctx.fillStyle='#ffe3b8';ctx.beginPath();ctx.arc(x+24,y+6,2.5,0,7);ctx.arc(x+8,y+10,2,0,7);ctx.fill()}
+function drawShroom(m){const X0=m.x-cam;if(X0<-60||X0>W+60)return;ctx.save();ctx.translate(X0-3,m.y-12+Math.sin(t*.2)*1.5);ctx.scale(1.35,1.35);const x=0,y=0;
+ ctx.fillStyle='#ffe27a55';ctx.beginPath();ctx.arc(x+17,y+14,24+Math.sin(t*.15)*3,0,7);ctx.fill();
+ ctx.strokeStyle='#b993ea';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+21,y+4);ctx.lineTo(x+28,y-12);ctx.stroke();
+ ctx.fillStyle='#f6eee6';ctx.beginPath();ctx.moveTo(x+5,y+8);ctx.lineTo(x+29,y+8);ctx.lineTo(x+26,y+32);ctx.lineTo(x+8,y+32);ctx.fill();
+ ctx.fillStyle='#7a2f8f';ctx.beginPath();ctx.moveTo(x+7,y+14);ctx.lineTo(x+27,y+14);ctx.lineTo(x+25,y+30);ctx.lineTo(x+9,y+30);ctx.fill();
+ ctx.fillStyle='#e9dcff';ctx.beginPath();ctx.arc(x+10,y+8,6,0,7);ctx.arc(x+17,y+4,7,0,7);ctx.arc(x+24,y+8,6,0,7);ctx.arc(x+17,y+10,8,0,7);ctx.fill();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+14,y+2,2,0,7);ctx.fill();
+ ctx.fillStyle='#ffffffcc';ctx.font='900 9px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('O₂',x+17,y+26);
+ ctx.strokeStyle='#2a1f50';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x+5,y+8);ctx.lineTo(x+8,y+32);ctx.lineTo(x+26,y+32);ctx.lineTo(x+29,y+8);ctx.stroke();ctx.restore()}
 function drawFox(f){
  if(f.warn>0){const ex=f.dir<0?W-46:46,ey=GY-60;if(Math.floor(f.warn/6)%2){ctx.fillStyle='#ff7a1a';ctx.beginPath();ctx.arc(ex,ey,26,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='900 34px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('!',ex,ey+12)}return}
  const x=f.x-cam,y=f.y;if(x<-120||x>W+120)return;
