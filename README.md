@@ -11,6 +11,7 @@
   - `site/fond-ustoy/admin/` — админка заявок фонда (открывать с `?t=КЛЮЧ`). Данные — таблица `fond_applications` и RPC `fond_*` в Supabase (проект la-ban-vietnam-compass)
 - `domains/scanbusiness.info/portfolio/` — портфолио Андрея Измайлова → https://scanbusiness.info/portfolio/
 - `site/realdream/` — демо RealDream Estate, Пхукет (@PHUKET_REAL_ESTATE_AGENCY_bot), бот — функция Supabase `realdream-bot` (проект la-ban-vietnam-compass)
+- `site/metrikum/` — сайт «Метрикум» (учёт газа и тепла, Новосибирск), новый дизайн → https://app.scanbusiness.info/metrikum/
 - `site/bikes/` — прокат байков «Ветер» (@DEMO_RENTALBOT), админка в `site/bikes/admin/`. API — RPC `bike_*` и функции `bike-bot`, `bike-upload` в Supabase (проект la-ban-vietnam-compass)
 
 Восстановлено 3–4 ноября 2026 после сбоя хостинга Beget (раньше отдавались из n8n).
