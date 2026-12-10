@@ -3,7 +3,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+h3,td{hyphens:auto}
 h1,h2,h3{font-family:"Sofia Sans Condensed",Arial Narrow,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(36px,5vw,64px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:22px}
 a{color:inherit}img{display:block;max-width:100%}
@@ -34,7 +35,7 @@ nav.main a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparen
 .burger summary::-webkit-details-marker{display:none}
 .burger div{position:absolute;left:0;right:0;top:72px;background:var(--card);border-bottom:1px solid var(--line);padding:12px max(4vw,16px) 20px;display:grid;gap:4px;max-height:80vh;overflow:auto}
 .burger div a{text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500}
-@media(max-width:960px){nav.main,header>.wrap>.btn{display:none}.burger{display:block}.top span:last-child{display:none}}
+@media(max-width:1000px){nav.main,header>.wrap>.btn{display:none}.burger{display:block}.top span:last-child{display:none}}
 
 /* шапка раздела */
 .ph{background:var(--dark) center/cover;color:#fff;position:relative;isolation:isolate}

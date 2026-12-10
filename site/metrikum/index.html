@@ -19,7 +19,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+h3{hyphens:auto}
 h1,h2,h3{font-family:"Sofia Sans Condensed",Arial Narrow,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.2vw,50px)}h3{font-size:24px}
 a{color:inherit}img{display:block;max-width:100%}
@@ -52,7 +53,7 @@ nav.main a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparen
 .burger summary::-webkit-details-marker{display:none}
 .burger div{position:absolute;left:0;right:0;top:72px;background:var(--card);border-bottom:1px solid var(--line);padding:12px max(4vw,16px) 20px;display:grid;gap:4px}
 .burger div a{text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500}
-@media(max-width:960px){nav.main,header .btn{display:none}.burger{display:block}.top span:last-child{display:none}}
+@media(max-width:1140px){nav.main,header .btn{display:none}.burger{display:block}.top span:last-child{display:none}}
 </style>
 <div class="top"><div class="wrap">
   <span><a href="tel:+79137472759">+7 (913) 747-27-59</a><a href="tel:+79953472759">+7 (995) 347-27-59</a><a href="mailto:metrikum@mail.ru">metrikum@mail.ru</a></span>
@@ -118,8 +119,9 @@ nav.main a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparen
 .fc .ic{position:absolute;top:22px;left:22px;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:var(--acc2)}
 .fc h3{margin-bottom:8px}.fc p{margin:0;color:#C9D2DE;font-size:15px}
 .stats{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.st{padding:26px;border-right:1px solid var(--line);display:flex;gap:16px;align-items:center}.st:last-child{border-right:0}
-.st b{font:800 44px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc);white-space:nowrap}.st span{font-size:14px;color:var(--mute);line-height:1.35}
+.st{padding:24px 22px;border-right:1px solid var(--line);display:flex;gap:16px;align-items:center}.st:last-child{border-right:0}
+.st b{flex:none;font:800 44px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc);white-space:nowrap}.st span{font-size:14px;color:var(--mute);line-height:1.35}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media(max-width:900px){.about .g,.feat{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media(max-width:480px){.stats{grid-template-columns:1fr}.st{border-right:0;border-bottom:1px solid var(--line)}}
 </style>
@@ -157,7 +159,7 @@ nav.main a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparen
 .ci h3{font-size:22px}.ci p{margin:6px 0 0;font-size:14px;color:var(--mute);line-height:1.45}
 .go{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s,color .2s}
 .ci:hover .go{background:var(--acc);border-color:var(--acc);color:#fff}
-@media(max-width:1000px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.cg{grid-template-columns:1fr}}
 </style>
 <section class="band cat" id="catalog"><div class="wrap">
@@ -173,7 +175,7 @@ nav.main a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparen
 .pc .tg{font-size:12.5px;color:var(--acc);font-weight:700}
 .pc h3{font-size:20px}.pc p{margin:0;font-size:14px;color:var(--mute);line-height:1.45;flex:1}
 .pc ul{margin:6px 0 10px;padding:0;list-style:none;font-size:13.5px}
-.pc li{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--line);padding:5px 0}.pc li b{white-space:nowrap}
+.pc li{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding:5px 0}.pc li span{flex:none}.pc li b{text-align:right}
 .pc .btn{min-height:44px;font-size:14px}
 @media(max-width:1100px){.pg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -227,7 +229,7 @@ nav.main a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparen
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
 .step{position:relative;padding-top:64px}
 .step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 24px/1 "Sofia Sans Condensed",sans-serif;z-index:1}
-.step::after{content:"";position:absolute;top:24px;left:56px;right:-12px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.step::after{content:"";position:absolute;top:24px;left:56px;right:8px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
 .step:last-child::after{display:none}
 .step h3{margin-bottom:8px}.step p{margin:0;color:var(--mute);font-size:15px}
 @media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.step:nth-child(2)::after{display:none}}
@@ -348,7 +350,7 @@ const prods=[
  ['Счётчики газа','ЭМИС-РГС 245','Ротационный счётчик для коммерческого и технологического учёта.','assets/emis.webp',[['Учёт','коммерческий'],['Газ','природный']],'p/rotatsionnyy-schetchik-gaza-emis-rgs-245.html'],
  ['Смарт-учёт','СМТ-Смарт','Интеллектуальные счётчики для сетей, ЖКХ и промышленности.','assets/smt.webp',[['Тип','смарт-счётчик'],['Сферы','ЖКХ, пром.']],'p/smart-schetchiki-gaza-smt-smart.html'],
  ['Комплексы','ИРВИС К300','Автоматизированный комплекс учёта расхода природного газа.','assets/irvis.webp',[['Учёт','коммерческий'],['Приведение','к ст. условиям']],'p/irvis-k300.html']];
-document.getElementById('pg').innerHTML=prods.map(([g,t,d,i,s,u])=>`<article class="pc"><a class="im" href="${u}"><img src="${i}" alt="${t}" loading="lazy"></a><div class="tx"><span class="tg">${g}</span><h3><a href="${u}" style="text-decoration:none">${t}</a></h3><p>${d}</p><ul>${s.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul><div style="display:flex;gap:8px"><a class="btn" href="${u}" style="flex:1;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line)">Подробнее</a><a class="btn" href="#request" data-p="${t}" style="flex:1">Цена</a></div></div></article>`).join('');
+document.getElementById('pg').innerHTML=prods.map(([g,t,d,i,s,u])=>`<article class="pc"><a class="im" href="${u}"><img src="${i}" alt="${t}" loading="lazy"></a><div class="tx"><span class="tg">${g}</span><h3><a href="${u}" style="text-decoration:none">${t}</a></h3><p>${d}</p><ul>${s.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul><div style="display:flex;gap:8px"><a class="btn" href="${u}" style="flex:1;padding:0 10px;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line)">Подробнее</a><a class="btn" href="#request" data-p="${t}" style="flex:1;padding:0 10px">Цена</a></div></div></article>`).join('');
 document.getElementById('pg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){const f=document.getElementById('f');f.c.value='Интересует: '+b.dataset.p}});
 const dlg=document.getElementById('dlg');
 document.querySelectorAll('.cb').forEach(b=>b.addEventListener('click',()=>{dlg.querySelector('img').src=b.dataset.src;dlg.showModal()}));
