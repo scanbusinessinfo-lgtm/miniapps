@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зевс-Тревел — экскурсии по Камчатке</title>
+<meta name="claude:search" content="Сайт туристической компании «Зевс-Тревел» из Петропавловска-Камчатского: многодневные туры и однодневные экскурсии к вулканам, горячим источникам и океану. Светлый природный дизайн с большим фото Камчатки, 3D-карусель маршрутов на тёмном фоне, карточки туров с ценами и программой, календарь заездов, аренда вахтовки и контакты. Похоже на лендинг турагентства.">
+<meta name="description" content="Откройте Камчатку с «Зевс-Тревел» — вулканы, горячие источники, каньоны, высокогорные озёра. Однодневные и многодневные экскурсии из Петропавловска-Камчатского.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый, природный, уверенный — как хороший путеводитель
+   IDEA: открытка с Камчатки — фото во весь экран, мягкие «туманные» края
+   PICTURE: большое фото хребта и океана в волнистой рамке + 3D-веер маршрутов в тумане
+   COLOUR/TYPE: лесной зелёный #0f3d2e, коралл бренда #ff7a4d, океан #0a4567; Montserrat
+   LAYOUT: шапка → герой с подбором тура → преимущества → туры → веер → календарь → памятки → аренда → футер */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f1,#0f1714);--card:light-dark(#fff,#17221d);--ink:light-dark(#14231c,#eef2ec);--mut:light-dark(#5d6b63,#a3b0a8);--line:light-dark(#e6e4da,#26332c);--green:light-dark(#0f3d2e,#1d5a44);--leaf:light-dark(#e4ecdf,#1f2e26);--acc:#ff7a4d;--sea:#0a4567}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}.band{padding:clamp(40px,6vw,88px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--acc);color:#fff;font:600 15px Montserrat,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px #ff7a4d}.btn.dk{background:var(--green)}.btn.gh{background:transparent;border:1.5px solid currentColor;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}.sec-h p{margin:8px 0 0;color:var(--mut);max-width:560px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}.logo img{width:46px;height:41px;object-fit:contain}
+.logo b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em}.logo small{display:block;font-size:11px;color:var(--mut);line-height:1.2}
+.nav{display:flex;gap:26px;margin-left:auto}.nav a{text-decoration:none;font-weight:500;font-size:14px;padding:8px 0;border-bottom:2px solid transparent}.nav a:hover{color:var(--acc);border-color:var(--acc)}
+.top .btn{min-height:42px;padding:0 18px;font-size:14px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+@media(max-width:960px){.nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--card);padding:8px max(4vw,16px) 16px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.nav a{padding:12px 0}.burger{display:grid;place-items:center}.top .btn{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><img src="img/logo.png" alt=""><span><b>Зевс-Тревел</b><small>Туры и экскурсии · Камчатка</small></span></a>
+  <nav class="nav" id="nav"><a href="#tours">Туры</a><a href="#routes">Экскурсии</a><a href="#calendar">Календарь</a><a href="#memo">Памятки</a><a href="#rent">Аренда</a><a href="#contacts">Контакты</a></nav>
+  <a class="btn" href="https://wa.me/79638300060">+7 963 830-00-60</a>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></header>
+
+<style>
+.hero{position:relative;padding:20px max(2vw,10px) 0}
+.hero-in{position:relative;border-radius:36px;overflow:hidden;min-height:clamp(560px,78vh,760px);display:flex;align-items:center}
+.hero-in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:zoom 18s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero-in::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 82%,transparent) 32%,transparent 62%)}
+.hero-tx{position:relative;z-index:2;max-width:620px;padding:40px clamp(20px,5vw,72px) 150px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--green);background:var(--leaf);padding:6px 14px;border-radius:999px}
+:root[data-theme=dark] .kicker{color:#cfe3d6}
+.hero h1{font-size:clamp(30px,4.6vw,58px);font-weight:800;margin:18px 0;letter-spacing:-.02em}
+.hero h1 span{color:var(--green);display:block;white-space:nowrap;position:relative;width:max-content;max-width:100%}
+:root[data-theme=dark] .hero h1 span{color:#8fd1ad}
+.hero h1 span svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
+.hero p{font-size:17px;color:var(--mut);max-width:470px;margin:0 0 28px}
+.find{position:relative;z-index:2;max-width:1060px;margin:-86px auto 0;background:var(--card);border-radius:24px;box-shadow:0 24px 60px -24px rgba(15,61,46,.35);padding:14px;display:grid;grid-template-columns:1.4fr 1fr .8fr auto;gap:6px;align-items:center}
+.fld{display:flex;gap:12px;align-items:center;padding:8px 14px;border-right:1px solid var(--line)}.fld:nth-child(3){border:0}
+.fld svg{flex:none;color:var(--green)}:root[data-theme=dark] .fld svg{color:#8fd1ad}
+.fld label{display:block;font-size:12px;font-weight:700}.fld select,.fld input{width:100%;border:0;background:transparent;color:var(--mut);font:500 16px Montserrat,sans-serif;padding:2px 0;min-height:28px}
+.find .btn{background:var(--green);height:56px;border-radius:16px}
+@media(max-width:860px){.find{grid-template-columns:1fr 1fr;margin:-110px 12px 0}.fld:nth-child(2){border:0}.fld{border-right:0;border-bottom:1px solid var(--line)}.find .btn{grid-column:1/-1;justify-content:center}}
+@media(max-width:600px){.hero-in{min-height:620px;align-items:flex-start}.hero-in::before{background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 85%,transparent) 48%,transparent 78%)}.hero-tx{padding-top:28px}.find{grid-template-columns:1fr}.fld{border-bottom:1px solid var(--line)}}
+</style>
+<section class="hero">
+  <div class="hero-in">
+    <img src="img/kurilskoe.webp" alt="Бурые медведи в Курильском озере на фоне вулкана" fetchpriority="high">
+    <div class="hero-tx">
+      <span class="kicker"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M3 20 10 7l4 6 2-3 5 10Z" fill="currentColor"/></svg>Камчатский край · Петропавловск-Камчатский</span>
+      <h1>Экскурсии по Камчатке <span>с «Зевс-Тревел»<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M2 10C80 2 200 2 298 8" stroke="#ff7a4d" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span></h1>
+      <p>Команда гидов и логистов, влюблённых в Камчатку. Вулканы, горячие источники, океан и медведи — покажем край настоящим, без лишнего пафоса.</p>
+      <a class="btn" href="#tours">Выбрать тур <svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
+    </div>
+  </div>
+  <form class="find" id="find">
+    <div class="fld"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><div style="flex:1"><label for="fTour">Куда едем?</label><select id="fTour"><option value="">Любой маршрут</option></select></div></div>
+    <div class="fld"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3 10h18M8 3v4m8-4v4" stroke="currentColor" stroke-width="1.8"/></svg><div style="flex:1"><label for="fDate">Дата</label><input id="fDate" type="date"></div></div>
+    <div class="fld"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4m2.5 3.6c1.6.8 2.7 2.6 3 5.2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><div style="flex:1"><label for="fPpl">Туристов</label><input id="fPpl" type="number" min="1" max="20" value="2" inputmode="numeric"></div></div>
+    <a class="btn" id="fGo" href="https://wa.me/79638300060">Подобрать тур <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+  </form>
+</section>
+
+<style>
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px}
+.feat{display:flex;gap:14px;align-items:flex-start;padding:18px}.feat i{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--leaf);color:var(--green)}
+:root[data-theme=dark] .feat i{color:#8fd1ad}.feat b{display:block;font-size:15px}.feat span{font-size:13.5px;color:var(--mut);line-height:1.45}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.feats{grid-template-columns:1fr}}
+</style>
+<div class="wrap"><div class="feats">
+  <div class="feat"><i><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m15.5 8.5-2 5-5 2 2-5Z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></i><div><b>Уникальные маршруты</b><span>Авторские программы по самым красивым местам полуострова.</span></div></div>
+  <div class="feat"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></i><div><b>Безопасность и лицензии</b><span>Опытные гиды, страховка и надёжные вахтовки.</span></div></div>
+  <div class="feat"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="3" y="13" width="4" height="6" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="17" y="13" width="4" height="6" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></i><div><b>Поддержка 24/7</b><span>Отвечаем быстро на любой вопрос — до, во время и после тура.</span></div></div>
+  <div class="feat"><i><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1m0-14.2-2.1 2.1m-10 10-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i><div><b>Однодневные экскурсии</b><span>Вулканы, источники и океан — вернётесь в город к вечеру.</span></div></div>
+</div></div>
+
+<style>
+.tgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}@media(max-width:1100px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.tgrid{grid-template-columns:1fr}}
+.tc{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;color:#fff;cursor:pointer;border:0;padding:0;text-align:left;font:inherit;background:#123}
+.tc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.tc:hover img{transform:scale(1.06)}
+.tc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,transparent 30%,transparent 45%,rgba(5,25,18,.9) 100%)}
+.tc .rt{position:absolute;z-index:1;top:14px;left:14px;background:rgba(10,30,22,.72);backdrop-filter:blur(6px);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px}
+.tc .bd{position:absolute;z-index:1;left:18px;right:18px;bottom:18px}.tc h3{font-size:19px;font-weight:800}.tc small{display:block;font-size:13px;opacity:.85;margin-top:4px}
+.tc .pr{display:flex;align-items:baseline;gap:8px;margin-top:12px;white-space:nowrap}.tc .pr b{font-size:21px;color:var(--acc)}.tc .pr s{font-size:13px;opacity:.65}
+.cats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.cat{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 18px 6px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:500 14px Montserrat,sans-serif;cursor:pointer}
+.cat i{width:36px;height:36px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;font-style:normal}.cat[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.cat[aria-pressed=true] i{background:rgba(255,255,255,.15)}
+</style>
+<section class="band" id="tours"><div class="wrap">
+  <div class="sec-h"><div><h2>Многодневные туры — лето 2026</h2><p>Полное погружение в Камчатку: от бюджетного тура на вахтовке до «всё включено» с вертолётом.</p></div><a class="btn gh" href="#calendar">Даты заездов</a></div>
+  <div class="tgrid" id="multi"></div>
+</div></section>
+
+<style>
+.cf{position:relative;background:#0c1512;color:#fff;overflow:hidden;padding:clamp(48px,6vw,80px) 0 40px}
+.cf-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.38) saturate(1.2);transition:background-image .6s;transform:scale(1.1)}
+.fog{position:absolute;left:-10%;right:-10%;height:45%;bottom:-8%;background:radial-gradient(ellipse at 30% 60%,rgba(220,230,225,.22),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(220,230,225,.18),transparent 55%);filter:blur(18px);animation:drift 22s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translateX(6%)}}
+.cf .wrap{position:relative}.cf h2{color:#fff}.cf .sec-h p{color:rgba(255,255,255,.7)}
+.stage{position:relative;height:clamp(380px,48vw,480px);perspective:1400px;margin-top:10px;touch-action:pan-y}
+.sl{position:absolute;left:50%;top:50%;width:clamp(200px,26vw,300px);aspect-ratio:3/4.3;margin:0;border-radius:6px;overflow:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;cursor:pointer;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.sl img{width:100%;height:100%;object-fit:cover}
+.cf-cap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:50;text-align:center;pointer-events:none;width:min(92%,720px)}
+.cf-cap h3{font-size:clamp(30px,5.4vw,60px);font-weight:800;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 4px 30px rgba(0,0,0,.6);transition:opacity .4s}
+.cf-cap p{margin:12px 0 0;font-size:16px;text-shadow:0 2px 12px rgba(0,0,0,.7)}.cf-cap hr{width:48px;border:0;border-top:2px solid #fff;margin:14px auto 0}
+.arr{position:absolute;top:50%;z-index:60;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;cursor:pointer;display:grid;place-items:center}.arr:hover{background:rgba(255,255,255,.28)}.arr.l{left:0}.arr.r{right:0}
+.cf-foot{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}.cf-foot .pr{font-size:22px;font-weight:800;color:var(--acc);white-space:nowrap}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:18px}.dots button{width:10px;height:10px;padding:0;border-radius:99px;border:0;background:rgba(255,255,255,.35);cursor:pointer;transition:width .3s}.dots button[aria-current=true]{width:28px;background:var(--acc)}
+</style>
+<section class="cf" id="routes">
+  <div class="cf-bg" id="cfBg"></div><div class="fog"></div>
+  <div class="wrap">
+    <div class="sec-h"><div><h2>Однодневные маршруты</h2><p>Утром — выезд из Петропавловска-Камчатского, вечером — обратно, с полной памятью впечатлений. Листайте стрелками или свайпом.</p></div></div>
+    <div class="cats" id="cats" style="margin:0 0 6px"></div>
+    <div class="stage" id="stage" tabindex="0" aria-roledescription="карусель" aria-label="Однодневные маршруты">
+      <button class="arr l" id="prev" aria-label="Предыдущий маршрут"><svg width="22" height="22" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
+      <div class="cf-cap"><h3 id="capT"></h3><hr><p id="capS"></p></div>
+      <button class="arr r" id="next" aria-label="Следующий маршрут"><svg width="22" height="22" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="cf-foot"><span class="pr" id="capP"></span><button class="btn gh" id="capMore">Подробнее о маршруте</button><a class="btn" id="capBook" href="https://wa.me/79638300060">Забронировать</a></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<style>
+.cal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cal-pic{border-radius:28px;overflow:hidden;position:relative;aspect-ratio:4/5}.cal-pic img{width:100%;height:100%;object-fit:cover}
+.cal-pic div{position:absolute;left:16px;right:16px;bottom:16px;background:var(--card);border-radius:18px;padding:16px 18px}.cal-pic b{display:block}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.lg{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}.lg[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:20px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mut);font-weight:600}td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
+td .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px}
+@media(max-width:820px){.cal{grid-template-columns:1fr}.cal-pic{aspect-ratio:16/9}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;color:var(--mut)}}
+</style>
+<section class="band" id="calendar"><div class="wrap cal">
+  <div class="cal-pic"><img src="img/g-volcano.webp" alt="Группа на маршруте у вулкана" loading="lazy"><div><b>Нет подходящей даты?</b><span style="font-size:14px;color:var(--mut)">Соберём индивидуальную программу под вашу группу.</span></div></div>
+  <div>
+    <h2>Календарь туров на лето 2026</h2>
+    <p style="color:var(--mut);margin:10px 0 18px">Заезды идут неделя за неделей с июня по август. Нажмите на тур, чтобы оставить только его даты.</p>
+    <div class="legend" id="legend"></div>
+    <table class="stack"><thead><tr><th>Тур</th><th>Начало</th><th>Окончание</th></tr></thead><tbody id="calBody"></tbody></table>
+  </div>
+</div></section>
+
+<style>
+.memo{background:var(--leaf);border-radius:32px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:28px;align-items:center}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.mc{background:var(--card);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .25s}.mc:hover{transform:translateY(-4px)}
+.mc img{aspect-ratio:16/11;width:100%;object-fit:cover}.mc div{padding:12px 14px 14px}.mc b{display:block;font-size:14.5px}.mc span{font-size:12.5px;color:var(--mut)}
+@media(max-width:820px){.memo{grid-template-columns:1fr}}
+</style>
+<section class="band" id="memo" style="padding-top:0"><div class="wrap"><div class="memo">
+  <div><span class="kicker">Перед поездкой</span><h2 style="margin:14px 0 12px">Памятки маршрутов</h2><p style="color:var(--mut);margin:0 0 22px">Памятка туриста и паспорт объекта для каждой локации: что взять с собой, как подготовиться и что важно знать на месте.</p><a class="btn dk" href="https://t.me/zevs_travel">Задать вопрос в Telegram</a></div>
+  <div class="mlist" id="memoList"></div>
+</div></div></section>
+
+<style>
+.offer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:32px;overflow:hidden;background:var(--green);color:#fff;position:relative}
+.offer>img{width:100%;height:100%;object-fit:cover;min-height:340px;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.offer-tx{padding:clamp(28px,4vw,52px)}.offer h2{color:#fff}.offer ul{padding:0;margin:16px 0 22px;list-style:none;display:grid;gap:8px}.offer li{padding-left:26px;position:relative;font-size:15px;opacity:.92}
+.offer li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:24px}.prices div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}.prices small{display:block;font-size:12.5px;opacity:.75}.prices b{white-space:nowrap;font-size:16px}
+@media(max-width:860px){.offer{grid-template-columns:1fr}.offer>img{min-height:220px;max-height:280px;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="rent" style="padding-top:0"><div class="wrap"><div class="offer">
+  <img src="img/vahtovka.webp" alt="Вахтовка «Зевс-Тревел» на фоне вулкана" loading="lazy">
+  <div class="offer-tx">
+    <span class="kicker" style="background:rgba(255,255,255,.12);color:#fff">Для групп и компаний</span>
+    <h2 style="margin-top:14px">Аренда вахтовки с водителем и корпоративные выезды</h2>
+    <ul><li>Комфортабельные вахтовки для любых дорог и погоды</li><li>Термальные источники, вулканы, уникальные природные локации</li><li>Корпоративы, тимбилдинги и тренинги на свежем воздухе</li><li>Индивидуальные маршруты под формат вашего мероприятия</li></ul>
+    <div class="prices"><div><small>1 день</small><b>80 000 ₽</b></div><div><small>1 сутки</small><b>150 000 ₽</b></div><div><small>3 дня</small><b>350 000 ₽</b></div><div><small>4 дня</small><b>450 000 ₽</b></div></div>
+    <a class="btn" href="https://wa.me/79638300060?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0%20%D0%B2%D0%B0%D1%85%D1%82%D0%BE%D0%B2%D0%BA%D0%B8">Заказать технику</a>
+  </div>
+</div></div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.gal img{width:100%;height:100%;object-fit:cover;border-radius:16px;aspect-ratio:3/4}.gal img:nth-child(1),.gal img:nth-child(6){grid-column:span 2;aspect-ratio:auto}
+@media(max-width:760px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.gal img:nth-child(1),.gal img:nth-child(6){grid-column:span 1;aspect-ratio:3/4}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><div><h2>Фото с наших маршрутов</h2><p>Настоящие группы, настоящая Камчатка — снимки из поездок 2025 года.</p></div></div>
+  <div class="gal"><img src="img/raft1.webp" alt="Сплав на рафте" loading="lazy"><img src="img/g-group.webp" alt="Группа в горах" loading="lazy"><img src="img/g-river.webp" alt="Бирюзовая река" loading="lazy"><img src="img/waterfall.webp" alt="Водопад" loading="lazy"><img src="img/g-snow.webp" alt="Переход по снежнику" loading="lazy"><img src="img/mountains.webp" alt="Горный хребет" loading="lazy"><img src="img/g-beach.webp" alt="Пикник на чёрном песке" loading="lazy"><img src="img/g-falls.webp" alt="Группа у водопада" loading="lazy"><img src="img/g-swing.webp" alt="Качели с видом на горы" loading="lazy"><img src="img/g-rocks.webp" alt="Группа у скал" loading="lazy"></div>
+</div></section>
+
+<style>
+.foot{background:var(--card);border-top:1px solid var(--line);padding:48px 0 24px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:28px}.foot h4{margin:0 0 12px;font-size:15px}.foot p,.foot li{font-size:14px;color:var(--mut);margin:0}.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.foot a{text-decoration:none}.foot a:hover{color:var(--acc)}
+.soc{display:flex;gap:8px;margin-top:14px}.soc a{min-height:40px;padding:0 14px;display:inline-flex;align-items:center;border-radius:999px;background:var(--leaf);font-size:13px;font-weight:600;color:var(--ink)}
+.copy{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:32px;padding-top:18px;font-size:13px;color:var(--mut)}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}@media(max-width:480px){.fgrid{grid-template-columns:1fr}}
+</style>
+<footer class="foot" id="contacts"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#"><img src="img/logo.png" alt=""><span><b>Зевс-Тревел</b><small>Туристическая фирма</small></span></a><p style="margin-top:14px">Однодневные туры, трансферы и авторские маршруты по Камчатке. Честные цены, русскоязычные сопровождающие и надёжные автомобили.</p></div>
+    <div><h4>Туры</h4><ul><li><a href="#tours">Многодневные туры</a></li><li><a href="#routes">Однодневные экскурсии</a></li><li><a href="#calendar">Календарь заездов</a></li><li><a href="#rent">Аренда техники</a></li></ul></div>
+    <div><h4>Популярное</h4><ul><li>Вулкан Горелый</li><li>Курильское озеро</li><li>Дачные источники</li><li>Сплав по реке Быстрой</li></ul></div>
+    <div><h4>Контакты</h4><ul><li><a href="tel:+79638300060">+7 (963) 830-00-60</a></li><li><a href="mailto:zevs.kam@bk.ru">zevs.kam@bk.ru</a></li><li>Петропавловск-Камчатский, ул. Атласова, 27</li></ul>
+      <div class="soc"><a href="https://wa.me/79638300060">WhatsApp</a><a href="https://t.me/zevs_travel">Telegram</a><a href="https://max.ru/u/f9LHodD0cOLbE6eB01612MezjLy_QxMK6CerAbkCh3o3nIeqqRGaeqiSUf4">Max</a></div></div>
+  </div>
+  <div class="copy"><span>© 2026 Зевс-Тревел. Все права защищены.</span><span>ИНН 4101191454</span></div>
+</div></footer>
+
+<style>
+dialog{border:0;padding:0;border-radius:28px;width:min(760px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(8,20,15,.6);backdrop-filter:blur(4px)}
+.md-img{position:relative;height:240px}.md-img img{width:100%;height:100%;object-fit:cover}.md-img::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(5,25,18,.85))}
+.md-img h3{position:absolute;z-index:1;left:24px;right:70px;bottom:20px;color:#fff;font-size:clamp(22px,3vw,30px);font-weight:800}
+.x{position:absolute;z-index:2;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#123;font-size:22px;cursor:pointer}
+.md-b{padding:22px 24px 26px;overflow:auto}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.meta span{font-size:13px;font-weight:600;background:var(--leaf);padding:6px 12px;border-radius:999px}
+.days{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}.days li{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.days li>b{width:58px;height:58px;border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12px;line-height:1.1;text-align:center}.days li strong{display:block}.days li span{font-size:14.5px;color:var(--mut)}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;font-size:14px}.inc h4{margin:0 0 6px}.inc ul{margin:0;padding-left:18px;color:var(--mut)}
+.md-f{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}.md-f b{font-size:24px;color:var(--acc);white-space:nowrap}.md-f s{color:var(--mut);margin-left:8px;font-size:15px}
+@media(max-width:560px){.inc{grid-template-columns:1fr}.md-img{height:180px}}
+</style>
+<dialog id="md"><button class="x" id="mdX" aria-label="Закрыть">×</button><div class="md-img"><img id="mdImg" alt=""><h3 id="mdT"></h3></div><div class="md-b" id="mdB"></div></dialog>
+
+<script>
+{
+const WA='79638300060';
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+const multi=[
+{id:'vaht',t:'Тур на вахтовке',s:'«7 дней камчатских чудес»',dur:'7 дней',p:63000,o:70000,img:'vahtovka',grp:'Группа 15–20 человек',tag:'Бюджетный',
+ days:[['Горный массив Вачкажец','Величественные горы, альпийские луга и прозрачные озёра — отличное начало путешествия.'],['Авачинский перевал и скала «Верблюд»','Лёгкое восхождение с панорамами Корякского и Авачинского вулканов, после — горячие источники (оплачиваются отдельно).'],['Вулкан Горелый и водопад «Снежный Барс»','Подъём к кратерам с бирюзовыми озёрами и финал у водопада, спрятанного в горах.'],['Свободный день','Отдых или запасной маршрут на случай непогоды, по желанию — дополнительные экскурсии.'],['Пещеры вулкана Горелого и каньон «Опасный»','Вулканические пещеры и прогулка по каньону с фантастическими видами.'],['Скала Хаска и горячие источники','Фотогеничные виды и купание в природных источниках.'],['Халактырский пляж','Чёрный песок Тихого океана, пикник с ухой на берегу и серфинг по желанию.']],
+ inc:['Трансфер на вахтовке по всему маршруту','Сопровождение опытного гида','Питание в пути (перекусы, обеды)','Страховка','Утренний кофе в подарок'],exc:['Проживание (поможем подобрать отель или гостевой дом)','Горячие источники']},
+{id:'lux',t:'Люкс-тур 8 дней',s:'Всё включено, вертолётная экскурсия',dur:'8 дней',p:283000,o:299000,img:'helicopter',grp:'Группа 3–6 человек',tag:'Всё включено',
+ days:[['Прилёт и встреча с океаном','Трансфер из аэропорта, прогулка по Халактырскому пляжу, обед и знакомство с гидами, размещение в отеле.'],['Вилючинский перевал и Малая долина гейзеров','Панорамы вулканов, фумаролы, водопад Снежный Барс.'],['Морская прогулка к острову Старичков','Киты, нерпы, морские птицы и обед из свежих морепродуктов на борту.'],['Озеро Толмачева и Чаша Маар','Дикая природа и излюбленные места медведей.'],['Вертолётная экскурсия','Полёт над вулканами и Халактырским пляжем.'],['Свободный / запасной день','Отдых, спа или дополнительные активности; резерв на случай погоды.'],['Секретная база с термальными источниками','Уединённое место в горах, купание с видом на вулканы, обед и закат.'],['Завершение тура','Сборы, обмен впечатлениями и трансфер в аэропорт.']],
+ inc:['Все трансферы по программе','Проживание','Перекусы на маршрутах','Сопровождение гидов','Прокат снаряжения (трекинговые палки)'],exc:['Авиаперелёт до Петропавловска-Камчатского и обратно','Медицинская страховка','Дополнительные услуги']},
+{id:'kuril',t:'Курильское озеро',s:'4 дня на юге Камчатки',dur:'4 дня',p:110000,o:130000,img:'kurilskoe',grp:'Мини-группа',tag:'Медведи',
+ days:[['Через весь полуостров','Выезд из Петропавловска-Камчатского, 235 км до западного побережья, паромные переправы, брод и рыбацкие базы. Размещение в гостевых домах посёлка Паужетка.'],['Каменный городок','По погоде — восхождение к живописным скалам на вершине хребта. Или — Паужетское фумарольное поле и купание в горячей реке.'],['Курильское озеро','Экскурсия по кордону Озёрному, прогулка на катере, наблюдение за медведями, Кутхины баты. Ужин и отдых.'],['Возвращение','Обратный путь в Петропавловск-Камчатский.']],
+ inc:['Транспорт и трансферы','Проживание','Экскурсии и сопровождение','Прогулка на катере','Горячие источники'],exc:['Авиаперелёт до Петропавловска-Камчатского']},
+{id:'lite',t:'Лайт-тур 7 дней',s:'Океан, гейзеры, этнодеревня',dur:'7 дней',p:111000,o:124000,img:'ethno',grp:'От 4 человек, можно с детьми (скидка детям 10%)',tag:'С детьми',
+ days:[['Встреча и океан','Трансфер из аэропорта, в 17:00 — прогулка по Халактырскому пляжу, ужин и знакомство с гидами.'],['Вилючинский перевал и водопад Снежный Барс','Малая долина гейзеров, парящие склоны и лёгкий трекинг.'],['Морская прогулка','Авачинская бухта и Тихий океан, обед из морепродуктов, сивучи, птицы и киты.'],['Этнодеревня','Быт, традиции и обряды коренных народов, хаски и оленьи упряжки.'],['Свободный / запасной день','Кафе, горячие источники или замена маршрута из-за погоды.'],['Авачинский перевал и гора Верблюд','Вулканы и лавовые поля, вечером — купание в горячих источниках.'],['Трансфер в аэропорт','Сборы и обмен впечатлениями.']],
+ inc:['Все трансферы по программе','Перекусы на маршрутах','Сопровождение гидов','Прокат снаряжения (трекинговые палки)'],exc:['Авиаперелёт','Проживание','Медицинская страховка','Дополнительные услуги']},
+{id:'opt',t:'Оптимальный тур 7 дней',s:'Вулкан Горелый, океан, Вачкажец',dur:'7 дней',p:98000,o:119000,img:'gorely',grp:'От 4 человек',tag:'Хит сезона',
+ days:[['Прилёт и знакомство с Камчаткой','Трансфер, прогулка по Халактырскому пляжу в 17:00, обед, знакомство с гидами и инструктаж.'],['Мыс Маячный','Смотровая площадка с видом на Три брата, Среднюю и Большую Лагерную, пикник.'],['Морская прогулка','Авачинская бухта, краб, гребешки и рыба на борту, возможны киты и морские львы.'],['Вулкан Горелый (1829 м)','Кратеры и лавовые поля: подъём 2–3 часа, спуск 1,5–2 часа, перекус на маршруте.'],['Свободный / резервный день','Термальные источники, прогулки, спа, сувениры или замена маршрута.'],['Вачкажец — Камчатские Альпы','Горный цирк, водопады, озёра и пикник на природе.'],['Трансфер в аэропорт','Прощание с группой, время уточняется индивидуально.']],
+ inc:['Все трансферы по программе','Перекусы на маршрутах','Сопровождение гидов','Прокат снаряжения (трекинговые палки)'],exc:['Авиаперелёт','Проживание','Медицинская страховка','Дополнительные услуги']}
+];
+const one=[
+{t:'Вулкан Горелый',s:'Восхождение к действующему кратеру',c:'volc',p:15000,img:'gorely',d:'Один из самых доступных действующих вулканов Камчатки — всего 110 км от города. Лавовые потоки, кратеры с озёрами и фумаролы, высота 1825 м. Увидеть активный кратер своими глазами — бесценный опыт.'},
+{t:'Мыс Маячный',s:'Маяк и смотровая «Три брата»',c:'sea',p:15000,img:'mayachny',d:'Форпост Камчатки в Авачинской бухте: легендарный маяк, морские панорамы и тишина побережья — путешествие на край земли.'},
+{t:'Дачные источники',s:'Термальное поле и водопад Снежный Барс',c:'hot',p:15000,img:'dachnye',d:'Крупнейшая группа Мутновского геотермального поля: кипящие фумаролы, парящие отверстия в земле и нереальный ландшафт для фото.'},
+{t:'Вачкажец',s:'Красивейшие горы Камчатки и Озерки',c:'mount',p:15000,img:'vachkazhets',d:'Трекинг к массиву высотой 1556 м: величественные пики, альпийские луга и ручьи, снег почти круглый год.'},
+{t:'Гора Верблюд',s:'Вершина у вулканов и Тихий океан',c:'mount',p:15000,img:'verblyud',d:'Запоминающаяся вершина с двумя острыми пиками в Налычевском природном парке — объекте Всемирного наследия ЮНЕСКО. Отличное знакомство с вулканами.'},
+{t:'Озеро Толмачева',s:'Чаша Маар и Апачинские термы',c:'lake',p:15000,img:'tolmacheva',d:'Озеро Толмачева, пешая прогулка к Медвежьей чаше и отдых в Апачинских термальных источниках.'},
+{t:'Каньон Опасный',s:'Отвесные стены и минеральная река',c:'volc',p:15000,img:'canyon',d:'Стоите на краю отвесной стены, а под вами — долина с минеральной рекой и паром из земли. Настоящий вулканический разлом.'},
+{t:'Сплав по реке Быстрой',s:'Рафтинг, уха и Малкинские источники',c:'water',p:18000,img:'bystraya',d:'Самый популярный водный маршрут Камчатки: несложный сплав 2–3 часа среди сопок, обед на берегу (уха, салат, чай) и купание в Малкинских источниках. В августе–сентябре — нерест лосося.'}
+];
+const cats=[['all','Все','✦'],['volc','Вулканы','▲'],['hot','Источники','♨'],['mount','Горы','⛰'],['lake','Озёра','◉'],['sea','Океан','≈'],['water','Сплав','≋']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* multi-day cards */
+const mEl=document.getElementById('multi');
+mEl.innerHTML=multi.map((m,i)=>`<button class="tc" data-i="${i}"><img src="img/${m.img}.webp" alt="" loading="lazy"><span class="rt">${m.tag} · ${m.dur}</span><span class="bd"><h3>${m.t}</h3><small>${m.s}</small><span class="pr"><b>${rub(m.p)}</b><s>${rub(m.o)}</s></span></span></button>`).join('');
+mEl.addEventListener('click',e=>{const b=e.target.closest('.tc');if(b)openMulti(multi[b.dataset.i])});
+
+/* modal */
+const md=document.getElementById('md'),mdB=document.getElementById('mdB');
+document.getElementById('mdX').onclick=()=>md.close();
+md.addEventListener('click',e=>{if(e.target===md)md.close()});
+function openMulti(m){
+  document.getElementById('mdImg').src=`img/${m.img}.webp`;document.getElementById('mdT').textContent=m.t;
+  mdB.innerHTML=`<div class="meta"><span>${m.dur}</span><span>${m.grp}</span><span>Лето 2026</span></div><ol class="days">${m.days.map((d,i)=>`<li><b>День<br>${i+1}</b><div><strong>${d[0]}</strong><span>${d[1]}</span></div></li>`).join('')}</ol><div class="inc"><div><h4>Входит в стоимость</h4><ul>${m.inc.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Не входит</h4><ul>${m.exc.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><div class="md-f"><div><b>${rub(m.p)}</b><s>${rub(m.o)}</s></div><a class="btn" href="${wa('Здравствуйте! Хочу забронировать: '+m.t)}">Забронировать в WhatsApp</a></div>`;
+  md.showModal();mdB.scrollTop=0;
+}
+function openOne(o){
+  document.getElementById('mdImg').src=`img/${o.img}.webp`;document.getElementById('mdT').textContent=o.t;
+  mdB.innerHTML=`<div class="meta"><span>1 день</span><span>Выезд из Петропавловска-Камчатского</span></div><p style="margin:0 0 20px;font-size:16px">${o.d}</p><div class="md-f"><div><b>${rub(o.p)}</b></div><a class="btn" href="${wa('Здравствуйте! Хочу на экскурсию: '+o.t)}">Забронировать в WhatsApp</a></div>`;
+  md.showModal();
+}
+
+/* coverflow */
+const stage=document.getElementById('stage'),dots=document.getElementById('dots'),bg=document.getElementById('cfBg');
+let list=one.slice(),cur=0,cat='all';
+document.getElementById('cats').innerHTML=cats.map(c=>`<button class="cat" data-c="${c[0]}" aria-pressed="${c[0]==='all'}"><i>${c[2]}</i>${c[1]}</button>`).join('');
+document.getElementById('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));list=cat==='all'?one.slice():one.filter(o=>o.c===cat);cur=0;build()});
+function build(){
+  stage.querySelectorAll('.sl').forEach(n=>n.remove());
+  list.forEach((o,i)=>{const f=document.createElement('figure');f.className='sl';f.innerHTML=`<img src="img/${o.img}.webp" alt="${esc(o.t)}">`;f.onclick=()=>{if(i===cur)openOne(o);else go(i)};stage.appendChild(f)});
+  dots.innerHTML=list.map((o,i)=>`<button aria-label="${esc(o.t)}"></button>`).join('');
+  dots.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>go(i));
+  render();
+}
+function render(){
+  const w=stage.clientWidth,step=Math.min(w*.2,230),sl=stage.querySelectorAll('.sl');
+  sl.forEach((s,i)=>{let d=i-cur;const n=list.length;if(n>2){if(d>n/2)d-=n;if(d<-n/2)d+=n}
+    const a=Math.abs(d),vis=a<=2;
+    s.style.transform=`translate(-50%,-50%) translateX(${d*step}px) translateZ(${-a*170}px) rotateY(${d===0?0:(d>0?-32:32)}deg) scale(${d===0?1.06:1})`;
+    s.style.opacity=vis?(a===2?.55:1):0;s.style.zIndex=10-a;s.style.filter=d===0?'none':'brightness(.6)';s.style.pointerEvents=vis?'auto':'none'});
+  const o=list[cur];if(!o)return;
+  document.getElementById('capT').textContent=o.t;document.getElementById('capS').textContent=o.s;
+  document.getElementById('capP').textContent=rub(o.p)+' / чел.';document.getElementById('capBook').href=wa('Здравствуйте! Хочу на экскурсию: '+o.t);
+  bg.style.backgroundImage=`url(img/${o.img}.webp)`;
+  dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===cur));
+}
+const go=i=>{cur=(i+list.length)%list.length;render()};
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('capMore').onclick=()=>openOne(list[cur]);
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+let sx=null;stage.addEventListener('pointerdown',e=>sx=e.clientX);stage.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40)go(cur+(e.clientX<sx?1:-1));sx=null});
+const ro=new ResizeObserver(render);ro.observe(stage);build();
+
+/* calendar */
+const cal=[['Лайт тур','01.06.2026','07.06.2026'],['Оптимальный тур','08.06.2026','14.06.2026'],['Люкс тур','15.06.2026','21.06.2026'],['Тур на вахтовке','22.06.2026','28.06.2026'],['Лайт тур','29.06.2026','05.07.2026'],['Оптимальный тур','06.07.2026','12.07.2026'],['Люкс тур','13.07.2026','19.07.2026'],['Тур на вахтовке','20.07.2026','26.07.2026'],['Лайт тур','27.07.2026','02.08.2026'],['Оптимальный тур','03.08.2026','09.08.2026'],['Люкс тур','10.08.2026','16.08.2026'],['Тур на вахтовке','17.08.2026','23.08.2026'],['Лайт тур','24.08.2026','30.08.2026']];
+const col={'Лайт тур':'#3aa675','Оптимальный тур':'#ff7a4d','Люкс тур':'#c9a227','Тур на вахтовке':'#0a6a9a'};
+let cf='';
+const lgEl=document.getElementById('legend');
+lgEl.innerHTML=['',...Object.keys(col)].map(k=>`<button class="lg" data-k="${k}" aria-pressed="${k===''}">${k?`<span class="dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:${col[k]}"></span>${k}`:'Все туры'}</button>`).join('');
+lgEl.addEventListener('click',e=>{const b=e.target.closest('.lg');if(!b)return;cf=b.dataset.k;lgEl.querySelectorAll('.lg').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCal()});
+function drawCal(){document.getElementById('calBody').innerHTML=cal.filter(r=>!cf||r[0]===cf).map(r=>`<tr><td><span class="dot" style="background:${col[r[0]]}"></span>${r[0]}</td><td class="d">${r[1]}</td><td class="d">${r[2]}</td></tr>`).join('')}
+drawCal();
+
+/* memos */
+const memos=[['Вачкажец','vachkazhets','https://drive.google.com/drive/folders/1spCr9vCphuMx01ToNvu1DtrBvL4WGAV5?usp=sharing'],['Ганальские востряки','mountains','https://drive.google.com/drive/folders/1MwHo1Zye3pRWotUJjAr1sjdzLxPhBs8G?usp=sharing'],['Мыс Маячный','mayachny','https://drive.google.com/drive/folders/1UyCEbBuWyA1Xmu8i7NAEWU5uj-ZlpYhs?usp=sharing'],['Водопад на ручье Спокойный','waterfall','https://drive.google.com/drive/folders/1FnbDzUqnaFb_rVZf9eOKC23z3Zcq3wNk?usp=sharing'],['Дачные источники','dachnye','https://drive.google.com/drive/folders/13K4KM5Ol1DJxw_fEwlLLhbuYJbKymsOX?usp=sharing']];
+document.getElementById('memoList').innerHTML=memos.map(m=>`<a class="mc" href="${m[2]}"><img src="img/${m[1]}.webp" alt="" loading="lazy"><div><b>${m[0]}</b><span>Памятка туриста · Паспорт объекта</span></div></a>`).join('');
+
+/* finder */
+const fT=document.getElementById('fTour'),fD=document.getElementById('fDate'),fP=document.getElementById('fPpl'),fG=document.getElementById('fGo');
+fT.innerHTML+=`<optgroup label="Многодневные">${multi.map(m=>`<option>${m.t}</option>`).join('')}</optgroup><optgroup label="Однодневные">${one.map(o=>`<option>${o.t}</option>`).join('')}</optgroup>`;
+function upd(){let t='Здравствуйте! Хочу подобрать тур.';if(fT.value)t+=' Маршрут: '+fT.value+'.';if(fD.value){const[y,m,d]=fD.value.split('-');t+=` Дата: ${d}.${m}.${y}.`}if(fP.value)t+=' Туристов: '+fP.value+'.';fG.href=wa(t)}
+[fT,fD,fP].forEach(x=>x.addEventListener('input',upd));upd();
+document.getElementById('find').addEventListener('submit',e=>e.preventDefault());
+
+/* burger */
+const bu=document.getElementById('burger'),nav=document.getElementById('nav');
+bu.onclick=()=>{const o=nav.classList.toggle('open');bu.setAttribute('aria-expanded',o)};
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');bu.setAttribute('aria-expanded',false)}});
+}
+</script>
+</body>
+</html>
