@@ -14,8 +14,8 @@
    PICTURE: большое фото хребта и океана в волнистой рамке + 3D-веер маршрутов в тумане
    COLOUR/TYPE: лесной зелёный #0f3d2e, коралл бренда #ff7a4d, океан #0a4567; Montserrat
    LAYOUT: шапка → герой с подбором тура → преимущества → туры → веер → календарь → памятки → аренда → футер */
-:root{color-scheme:light dark;--bg:light-dark(#f7f6f1,#0f1714);--card:light-dark(#fff,#17221d);--ink:light-dark(#14231c,#eef2ec);--mut:light-dark(#5d6b63,#a3b0a8);--line:light-dark(#e6e4da,#26332c);--green:light-dark(#0f3d2e,#1d5a44);--leaf:light-dark(#e4ecdf,#1f2e26);--acc:#ff7a4d;--sea:#0a4567}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#f7f6f1,#0f1714);--card:light-dark(#fff,#17221d);--ink:light-dark(#14231c,#eef2ec);--mut:light-dark(#5d6b63,#a3b0a8);--line:light-dark(#e6e4da,#26332c);--green:light-dark(#0f3d2e,#1d5a44);--leaf:light-dark(#e4ecdf,#1f2e26);--acc:#ff7a4d;--sea:#0a4567}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}a{color:inherit}
@@ -55,15 +55,15 @@ h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}h2{font-size:clamp(26px,3.4
 .hero-in::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 82%,transparent) 32%,transparent 62%)}
 .hero-tx{position:relative;z-index:2;max-width:620px;padding:40px clamp(20px,5vw,72px) 150px}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--green);background:var(--leaf);padding:6px 14px;border-radius:999px}
-:root[data-theme=dark] .kicker{color:#cfe3d6}
+:root[data-theme=none] .kicker{color:#cfe3d6}
 .hero h1{font-size:clamp(30px,4.6vw,58px);font-weight:800;margin:18px 0;letter-spacing:-.02em}
 .hero h1 span{color:var(--green);display:block;white-space:nowrap;position:relative;width:max-content;max-width:100%}
-:root[data-theme=dark] .hero h1 span{color:#8fd1ad}
+:root[data-theme=none] .hero h1 span{color:#8fd1ad}
 .hero h1 span svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
 .hero p{font-size:17px;color:var(--mut);max-width:470px;margin:0 0 28px}
 .find{position:relative;z-index:2;max-width:1060px;margin:-86px auto 0;background:var(--card);border-radius:24px;box-shadow:0 24px 60px -24px rgba(15,61,46,.35);padding:14px;display:grid;grid-template-columns:1.4fr 1fr .8fr auto;gap:6px;align-items:center}
 .fld{display:flex;gap:12px;align-items:center;padding:8px 14px;border-right:1px solid var(--line)}.fld:nth-child(3){border:0}
-.fld svg{flex:none;color:var(--green)}:root[data-theme=dark] .fld svg{color:#8fd1ad}
+.fld svg{flex:none;color:var(--green)}:root[data-theme=none] .fld svg{color:#8fd1ad}
 .fld label{display:block;font-size:12px;font-weight:700}.fld select,.fld input{width:100%;border:0;background:transparent;color:var(--mut);font:500 16px Montserrat,sans-serif;padding:2px 0;min-height:28px}
 .find .btn{background:var(--green);height:56px;border-radius:16px}
 @media(max-width:860px){.find{grid-template-columns:1fr 1fr;margin:-110px 12px 0}.fld:nth-child(2){border:0}.fld{border-right:0;border-bottom:1px solid var(--line)}.find .btn{grid-column:1/-1;justify-content:center}}
@@ -90,7 +90,7 @@ h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}h2{font-size:clamp(26px,3.4
 <style>
 .feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px}
 .feat{display:flex;gap:14px;align-items:flex-start;padding:18px}.feat i{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--leaf);color:var(--green)}
-:root[data-theme=dark] .feat i{color:#8fd1ad}.feat b{display:block;font-size:15px}.feat span{font-size:13.5px;color:var(--mut);line-height:1.45}
+:root[data-theme=none] .feat i{color:#8fd1ad}.feat b{display:block;font-size:15px}.feat span{font-size:13.5px;color:var(--mut);line-height:1.45}
 @media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.feats{grid-template-columns:1fr}}
 </style>
 <div class="wrap"><div class="feats">
@@ -110,7 +110,7 @@ h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}h2{font-size:clamp(26px,3.4
 .tc .pr{display:flex;align-items:baseline;gap:8px;margin-top:12px;white-space:nowrap}.tc .pr b{font-size:21px;color:var(--acc)}.tc .pr s{font-size:13px;opacity:.65}
 .cats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
 .cat{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 18px 6px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:500 14px Montserrat,sans-serif;cursor:pointer}
-.cat i{width:36px;height:36px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;font-style:normal}.cat[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.cat[aria-pressed=true] i{background:rgba(255,255,255,.15)}
+.cat i{width:36px;height:36px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;font-style:normal}.cat[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.cat[aria-pressed=true] i{background:rgba(255,255,255,.15)}@media(max-width:700px){.cats{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px))!important;padding:0 max(4vw,16px) 6px}.cats::-webkit-scrollbar{display:none}.cat{flex:none}}
 </style>
 <section class="band" id="tours"><div class="wrap">
   <div class="sec-h"><div><h2>Многодневные туры — лето 2026</h2><p>Полное погружение в Камчатку: от бюджетного тура на вахтовке до «всё включено» с вертолётом.</p></div><a class="btn gh" href="#calendar">Даты заездов</a></div>
@@ -118,20 +118,20 @@ h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}h2{font-size:clamp(26px,3.4
 </div></section>
 
 <style>
-.cf{position:relative;background:#0c1512;color:#fff;overflow:hidden;padding:clamp(48px,6vw,80px) 0 40px}
-.cf-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.38) saturate(1.2);transition:background-image .6s;transform:scale(1.1)}
-.fog{position:absolute;left:-10%;right:-10%;height:45%;bottom:-8%;background:radial-gradient(ellipse at 30% 60%,rgba(220,230,225,.22),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(220,230,225,.18),transparent 55%);filter:blur(18px);animation:drift 22s ease-in-out infinite alternate;pointer-events:none}
+.cf{position:relative;background:var(--bg);color:var(--ink);overflow:hidden;padding:clamp(48px,6vw,80px) 0 40px}
+.cf-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) saturate(1.1);opacity:.16;transition:background-image .6s;transform:scale(1.1)}
+.fog{position:absolute;left:-10%;right:-10%;height:45%;bottom:-8%;background:radial-gradient(ellipse at 30% 60%,rgba(255,255,255,.7),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(255,255,255,.6),transparent 55%);filter:blur(18px);animation:drift 22s ease-in-out infinite alternate;pointer-events:none}
 @keyframes drift{to{transform:translateX(6%)}}
-.cf .wrap{position:relative}.cf h2{color:#fff}.cf .sec-h p{color:rgba(255,255,255,.7)}
+.cf .wrap{position:relative}.cf h2{color:var(--ink)}.cf .sec-h p{color:var(--mut)}
 .stage{position:relative;height:clamp(380px,48vw,480px);perspective:1400px;margin-top:10px;touch-action:pan-y}
-.sl{position:absolute;left:50%;top:50%;width:clamp(200px,26vw,300px);aspect-ratio:3/4.3;margin:0;border-radius:6px;overflow:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;cursor:pointer;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.sl{position:absolute;left:50%;top:50%;width:clamp(200px,26vw,300px);aspect-ratio:3/4.3;margin:0;border-radius:6px;overflow:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;cursor:pointer;box-shadow:0 30px 50px -22px rgba(15,61,46,.55)}
 .sl img{width:100%;height:100%;object-fit:cover}
-.cf-cap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:50;text-align:center;pointer-events:none;width:min(92%,720px)}
-.cf-cap h3{font-size:clamp(30px,5.4vw,60px);font-weight:800;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 4px 30px rgba(0,0,0,.6);transition:opacity .4s}
-.cf-cap p{margin:12px 0 0;font-size:16px;text-shadow:0 2px 12px rgba(0,0,0,.7)}.cf-cap hr{width:48px;border:0;border-top:2px solid #fff;margin:14px auto 0}
-.arr{position:absolute;top:50%;z-index:60;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;cursor:pointer;display:grid;place-items:center}.arr:hover{background:rgba(255,255,255,.28)}.arr.l{left:0}.arr.r{right:0}
-.cf-foot{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}.cf-foot .pr{font-size:22px;font-weight:800;color:var(--acc);white-space:nowrap}
-.dots{display:flex;gap:6px;justify-content:center;margin-top:18px}.dots button{width:10px;height:10px;padding:0;border-radius:99px;border:0;background:rgba(255,255,255,.35);cursor:pointer;transition:width .3s}.dots button[aria-current=true]{width:28px;background:var(--acc)}
+.cf-cap{position:relative;text-align:center;margin:18px auto 0;width:min(100%,720px)}
+.cf-cap h3{font-size:clamp(24px,4vw,42px);font-weight:800;letter-spacing:.01em;text-transform:uppercase;color:var(--green)}
+.cf-cap p{margin:10px 0 0;font-size:16px;color:var(--mut)}.cf-cap hr{width:48px;border:0;border-top:2px solid var(--acc);margin:12px auto 0}
+.arr{position:absolute;top:50%;z-index:60;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:var(--green);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(15,61,46,.6)}.arr:hover{background:var(--acc)}.arr.l{left:0}.arr.r{right:0}
+.cf-foot .gh{color:var(--ink)}.cf-foot{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}.cf-foot .pr{font-size:22px;font-weight:800;color:var(--acc);white-space:nowrap}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:18px}.dots button{width:10px;height:10px;padding:0;border-radius:99px;border:0;background:#cdd6cf;cursor:pointer;transition:width .3s}.dots button[aria-current=true]{width:28px;background:var(--acc)}
 </style>
 <section class="cf" id="routes">
   <div class="cf-bg" id="cfBg"></div><div class="fog"></div>
@@ -140,9 +140,9 @@ h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}h2{font-size:clamp(26px,3.4
     <div class="cats" id="cats" style="margin:0 0 6px"></div>
     <div class="stage" id="stage" tabindex="0" aria-roledescription="карусель" aria-label="Однодневные маршруты">
       <button class="arr l" id="prev" aria-label="Предыдущий маршрут"><svg width="22" height="22" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
-      <div class="cf-cap"><h3 id="capT"></h3><hr><p id="capS"></p></div>
       <button class="arr r" id="next" aria-label="Следующий маршрут"><svg width="22" height="22" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
     </div>
+    <div class="cf-cap"><h3 id="capT"></h3><hr><p id="capS"></p></div>
     <div class="cf-foot"><span class="pr" id="capP"></span><button class="btn gh" id="capMore">Подробнее о маршруте</button><a class="btn" id="capBook" href="https://wa.me/79638300060">Забронировать</a></div>
     <div class="dots" id="dots"></div>
   </div>
