@@ -67,6 +67,23 @@ button{font:inherit;cursor:pointer}
 h1,h2,h3{font-family:var(--serif);font-style:italic;font-weight:600;margin:0;line-height:1.02}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+/* кнопка «Стать партнёром» с отблеском */
+.btn-shine{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(120deg,#f0913a,#ffb46b 55%,#f0913a);background-size:200% 100%;color:var(--accent-ink);box-shadow:0 0 0 0 rgba(240,145,58,.55);animation:shineBg 4s ease-in-out infinite,shinePulse 2.4s ease-out infinite}
+.btn-shine:hover{color:var(--accent-ink);transform:translateY(-2px)}
+.btn-shine::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 100%);transform:skewX(-20deg);animation:shineSweep 2.8s ease-in-out infinite;z-index:-1}
+@keyframes shineSweep{0%{left:-60%}55%,100%{left:130%}}
+@keyframes shinePulse{0%{box-shadow:0 0 0 0 rgba(240,145,58,.55)}70%{box-shadow:0 0 0 16px rgba(240,145,58,0)}100%{box-shadow:0 0 0 0 rgba(240,145,58,0)}}
+@keyframes shineBg{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.btn-shine.big{min-height:60px;padding:0 38px;font-size:18px}
+@media (prefers-reduced-motion:reduce){.btn-shine,.btn-shine::after{animation:none}}
+.partner-band{position:relative;padding:84px 0;background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(240,145,58,.18),rgba(14,12,11,0) 70%)}
+.partner-band .wrap{text-align:center;display:grid;justify-items:center;gap:18px}
+.partner-band h2{font-size:clamp(34px,4.6vw,54px)}
+.partner-band p{max-width:620px;margin:0;color:var(--muted);font-size:17px}
+.partner-band .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 8px}
+.partner-band .tags span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--text)}
+.nav a.nav-partner{color:var(--accent)}
+
 /* top bar + header */
 .topbar{border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
 .topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-top:9px;padding-bottom:9px}
@@ -264,6 +281,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     <a href="#dishes">Хиты</a>
     <a href="#garden">Сад</a>
     <a href="#contacts">Контакты</a>
+    <a class="nav-partner" href="partner/">Партнёрам</a>
   </nav>
   <div class="header-cta">
     <a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
@@ -290,6 +308,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
           Скачать меню PDF
         </a>
       </div>
+      <a class="btn btn-shine" href="partner/" style="margin:-20px 0 34px">Блогерам и артистам: стать партнёром</a>
       <div class="hero-facts">
         <div><b>Свежие продукты</b><span>готовим каждый день</span></div>
         <div><b>Две кухни</b><span>169 позиций в меню</span></div>
@@ -390,6 +409,17 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <figure class="reveal"><img src="assets/garden.webp" alt="Столики у ручья в зелени" loading="lazy"><figcaption>Столики в зелени</figcaption></figure>
       <figure class="reveal"><img src="assets/bakery.webp" alt="Свежая выпечка Oasis" loading="lazy"><figcaption>Выпечка каждое утро</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section id="partners" class="partner-band">
+  <div class="wrap reveal">
+    <span class="script lead">Давайте работать вместе</span>
+    <h2>Станьте партнёром Oasis</h2>
+    <p>Блогер, стендапер, музыкант, аниматор или турфирма? Зарегистрируйтесь, расскажите о себе и своём предложении - мы свяжемся с вами.</p>
+    <div class="tags"><span>Блогеры</span><span>Стендап</span><span>Музыканты и DJ</span><span>Аниматоры</span><span>Турфирмы</span></div>
+    <a class="btn btn-shine big" href="partner/">Стать партнёром
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Стать партнёром Oasis Pattaya - регистрация</title>
+<meta name="robots" content="noindex">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:light;--bg:#ffffff;--soft:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--gold:#0071e3;--gold2:#0066cc;--navy:#1d1d1f;--sea:#2f7f8c;--sh:none}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.025em;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:6px;border:1px solid var(--gold);background:var(--gold);color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.muted{color:var(--mute)}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* тема сайта Oasis: тёмный фон, оранжевый акцент */
+:root,:root[data-theme]{color-scheme:dark;--bg:#0e0c0b;--soft:#151210;--card:#1a1613;--ink:#f2ebe1;--mute:#b3a799;--line:#2b2520;--gold:#f0913a;--gold2:#f0913a}
+body{font-family:"Golos Text",system-ui,sans-serif;background:#0e0c0b;color:#f2ebe1}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:0}
+#login{background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(240,145,58,.16),rgba(14,12,11,0) 70%),#0e0c0b}
+#login form,#rform,#xform,#codebox,.cbox{background:#1a1613!important;border:1px solid #2b2520!important}
+#login h1,#rform h1,#xform h1,#codebox h1{font-size:34px}
+input,select,textarea{background:#0e0c0b!important;color:#f2ebe1!important;border-color:#2b2520!important}
+input::placeholder,textarea::placeholder{color:#857a6e}
+.basis label,.kv,.gen,.vl div,.dx{background:#0e0c0b!important;color:#f2ebe1}
+.gen{color:#f0913a!important}
+.btn{color:#130f0c;font-weight:700}.btn:hover{background:#ffa456}
+.btn.ghost{color:#f0913a}.btn.ghost:hover{background:transparent}
+#cab{background:#0e0c0b}#cab .bar{background:rgba(14,12,11,.85);border-bottom-color:#2b2520}
+.stat{background:#0e0c0b}.ava{background-color:#0e0c0b}
+.kv.code b{color:#f0913a}
+</style>
+</head>
+<body>
+
+<style>
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--soft)}
+#login form{width:min(100%,380px);background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;gap:14px;box-shadow:0 30px 60px -40px rgba(80,50,10,.5)}
+#login h1{font-size:26px}
+#login label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+#lerr{color:#b3261e;font-size:14px;min-height:20px;margin:0}
+[hidden]{display:none!important}
+</style>
+<div id="login" hidden><form id="lform" autocomplete="on">
+ <div class="logo" style="justify-content:center"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="var(--gold)" stroke-width="1.5"/><path d="M18 28V14M18 14c-3-4-8-4-10-2 3-1 6 0 10 2zm0 0c3-4 8-4 10-2-3-1-6 0-10 2z" fill="var(--gold)"/></svg><b style="font:700 22px Inter,sans-serif">ОАЗИС</b></div>
+ <h1>Вход</h1>
+ <label>Логин<input id="lu" name="username" autocomplete="username" required></label>
+ <label>Пароль<input id="lp" name="password" type="password" autocomplete="current-password" required></label>
+ <p id="lerr" role="alert"></p>
+ <button class="btn" type="submit" style="justify-content:center">Войти</button>
+ <p class="sw"><a href="#" id="toRec">Забыли пароль?</a></p>
+ <p class="sw">Хотите сотрудничать с «Оазисом»? <a href="#" id="toReg">Регистрация партнёра</a></p>
+</form>
+<form id="xform" hidden>
+ <h1>Восстановление пароля</h1>
+ <p class="muted" style="margin:-6px 0 4px;font-size:15px">Введите логин и код восстановления, который вы сохранили при регистрации. Нет кода - напишите Андрею, он выдаст временный пароль.</p>
+ <label>Логин<input id="xl" required autocomplete="username"></label>
+ <label>Код восстановления<input id="xc" required placeholder="XXXX-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase;letter-spacing:.08em"></label>
+ <label>Новый пароль<div class="pw"><input id="xp" type="password" required minlength="6" autocomplete="new-password" placeholder="не короче 6 символов"><button type="button" class="gen" data-gen="xp">Сгенерировать</button></div></label>
+ <p id="xerr" role="alert" style="color:#b3261e;font-size:14px;min-height:20px;margin:0"></p>
+ <button class="btn" type="submit" style="justify-content:center">Сменить пароль</button>
+ <p class="sw"><a href="#" class="toLogin2">Вернуться ко входу</a></p>
+</form>
+<div id="codebox" hidden>
+ <h1>Сохраните данные для входа</h1>
+ <p class="muted" style="margin:-4px 0 6px;font-size:15px">Код восстановления нужен, если забудете пароль. Он показывается один раз - сделайте скриншот или скопируйте в заметки.</p>
+ <div class="kv"><span>Логин</span><b id="kvl"></b></div>
+ <div class="kv" id="kvpw"><span>Пароль</span><b id="kvp"></b></div>
+ <div class="kv code"><span>Код восстановления</span><b id="kvc"></b></div>
+ <button class="btn ghost" type="button" id="kvcopy" style="justify-self:center">Скопировать всё</button>
+ <button class="btn" type="button" id="kvok" style="justify-content:center">Я сохранил, продолжить</button>
+</div>
+<form id="rform" hidden autocomplete="on">
+ <h1>Стать партнёром</h1>
+ <p class="muted" style="margin:-6px 0 4px;font-size:15px">Блогеры, стендаперы, артисты, турфирмы - расскажите о себе и о вашем предложении.</p>
+ <label>Имя *<input id="rn" required maxlength="80" autocomplete="name"></label>
+ <label>Соцсеть *<select id="rnet" required><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Telegram</option><option>ВКонтакте</option><option>Facebook</option><option>Другое</option></select></label>
+ <label>Никнейм или ссылка на аккаунт *<input id="rh" required maxlength="300" placeholder="@nickname или https://…"></label>
+ <label>Коротко о себе<textarea id="ra" rows="2" maxlength="1500" placeholder="Необязательно"></textarea></label>
+ <label>Ваше предложение *<textarea id="ro" rows="3" required maxlength="3000" placeholder="Что предлагаете: обзор, выступление, привоз групп…"></textarea></label>
+ <fieldset class="basis"><legend>На какой основе *</legend>
+  <label><input type="radio" name="rb" value="regular" required> Регулярно</label>
+  <label><input type="radio" name="rb" value="periodic"> Периодически</label>
+  <label><input type="radio" name="rb" value="once"> Разово</label>
+ </fieldset>
+ <label>Логин для входа *<input id="rl" required minlength="3" maxlength="60" autocomplete="username" placeholder="латиница, телефон или email"></label>
+ <label>Пароль *<div class="pw"><input id="rp" type="password" required minlength="6" autocomplete="new-password" placeholder="не короче 6 символов"><button type="button" class="gen" data-gen="rp">Сгенерировать</button></div></label>
+ <p id="rerr" role="alert" style="color:#b3261e;font-size:14px;min-height:20px;margin:0"></p>
+ <button class="btn" type="submit" style="justify-content:center">Зарегистрироваться</button>
+ <p class="sw">Уже есть аккаунт? <a href="#" id="toLogin">Войти</a></p>
+ <p class="sw"><a href="/">← На сайт Oasis</a></p>
+</form></div>
+<style>
+.pw{display:flex;gap:8px}.pw input{flex:1}
+.gen{border:0;background:var(--soft);color:var(--gold2);border-radius:12px;padding:0 12px;font:500 14px inherit;cursor:pointer;white-space:nowrap;min-height:44px}
+#xform,#codebox{width:min(100%,420px);background:#fff;border-radius:22px;padding:28px;display:grid;gap:12px}
+#xform label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.kv{display:flex;justify-content:space-between;gap:12px;background:var(--soft);border-radius:12px;padding:12px 14px;align-items:center}
+.kv span{color:var(--mute);font-size:14px}.kv b{font:600 16px ui-monospace,Menlo,monospace;overflow-wrap:anywhere;text-align:right}
+.kv.code b{font-size:19px;letter-spacing:.06em;color:var(--gold2)}
+.sw{margin:4px 0 0;font-size:14px;color:var(--mute);text-align:center}.sw a{color:var(--gold2);text-decoration:none}
+#login{align-content:center}
+#rform{width:min(100%,460px);background:#fff;border-radius:22px;padding:28px;display:grid;gap:12px}
+.basis{border:0;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}
+.basis legend{font-size:14px;color:var(--mute);margin-bottom:6px;padding:0}
+.basis label{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:8px 14px;font-size:15px;color:var(--ink);cursor:pointer;min-height:40px}
+.basis input{width:auto;min-height:0;margin:0;accent-color:var(--gold)}
+#rform .basis label,.cform .basis label{display:flex;grid-template-columns:none}
+/* кабинет партнёра */
+#cab{min-height:100vh;background:var(--soft)}
+#cab .bar{background:rgba(255,255,255,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+#cab .bar .wrap{display:flex;align-items:center;gap:16px;height:48px}
+#cab .bar b{font-weight:600}
+#cab main{max-width:860px;margin:0 auto;padding:40px 20px 80px;display:grid;gap:20px}
+.cbox{background:#fff;border-radius:22px;padding:24px}
+.cbox h2{font-size:24px;margin-bottom:14px}
+.prof{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ava{width:104px;height:104px;border-radius:50%;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;color:var(--mute);font-size:13px;cursor:pointer;border:0;flex:none;text-align:center}
+.stat{display:inline-block;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--soft)}
+.cform{display:grid;gap:12px}
+.cform label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.gal div{position:relative}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.gal button{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+.vl{display:grid;gap:8px;margin-top:12px}
+.vl div{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:10px 14px}
+.vl a{flex:1;color:var(--gold2);text-decoration:none;overflow-wrap:anywhere}
+.vl button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:18px}
+.vadd{display:flex;gap:8px;margin-top:12px}
+.cmsg{font-size:14px;color:var(--mute);min-height:20px}
+/* заявки партнёров (для Андрея и Яниса) */
+.partners{padding:96px 0;background:var(--soft)}
+.partners .head{text-align:center;margin-bottom:28px}.partners .head p{margin:10px auto 0;max-width:56ch;font-size:19px}
+.plst{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.pc{background:#fff;border-radius:22px;padding:20px;display:grid;gap:10px;align-content:start}
+.pc .t{display:flex;gap:14px;align-items:center}
+.pc .av{width:56px;height:56px;border-radius:50%;background:var(--soft) center/cover;flex:none;display:grid;place-items:center;font-weight:600;color:var(--mute)}
+.pc b{font-size:17px}.pc small{display:block;color:var(--mute)}
+.pc a{color:var(--gold2);text-decoration:none}
+.pc p{margin:0;font-size:15px}
+.pc .lbl{font-size:12px;color:var(--mute);margin-top:4px}
+.pc select{width:auto;min-height:36px;padding:4px 10px;font-size:14px;background:var(--soft);border-color:transparent}
+.pc .th{display:flex;gap:6px;flex-wrap:wrap}.pc .th img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.rsout:empty{display:none}.rsout{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px}.rsout b{font-family:ui-monospace,Menlo,monospace;font-size:16px}
+.pempty2{background:#fff;border-radius:22px;padding:28px;text-align:center;color:var(--mute);grid-column:1/-1}
+</style>
+<div id="cab" hidden>
+ <div class="bar"><div class="wrap"><b>ОАЗИС</b><span class="muted" style="font-size:13px">кабинет партнёра</span><span style="margin-left:auto;font-size:13px" id="cwho"></span><button class="btn ghost" id="clogout" type="button" style="font-size:13px">Выйти</button></div></div>
+ <main>
+  <section class="cbox"><div class="prof">
+   <button class="ava" id="cava" type="button" aria-label="Загрузить аватар">Загрузить аватар</button>
+   <input type="file" id="cavaf" accept="image/*" hidden>
+   <div><h1 id="cname" style="font-size:32px"></h1><p class="muted" id="chandle" style="margin:4px 0 8px"></p><span class="stat" id="cstat"></span></div>
+  </div></section>
+  <section class="cbox"><h2>Профиль и предложение</h2>
+   <form class="cform" id="cform">
+    <div class="two"><label>Имя<input id="cn" required maxlength="80"></label>
+    <label>Соцсеть<select id="cnet"><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Telegram</option><option>ВКонтакте</option><option>Facebook</option><option>Другое</option></select></label></div>
+    <label>Никнейм или ссылка<input id="ch" required maxlength="300"></label>
+    <label>Коротко о себе<textarea id="ca" rows="2" maxlength="1500"></textarea></label>
+    <label>Предложение<textarea id="co" rows="3" required maxlength="3000"></textarea></label>
+    <fieldset class="basis"><legend>На какой основе</legend>
+     <label><input type="radio" name="cb" value="regular"> Регулярно</label>
+     <label><input type="radio" name="cb" value="periodic"> Периодически</label>
+     <label><input type="radio" name="cb" value="once"> Разово</label></fieldset>
+    <div style="display:flex;gap:12px;align-items:center"><button class="btn" type="submit">Сохранить</button><span class="cmsg" id="cmsg"></span></div>
+   </form></section>
+  <section class="cbox"><h2>Фото с сотрудничества</h2>
+   <label class="btn" style="cursor:pointer;width:max-content">Загрузить фото<input type="file" id="cph" accept="image/*" multiple hidden></label>
+   <span class="cmsg" id="phmsg"></span>
+   <div class="gal" id="cgal"></div></section>
+  <section class="cbox"><h2>Безопасность</h2>
+   <form class="cform" id="pwform"><div class="two"><label>Текущий пароль<input id="po" type="password" required autocomplete="current-password"></label>
+    <label>Новый пароль<div class="pw"><input id="pn" type="password" required minlength="6" autocomplete="new-password" placeholder="не короче 6 символов"><button type="button" class="gen" data-gen="pn">Сгенерировать</button></div></label></div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit">Сменить пароль</button><button class="btn ghost" type="button" id="newrc">Получить новый код восстановления</button><span class="cmsg" id="pwmsg"></span></div>
+   </form></section>
+  <section class="cbox"><h2>Видео</h2>
+   <form class="vadd" id="vform"><input id="cv" placeholder="Ссылка на видео: YouTube, TikTok, Instagram…" required><button class="btn" type="submit">Добавить</button></form>
+   <div class="vl" id="cvl"></div></section>
+ </main>
+</div>
+<div id="app" hidden>
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font:700 24px Inter,sans-serif;letter-spacing:.04em}
+.logo small{display:block;font-size:11px;color:var(--mute);margin-top:-4px}
+nav{display:flex;gap:22px;margin-left:auto;font-size:14px}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--gold)}
+@media(max-width:900px){nav{display:none}header .btn{margin-left:auto}}
+</style>
+<header><div class="wrap">
+ <a class="logo" href="#top" aria-label="Оазис">
+  <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="var(--gold)" stroke-width="1.5"/><path d="M18 28V14M18 14c-3-4-8-4-10-2 3-1 6 0 10 2zm0 0c3-4 8-4 10-2-3-1-6 0-10 2zm0 0c-1-4-4-6-7-6 2 1 5 3 7 6zm0 0c1-4 4-6 7-6-2 1-5 3-7 6z" fill="var(--gold)"/></svg>
+  <span><b>ОАЗИС</b><small>Паттайя · развитие бизнеса</small></span>
+ </a>
+ <nav><a href="#directions">Направления</a><a href="#tourists">Туристы</a><a href="#production">Производство</a><a href="#partners">Партнёры</a><a href="#people">Блогеры и стендап</a><a href="#points">Точки</a><a href="#team">Команда</a><a href="#faq">Вопросы</a></nav>
+ <span id="who" class="muted" style="font-size:14px"></span><button class="btn ghost" id="logout" type="button">Выйти</button>
+</div></header>
+
+<style>
+.hero{position:relative;background:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(36px,4.6vw,56px)}
+.hero h1 span{display:block;font-size:.62em;font-weight:500;color:var(--mute)}
+.hero p{max-width:46ch;margin:20px 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hicons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hi{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:center;font:600 13px/1.3 Inter,sans-serif;color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.hi:hover{transform:translateY(-3px);box-shadow:0 18px 34px -24px rgba(80,50,10,.45)}
+@media(max-width:560px){.hicons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+ <div>
+  <h1><span>Ресторан «Оазис» · Паттайя</span>Карта направлений развития</h1>
+  <p class="muted">Все проекты, которые мы ведём и улучшаем для бизнеса Яниса: туристический поток, новые точки, своё производство, реклама и атмосфера в зале - на одной странице.</p>
+  <div class="cta"><a class="btn" href="#directions">Смотреть направления →</a><a class="btn ghost" href="https://www.google.com/search?q=Oasis+Russian+Restaurant&amp;stick=H4sIAAAAAAAA_-NgU1I1qDA2NDCyNE9MTUozSDFNtUyzMqgwTTY2STZNTUxJMjdONkxMW8Qq4Z9YnFmsEFRaXJyZmKcQlFpcklhalJhXAgDkoOdhRAAAAA&amp;hl=ru">Ресторан в Google</a></div>
+ </div>
+ <div class="hicons" id="hicons" aria-label="Направления"></div>
+</div></section>
+
+<style>
+.ai{background:var(--soft);border-bottom:1px solid var(--line);padding:14px 0}
+.ai form{display:flex;gap:10px}
+.ai input{flex:1}
+.ai .log{display:grid;gap:8px;margin-bottom:10px;max-height:340px;overflow:auto}
+.ai .log:empty{display:none}
+.ai .m{padding:10px 14px;border-radius:12px;font-size:15px;white-space:pre-wrap;max-width:860px}
+.ai .u{background:#fff;border:1px solid var(--line);justify-self:end}
+.ai .a{background:#fff;border-left:3px solid var(--gold)}
+.ai .a.wait{color:var(--mute)}
+</style>
+<section class="ai" aria-label="Помощник"><div class="wrap">
+ <div class="log" id="ailog"></div>
+ <form id="aiform"><input id="aiq" placeholder="Спросить ИИ: что сделано по квасу? · добавь стендапера… · запиши в обеды…" aria-label="Вопрос ИИ" autocomplete="off"><button class="btn" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Спросить</button></form>
+</div></section>
+
+<style>
+.strip{border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:26px;padding-bottom:26px}
+.strip div b{display:block;font:600 clamp(30px,3.6vw,42px)/1 Inter,sans-serif;color:var(--gold)}
+.strip div span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="strip"><div class="wrap">
+ <div><b id="nDir"></b><span>направлений в работе</span></div>
+ <div><b>3</b><span>проекта на туристический поток</span></div>
+ <div><b>1 → N</b><span>точек: модель франшизы</span></div>
+ <div><b>РФ + TH</b><span>рынки: турфирмы России и Паттайя</span></div>
+</div></section>
+
+<style>
+.dir{padding:64px 0}
+.dir .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 14px 30px -22px rgba(80,50,10,.35);margin-bottom:26px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#fff}
+.tabs input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 14px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);text-align:left;padding:0;font:inherit;color:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 22px 40px -26px rgba(80,50,10,.5)}
+.ib{display:grid;place-items:center;border-radius:50%;flex:none}
+.ib svg{width:58%;height:58%}
+.card .pic{position:relative;height:130px;display:grid;place-items:center;background:var(--soft);border-bottom:1px solid var(--line)}
+.card .tag{position:absolute;top:12px;left:12px;background:var(--gold);color:#fff;font-size:11px;font-weight:600;padding:4px 9px;border-radius:4px}
+.card .num{position:absolute;top:10px;right:14px;font:600 28px Inter,sans-serif;color:var(--gold)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:20px}
+.card p{margin:0;font-size:14px;color:var(--mute)}
+.card .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:13px;padding-top:10px;border-top:1px solid var(--line)}
+.card .meta i{font-style:normal;color:var(--gold2);font-weight:600}
+.card.soon{border-style:dashed;cursor:default}
+.card.soon .pic .ib{opacity:.6}
+</style>
+<section class="dir" id="directions"><div class="wrap">
+ <div class="head"><h2>Направления</h2><span class="muted">Нажмите на карточку - план работ и журнал</span></div>
+ <div class="tabs" id="tabs" role="toolbar" aria-label="Фильтр направлений">
+  <button data-g="all" aria-pressed="true">Все</button>
+  <button data-g="tour" aria-pressed="false">Туристы</button>
+  <button data-g="grow" aria-pressed="false">Рост сети</button>
+  <button data-g="prod" aria-pressed="false">Производство</button>
+  <button data-g="promo" aria-pressed="false">Реклама и атмосфера</button>
+  <input id="q" type="search" placeholder="Поиск по направлениям…" aria-label="Поиск">
+ </div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.tour{background:var(--soft);padding:64px 0}
+.tour .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.flow{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.flow li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.flow .ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.flow .ic svg{width:28px;height:28px}
+.flow b{display:block;margin-bottom:2px}
+.flow span{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.tour .wrap{grid-template-columns:1fr}}
+</style>
+<section class="tour" id="tourists"><div class="wrap">
+ <div>
+  <h2>Туристический поток - одна воронка из трёх проектов</h2>
+  <p class="muted">Три первых направления работают вместе: турфирмы в России узнают о ресторане, местные операторы привозят автобусы, а готовые комплексные обеды делают группу быстрой и выгодной для всех.</p>
+  <a class="btn" href="#directions" data-jump="tour">Открыть проекты «Туристы»</a>
+ </div>
+ <ol class="flow" id="flow"></ol>
+</div></section>
+
+<style>
+.prod{padding:64px 0;background:linear-gradient(180deg,var(--bg),var(--soft))}
+.prod .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.prod .head p{max-width:52ch;margin:10px 0 0}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.pi{display:grid;grid-template-rows:auto 1fr;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-align:left;padding:0;font:inherit;color:inherit;cursor:pointer}
+.pi .top{display:flex;align-items:center;gap:14px;padding:18px;background:var(--soft);border-bottom:1px solid var(--line)}
+.pi .top h3{font-size:20px}
+.pi .bd{padding:16px 18px 18px;font-size:14px}
+.pi .bd p{margin:0 0 10px;color:var(--mute)}
+.pi .bd i{font-style:normal;font-weight:600;color:var(--gold2)}
+</style>
+<section class="prod" id="production"><div class="wrap">
+ <div class="head"><div><h2>Своё производство</h2><p class="muted">Отдельное направление: продукты под маркой «Оазиса» для ресторана, будущих точек сети, доставки и магазинов Паттайи.</p></div><a class="btn ghost" href="#directions" data-jump="prod">Показать в общем списке</a></div>
+ <div class="plist" id="plist"></div>
+</div></section>
+
+<style>
+.people{padding:64px 0}
+.people .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.people .head p{max-width:56ch;margin:10px 0 0}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.ptabs button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:#fff;font:500 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.ptabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.ptabs b{font-weight:700;margin-left:6px}
+.plp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.pp{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.pp .who{flex:1;display:block}
+.pp b{display:block;font-size:16px}
+.pp small{color:var(--mute);font-size:13px}
+.pp a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:8px;border:1px solid var(--gold);color:var(--gold2);font-weight:600;font-size:13px;text-decoration:none}
+.padd{display:grid;grid-template-columns:140px minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.2fr) auto;gap:8px;margin-bottom:16px}
+@media(max-width:820px){.padd{grid-template-columns:1fr 1fr}.padd input,.padd button{grid-column:span 2}}
+.pp .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:20px;min-width:32px;min-height:32px}
+.pempty{grid-column:1/-1;border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mute);background:var(--soft)}
+</style>
+<section class="partners" id="partners"><div class="wrap">
+ <div class="head"><h2>Заявки партнёров</h2><p class="muted">Люди, которые сами зарегистрировались, чтобы сотрудничать: их предложение, основа сотрудничества, фото и видео из кабинета.</p></div>
+ <div class="plst" id="plst"></div>
+</div></section>
+<section class="people" id="people"><div class="wrap">
+ <div class="head"><div><h2>Блогеры и стендаперы</h2><p class="muted">Кого приглашаем в «Оазис»: блогеры для рекламы ресторана и стендаперы для вечеров. Список пополняется по мере того, как находим людей.</p></div></div>
+ <div class="ptabs" id="ptabs" role="toolbar" aria-label="Кого показать">
+  <button data-t="blogger" aria-pressed="true">Блогеры<b id="nb"></b></button>
+  <button data-t="standup" aria-pressed="false">Стендаперы<b id="ns"></b></button>
+ </div>
+ <form class="padd" id="padd"><select id="pty" aria-label="Кто"><option value="blogger">Блогер</option><option value="standup">Стендапер</option></select><input id="pnm" placeholder="Имя" required><input id="purl" placeholder="Ссылка https://…" required><input id="pnt" placeholder="Заметка (необязательно)"><button class="btn" type="submit">Добавить</button></form>
+ <div class="plp" id="plp"></div>
+</div></section>
+
+<style>
+.points{padding:64px 0}
+.points .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.pt{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.pt b{font:600 22px Inter,sans-serif;display:block}
+.pt span{font-size:13px;color:var(--mute)}
+.pt .gl{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--gold2)}
+.pt:not(.on){opacity:.45}
+.pt.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--card))}
+.map{border-radius:14px;background:var(--soft);border:1px solid var(--line);padding:18px}
+.map svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.points .wrap{grid-template-columns:1fr}.pgrid{grid-template-columns:1fr}}
+</style>
+<section class="points" id="points"><div class="wrap">
+ <div>
+  <h2>Точки в Паттайе</h2>
+  <p class="muted">Действующий ресторан - основа для упаковки франшизы. Районы для новых точек ниже - варианты для обсуждения, не решения.</p>
+  <div class="pgrid">
+   <div class="pt on"><b>Пратамнак</b><span>Действующий ресторан «Оазис» · ночной рынок Пратамнак</span><a class="gl" href="https://www.google.com/search?q=Oasis+Russian+Restaurant&amp;stick=H4sIAAAAAAAA_-NgU1I1qDA2NDCyNE9MTUozSDFNtUyzMqgwTTY2STZNTUxJMjdONkxMW8Qq4Z9YnFmsEFRaXJyZmKcQlFpcklhalJhXAgDkoOdhRAAAAA&amp;hl=ru">Oasis Russian Restaurant в Google →</a></div>
+   <div class="pt"><b>Джомтьен</b><span>Кандидат · жилой район, много русскоязычных</span></div>
+   <div class="pt"><b>Центральная Паттайя</b><span>Кандидат · туристический трафик</span></div>
+   <div class="pt"><b>Наклуа / Северная</b><span>Кандидат · отели и семейный отдых</span></div>
+  </div>
+ </div>
+ <div class="map">
+  <svg viewBox="0 0 320 340" role="img" aria-label="Схема побережья Паттайи с действующей точкой на Пратамнаке и районами-кандидатами">
+   <rect width="320" height="340" fill="none"/>
+   <path d="M0 0h120c-10 40 10 70 0 110-8 30 18 50 6 80-10 26 8 50 0 80-6 24 6 50 0 70H0z" fill="#5aa5ad" opacity=".35"/>
+   <path d="M120 0c-10 40 10 70 0 110-8 30 18 50 6 80-10 26 8 50 0 80-6 24 6 50 0 70" fill="none" stroke="#b8873b" stroke-width="2"/>
+   <g font-family="Inter,sans-serif" font-size="12" fill="currentColor">
+    <g transform="translate(150 50)" opacity=".4"><circle r="7" fill="none" stroke="#b8873b" stroke-width="2"/><text x="14" y="4">Наклуа</text></g>
+    <g transform="translate(150 130)" opacity=".4"><circle r="7" fill="none" stroke="#b8873b" stroke-width="2"/><text x="14" y="4">Центр</text></g>
+    <g transform="translate(150 205)"><circle r="11" fill="#b8873b"/><circle r="4" fill="#fff"/><text x="18" y="4" font-weight="700">Пратамнак · Оазис</text></g>
+    <g transform="translate(150 285)" opacity=".4"><circle r="7" fill="none" stroke="#b8873b" stroke-width="2"/><text x="14" y="4">Джомтьен</text></g>
+   </g>
+   <text x="20" y="320" font-family="Inter,sans-serif" font-size="11" fill="#2f6f79">Сиамский залив</text>
+  </svg>
+ </div>
+</div></section>
+
+<style>
+.team{padding:0 0 64px}
+.team .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.box{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--card)}
+.who{display:flex;gap:18px;align-items:center}
+.av{flex:none;width:84px;height:84px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:700 30px Inter,sans-serif;color:var(--gold)}
+.box h3{font-size:24px}
+.box ul{margin:14px 0 0;padding-left:18px}
+.box li{margin:4px 0}
+@media(max-width:820px){.team .wrap{grid-template-columns:1fr}}
+</style>
+<section class="team" id="team"><div class="wrap">
+ <div class="box">
+  <div class="who"><div class="av">ЯН</div><div><span class="muted">Владелец</span><h3>Янис</h3><span class="muted">Ресторан «Оазис» и другие бизнесы в Паттайе</span></div></div>
+ </div>
+ <div class="box">
+  <div class="who"><div class="av">АИ</div><div><span class="muted">Ведущий направлений</span><h3>Андрей Измайлов</h3><span class="muted">IT, автоматизация, маркетинг и запуск проектов</span></div></div>
+ </div>
+</div></section>
+
+<style>
+.faq{padding:0 0 64px}
+.faq h2{text-align:center;margin-bottom:24px}
+.fq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+details{border:1px solid var(--line);border-radius:10px;padding:0 18px;background:var(--card)}
+summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-weight:500}
+summary::after{content:"+";color:var(--gold);font-size:22px}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px;color:var(--mute);font-size:15px}
+@media(max-width:760px){.fq{grid-template-columns:1fr}}
+</style>
+<section class="faq" id="faq"><div class="wrap">
+ <h2>Частые вопросы</h2>
+ <div class="fq" id="fq"></div>
+</div></section>
+
+<style>
+.band{background:linear-gradient(100deg,#a8772f,#c99a4c);color:#fff}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:34px;padding-bottom:34px}
+.band h2{font-size:clamp(26px,3.4vw,38px)}
+.band p{margin:6px 0 0;opacity:.9}
+.band .btn{background:#fff;color:#7a5520;border-color:#fff}
+footer{background:var(--soft);padding:44px 0 26px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:24px}
+footer b{display:block;margin-bottom:8px}
+footer a{display:block;text-decoration:none;color:var(--mute);padding:3px 0}
+footer a:hover{color:var(--gold)}
+.copy{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:var(--mute);font-size:13px}
+@media(max-width:760px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="contact"><div class="wrap">
+ <div><h2>Есть новая задача для «Оазиса»?</h2><p>Напишите - добавим её отдельным направлением на эту страницу.</p></div>
+ <a class="btn" href="https://t.me/izmaylov_th">Telegram @izmaylov_th →</a>
+</div></section>
+<footer><div class="wrap">
+ <div><b style="font:700 24px Inter,sans-serif">ОАЗИС</b><span class="muted">Oasis Russian Restaurant · Пратамнак, Паттайя</span><a href="https://www.google.com/search?q=Oasis+Russian+Restaurant&amp;stick=H4sIAAAAAAAA_-NgU1I1qDA2NDCyNE9MTUozSDFNtUyzMqgwTTY2STZNTUxJMjdONkxMW8Qq4Z9YnFmsEFRaXJyZmKcQlFpcklhalJhXAgDkoOdhRAAAAA&amp;hl=ru">Открыть в Google →</a></div>
+ <div><b>Туристы</b><a href="#directions" data-open="buses">Турфирмы и автобусы</a><a href="#directions" data-open="lunch">Комплексные обеды</a><a href="#directions" data-open="notify">Оповещение РФ</a></div>
+ <div><b>Рост</b><a href="#directions" data-open="franchise">Франшиза</a></div>
+ <div><b>Производство</b><a href="#directions" data-open="kvass">Квас</a><a href="#directions" data-open="pelmeni">Пельмени</a><a href="#directions" data-open="confect">Кондитерские изделия</a><a href="#directions" data-open="smoke">Копчение рыбы</a></div>
+ <div><b>Продвижение</b><a href="#directions" data-open="influencers">Инфлюенсеры</a><a href="#directions" data-open="artists">Артисты и атмосфера</a><a href="#directions" data-open="standup">Стендап-вечера</a><a href="#people">Блогеры и стендаперы</a></div>
+</div><div class="wrap copy">Планы работ - рабочие черновики для обсуждения с Янисом. Связь: Telegram @izmaylov_th · WhatsApp +7 963 833-31-29</div></footer>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;max-width:640px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.35)}
+.jr{display:grid;gap:10px;margin-top:10px}
+.je{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.je .h{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.je .k{font-weight:700;font-size:12px;padding:2px 8px;border-radius:10px;color:#fff}
+.je p{margin:6px 0 0;white-space:pre-wrap}
+.je .ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.je .ph img{width:92px;height:92px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.je .del{margin-left:auto;border:0;background:none;color:var(--mute);cursor:pointer;min-height:32px;font-size:13px}
+.jf{display:grid;gap:8px;border:1px dashed var(--line);border-radius:10px;padding:12px;background:var(--soft)}
+.jf .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.jf select{width:auto}
+.jf .row .btn[type=submit]{margin-left:auto}
+.pv{display:flex;gap:6px;flex-wrap:wrap}.pv img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+dialog::backdrop{background:rgba(40,30,15,.3)}
+.dh{padding:26px 26px 18px;position:relative;display:flex;gap:16px;align-items:center;background:var(--soft);border-bottom:1px solid var(--line)}
+.dh h3{font-size:28px}
+.dh small{opacity:.9}
+.dx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
+.dh small{color:var(--mute)}
+.db{padding:22px 26px 26px}
+.db h4{margin:18px 0 8px;font-size:13px;color:var(--gold2)}
+.db ol{margin:0;padding-left:20px}.db li{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13px}
+</style>
+<dialog id="dlg" aria-labelledby="dT"><div class="dh"><button class="dx" id="dX" aria-label="Закрыть">×</button><span id="dI"></span><div><small id="dG"></small><h3 id="dT"></h3></div></div><div class="db" id="dB"></div></dialog>
+
+<style>
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+/* минимализм: белый и светло-серый, чёрный текст, синий акцент, без теней и рамок */
+.btn{border-radius:999px;padding:0 22px;background:var(--gold);border-color:var(--gold);color:#fff;font-weight:500;font-family:inherit;font-size:15px;min-height:40px}
+.btn:hover{background:#0077ed}
+.btn.ghost{background:transparent;color:var(--gold2);border-color:transparent;padding:0 6px}
+.btn.ghost:hover{text-decoration:underline;background:transparent}
+header{background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+header .wrap{height:48px}
+header nav{gap:28px}header nav a,header #who{font-size:12px;color:var(--ink);opacity:.8}header nav a:hover{opacity:1;color:var(--ink)}
+header .logo b{font-size:17px;font-weight:600;letter-spacing:.02em}header .logo small{display:none}header .logo svg{width:24px;height:24px}
+header .btn{min-height:30px;font-size:12px;padding:0 12px}
+.hero{background:#fff;color:var(--ink);padding-bottom:20px}
+.hero .wrap{grid-template-columns:1fr;text-align:center;justify-items:center;padding-top:72px;padding-bottom:20px;gap:44px}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+.hero h1 span{font-size:clamp(19px,2.2vw,24px);font-weight:600;color:var(--mute);margin-bottom:6px;letter-spacing:-.01em}
+.hero p{margin:18px auto 22px;font-size:clamp(17px,1.8vw,21px);color:var(--mute)}
+.hero .cta{justify-content:center;gap:20px}
+.hero .btn.ghost::after{content:" ›"}
+.hicons{width:100%;max-width:980px;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.hi{background:var(--soft);border:0;border-radius:18px;color:var(--ink);font-weight:500;font-size:12px;padding:18px 8px;backdrop-filter:none}
+.hi:hover{transform:scale(1.03);box-shadow:none}
+.hi .ib{width:44px!important;height:44px!important}
+@media(max-width:900px){.hicons{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.hicons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ai{background:#fff;border:0;padding:8px 0 0;margin:0}
+.ai .wrap{max-width:720px}
+.ai form{background:var(--soft);border-radius:14px;padding:6px 6px 6px 16px;align-items:center;box-shadow:none}
+.ai input{border:0;background:transparent;min-height:44px;padding:0}.ai input:focus{outline:0}
+.ai .btn{min-height:40px;gap:6px}
+.ai .log{background:transparent;padding:0;box-shadow:none;margin-bottom:12px}
+.ai .m{border-radius:18px;font-size:15px}
+.ai .u{background:var(--gold);color:#fff;border:0}.ai .a{background:var(--soft);border:0}
+.strip{border:0;margin:56px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip .wrap{text-align:center;padding-top:36px;padding-bottom:36px}
+.strip div b{color:var(--ink);font-weight:600;font-size:clamp(32px,4vw,48px);letter-spacing:-.03em}
+.strip div span{font-size:14px}
+.dir,.prod,.people,.points,.tour{padding:96px 0}
+.dir .head,.prod .head,.people .head{flex-direction:column;align-items:center;text-align:center;margin-bottom:36px}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+.prod .head p,.people .head p{margin-inline:auto;font-size:19px}
+.tabs{border:0;border-radius:999px;box-shadow:none;background:var(--soft);padding:4px;max-width:980px;margin:0 auto 32px}
+.tabs button{border-radius:999px;font-size:14px;min-height:38px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tabs input{border-radius:999px;border:0;background:#fff;min-height:38px}
+.card{border:0;border-radius:22px;box-shadow:none;background:var(--soft)}
+.card:hover{transform:scale(1.015);box-shadow:none}
+.card .pic{background:transparent;border:0;height:120px}
+.card .tag{background:transparent;color:var(--mute);font-weight:500;padding:0;font-size:12px}
+.card .num{color:#c7c7cc;font-weight:600}
+.card .body{padding:4px 22px 22px}
+.card h3{font-size:21px;font-weight:600}
+.card p{font-size:15px}
+.card .meta{border-top:0;font-size:14px}.card .meta i{color:var(--gold2);font-weight:400}
+.card.soon{border:0;background:#fff;outline:1px dashed var(--line)}
+.prod{background:#fff}
+.pi{border:0;border-radius:22px;box-shadow:none;background:var(--soft)}
+.pi .top{background:transparent;border:0}
+.pi .bd i{color:var(--gold2);font-weight:400}
+.tour{background:var(--soft)}
+.tour .btn{margin-top:8px}
+.flow li{border:0;border-radius:18px;box-shadow:none;background:#fff}
+.ptabs{justify-content:center}
+.ptabs button{border-radius:999px;border:0;background:var(--soft)}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.padd input,.padd select{border-radius:12px;background:var(--soft);border-color:transparent}
+.pp,.pt,.box,details{border:0;border-radius:18px;box-shadow:none;background:var(--soft)}
+.pp a{border:0;color:var(--gold2);font-weight:400;padding:0 6px}
+.pempty{border:0;background:var(--soft)}
+.pt.on{background:var(--ink);color:#fff}.pt.on span{color:rgba(255,255,255,.7)}.pt.on .gl{color:#2997ff}
+.pt .gl{color:var(--gold2);font-weight:400}
+.map{border:0;border-radius:22px;background:var(--soft)}
+.map circle{stroke:var(--gold)!important}.map circle[fill="#b8873b"]{fill:var(--gold)}.map path[stroke="#b8873b"]{stroke:#86868b}
+.team{padding-top:0}
+.faq h2{margin-bottom:28px}
+summary::after{color:var(--gold)}
+.band{background:var(--soft);color:var(--ink)}
+.band .wrap{flex-direction:column;text-align:center;padding-top:72px;padding-bottom:72px}
+.band p{color:var(--mute)}
+.band .btn{background:var(--gold);color:#fff;border-color:var(--gold)}
+footer{background:var(--soft);color:var(--mute);font-size:12px;border-top:1px solid var(--line)}
+footer b{color:var(--ink);font-weight:600}footer a{color:var(--mute)}footer a:hover{color:var(--ink);text-decoration:underline}
+.copy{border-top-color:var(--line)}
+dialog{border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.dh{background:#fff;border-bottom:1px solid var(--line)}
+.dx{border:0;background:var(--soft)}
+.db h4{color:var(--ink);font-size:13px;text-transform:none}
+.chips span{border:0;background:var(--soft)}
+.jf{border:0;border-radius:16px;background:var(--soft)}
+.jf textarea,.jf select{border-color:transparent}
+.jf .btn.ghost{color:var(--gold2)}
+.je{border:0;background:var(--soft);border-radius:14px}
+#login{background:var(--soft)}
+#login form{border:0;border-radius:22px;box-shadow:none}
+#login .btn{min-height:44px;font-size:16px}
+input,select,textarea{border-radius:12px}
+@media(max-width:600px){.ai form{flex-wrap:wrap}.ai .btn{width:100%;justify-content:center}.dir,.prod,.people,.points,.tour{padding:64px 0}}
+</style>
+</div>
+<script>
+{
+const I={
+ bus:'<path d="M8 10h40a6 6 0 0 1 6 6v26H8z" fill="#fff"/><path d="M12 15h12v10H12zM28 15h12v10H28zM44 15h6v14h-6z" fill="#2f6f79"/><rect x="8" y="34" width="46" height="4" fill="#e8c27a"/><circle cx="18" cy="44" r="5" fill="#2b2620"/><circle cx="44" cy="44" r="5" fill="#2b2620"/>',
+ plate:'<circle cx="32" cy="32" r="22" fill="#fff"/><circle cx="32" cy="32" r="14" fill="none" stroke="#e8c27a" stroke-width="3"/><path d="M6 14v14a4 4 0 0 0 4 4v18M14 14v14a4 4 0 0 1-4 4M58 14c-6 4-6 14 0 18v18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ mega:'<path d="M10 26h10l24-12v36L20 38H10z" fill="#fff"/><path d="M20 38l4 14h6l-3-14" fill="#e8c27a"/><path d="M50 22c4 4 4 16 0 20M54 16c8 8 8 24 0 32" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ store:'<path d="M8 22l6-12h36l6 12z" fill="#e8c27a"/><path d="M10 22h44v30H10z" fill="#fff"/><rect x="26" y="34" width="12" height="18" fill="#2f6f79"/><path d="M8 22c0 5 8 5 8 0 0 5 8 5 8 0 0 5 8 5 8 0 0 5 8 5 8 0 0 5 8 5 8 0 0 5 8 5 8 0" stroke="#fff" stroke-width="2" fill="none"/>',
+ kvass:'<path d="M24 6h16v8l6 10v30a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V24l6-10z" fill="#fff"/><path d="M20 30h24v22H20z" fill="#8a4f1c"/><path d="M20 30h24v5H20z" fill="#f3e2b8"/><rect x="24" y="4" width="16" height="5" rx="2" fill="#e8c27a"/>',
+ star:'<rect x="14" y="6" width="36" height="52" rx="7" fill="#fff"/><circle cx="32" cy="28" r="10" fill="#e8c27a"/><path d="M28 23l10 5-10 5z" fill="#fff"/><path d="M22 46h20" stroke="#2f6f79" stroke-width="3" stroke-linecap="round"/>',
+ music:'<path d="M26 14l24-6v32" stroke="#fff" stroke-width="4" fill="none"/><path d="M26 14v32" stroke="#fff" stroke-width="4"/><circle cx="20" cy="46" r="7" fill="#e8c27a"/><circle cx="44" cy="40" r="7" fill="#e8c27a"/>',
+ dump:'<ellipse cx="32" cy="40" rx="24" ry="12" fill="#fff" opacity=".35"/><path d="M14 36c0-12 8-20 18-20s18 8 18 20c-6 3-12 4-18 4s-12-1-18-4z" fill="#fff"/><path d="M20 22c2 3 2 6 0 9M27 18c2 4 2 8 0 12M35 18c-2 4-2 8 0 12M43 22c-2 3-2 6 0 9" stroke="#e8c27a" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ cake:'<rect x="12" y="34" width="40" height="18" rx="3" fill="#fff"/><rect x="16" y="22" width="32" height="13" rx="3" fill="#f3e2b8"/><path d="M12 40c4 3 8 3 10 0 3 3 7 3 10 0 3 3 7 3 10 0 3 3 7 3 10 0" stroke="#e8c27a" stroke-width="3" fill="none"/><path d="M32 22v-8" stroke="#fff" stroke-width="3"/><path d="M32 6c3 3 3 6 0 8-3-2-3-5 0-8z" fill="#e8c27a"/>',
+ fish:'<path d="M8 32c10-12 26-14 38-6l10-8v28l-10-8C34 46 18 44 8 32z" fill="#fff"/><circle cx="18" cy="30" r="2.5" fill="#2b2620"/><path d="M28 24c3 5 3 11 0 16M36 24c3 5 3 11 0 16" stroke="#e8c27a" stroke-width="2.5" fill="none"/><path d="M20 10c-4 4 4 6 0 10M30 8c-4 4 4 6 0 10M40 10c-4 4 4 6 0 10" stroke="#fff" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"/>',
+ mic:'<rect x="24" y="6" width="16" height="28" rx="8" fill="#fff"/><path d="M18 28c0 9 6 14 14 14s14-5 14-14" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 42v10M24 54h16" stroke="#e8c27a" stroke-width="3.5" stroke-linecap="round"/><path d="M28 14h8M28 20h8" stroke="#e8c27a" stroke-width="2.5" stroke-linecap="round"/>',
+ plus:'<circle cx="32" cy="32" r="22" fill="none" stroke="#b8873b" stroke-width="2" stroke-dasharray="5 5"/><path d="M32 22v20M22 32h20" stroke="#b8873b" stroke-width="3" stroke-linecap="round"/>'
+};
+const G={tour:'Туристы',grow:'Рост сети',prod:'Производство',promo:'Реклама и атмосфера'};
+const F=[
+ ['Как добавить блогера или запись?','Через форму на сайте или одной фразой в строке ИИ: «добавь стендапера Ивана, ссылка…» или «в квас запиши: нашли поставщика бутылок».'],
+ ['Где видно, что уже сделано?','Откройте направление - внизу журнал: записи «Сделано», «В работе», «Заметка» с фото. Можно также спросить ИИ в строке вверху.'],
+ ['Связаны ли проекты «Туристы» между собой?','Да: оповещение РФ, турфирмы и комплексные обеды работают как одна воронка привлечения групп.'],
+ ['Нужен ли отдельный сайт для франшизы?','Предлагаем лендинг франшизы - когда будет готова экономика одной точки.']
+];
+const SB='https://roqmejclibyyjlnxshzu.supabase.co',ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvcW1lamNsaWJ5eWpsbnhzaHp1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxMzQ5OTcsImV4cCI6MjEwMTcxMDk5N30.Y4FhKvSa8b515buVumv3UTzX6mLti1aEmbrL38Jnvuc',FN=SB+'/functions/v1/oasis-ai';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${I[k]||''}</svg>`;
+const cssc=c=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'transparent';
+const badge=(d,n)=>`<span class="ib" style="width:${n}px;height:${n}px;background:${cssc(d.bg)}">${svg(d.icon)}</span>`;
+const $=id=>document.getElementById(id);
+let TOKEN='';try{TOKEN=localStorage.getItem('oasis_t')||''}catch(e){}
+let D=[],P=[],L=[],ME=null,grp='all',pt='blogger',curDir=null;
+async function rpc(fn,args){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:ANON,Authorization:'Bearer '+ANON,'Content-Type':'application/json'},body:JSON.stringify(args)});const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch(e){}throw new Error(m)}return t?JSON.parse(t):null}
+async function fn(body){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,token:TOKEN})});const j=await r.json().catch(()=>({error:'bad_response'}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+function showLogin(msg){$('app').hidden=true;$('cab').hidden=true;$('login').hidden=false;showForm('lform');$('lerr').textContent=msg||''}
+let ROLE='',PARTS=[],CP=null;
+async function load(){
+ try{const w=await rpc('oasis_whoami',{p_token:TOKEN});ROLE=w.role;
+  if(ROLE==='partner'){CP=await rpc('oasis_partner_me',{p_token:TOKEN});$('login').hidden=true;$('app').hidden=true;$('cab').hidden=false;paintCab();return}
+  const [d,pl]=await Promise.all([rpc('oasis_data',{p_token:TOKEN}),rpc('oasis_partners_list',{p_token:TOKEN})]);ME=d.me;D=d.directions||[];P=d.people||[];L=d.log||[];PARTS=pl||[];$('login').hidden=true;$('cab').hidden=true;$('app').hidden=false;paint();reveal()}
+ catch(e){if(/forbidden/.test(e.message)){try{localStorage.removeItem('oasis_t')}catch(_){}TOKEN='';showLogin('')}else showLogin('Нет связи с сервером. Обновите страницу.')}
+}
+$('lform').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textContent='Входим…';
+ try{const r=await rpc('oasis_login',{p_login:$('lu').value,p_pass:$('lp').value});TOKEN=r.token;try{localStorage.setItem('oasis_t',TOKEN)}catch(_){}$('lp').value='';await load()}
+ catch(err){$('lerr').textContent=/bad_login/.test(err.message)?'Неверный логин или пароль':'Не удалось войти: '+err.message}});
+$('logout').addEventListener('click',async()=>{try{await rpc('oasis_logout',{p_token:TOKEN})}catch(e){}try{localStorage.removeItem('oasis_t')}catch(e){}TOKEN='';showLogin('Вы вышли.')});
+
+const KIND={done:['Сделано','#2e7d4f'],progress:['В работе','#b8873b'],note:['Заметка','#5b6470']};
+const logOf=id=>L.filter(l=>l.direction===id);
+const fmt=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function paint(){
+ $('who').textContent=ME?ME.name:'';
+ $('nDir').textContent=D.filter(d=>!d.soon).length;
+ render();renderP();
+ $('flow').innerHTML=D.filter(d=>d.g==='tour').map(d=>`<li>${badge(d,54)}<div><b>${esc(d.t)}</b><span>${esc(d.goal)}</span></div></li>`).join('');
+ $('hicons').innerHTML=D.filter(d=>!d.soon).map(d=>`<button class="hi" data-id="${esc(d.id)}">${badge(d,58)}<span>${esc(d.t)}</span></button>`).join('');
+ renderParts();
+ $('plist').innerHTML=D.filter(d=>d.g==='prod').map(d=>`<button class="pi" data-id="${esc(d.id)}"><div class="top">${badge(d,56)}<h3>${esc(d.t)}</h3></div><div class="bd"><p>${esc(d.goal)}</p><i>План и журнал → ${logOf(d.id).length?logOf(d.id).length+' зап.':''}</i></div></button>`).join('');
+ if(curDir&&$('dlg').open)open(curDir,true);
+}
+const grid=$('grid'),q=$('q');
+function render(){
+ const s=q.value.trim().toLowerCase();
+ const list=D.filter(d=>(grp==='all'||d.g===grp)&&(!s||(d.t+' '+d.s+' '+logOf(d.id).map(l=>l.body).join(' ')).toLowerCase().includes(s)));
+ grid.innerHTML=list.map(d=>{const n=logOf(d.id).length,last=logOf(d.id)[0];return d.soon?`<div class="card soon"><div class="pic">${badge(d,76)}</div><div class="body"><h3>${esc(d.t)}</h3><p>${esc(d.s)}</p><div class="meta"><span class="muted">Скоро</span></div></div></div>`:
+ `<button class="card" data-id="${esc(d.id)}"><div class="pic"><span class="tag">${esc(d.tag)}</span><span class="num">${D.indexOf(d)+1}</span>${badge(d,76)}</div><div class="body"><h3>${esc(d.t)}</h3><p>${esc(d.s)}</p><div class="meta"><span class="muted">${n?`Журнал: ${n} · ${esc(KIND[last.kind][0].toLowerCase())}`:`${(d.steps||[]).length} этапов плана`}</span><i>Подробнее →</i></div></div></button>`}).join('')||'<p class="muted">Ничего не найдено.</p>';
+}
+function setG(g){setTimeout(reveal,0);grp=g;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));render()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setG(b.dataset.g)});
+q.addEventListener('input',render);
+const dlg=$('dlg');let pend=[];
+function entry(l){const k=KIND[l.kind]||KIND.note;return `<div class="je"><div class="h"><span class="k" style="background:${k[1]}">${k[0]}</span><span>${esc(fmt(l.created_at))}</span><span>· ${esc(l.author||'')}</span><button class="del" data-del="${Number(l.id)}">Удалить</button></div>${l.body?`<p>${esc(l.body)}</p>`:''}${(l.photos||[]).length?`<div class="ph">${l.photos.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Фото к записи" loading="lazy"></a>`).join('')}</div>`:''}</div>`}
+function open(id,keep){const d=D.find(x=>x.id===id);if(!d||d.soon)return;curDir=id;
+ const draft=keep&&$('jt')?$('jt').value:'';
+ $('dI').innerHTML=badge(d,60);$('dG').textContent=(G[d.g]||'')+' · направление '+(D.indexOf(d)+1);$('dT').textContent=d.t;
+ $('dB').innerHTML=`<p>${esc(d.s)}</p><h4>Цель</h4><p style="margin:0">${esc(d.goal)}</p><h4>План работ</h4><ol>${(d.steps||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol><h4>Что делаем для запуска</h4><div class="chips">${(d.tools||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+${id==='influencers'?`<h4>Блогеры и стендаперы (${P.length})</h4><div class="chips">${P.map(x=>`<span><a href="${esc(safe(x.url))}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(x.name)} · ${esc(plat(x.url))}</a></span>`).join('')||'<span>пока пусто</span>'}</div><p style="margin:8px 0 0"><a href="#people" class="jl" style="color:var(--gold2);text-decoration:none">Весь список и добавление ›</a></p>`:''}
+ <h4>Журнал - ход событий</h4>
+ <form class="jf" id="jf"><textarea id="jt" rows="3" placeholder="Что сделали, договорились, заметка…"></textarea><div class="pv" id="pv"></div>
+ <div class="row"><select id="jk" aria-label="Тип записи"><option value="done">Сделано</option><option value="progress">В работе</option><option value="note" selected>Заметка</option></select>
+ <label class="btn ghost" style="cursor:pointer">Фото<input id="jp" type="file" accept="image/*" multiple hidden></label><span class="muted" id="jmsg" style="font-size:13px"></span><button class="btn" type="submit">Добавить</button></div></form>
+ <div class="jr" id="jr">${logOf(id).map(entry).join('')||'<p class="muted" style="margin:0">Записей пока нет.</p>'}</div>`;
+ $('jt').value=draft;if(!keep)pend=[];showPend();
+ if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}}
+function showPend(){const pv=$('pv');if(pv)pv.innerHTML=pend.map(p=>`<img src="${p.url}" alt="">`).join('')}
+function shrink(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const m=1600,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};img.onerror=()=>rej(new Error('Не удалось прочитать фото'));img.src=u})}
+dlg.addEventListener('change',async e=>{if(e.target.id!=='jp')return;const fs=[...e.target.files].slice(0,10-pend.length);$('jmsg').textContent='Готовим фото…';
+ for(const f of fs){try{pend.push({url:await shrink(f)})}catch(err){$('jmsg').textContent=err.message}}e.target.value='';showPend();$('jmsg').textContent=pend.length?`Фото: ${pend.length}`:''});
+dlg.addEventListener('submit',async e=>{if(e.target.id!=='jf')return;e.preventDefault();const body=$('jt').value.trim();if(!body&&!pend.length){$('jmsg').textContent='Напишите текст или добавьте фото';return}
+ const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+ try{const urls=[];for(let i=0;i<pend.length;i++){$('jmsg').textContent=`Загружаем фото ${i+1} из ${pend.length}…`;const r=await fn({action:'upload',contentType:'image/jpeg',data:pend[i].url.split(',')[1]});urls.push(r.url)}
+  $('jmsg').textContent='Сохраняем…';await rpc('oasis_log_add',{p_token:TOKEN,p_direction:curDir,p_kind:$('jk').value,p_body:body,p_photos:urls});pend=[];$('jt').value='';await load()}
+ catch(err){$('jmsg').textContent='Ошибка: '+err.message}finally{btn.disabled=false}});
+dlg.addEventListener('click',e=>{if(e.target.closest('.jl')){dlg.close();curDir=null}});
+dlg.addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;
+ if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Точно удалить?';setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.textContent='Удалить'}},4000);return}
+ try{await rpc('oasis_log_delete',{p_token:TOKEN,p_id:Number(b.dataset.del)});await load()}catch(err){alertMsg(err.message)}});
+function alertMsg(m){const x=$('jmsg');if(x)x.textContent='Ошибка: '+m}
+grid.addEventListener('click',e=>{const c=e.target.closest('.card[data-id]');if(c)open(c.dataset.id)});
+$('hicons').addEventListener('click',e=>{const c=e.target.closest('.hi[data-id]');if(c)open(c.dataset.id)});
+$('plist').addEventListener('click',e=>{const c=e.target.closest('.pi');if(c)open(c.dataset.id)});
+$('dX').addEventListener('click',()=>{dlg.close();curDir=null});
+dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();curDir=null}});
+document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',()=>{setG('all');setTimeout(()=>open(a.dataset.open),350)}));
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>setG(a.dataset.jump)));
+$('fq').innerHTML=F.map(([a,b])=>`<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join('');
+const plat=u=>{u=String(u).toLowerCase();return u.includes('instagram')?'Instagram':u.includes('tiktok')?'TikTok':u.includes('youtu')?'YouTube':u.includes('t.me')||u.includes('telegram')?'Telegram':u.includes('vk.com')?'ВКонтакте':'Сайт'};
+const safe=u=>/^https?:\/\//i.test(u)?u:'#';
+function renderP(){
+ $('nb').textContent=P.filter(x=>x.type==='blogger').length;$('ns').textContent=P.filter(x=>x.type==='standup').length;$('pty').value=pt;
+ const l=P.filter(x=>x.type===pt);
+ $('plp').innerHTML=l.length?l.map(x=>`<div class="pp">${badge({icon:x.type==='standup'?'mic':'star',bg:x.type==='standup'?'#c2562e':'#9a3d4a'},48)}<div class="who"><b>${esc(x.name)}</b><small>${esc(plat(x.url))}${x.note?' · '+esc(x.note):''}</small></div><a href="${esc(safe(x.url))}" target="_blank" rel="noopener">Открыть</a><button class="x" data-pdel="${Number(x.id)}" aria-label="Удалить ${esc(x.name)}" title="Удалить">×</button></div>`).join(''):`<div class="pempty">${pt==='standup'?'Стендаперов пока нет':'Блогеров пока нет'} - добавьте через форму выше или попросите ИИ.</div>`;
+}
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pt=b.dataset.t;document.querySelectorAll('#ptabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderP()});
+$('padd').addEventListener('submit',async e=>{e.preventDefault();let u=$('purl').value.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;
+ try{await rpc('oasis_people_add',{p_token:TOKEN,p_type:$('pty').value,p_name:$('pnm').value.trim(),p_url:u,p_note:$('pnt').value.trim()});pt=$('pty').value;document.querySelectorAll('#ptabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===pt));e.target.reset();await load()}catch(err){$('pnm').setCustomValidity(err.message);$('pnm').reportValidity();setTimeout(()=>$('pnm').setCustomValidity(''),2000)}});
+$('plp').addEventListener('click',async e=>{const b=e.target.closest('[data-pdel]');if(!b)return;
+ if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Удалить?';b.style.fontSize='13px';setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.textContent='×';b.style.fontSize=''}},4000);return}
+ try{await rpc('oasis_people_delete',{p_token:TOKEN,p_id:Number(b.dataset.pdel)});await load()}catch(err){}});
+const H=[];
+function aiPaint(){$('ailog').innerHTML=H.slice(-6).map(m=>`<div class="m ${m.role==='user'?'u':'a'}${m.wait?' wait':''}">${esc(m.text)}</div>`).join('');$('ailog').scrollTop=1e6}
+$('aiform').addEventListener('submit',async e=>{e.preventDefault();const qv=$('aiq').value.trim();if(!qv)return;$('aiq').value='';
+ const hist=H.filter(m=>!m.wait).map(m=>({role:m.role,text:m.text}));H.push({role:'user',text:qv});const w={role:'assistant',text:'Думаю…',wait:true};H.push(w);aiPaint();
+ try{const r=await fn({action:'ask',question:qv,history:hist});w.text=r.answer.replace(/\*\*/g,'').replace(/[-–]/g,'-');w.wait=false;aiPaint();if(r.changed)await load()}
+ catch(err){w.text=err.message==='forbidden'?'Сессия истекла, войдите снова.':'Не получилось: '+err.message;w.wait=false;aiPaint()}});
+// ---- пароли
+function genPass(){const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint32Array(12);crypto.getRandomValues(b);let r='';for(const x of b)r+=a[x%a.length];return r.slice(0,4)+'-'+r.slice(4,8)+'-'+r.slice(8)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gen]');if(!g)return;const i=$(g.dataset.gen);i.value=genPass();i.type='text';g.textContent='Ещё вариант';try{navigator.clipboard.writeText(i.value).catch(()=>{})}catch(_){}});
+function showForm(id){['lform','rform','xform','codebox'].forEach(x=>$(x).hidden=x!==id)}
+$('toRec').addEventListener('click',e=>{e.preventDefault();showForm('xform');$('xl').value=$('lu').value;$('xl').focus()});
+document.querySelector('.toLogin2').addEventListener('click',e=>{e.preventDefault();showForm('lform')});
+let AFTER=null;
+function showCodes(login,pass,code,next){$('kvl').textContent=login;$('kvpw').hidden=!pass;$('kvp').textContent=pass||'';$('kvc').textContent=code;AFTER=next;$('app').hidden=true;$('cab').hidden=true;$('login').hidden=false;showForm('codebox')}
+$('kvcopy').addEventListener('click',()=>{const t=`Оазис - вход для партнёра\nСайт: https://app.scanbusiness.info/oasis/\nЛогин: ${$('kvl').textContent}${$('kvpw').hidden?'':'\nПароль: '+$('kvp').textContent}\nКод восстановления: ${$('kvc').textContent}`;try{navigator.clipboard.writeText(t).then(()=>$('kvcopy').textContent='Скопировано',()=>$('kvcopy').textContent='Не удалось, сделайте скриншот')}catch(_){$('kvcopy').textContent='Сделайте скриншот'}});
+$('kvok').addEventListener('click',()=>{$('kvcopy').textContent='Скопировать всё';const f=AFTER;AFTER=null;if(f)f()});
+$('xform').addEventListener('submit',async e=>{e.preventDefault();$('xerr').textContent='Проверяем…';
+ try{const r=await rpc('oasis_recover',{p_login:$('xl').value,p_code:$('xc').value,p_new:$('xp').value});TOKEN=r.token;try{localStorage.setItem('oasis_t',TOKEN)}catch(_){}const l=$('xl').value.trim().toLowerCase();e.target.reset();$('xerr').textContent='';showCodes(l,'',r.recovery,load)}
+ catch(err){$('xerr').textContent=/bad_code/.test(err.message)?'Неверный логин или код восстановления':/short_password/.test(err.message)?'Пароль должен быть не короче 6 символов':'Ошибка: '+err.message}});
+$('pwform').addEventListener('submit',async e=>{e.preventDefault();$('pwmsg').textContent='Меняем…';
+ try{await rpc('oasis_change_password',{p_token:TOKEN,p_old:$('po').value,p_new:$('pn').value});e.target.reset();$('pn').type='password';$('pwmsg').textContent='Пароль изменён'}
+ catch(err){$('pwmsg').textContent=/bad_password/.test(err.message)?'Текущий пароль неверный':/short_password/.test(err.message)?'Новый пароль короче 6 символов':'Ошибка: '+err.message}});
+$('newrc').addEventListener('click',async()=>{if(!confirmBtn($('newrc'),'Старый код перестанет работать - нажмите ещё раз'))return;try{const c=await rpc('oasis_new_recovery',{p_token:TOKEN});showCodes(CP?CP.login:'','',c,()=>{$('login').hidden=true;$('cab').hidden=false})}catch(err){$('pwmsg').textContent='Ошибка: '+err.message}});
+function confirmBtn(b,txt){if(b.dataset.c==='1'){b.dataset.c='';return true}const o=b.textContent;b.dataset.c='1';b.textContent=txt;setTimeout(()=>{if(b.dataset.c==='1'){b.dataset.c='';b.textContent=o}},4000);return false}
+// ---- регистрация партнёра
+$('toReg').addEventListener('click',e=>{e.preventDefault();showForm('rform');$('rn').focus()});
+$('toLogin').addEventListener('click',e=>{e.preventDefault();showForm('lform')});
+const RERR={login_taken:'Такой логин уже занят',short_password:'Пароль должен быть не короче 6 символов',bad_login:'Логин: латиница, цифры, точка, @, + или -, от 3 символов',required:'Заполните обязательные поля',too_many:'Слишком много регистраций, попробуйте позже'};
+$('rform').addEventListener('submit',async e=>{e.preventDefault();const b=document.querySelector('input[name=rb]:checked');$('rerr').textContent='Регистрируем…';
+ try{const pass=$('rp').value,lg=$('rl').value.trim().toLowerCase();const r=await rpc('oasis_register',{p_login:$('rl').value,p_pass:pass,p_name:$('rn').value,p_network:$('rnet').value,p_handle:$('rh').value,p_about:$('ra').value,p_offer:$('ro').value,p_basis:b?b.value:''});TOKEN=r.token;try{localStorage.setItem('oasis_t',TOKEN)}catch(_){}e.target.reset();$('rp').type='password';$('rerr').textContent='';showCodes(lg,pass,r.recovery,load)}
+ catch(err){const k=Object.keys(RERR).find(k=>err.message.includes(k));$('rerr').textContent=k?RERR[k]:'Ошибка: '+err.message}});
+// ---- кабинет партнёра
+const BAS={regular:'Регулярно',periodic:'Периодически',once:'Разово'},ST={new:'Заявка на рассмотрении',work:'В работе',done:'Сотрудничали',declined:'Отказ'},STC={new:'#6e6e73',work:'#0071e3',done:'#2e7d4f',declined:'#b3261e'};
+const NETURL={Instagram:'https://instagram.com/',TikTok:'https://www.tiktok.com/@',YouTube:'https://www.youtube.com/@',Telegram:'https://t.me/','ВКонтакте':'https://vk.com/',Facebook:'https://facebook.com/'};
+const hlink=(net,h)=>{h=String(h||'').trim();if(/^https?:\/\//i.test(h))return h;if(/^[\w.-]+\.[a-z]{2,}\//i.test(h))return 'https://'+h;const n=h.replace(/^@/,'');return NETURL[net]&&n?NETURL[net]+encodeURIComponent(n):''};
+function paintCab(){const p=CP;if(!p)return;
+ $('cwho').textContent=p.name;$('cname').textContent=p.name;$('chandle').textContent=p.network+' · '+p.handle;
+ $('cstat').textContent=ST[p.status]||p.status;$('cstat').style.color=STC[p.status]||'';
+ const a=$('cava');if(p.avatar){a.style.backgroundImage=`url("${encodeURI(p.avatar)}")`;a.textContent=''}else{a.style.backgroundImage='';a.textContent='Загрузить аватар'}
+ $('cn').value=p.name;$('cnet').value=p.network;$('ch').value=p.handle;$('ca').value=p.about||'';$('co').value=p.offer;
+ document.querySelectorAll('input[name=cb]').forEach(r=>r.checked=r.value===p.basis);
+ $('cgal').innerHTML=(p.photos||[]).map((u,i)=>`<div><a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Фото ${i+1}" loading="lazy"></a><button type="button" data-ph="${i}" aria-label="Удалить фото">×</button></div>`).join('')||'<p class="muted" style="margin:0">Пока нет фото.</p>';
+ $('cvl').innerHTML=(p.videos||[]).map((u,i)=>`<div><a href="${esc(safe(u))}" target="_blank" rel="noopener">${esc(u)}</a><button type="button" data-vd="${i}" aria-label="Удалить видео">×</button></div>`).join('')||'<p class="muted" style="margin:0">Пока нет видео.</p>';
+}
+async function savePart(patch,msgEl){try{await rpc('oasis_partner_update',{p_token:TOKEN,p:patch});CP=await rpc('oasis_partner_me',{p_token:TOKEN});paintCab();if(msgEl)msgEl.textContent='Сохранено'}catch(err){if(msgEl)msgEl.textContent='Ошибка: '+err.message}}
+async function upImg(file,max){const d=await shrinkTo(file,max);return (await fn({action:'upload',contentType:'image/jpeg',data:d.split(',')[1]})).url}
+function shrinkTo(file,m){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.85))};img.onerror=()=>rej(new Error('Не удалось прочитать фото'));img.src=u})}
+$('cform').addEventListener('submit',e=>{e.preventDefault();const b=document.querySelector('input[name=cb]:checked');$('cmsg').textContent='Сохраняем…';savePart({name:$('cn').value,network:$('cnet').value,handle:$('ch').value,about:$('ca').value,offer:$('co').value,basis:b?b.value:CP.basis},$('cmsg'))});
+$('cava').addEventListener('click',()=>$('cavaf').click());
+$('cavaf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('cava').textContent='Загрузка…';try{const u=await upImg(f,600);await savePart({avatar:u})}catch(err){$('cava').textContent='Ошибка'}e.target.value=''});
+$('cph').addEventListener('change',async e=>{const fs=[...e.target.files].slice(0,40-(CP.photos||[]).length);const urls=[...(CP.photos||[])];
+ for(let i=0;i<fs.length;i++){$('phmsg').textContent=`Загружаем ${i+1} из ${fs.length}…`;try{urls.push(await upImg(fs[i],1600))}catch(err){$('phmsg').textContent='Ошибка: '+err.message}}
+ await savePart({photos:urls});$('phmsg').textContent=fs.length?'Фото добавлены':'';e.target.value=''});
+$('cgal').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='?';setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.textContent='×'}},3000);return}
+ const ph=[...(CP.photos||[])];ph.splice(Number(b.dataset.ph),1);savePart({photos:ph})});
+$('vform').addEventListener('submit',e=>{e.preventDefault();let u=$('cv').value.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;savePart({videos:[...(CP.videos||[]),u]});$('cv').value=''});
+$('cvl').addEventListener('click',e=>{const b=e.target.closest('[data-vd]');if(!b)return;const v=[...(CP.videos||[])];v.splice(Number(b.dataset.vd),1);savePart({videos:v})});
+$('clogout').addEventListener('click',async()=>{try{await rpc('oasis_logout',{p_token:TOKEN})}catch(e){}try{localStorage.removeItem('oasis_t')}catch(e){}TOKEN='';showLogin('Вы вышли.')});
+// ---- заявки партнёров для Андрея и Яниса
+function renderParts(){const el=$('plst');if(!el)return;
+ el.innerHTML=PARTS.length?PARTS.map(p=>{const link=hlink(p.network,p.handle);return `<div class="pc"><div class="t"><span class="av" style="${p.avatar?`background-image:url('${encodeURI(p.avatar)}')`:''}">${p.avatar?'':esc((p.name||'?')[0])}</span><div><b>${esc(p.name)}</b><small>${esc(p.network)} · ${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.handle)}</a>`:esc(p.handle)}</small></div></div>
+ <div class="lbl">Предложение · ${esc(BAS[p.basis]||'')}</div><p>${esc(p.offer)}</p>${p.about?`<div class="lbl">О себе</div><p>${esc(p.about)}</p>`:''}
+ ${(p.photos||[]).length?`<div class="lbl">Фото (${p.photos.length})</div><div class="th">${p.photos.slice(0,8).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('')}</div>`:''}
+ ${(p.videos||[]).length?`<div class="lbl">Видео</div>${p.videos.map(u=>`<a href="${esc(safe(u))}" target="_blank" rel="noopener" style="overflow-wrap:anywhere;font-size:14px">${esc(u)}</a>`).join('')}`:''}
+ <div class="rsout" id="rs-${esc(p.login)}"></div><div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:4px;flex-wrap:wrap"><small class="muted">логин ${esc(p.login)} · с ${esc(new Date(p.created_at).toLocaleDateString('ru-RU'))}</small><span style="display:flex;gap:6px;align-items:center"><button type="button" class="btn ghost" data-rs="${esc(p.login)}" style="font-size:13px">Сбросить пароль</button><button type="button" class="btn ghost" data-pd="${esc(p.login)}" style="font-size:13px;color:var(--mute)">Удалить</button><select data-st="${esc(p.login)}" aria-label="Статус">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===p.status?' selected':''}>${k==='new'?'Новая':v}</option>`).join('')}</select></span></div></div>`}).join(''):'<div class="pempty2">Заявок пока нет. Партнёры регистрируются сами по ссылке на сайт: на экране входа есть кнопка «Регистрация партнёра».</div>';
+}
+$('plst').addEventListener('click',async e=>{const b=e.target.closest('[data-rs]');if(!b)return;if(!confirmBtn(b,'Точно сбросить?'))return;
+ try{const pw=await rpc('oasis_admin_reset',{p_token:TOKEN,p_login:b.dataset.rs});const o=$('rs-'+b.dataset.rs);if(o)o.innerHTML=`Временный пароль: <b>${esc(pw)}</b><br><span class="muted">Отправьте его партнёру, он сможет сменить пароль в кабинете (раздел «Безопасность»).</span>`}catch(err){}});
+$('plst').addEventListener('click',async e=>{const b=e.target.closest('[data-pd]');if(!b)return;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Точно удалить?';setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.textContent='Удалить'}},4000);return}
+ try{await rpc('oasis_partner_delete',{p_token:TOKEN,p_login:b.dataset.pd});PARTS=PARTS.filter(x=>x.login!==b.dataset.pd);renderParts()}catch(err){}});
+$('plst').addEventListener('change',async e=>{const s=e.target.closest('[data-st]');if(!s)return;try{await rpc('oasis_partner_status',{p_token:TOKEN,p_login:s.dataset.st,p_status:s.value});const p=PARTS.find(x=>x.login===s.dataset.st);if(p)p.status=s.value}catch(err){}});
+// ---- анимация при прокрутке
+let IO=null;
+function reveal(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ IO=IO||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');IO.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ document.querySelectorAll('#app section h2,#app .head p,#app .card,#app .pi,#app .flow li,#app .map,#app .box,#app details,#app .pc,#app .pp,#app .strip .wrap>div,#app .hi,#app .band .wrap>*').forEach((el,i)=>{if(el.classList.contains('in'))return;el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';IO.observe(el)});
+}
+if(TOKEN)load();else{showLogin('');if(location.hash!=='#login')showForm('rform')}
+}
+</script>
+</body>
+</html>
