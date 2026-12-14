@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Оазис Паттайя — направления развития</title>
-<meta name="claude:search" content="Сайт-витрина направлений развития русского ресторана в Паттайе: туристические автобусы, комплексные обеды, оповещение турфирм, франшиза, производство кваса, инфлюенсеры и артисты. Карточки направлений с фильтром и подробным планом работ, светлый премиальный стиль с золотыми акцентами. Похоже на портфолио проектов или дашборд направлений бизнеса.">
+<meta name="claude:search" content="Сайт-витрина направлений развития русского ресторана в Паттайе: туристические автобусы, комплексные обеды, оповещение турфирм, франшиза, своё производство кваса, пельменей, кондитерских изделий и копчёной рыбы, инфлюенсеры и артисты. Карточки направлений с фильтром и подробным планом работ, светлый премиальный стиль с золотыми акцентами. Похоже на портфолио проектов или дашборд направлений бизнеса.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--gold)}
   <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="var(--gold)" stroke-width="1.5"/><path d="M18 28V14M18 14c-3-4-8-4-10-2 3-1 6 0 10 2zm0 0c3-4 8-4 10-2-3-1-6 0-10 2zm0 0c-1-4-4-6-7-6 2 1 5 3 7 6zm0 0c1-4 4-6 7-6-2 1-5 3-7 6z" fill="var(--gold)"/></svg>
   <span><b>ОАЗИС</b><small>Паттайя · развитие бизнеса</small></span>
  </a>
- <nav><a href="#directions">Направления</a><a href="#tourists">Туристы</a><a href="#points">Точки</a><a href="#team">Команда</a><a href="#faq">Вопросы</a></nav>
+ <nav><a href="#directions">Направления</a><a href="#tourists">Туристы</a><a href="#production">Производство</a><a href="#points">Точки</a><a href="#team">Команда</a><a href="#faq">Вопросы</a></nav>
  <a class="btn" href="#contact">Связаться</a>
 </div></header>
 
@@ -176,6 +176,24 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--gold)}
 </div></section>
 
 <style>
+.prod{padding:64px 0;background:linear-gradient(180deg,var(--bg),var(--soft))}
+.prod .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.prod .head p{max-width:52ch;margin:10px 0 0}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.pi{display:grid;grid-template-rows:auto 1fr;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-align:left;padding:0;font:inherit;color:inherit;cursor:pointer}
+.pi .top{display:flex;align-items:center;gap:14px;padding:18px;color:#fff}
+.pi .top svg{width:52px;height:52px;flex:none}
+.pi .top h3{font-size:24px}
+.pi .bd{padding:16px 18px 18px;font-size:14px}
+.pi .bd p{margin:0 0 10px;color:var(--mute)}
+.pi .bd i{font-style:normal;font-weight:600;color:var(--gold2)}
+</style>
+<section class="prod" id="production"><div class="wrap">
+ <div class="head"><div><h2>Своё производство</h2><p class="muted">Отдельное направление: продукты под маркой «Оазиса» для ресторана, будущих точек сети, доставки и магазинов Паттайи.</p></div><a class="btn ghost" href="#directions" data-jump="prod">Показать в общем списке</a></div>
+ <div class="plist" id="plist"></div>
+</div></section>
+
+<style>
 .points{padding:64px 0}
 .points .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
@@ -259,7 +277,7 @@ details p{margin:0 0 16px;color:var(--mute);font-size:15px}
 .band p{margin:6px 0 0;opacity:.9}
 .band .btn{background:#fff;color:#7a5520;border-color:#fff}
 footer{background:var(--soft);padding:44px 0 26px;font-size:14px}
-footer .wrap{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:24px}
+footer .wrap{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:24px}
 footer b{display:block;margin-bottom:8px}
 footer a{display:block;text-decoration:none;color:var(--mute);padding:3px 0}
 footer a:hover{color:var(--gold)}
@@ -273,7 +291,8 @@ footer a:hover{color:var(--gold)}
 <footer><div class="wrap">
  <div><b style="font:700 24px 'Cormorant Garamond',serif">ОАЗИС</b><span class="muted">Oasis Russian Restaurant · Пратамнак, Паттайя</span><a href="https://www.google.com/search?q=Oasis+Russian+Restaurant&amp;stick=H4sIAAAAAAAA_-NgU1I1qDA2NDCyNE9MTUozSDFNtUyzMqgwTTY2STZNTUxJMjdONkxMW8Qq4Z9YnFmsEFRaXJyZmKcQlFpcklhalJhXAgDkoOdhRAAAAA&amp;hl=ru">Открыть в Google →</a></div>
  <div><b>Туристы</b><a href="#directions" data-open="buses">Турфирмы и автобусы</a><a href="#directions" data-open="lunch">Комплексные обеды</a><a href="#directions" data-open="notify">Оповещение РФ</a></div>
- <div><b>Рост</b><a href="#directions" data-open="franchise">Франшиза</a><a href="#directions" data-open="kvass">Квас</a></div>
+ <div><b>Рост</b><a href="#directions" data-open="franchise">Франшиза</a></div>
+ <div><b>Производство</b><a href="#directions" data-open="kvass">Квас</a><a href="#directions" data-open="pelmeni">Пельмени</a><a href="#directions" data-open="confect">Кондитерские изделия</a><a href="#directions" data-open="smoke">Копчение рыбы</a></div>
  <div><b>Продвижение</b><a href="#directions" data-open="influencers">Инфлюенсеры</a><a href="#directions" data-open="artists">Артисты и атмосфера</a></div>
 </div><div class="wrap copy">Планы работ — рабочие черновики для обсуждения с Янисом. Связь: Telegram @izmaylov_th · WhatsApp +7 963 833-31-29</div></footer>
 
@@ -302,6 +321,9 @@ const I={
  kvass:'<path d="M24 6h16v8l6 10v30a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V24l6-10z" fill="#fff"/><path d="M20 30h24v22H20z" fill="#8a4f1c"/><path d="M20 30h24v5H20z" fill="#f3e2b8"/><rect x="24" y="4" width="16" height="5" rx="2" fill="#e8c27a"/>',
  star:'<rect x="14" y="6" width="36" height="52" rx="7" fill="#fff"/><circle cx="32" cy="28" r="10" fill="#e8c27a"/><path d="M28 23l10 5-10 5z" fill="#fff"/><path d="M22 46h20" stroke="#2f6f79" stroke-width="3" stroke-linecap="round"/>',
  music:'<path d="M26 14l24-6v32" stroke="#fff" stroke-width="4" fill="none"/><path d="M26 14v32" stroke="#fff" stroke-width="4"/><circle cx="20" cy="46" r="7" fill="#e8c27a"/><circle cx="44" cy="40" r="7" fill="#e8c27a"/>',
+ dump:'<ellipse cx="32" cy="40" rx="24" ry="12" fill="#fff" opacity=".35"/><path d="M14 36c0-12 8-20 18-20s18 8 18 20c-6 3-12 4-18 4s-12-1-18-4z" fill="#fff"/><path d="M20 22c2 3 2 6 0 9M27 18c2 4 2 8 0 12M35 18c-2 4-2 8 0 12M43 22c-2 3-2 6 0 9" stroke="#e8c27a" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ cake:'<rect x="12" y="34" width="40" height="18" rx="3" fill="#fff"/><rect x="16" y="22" width="32" height="13" rx="3" fill="#f3e2b8"/><path d="M12 40c4 3 8 3 10 0 3 3 7 3 10 0 3 3 7 3 10 0 3 3 7 3 10 0" stroke="#e8c27a" stroke-width="3" fill="none"/><path d="M32 22v-8" stroke="#fff" stroke-width="3"/><path d="M32 6c3 3 3 6 0 8-3-2-3-5 0-8z" fill="#e8c27a"/>',
+ fish:'<path d="M8 32c10-12 26-14 38-6l10-8v28l-10-8C34 46 18 44 8 32z" fill="#fff"/><circle cx="18" cy="30" r="2.5" fill="#2b2620"/><path d="M28 24c3 5 3 11 0 16M36 24c3 5 3 11 0 16" stroke="#e8c27a" stroke-width="2.5" fill="none"/><path d="M20 10c-4 4 4 6 0 10M30 8c-4 4 4 6 0 10M40 10c-4 4 4 6 0 10" stroke="#fff" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"/>',
  plus:'<circle cx="32" cy="32" r="22" fill="none" stroke="#b8873b" stroke-width="2" stroke-dasharray="5 5"/><path d="M32 22v20M22 32h20" stroke="#b8873b" stroke-width="3" stroke-linecap="round"/>'
 };
 const G={tour:'Туристы',grow:'Рост сети',prod:'Производство',promo:'Реклама и атмосфера'};
@@ -310,7 +332,10 @@ const D=[
  {id:'lunch',g:'tour',icon:'plate',bg:'#b8873b',tag:'Туристы',t:'Комплексные обеды',s:'Готовые сеты для туристических групп: быстрая подача, фиксированная цена, понятный выбор.',goal:'Продукт, который удобно продавать турфирмам и быстро отдавать на группу.',steps:['Разработать 2–3 комплексных обеда разного уровня цены','Рассчитать себестоимость и цену для группы с учётом комиссии','Отработать с кухней подачу группы за ограниченное время','Сделать меню-презентацию на русском и английском','Добавить предзаказ обедов для групп через бота или форму'],tools:['Меню комплексов','Расчёт себестоимости','Форма предзаказа','Фото блюд']},
  {id:'notify',g:'tour',icon:'mega',bg:'#7a5520',tag:'Туристы',t:'Оповещение турфирм в России',s:'Рассказываем российским туроператорам и агентствам, что в Паттайе есть «Оазис».',goal:'Чтобы агентства в России рекомендовали ресторан туристам ещё до вылета.',steps:['Собрать базу турагентств и операторов РФ, продающих Таиланд','Подготовить письмо и короткую презентацию ресторана','Настроить рассылку: e-mail, Telegram, WhatsApp — с учётом правил каждой площадки','Предложить агентствам памятку или промокод для их туристов','Отслеживать отклики и гостей, пришедших по рекомендации'],tools:['База агентств РФ','Презентация PDF','Рассылка','Промокоды для туристов']},
  {id:'franchise',g:'grow',icon:'store',bg:'#3f5a4a',tag:'Франшиза',t:'Новые точки в Паттайе',s:'Упаковываем «Оазис» в модель франшизы и открываем новые точки по городу.',goal:'Повторяемая модель ресторана, которую можно открыть в другом районе.',steps:['Описать стандарты: меню, технологические карты, оформление, сервис','Посчитать экономику одной точки: вложения, окупаемость, роялти','Выбрать районы и форматы точек','Подготовить пакет для партнёра: бренд-бук, обучение, поставки','Найти первых партнёров и запустить пилотную точку'],tools:['Финмодель точки','Стандарты и техкарты','Бренд-бук','Лендинг франшизы']},
- {id:'kvass',g:'prod',icon:'kvass',bg:'#8a4f1c',tag:'Производство',t:'Свой квас в Паттайе',s:'Запускаем производство кваса: для ресторана, точек сети и продаж на сторону.',goal:'Фирменный квас «Оазиса» — в зале, на вынос и в магазинах.',steps:['Отработать рецептуру и стабильный вкус в жарком климате','Выяснить требования к производству и продаже напитков в Таиланде','Выбрать помещение, оборудование и тару','Сделать этикетку и упаковку','Запустить продажи: ресторан, доставка, русские магазины и рынки'],tools:['Рецептура','Разрешения','Этикетка','Каналы сбыта']},
+ {id:'kvass',g:'prod',icon:'kvass',bg:'#8a4f1c',tag:'Производство',t:'Производство кваса',s:'Запускаем производство кваса: для ресторана, точек сети и продаж на сторону.',goal:'Фирменный квас «Оазиса» — в зале, на вынос и в магазинах.',steps:['Отработать рецептуру и стабильный вкус в жарком климате','Выяснить требования к производству и продаже напитков в Таиланде','Выбрать помещение, оборудование и тару','Сделать этикетку и упаковку','Запустить продажи: ресторан, доставка, русские магазины и рынки'],tools:['Рецептура','Разрешения','Этикетка','Каналы сбыта']},
+ {id:'pelmeni',g:'prod',icon:'dump',bg:'#6b5a3e',tag:'Производство',t:'Производство пельменей',s:'Свои пельмени и вареники ручной лепки: для ресторана, доставки и заморозки на продажу.',goal:'Стабильный замороженный продукт «Оазиса» для зала, доставки и русских магазинов Паттайи.',steps:['Утвердить рецептуры и ассортимент: пельмени, вареники, манты','Найти поставщиков мяса, муки и упаковки, посчитать себестоимость','Выбрать цех и оборудование: тестомес, формовка, шоковая заморозка','Выяснить требования к пищевому производству и маркировке в Таиланде','Запустить продажи: меню ресторана, доставка через бота, магазины и рынки'],tools:['Рецептуры','Расчёт себестоимости','Упаковка и этикетка','Каналы сбыта']},
+ {id:'confect',g:'prod',icon:'cake',bg:'#a3566b',tag:'Производство',t:'Кондитерские изделия',s:'Торты, пирожные и выпечка по русским рецептам — в ресторан и на заказ.',goal:'Своя кондитерская линейка: десерты в зале, торты на заказ, выпечка на вынос.',steps:['Составить ассортимент: «Медовик», «Наполеон», пирожные, пироги, выпечка','Отработать рецептуры под местные продукты и жару','Подобрать кондитера и оборудование, организовать холодовую цепь','Сделать фото и каталог тортов на заказ','Принимать заказы через бота и сайт, продавать в ресторане и через партнёров'],tools:['Ассортимент и рецептуры','Каталог тортов','Предзаказ в боте','Холодовая цепь']},
+ {id:'smoke',g:'prod',icon:'fish',bg:'#4a5f6e',tag:'Производство',t:'Копчение рыбы',s:'Своя копчёная и вяленая рыба — к столу в ресторане и на продажу.',goal:'Фирменная копчёная рыба «Оазиса» из местного улова и привозной рыбы.',steps:['Выбрать виды рыбы и способы: горячее, холодное копчение, вяление','Найти поставщиков рыбы и проверить качество сырья','Подобрать коптильню, помещение и вентиляцию','Выяснить разрешения на производство и требования к хранению','Запустить продажи: закуски в ресторане, вакуумная упаковка на вынос, магазины'],tools:['Поставщики рыбы','Коптильня','Вакуумная упаковка','Разрешения']},
  {id:'influencers',g:'promo',icon:'star',bg:'#9a3d4a',tag:'Реклама',t:'Инфлюенсеры',s:'Приглашаем блогеров, чтобы они рассказывали о ресторане своей аудитории.',goal:'Поток гостей из соцсетей: Instagram, TikTok, YouTube, Telegram.',steps:['Подобрать блогеров о Паттайе и Таиланде по аудитории и охватам','Составить предложение: ужин, бартер или оплата','Подготовить сценарии и поводы для съёмки','Дать каждому блогеру свой промокод для учёта гостей','Сравнить результат по блогерам и продолжить с лучшими'],tools:['Список блогеров','Шаблон предложения','Промокоды','Отчёт по охватам']},
  {id:'artists',g:'promo',icon:'music',bg:'#4b3f6b',tag:'Атмосфера',t:'Аниматоры, диджеи, саксофонисты',s:'Приглашаем артистов, чтобы создать атмосферу и поводы прийти вечером.',goal:'Регулярная афиша: музыка и шоу в определённые дни недели.',steps:['Собрать базу артистов: диджеи, саксофонисты, вокалисты, аниматоры','Определить форматы вечеров и дни недели','Согласовать гонорары и технический райдер','Публиковать афишу в соцсетях, на сайте и в боте','Смотреть выручку в вечера с артистами и без них'],tools:['База артистов','Афиша','Анонсы в соцсетях','Учёт выручки по вечерам']},
  {id:'soon',g:'',icon:'plus',bg:'',tag:'',t:'Направление 5',s:'Место зарезервировано — Янис назовёт следующее направление.',soon:true}
@@ -348,6 +373,8 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',()=>{setG('all');setTimeout(()=>open(a.dataset.open),350)}));
 document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>setG(a.dataset.jump)));
 document.getElementById('flow').innerHTML=D.filter(d=>d.g==='tour').map(d=>`<li><div class="ic"><svg viewBox="0 0 64 64" aria-hidden="true" style="color:${d.bg}">${I[d.icon].replace(/#fff/g,d.bg)}</svg></div><div><b>${esc(d.t)}</b><span>${esc(d.goal)}</span></div></li>`).join('');
+document.getElementById('plist').innerHTML=D.filter(d=>d.g==='prod').map(d=>`<button class="pi" data-id="${d.id}"><div class="top" style="background:linear-gradient(120deg,${d.bg},color-mix(in srgb,${d.bg} 60%,#000))">${svg(d.icon)}<h3>${esc(d.t)}</h3></div><div class="bd"><p>${esc(d.goal)}</p><i>План работ →</i></div></button>`).join('');
+document.getElementById('plist').addEventListener('click',e=>{const c=e.target.closest('.pi');if(c)open(c.dataset.id)});
 document.getElementById('fq').innerHTML=F.map(([a,b])=>`<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join('');
 render();
 }
