@@ -16,6 +16,7 @@
 - `site/tanyapattaya/` — новый сайт Tanya Pattaya (экскурсии из Паттайи), замена tanyapattaya.ru на Тильде → https://app.scanbusiness.info/tanyapattaya/
 - `site/zevstravel/` — новый сайт «Зевс-Тревел» (экскурсии по Камчатке), замена zevstravel.com на Тильде → https://app.scanbusiness.info/zevstravel/
 - `site/oasis/` — карта направлений развития ресторана «Оазис» (Паттайя, владелец Янис), вход по паролю → https://app.scanbusiness.info/oasis/. Данные — таблицы `oasis_*` и RPC `oasis_*`, ИИ и загрузка фото — функция `oasis-ai` в Supabase (проект la-ban-vietnam-compass)
+- `site/memoteka/` — «Мемотека»: бесплатные мемные смайлы, животные и мемы (PNG/SVG), мастерская и кнопка «Поделиться» → https://app.scanbusiness.info/memoteka/
 
 Восстановлено 3–4 ноября 2026 после сбоя хостинга Beget (раньше отдавались из n8n).
 

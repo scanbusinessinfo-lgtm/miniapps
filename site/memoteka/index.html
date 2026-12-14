@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мемотека — бесплатные мемные иконки и картинки</title>
+<meta name="claude:search" content="Сайт-библиотека мемных смайлов, животных, стикеров и картинок, которые любой может бесплатно скачать в PNG или SVG и отправить друзьям в мессенджеры. Есть поиск, категории (эмоции, животные, коты, предметы, слова, мемы с подписями) и мастерская: собрать смайл по описанию, нарисовать новый с ИИ или переделать понравившийся. Яркий жёлто-чёрный стиль, похож на стикерпак или бесплатный сток иконок.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f3f2ec);--soft:light-dark(#f4f3ee,#1e1e1e);--line:light-dark(#141414,#3a3a3a);--y:#ffd400;--pink:#ff3d7f;--k:#141414}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+html{scroll-padding-top:72px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--k);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--y);display:inline-block;border:3px solid #fff}
+.top nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-weight:500;opacity:.85}
+.top nav a:hover{opacity:1;color:var(--y)}
+.shbtn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--y);background:var(--y);color:var(--k);font-weight:700;cursor:pointer}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#gallery"><i></i>Мемотека</a>
+  <nav><a href="#gallery">Галерея</a><a href="#maker">Мастерская</a><a href="#how">Как скачать</a><a href="#license">Лицензия</a></nav>
+  <button class="shbtn" id="shareTop">Поделиться</button>
+</div></header>
+
+<style>
+.hero{background:var(--y);color:var(--k);border-bottom:4px solid var(--k)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:44px;padding-bottom:44px}
+.hero h1{font-size:clamp(34px,5.4vw,58px)}
+.hero p{font-size:18px;max-width:520px;margin:16px 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:3px solid var(--k);background:var(--k);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.alt{background:#fff;color:var(--k)}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.stats b{display:block;font-size:34px;font-weight:900;line-height:1}
+.collage{position:relative;aspect-ratio:1/0.82;width:100%}
+.collage svg{position:absolute;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.85));transition:transform .3s}
+.collage svg:hover{transform:scale(1.08) rotate(0deg)!important}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.collage{max-width:440px;margin:0 auto}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Мемные смайлы и картинки — бери бесплатно</h1>
+    <p>Эмоции, панды, коты, капибары, стикеры-слова и готовые мемы. Скачивай в PNG или SVG, переделывай под себя или опиши словами, какой смайл нужен, — соберём.</p>
+    <div class="cta"><a class="btn" href="#gallery">Смотреть все</a><a class="btn alt" href="#maker">Сделать свой</a><button class="btn alt" id="shareHero">Поделиться сайтом</button></div>
+    <div class="stats"><div><b id="sTotal">0</b>картинок</div><div><b>0 ₽</b>и без регистрации</div><div><b>CC0</b>можно всё</div></div>
+  </div>
+  <div class="collage" id="collage" aria-hidden="true"></div>
+</div></section>
+
+<style>
+.gal{padding:40px 0 56px}
+.gal h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:2px solid var(--line)}
+.search{flex:1 1 260px;min-height:46px;border:3px solid var(--line);border-radius:999px;padding:0 18px;background:var(--bg);color:var(--ink);font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:500;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--y);color:var(--k);border-color:var(--k);font-weight:700}
+.found{margin:14px 0;opacity:.7;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.card{border:3px solid var(--line);border-radius:18px;background:var(--soft);display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:5px 6px 0 var(--pink)}
+.card .pv{border:0;background:transparent;padding:14px;cursor:pointer;display:block}
+.card .pv svg{width:100%;height:auto;display:block}
+.card .nm{padding:0 12px;font-weight:700;font-size:14px;line-height:1.2;min-height:34px}
+.card .act{display:flex;border-top:2px solid var(--line)}
+.card .act button{flex:1;min-height:40px;border:0;padding:0 2px;background:transparent;color:var(--ink);font-weight:700;font-size:12px;cursor:pointer}
+.card .act button+button{border-left:2px solid var(--line)}
+.card .act button:hover{background:var(--y);color:var(--k)}
+.empty{padding:40px;text-align:center;border:3px dashed var(--line);border-radius:18px;grid-column:1/-1}
+.more{display:flex;justify-content:center;margin-top:22px}
+.more .btn{background:transparent;color:var(--ink);border-color:var(--line)}
+</style>
+<section class="gal" id="gallery"><div class="wrap">
+  <h2>Вся коллекция</h2>
+  <div class="tools">
+    <input class="search" id="q" type="search" placeholder="Найти: панда, кот, шок, пятница…" aria-label="Поиск по картинкам">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="found" id="found"></div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button class="btn" id="moreBtn" hidden>Показать ещё</button></div>
+</div></section>
+
+<style>
+.maker{background:var(--k);color:#fff;padding:48px 0}
+.maker h2{font-size:clamp(28px,4vw,40px)}
+.maker .lead{opacity:.8;margin:10px 0 24px;max-width:680px}
+.mk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.mk label,.mk legend{display:block;font-weight:700;margin:0 0 6px;padding:0}
+.f{margin-bottom:16px}
+.mk input[type=text],.mk select,.mk textarea{width:100%;min-height:46px;border-radius:12px;border:2px solid #555;background:#1f1f1f;color:#fff;padding:10px 14px;font-size:16px}
+.mk textarea{min-height:84px;resize:vertical}
+.ai{background:#1f1f1f;border:2px solid var(--y);border-radius:18px;padding:16px;margin-bottom:20px}
+.ai .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.ai .chk{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
+.ai .chk input{width:22px;height:22px;accent-color:var(--y)}
+.st{margin-top:8px;font-size:14px;color:#ffe680;min-height:20px}
+.ex{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ex button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #666;background:transparent;color:#ddd;font-size:13px;cursor:pointer}
+.ex button:hover{border-color:var(--y);color:#fff}
+fieldset{border:0;padding:0;margin:0}
+fieldset:disabled{opacity:.4}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.tg{display:flex;gap:6px;flex-wrap:wrap}
+.tg button{min-height:38px;padding:0 12px;border-radius:999px;border:2px solid #555;background:transparent;color:#fff;font-size:14px;cursor:pointer}
+.tg button[aria-pressed=true]{background:var(--y);color:var(--k);border-color:var(--y);font-weight:700}
+.col{width:56px;height:46px;border-radius:12px;border:2px solid #555;background:#1f1f1f;padding:4px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;cursor:pointer}
+.sw button[aria-pressed=true]{outline:3px solid var(--y);outline-offset:3px}
+.sw .none{background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/14px 14px}
+.mkpv{position:sticky;top:16px}
+.pvbox{border-radius:18px;padding:14px;box-shadow:8px 8px 0 var(--y);background-color:#fff;background-image:linear-gradient(45deg,#eee 25%,transparent 25%,transparent 75%,#eee 75%),linear-gradient(45deg,#eee 25%,transparent 25%,transparent 75%,#eee 75%);background-size:20px 20px;background-position:0 0,10px 10px}
+.pvbox svg{width:100%;height:auto;display:block;border-radius:10px}
+.note{font-size:14px;opacity:.8;margin:12px 0}
+.maker .btn{border-color:var(--y);background:var(--y);color:var(--k)}
+.maker .btn.alt{background:transparent;color:#fff;border-color:#fff}
+.maker .cta{margin-top:16px}
+@media(max-width:820px){.mk{grid-template-columns:1fr}.mkpv{position:static;order:-1;max-width:420px}}
+</style>
+<section class="maker" id="maker"><div class="wrap">
+  <h2>Мастерская смайлов и мемов</h2>
+  <p class="lead">Опишите словами, что хотите увидеть, или переделайте любую картинку из галереи: поменяйте зверя, глаза, рот, цвет и допишите текст как в меме.</p>
+  <div class="mk">
+    <div>
+      <div class="ai">
+        <label for="aiText">Опишите смайл или мем</label>
+        <textarea id="aiText" placeholder="Например: злая панда в очках с надписью «понедельник»"></textarea>
+        <div class="ex" id="aiEx"></div>
+        <div class="row">
+          <button class="btn" id="aiLocal">Собрать по описанию</button>
+          <button class="btn alt" id="aiDraw" hidden>Нарисовать с ИИ</button>
+          <button class="btn alt" id="aiStop" hidden>Стоп</button>
+        </div>
+        <label class="chk" id="aiModWrap" hidden><input type="checkbox" id="aiMod"> Изменить текущую картинку, а не рисовать новую</label>
+        <div class="st" id="aiSt" role="status"></div>
+      </div>
+
+      <fieldset id="wParams">
+        <div class="two">
+          <div class="f"><label for="wA">Персонаж</label><select id="wA"></select></div>
+          <div class="f"><label for="wC">Цвет</label><input type="color" class="col" id="wC"></div>
+        </div>
+        <div class="two">
+          <div class="f"><label for="wE">Глаза</label><select id="wE"></select></div>
+          <div class="f"><label for="wM">Рот</label><select id="wM"></select></div>
+        </div>
+        <div class="f"><legend>Добавки</legend><div class="tg" id="wX"></div></div>
+      </fieldset>
+      <div class="two">
+        <div class="f"><label for="wTop">Текст сверху</label><input type="text" id="wTop" maxlength="60" placeholder="Необязательно"></div>
+        <div class="f"><label for="wBot">Текст снизу</label><input type="text" id="wBot" maxlength="60" placeholder="Необязательно"></div>
+      </div>
+      <div class="f"><label>Фон</label><div class="sw" id="wSw"></div></div>
+    </div>
+    <div class="mkpv">
+      <div class="pvbox" id="wPv"></div>
+      <p class="note" id="wNote"></p>
+      <div class="cta">
+        <button class="btn" id="wPng">Скачать PNG</button>
+        <button class="btn alt" id="wSvg">SVG</button>
+        <button class="btn alt" id="wSave">В «Мои»</button>
+        <button class="btn alt" id="wShare">Поделиться</button>
+        <button class="btn alt" id="wReset">Сбросить</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.how{padding:52px 0}
+.how h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{border:3px solid var(--line);border-radius:18px;padding:20px}
+.step b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--y);color:var(--k);font-weight:900;margin-bottom:10px;border:3px solid var(--k)}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{margin:0 0 6px;opacity:.85}
+</style>
+<section class="how" id="how"><div class="wrap">
+  <h2>Как пользоваться</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.lic{background:var(--y);color:var(--k);border-top:4px solid var(--k);padding:40px 0}
+.lic .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:center}
+.lic h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:10px}
+.lic p{margin:0 0 8px;max-width:680px}
+.lic ul{margin:0;padding-left:20px;font-weight:500}
+footer{background:var(--k);color:#fff;padding:22px 0;font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:760px){.lic .wrap{grid-template-columns:1fr}}
+</style>
+<section class="lic" id="license"><div class="wrap">
+  <div>
+    <h2>Лицензия: делай что хочешь</h2>
+    <p>Все картинки нарисованы специально для Мемотеки и отданы в общественное достояние (CC0). Ссылка на сайт не обязательна, но нам будет приятно. Мастерская не рисует чужих персонажей, логотипы и реальных людей — только оригинальные смайлы.</p>
+  </div>
+  <ul><li>Можно в коммерческих проектах</li><li>Можно менять и перекрашивать</li><li>Нельзя выдавать набор за свой и продавать как есть</li></ul>
+</div></section>
+<footer><div class="wrap"><span>© Мемотека — бесплатные мемные смайлы</span><span>PNG · SVG · без регистрации</span></div></footer>
+
+<style>
+dialog{border:4px solid var(--k);border-radius:22px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:3px solid var(--line);gap:12px}
+.dh h3{font-size:22px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.db{padding:18px}
+.big{border-radius:16px;padding:18px;background-color:#fff;background-image:linear-gradient(45deg,#eee 25%,transparent 25%,transparent 75%,#eee 75%),linear-gradient(45deg,#eee 25%,transparent 25%,transparent 75%,#eee 75%);background-size:20px 20px;background-position:0 0,10px 10px;border:2px solid var(--line)}
+.big svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.tags{margin:12px 0;font-size:14px;opacity:.75}
+.opts{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.opts select{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}
+.opts label{display:flex;align-items:center;gap:8px;font-weight:500;min-height:44px}
+.opts input[type=checkbox]{width:22px;height:22px;accent-color:var(--pink)}
+.dbtns{display:flex;gap:10px;flex-wrap:wrap}
+.dbtns .btn{flex:1 1 140px}
+.dbtns .btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--k);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;border:3px solid var(--y);transition:transform .25s;z-index:20;visibility:hidden;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+</style>
+<dialog id="dlg" aria-labelledby="dT">
+  <div class="dh"><h3 id="dT"></h3><button class="x" id="dX" aria-label="Закрыть">×</button></div>
+  <div class="db">
+    <div class="big" id="dPv"></div>
+    <div class="tags" id="dTags"></div>
+    <div class="opts">
+      <select id="dSize" aria-label="Размер PNG"><option value="128">128 px</option><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option><option value="2048">2048 px</option></select>
+      <label><input type="checkbox" id="dWhite"> Белый фон</label>
+    </div>
+    <div class="dbtns">
+      <button class="btn" id="dPng">Скачать PNG</button>
+      <button class="btn alt" id="dSvg">Скачать SVG</button>
+      <button class="btn alt" id="dEdit">Изменить в мастерской</button>
+      <button class="btn alt" id="dShare">Поделиться</button>
+      <button class="btn alt" id="dCopy">Копировать SVG</button>
+      <button class="btn alt" id="dDel" hidden>Удалить из «Мои»</button>
+    </div>
+  </div>
+</dialog>
+<style>
+.sh .db{display:grid;gap:14px}
+.sh .pvs{width:120px;margin:0 auto}
+.sh .pvs svg{width:100%;height:auto;display:block}
+.urlrow{display:flex;gap:8px}
+.urlrow input{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink);padding:0 12px;font-size:16px}
+.nets{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.nets a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;color:#fff;font-weight:700;text-decoration:none;border:3px solid var(--k)}
+.nets a:hover{transform:translateY(-2px)}
+.nets svg{width:20px;height:20px;flex:none}
+.shnote{font-size:14px;opacity:.75;margin:0}
+.sh .btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+</style>
+<dialog id="shareDlg" class="sh" aria-labelledby="sT">
+  <div class="dh"><h3 id="sT">Поделиться</h3><button class="x" id="sX" aria-label="Закрыть">×</button></div>
+  <div class="db">
+    <div class="pvs" id="sPv"></div>
+    <div class="urlrow"><input id="sUrl" readonly aria-label="Ссылка"><button class="btn" id="sCopy">Копировать</button></div>
+    <div class="nets" id="sNets"></div>
+    <button class="btn alt" id="sNative" hidden>Отправить с телефона</button>
+    <p class="shnote" id="sNote"></p>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script>
+{
+/* ---------- drawing kit ---------- */
+const K='#141414', F='Impact,Haettenschweiler,Arial Black,sans-serif';
+const P=(d,w=7,c=K)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const S=(w=6)=>` stroke="${K}" stroke-width="${w}" stroke-linejoin="round"`;
+const SK=S(5);
+const C=(x,y,r,f=K,s='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${s}/>`;
+const mir=g=>g+`<g transform="matrix(-1 0 0 1 200 0)">${g}</g>`;
+const heart=(x,y,s,f)=>`<path d="M${x} ${y+s*.9}C${x-s*1.6} ${y-s*.2} ${x-s*.6} ${y-s*1.4} ${x} ${y-s*.4}C${x+s*.6} ${y-s*1.4} ${x+s*1.6} ${y-s*.2} ${x} ${y+s*.9}Z" fill="${f}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`;
+const star=(x,y,r,f)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;d+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${f}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`};
+const W2=C(72,88,22,'#fff',SK)+C(128,88,22,'#fff',SK);
+
+const EYES={
+ dot:C(72,90,10)+C(128,90,10),
+ wide:W2+C(72,90,9)+C(128,90,9),
+ side:W2+C(84,92,9)+C(140,92,9)+P('M48 78h48M104 78h48',6),
+ happy:P('M58 96q14-20 28 0M114 96q14-20 28 0'),
+ sleep:P('M58 90q14 14 28 0M114 90q14 14 28 0'),
+ x:P('M60 78l24 24M84 78l-24 24M116 78l24 24M140 78l-24 24'),
+ heart:heart(72,92,15,'#e8334a')+heart(128,92,15,'#e8334a'),
+ star:star(72,90,20,'#fff')+star(128,90,20,'#fff'),
+ shades:`<path d="M40 76h120v8c0 24-10 32-28 32s-26-12-28-26h-8c-2 14-10 26-28 26s-28-8-28-32z" fill="${K}" stroke="#555" stroke-width="2"/>`+P('M54 86h14M116 86h14',5,'#fff'),
+ angry:C(72,94,10)+C(128,94,10)+P('M52 70l36 14M148 70l-36 14'),
+ sad:C(72,94,10)+C(128,94,10)+P('M54 82l32-12M146 82l-32-12'),
+ squint:P('M58 82l26 10-26 10M142 82l-26 10 26 10'),
+ lid:P('M56 88h32M112 88h32')+C(72,96,7)+C(128,96,7),
+ big:C(70,86,26,'#fff',SK)+C(136,92,13,'#fff',SK)+C(78,90,10)+C(134,94,5)
+};
+const INV=new Set(['dot','happy','sleep','x','angry','sad','squint','lid']);
+const MOUTH={
+ smile:P('M64 132q36 34 72 0'),
+ grin:`<path d="M56 124h88q0 46-44 46t-44-46z" fill="${K}"/><path d="M64 128h72v8H64z" fill="#fff"/><ellipse cx="100" cy="158" rx="20" ry="7" fill="#e8334a"/>`,
+ flat:P('M70 144h60'),
+ o:`<ellipse cx="100" cy="146" rx="11" ry="14" fill="${K}"/>`,
+ wow:`<ellipse cx="100" cy="148" rx="22" ry="28" fill="${K}"/>`,
+ frown:P('M66 158q34-30 68 0'),
+ smirk:P('M72 148q32 6 60-16'),
+ wavy:P('M62 148l10-8 10 8 10-8 10 8 10-8 10 8 10-8',6),
+ tongue:P('M64 132q36 34 72 0')+`<path d="M106 147q0 26 14 24t10-29" fill="#e8334a" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`,
+ grit:`<rect x="60" y="130" width="80" height="30" rx="8" fill="#fff" stroke="${K}" stroke-width="6"/>`+P('M60 145h80M80 130v30M100 130v30M120 130v30',4),
+ w:P('M76 138q12 14 24 0q12 14 24 0',6)
+};
+const EX={
+ tears:P('M58 104q-6 36 2 66M142 104q6 36-2 66',10,'#4aa8ff'),
+ sweat:`<path d="M162 34q14 20 0 30q-14-10 0-30z" fill="#4aa8ff" stroke="${K}" stroke-width="4"/>`,
+ blush:`<ellipse cx="50" cy="122" rx="14" ry="8" fill="#ff7a9a"/><ellipse cx="150" cy="122" rx="14" ry="8" fill="#ff7a9a"/>`,
+ zzz:`<text x="146" y="54" font-family="${F}" font-size="34" fill="${K}">Z</text><text x="174" y="30" font-family="${F}" font-size="22" fill="${K}">z</text>`,
+ steam:P('M150 26l10 16M178 40l-16 6M146 52l16-4',7,'#e8334a'),
+ sparkle:star(30,36,14,'#fff')+star(174,158,12,'#fff'),
+ halo:`<ellipse cx="100" cy="14" rx="42" ry="9" fill="none" stroke="#ffb800" stroke-width="7"/>`,
+ qm:`<text x="150" y="58" font-family="${F}" font-size="56" fill="${K}">?</text>`,
+ brow:P('M54 70q18-12 36 0',6)
+};
+const EYE_N={dot:'Точки',wide:'Круглые',side:'Косится',happy:'Радостные',sleep:'Закрыты',x:'Крестики',heart:'Сердечки',star:'Звёзды',shades:'Очки',angry:'Злые',sad:'Грустные',squint:'Жмурится',lid:'Прищур',big:'Разные'};
+const MOUTH_N={smile:'Улыбка',grin:'Ржёт',flat:'Прямой',o:'Буква «О»',wow:'Ого',frown:'Грусть',smirk:'Ухмылка',wavy:'Волной',tongue:'Язык',grit:'Зубы',w:'Котиковый'};
+const EX_N={tears:'Слёзы',sweat:'Капля пота',blush:'Румянец',zzz:'Zzz',steam:'Злость',sparkle:'Звёздочки',halo:'Нимб',qm:'Вопрос',brow:'Бровь'};
+
+/* ---------- animals ---------- */
+const muzzle=(f,rx=46,ry=34,cy=140)=>`<ellipse cx="100" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}"/>`;
+const NOSE=`<ellipse cx="100" cy="115" rx="12" ry="7" fill="${K}"/>`;
+const PINK=`<path d="M92 114h16l-8 9z" fill="#ff7a9a" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`;
+const BEAK=`<path d="M88 108h24l-12 16z" fill="#ffb02e"${S(4)}/>`;
+const AN={
+ smile:{n:'Смайл',c:'#ffcd2e',t:'смайлик колобок эмодзи'},
+ cat:{n:'Кот',c:'#ffa94d',t:'кот котик кошка киса',back:c=>mir(`<path d="M30 74L40 12l52 32z" fill="${c}"${S()}/><path d="M44 60l4-30 24 16z" fill="#ff9fb4"/>`),nose:PINK+P('M18 120l40 6M18 140l40-4M182 120l-40 6M182 140l-40-4',4)},
+ dog:{n:'Пёс',c:'#e0b07a',t:'собака пёс пес щенок песик',front:()=>mir(`<path d="M34 46c-22 8-26 66-8 82 12 10 26-4 28-22l4-48c-6-12-14-16-24-12z" fill="#8a5a32"${S(5)}/>`)+muzzle('#f6e3c8'),nose:NOSE},
+ panda:{n:'Панда',c:'#ffffff',t:'панда медведь бамбук',inv:1,back:()=>mir(C(44,38,24,K)),front:()=>mir(`<ellipse cx="72" cy="94" rx="22" ry="27" transform="rotate(-25 72 94)" fill="#2b2b2b"/>`),nose:NOSE},
+ bear:{n:'Медведь',c:'#9c6b43',t:'медведь мишка',back:c=>mir(C(42,40,24,c,S())+C(42,40,12,'#e8c49a')),front:()=>muzzle('#e8c49a'),nose:NOSE},
+ koala:{n:'Коала',c:'#a9aab5',t:'коала австралия',back:c=>mir(C(30,66,34,c,S())+C(30,66,20,'#f2dde4')),nose:`<ellipse cx="100" cy="114" rx="13" ry="16" fill="#3b3b45"/>`},
+ fox:{n:'Лис',c:'#ff8a3d',t:'лиса лис лисичка хитрый',back:c=>mir(`<path d="M30 80L34 10l58 36z" fill="${c}"${S()}/><path d="M34 34l2-22 22 14z" fill="${K}"/>`),front:()=>`<path d="M22 116c24 2 54 16 78 44 24-28 54-42 78-44-6 42-36 72-78 72s-72-30-78-72z" fill="#fff"/>`,nose:`<ellipse cx="100" cy="118" rx="9" ry="6" fill="${K}"/>`},
+ bunny:{n:'Зайка',c:'#f4f1ea',t:'заяц зайка кролик',back:c=>mir(`<ellipse cx="70" cy="42" rx="13" ry="40" transform="rotate(-8 70 42)" fill="${c}"${S()}/><ellipse cx="70" cy="44" rx="6" ry="28" transform="rotate(-8 70 44)" fill="#ff9fb4"/>`),nose:PINK},
+ pig:{n:'Свинка',c:'#ffb3c1',t:'свинка свинья хрюша поросёнок',front:()=>mir(`<path d="M36 34l10 40 30-26z" fill="#ff8fa6"${S(5)}/>`)+`<ellipse cx="100" cy="120" rx="24" ry="15" fill="#ff8fa6"${S(5)}/>`+C(92,120,4)+C(108,120,4)},
+ frog:{n:'Лягушка',c:'#7bd389',t:'лягушка жаба квак',moods:['happy','shock','love','cool','genius'],back:c=>mir(C(66,46,28,c,S())),front:()=>EX.blush},
+ hamster:{n:'Хомяк',c:'#f2c27b',t:'хомяк хомячок щёки',back:c=>mir(C(48,38,16,c,S())+C(48,38,8,'#ff9fb4')),front:()=>mir(`<ellipse cx="44" cy="130" rx="26" ry="22" fill="#fbe3bd"/>`)+muzzle('#fff6e6',34,30,146),nose:PINK},
+ raccoon:{n:'Енот',c:'#a8a8b3',t:'енот полоскун воришка',inv:1,back:c=>mir(`<path d="M32 70l8-52 44 30z" fill="${c}"${S()}/><path d="M42 52l4-22 20 14z" fill="#3b3b45"/>`),front:()=>`<path d="M24 96c12-26 50-30 76-12 26-18 64-14 76 12-12 22-52 24-76 10-24 14-64 12-76-10z" fill="#3b3b45"/>`+muzzle('#f4f1ea',40,30,146),nose:NOSE},
+ monkey:{n:'Обезьянка',c:'#8d5a3b',t:'обезьяна обезьянка мартышка',back:c=>mir(C(22,104,22,c,S())+C(22,104,12,'#e8b98f')),front:()=>`<path d="M100 62c-46-26-78 8-70 50 6 34 30 70 70 70s64-36 70-70c8-42-24-76-70-50z" fill="#e8b98f"/>`,nose:C(94,116,3)+C(106,116,3)},
+ penguin:{n:'Пингвин',c:'#2b2d42',t:'пингвин антарктида холод',front:()=>`<path d="M100 66c-30-32-78-14-72 40 4 42 34 70 72 70s68-28 72-70c6-54-42-72-72-40z" fill="#fff"/>`,nose:BEAK},
+ owl:{n:'Сова',c:'#a86b3c',t:'сова филин ночь',back:c=>mir(`<path d="M30 50l6-38 34 26z" fill="${c}"${S()}/>`),front:()=>mir(C(72,90,32,'#f1d7a8')),nose:BEAK},
+ cow:{n:'Корова',c:'#ffffff',t:'корова бурёнка молоко',back:c=>mir(`<path d="M44 40q-24-8-28-32q20 4 36 24z" fill="#f1e3c6"${S(5)}/><ellipse cx="18" cy="84" rx="20" ry="11" transform="rotate(20 18 84)" fill="${c}"${S(5)}/>`),front:()=>`<path d="M58 40c10 14 34 10 30-10-14-6-26 0-30 10z" fill="#3b3b45"/><path d="M140 60c14 0 24 14 18 26-12 2-22-8-18-26z" fill="#3b3b45"/><ellipse cx="100" cy="146" rx="48" ry="32" fill="#ffb3c1"${S(5)}/>`,nose:C(80,126,5)+C(120,126,5)},
+ tiger:{n:'Тигр',c:'#ff9f2e',t:'тигр тигрёнок полосатый',back:c=>mir(C(44,40,20,c,S())+C(44,40,10,K)),front:()=>P('M100 24v22M84 27l5 16M116 27l-5 16',6)+mir(P('M18 100h22M20 120l20-4',6))+muzzle('#fff',44,30,146),nose:PINK},
+ unicorn:{n:'Единорог',c:'#ffffff',t:'единорог пони радуга сказка',back:c=>mir(`<path d="M44 56l4-40 30 28z" fill="${c}"${S(5)}/>`),front:()=>C(60,32,12,'#ff9fb4')+C(44,44,12,'#c792ea')+C(34,62,12,'#8fd3ff')+`<path d="M100 2l-13 42h26z" fill="#ffd23f"${S(5)}/>`+P('M92 28l16-6M90 38l20-6',4)+EX.blush},
+ capybara:{n:'Капибара',c:'#b08158',t:'капибара спокойствие дзен',back:c=>mir(C(46,36,11,c,S())),front:()=>muzzle('#c39a72',54,38,136),nose:`<ellipse cx="100" cy="112" rx="20" ry="7" fill="#5a3b25"/>`},
+ sloth:{n:'Ленивец',c:'#b79a7c',t:'ленивец лень медленно',inv:1,front:()=>`<ellipse cx="100" cy="110" rx="66" ry="54" fill="#efdcc0"/>`+mir(`<ellipse cx="72" cy="94" rx="24" ry="14" transform="rotate(20 72 94)" fill="#5a3b25"/>`),nose:`<ellipse cx="100" cy="116" rx="9" ry="6" fill="${K}"/>`},
+ chick:{n:'Цыплёнок',c:'#ffe14d',t:'цыплёнок птенец курица птичка',back:()=>`<path d="M84 30q2-30 16-8q10-26 18 8z" fill="#ffb02e"${S(4)}/>`,nose:BEAK}
+};
+const OUT=C(100,104,84,'none',S());
+function face(o){
+  const a=AN[o.a]||AN.smile, c=o.c||a.c;
+  let s=a.back?a.back(c):'';
+  s+=C(100,104,84,c,S());
+  if(a.front)s+=a.front(c)+OUT;
+  let e=EYES[o.e]||EYES.dot;
+  if(a.inv&&INV.has(o.e))e=e.split(K).join('#ffffff');
+  s+=e+(o.x||[]).filter(k=>EX[k]).map(k=>EX[k]).join('')+(MOUTH[o.m]||MOUTH.smile)+(a.nose||'');
+  return s;
+}
+
+/* ---------- other art ---------- */
+function word(t,bg,fg,r){
+  const fs=Math.min(64,Math.round(150/(t.length*.55)));
+  return `<g transform="rotate(${r} 100 100)"><rect x="12" y="56" width="176" height="88" rx="20" fill="${bg}" stroke="${K}" stroke-width="6"/><text x="100" y="${(100+fs*.36).toFixed(0)}" text-anchor="middle" font-family="${F}" font-size="${fs}" fill="${fg}">${t}</text></g>`;
+}
+const OBJ={
+ fire:`<path d="M100 186c-40 0-64-26-64-60 0-34 26-48 30-82 18 14 26 32 24 50 10-6 14-18 14-30 22 18 60 44 60 66 0 32-26 56-64 56z" fill="#ff6a2b"${S()}/><path d="M100 184c-20 0-32-12-32-30 0-16 14-26 20-42 10 10 14 20 12 30 8-2 12-10 14-16 12 10 18 20 18 30 0 16-12 28-32 28z" fill="#ffd23f"/>`,
+ skull:`<path d="M100 20c-44 0-72 30-72 70 0 26 12 42 28 52v26h88v-26c16-10 28-26 28-52 0-40-28-70-72-70z" fill="#f4f1ea"${S()}/>`+C(72,96,18)+C(128,96,18)+`<path d="M100 118l-10 18h20z" fill="${K}"/>`+P('M78 150v18M100 150v18M122 150v18',5),
+ coffee:`<path d="M40 80h104v58c0 26-20 42-52 42s-52-16-52-42z" fill="#fff"${S()}/><path d="M40 92h104" stroke="#6d4c41" stroke-width="8"/>`+P('M144 98h12c16 0 16 36 0 36h-14',6)+P('M70 30q-10 14 0 26M96 22q-10 14 0 28M122 30q-10 14 0 26',5)+P('M64 122q10 8 20 0M100 122q10 8 20 0',5)+P('M80 150h24',5),
+ hundred:`<g transform="rotate(-8 100 100)"><text x="100" y="128" text-anchor="middle" font-family="${F}" font-size="96" fill="#e8334a">100</text>`+P('M30 150h140M44 168h112',8,'#e8334a')+`</g>`,
+ ghost:`<path d="M40 180V90a60 60 0 0 1 120 0v90l-20-16-20 16-20-16-20 16-20-16z" fill="#fff"${S()}/><ellipse cx="78" cy="96" rx="9" ry="13" fill="${K}"/><ellipse cx="122" cy="96" rx="9" ry="13" fill="${K}"/><ellipse cx="100" cy="132" rx="10" ry="13" fill="${K}"/>`,
+ bomb:C(92,116,62,'#2b2d42',S())+`<rect x="118" y="44" width="30" height="26" rx="4" transform="rotate(40 133 57)" fill="#6b6b78"${S(5)}/>`+P('M146 46q14-24 30-18',5)+star(178,26,13,'#ffcd2e')+P('M58 96q8-16 22-22',7,'#ffffff')+P('M68 120l18 6M116 120l-18 6',6,'#fff')+P('M76 148q16-10 32 0',6,'#fff'),
+ heartbreak:heart(100,110,52,'#e8334a')+P('M100 74l-12 24 16 16-12 22 8 18',6,'#fff'),
+ potato:`<path d="M40 110c-6-46 40-80 84-70s56 54 44 90-52 48-86 40-38-24-42-60z" fill="#d9a066"${S()}/>`+C(64,82,4,'#a8743f')+C(146,148,5,'#a8743f')+C(120,62,3,'#a8743f')+C(84,104,7)+C(124,100,7)+P('M88 128q16 14 32-2',6)
+};
+
+/* ---------- helpers ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function wrapT(t,n){const out=[];let l='';for(const w of t.split(/\s+/).filter(Boolean)){if((l+' '+w).trim().length>n&&l){out.push(l);l=w}else l=(l+' '+w).trim()}if(l)out.push(l);return out}
+function capt(t,top){
+  const ls=wrapT(String(t||'').toUpperCase(),18);if(!ls.length)return '';
+  const fs=Math.max(24,Math.min(42,Math.floor(640/Math.max(...ls.map(l=>l.length)))));
+  const lh=fs*1.08;
+  return ls.map((l,i)=>{const y=top?14+fs*.9+i*lh:388-(ls.length-1-i)*lh;return `<text x="200" y="${y.toFixed(0)}" text-anchor="middle" font-family="${F}" font-size="${fs}" fill="#fff" stroke="#000" stroke-width="${(fs/6).toFixed(1)}" stroke-linejoin="round" paint-order="stroke">${esc(l)}</text>`}).join('');
+}
+/* spec: {p|custom, top, bot, bg} -> {inner, vb} */
+function build(sp){
+  const icon=sp.custom||face(sp.p||{});
+  const bg=sp.bg&&sp.bg!=='none'?sp.bg:null;
+  if((sp.top||'').trim()||(sp.bot||'').trim())return {vb:400,inner:`<rect width="400" height="400" fill="${bg||'#ffffff'}"/><g transform="translate(90 96) scale(1.1)">${icon}</g>`+capt(sp.top,1)+capt(sp.bot,0)};
+  return {vb:200,inner:(bg?`<rect width="200" height="200" fill="${bg}"/>`:'')+icon};
+}
+const svgEl=(it,size)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${it.vb} ${it.vb}"${size?` width="${size}" height="${size}"`:''} role="img" aria-label="${esc(it.name||'')}">${it.inner}</svg>`;
+
+/* ---------- catalogue ---------- */
+const items=[];
+const add=(cat,id,name,tags,spec)=>items.push({cat,id,name,tags,spec,...build(spec)});
+const MOODS={
+ happy:{n:'кайф',t:'радость доволен счастье',e:'happy',m:'smile',x:['blush']},
+ shock:{n:'шок',t:'удивление вау офигеть',e:'wide',m:'wow'},
+ love:{n:'любовь',t:'влюблён сердечки нравится',e:'heart',m:'smile',x:['blush']},
+ angry:{n:'бесит',t:'злость гнев ярость',e:'angry',m:'grit',x:['steam']},
+ cool:{n:'чил',t:'очки крутой расслабон',e:'shades',m:'smirk'},
+ sleepy:{n:'сплю',t:'сон устал утро понедельник',e:'sleep',m:'o',x:['zzz']},
+ cry:{n:'плак',t:'грусть слёзы плачет',e:'sad',m:'frown',x:['tears']},
+ sus:{n:'подозрительно',t:'сомнение косится хмм',e:'side',m:'flat'},
+ lol:{n:'ору',t:'смех лол ржу',e:'happy',m:'grin',x:['tears']},
+ dead:{n:'я всё',t:'умер отключка устал',e:'x',m:'tongue'},
+ judge:{n:'осуждаю',t:'осуждение недоволен',e:'lid',m:'flat'},
+ genius:{n:'гений',t:'идея умный звёзды',e:'star',m:'grin',x:['sparkle']},
+ smug:{n:'хитрый план',t:'хитрый ухмылка',e:'lid',m:'smirk',x:['brow']},
+ cringe:{n:'кринж',t:'стыд неловко',e:'squint',m:'wavy',x:['sweat']},
+ cold:{n:'мёрзну',t:'холод зима',e:'wide',m:'grit'},
+ nervous:{n:'нервничаю',t:'страх стресс дедлайн',e:'wide',m:'grit',x:['sweat']}
+};
+const mp=(k,extra={})=>{const m=MOODS[k];return {e:m.e,m:m.m,x:[...(m.x||[])],...extra}};
+
+[
+ ['lol','Ору','смех лол ржу ахаха',{e:'happy',m:'grin',x:['tears']}],
+ ['smile','Норм','улыбка хорошо ок',{e:'dot',m:'smile'}],
+ ['cool','Чил','крутой очки расслабон',{e:'shades',m:'smirk'}],
+ ['wow','Шок','вау удивление офигеть',{e:'wide',m:'wow'}],
+ ['cry','Плак-плак','грусть слёзы плачу',{e:'sad',m:'frown',x:['tears']}],
+ ['angry','Бесит','злость гнев ярость',{e:'angry',m:'grit',x:['steam'],c:'#ff7a59'}],
+ ['love','Влюбился','любовь сердечки нравится',{e:'heart',m:'smile',x:['blush']}],
+ ['sus','Подозрительно','сомнение хмм косится',{e:'side',m:'flat'}],
+ ['sleepy','Сплю','устал сон понедельник утро',{e:'sleep',m:'o',x:['zzz'],c:'#ffd96a'}],
+ ['dead','Я умер','убило смешно всё',{e:'x',m:'tongue'}],
+ ['cringe','Кринж','стыд неловко испанский',{e:'squint',m:'wavy',x:['sweat'],c:'#b6dd6b'}],
+ ['nervous','Нервничаю','страх стресс дедлайн',{e:'wide',m:'grit',x:['sweat']}],
+ ['genius','Гений','идея умный звёзды',{e:'star',m:'grin',x:['sparkle']}],
+ ['fine','Всё нормально','норм нет контроль спокойствие',{e:'dot',m:'smile',x:['sweat']}],
+ ['party','Пятница!','праздник выходные ура',{e:'happy',m:'grin',x:['sparkle']}],
+ ['angel','Я не виноват','ангел невинный нимб',{e:'happy',m:'smile',x:['halo','blush']}],
+ ['smug','Хитрый план','хитрый ухмылка задумал',{e:'lid',m:'smirk',x:['brow']}],
+ ['think','Хм…','думаю вопрос размышление',{e:'dot',m:'flat',x:['qm','brow']}],
+ ['cold','Мёрзну','холод зима кондиционер',{e:'wide',m:'grit',c:'#8fd3ff'}],
+ ['sick','Тошнит','плохо болею фу',{e:'squint',m:'wavy',c:'#9bd36b'}],
+ ['crazy','Кукуха всё','безумие псих странный',{e:'big',m:'tongue',c:'#ff9ff3'}],
+ ['meh','Ну такое','так себе пофиг скука',{e:'lid',m:'flat'}],
+ ['yay','Ура','радость счастье класс',{e:'happy',m:'grin',x:['blush']}],
+ ['sad','Грусть','печаль тоска эх',{e:'sad',m:'frown'}],
+ ['shy','Стесняюсь','смущение мило',{e:'happy',m:'o',x:['blush']}]
+].forEach(([id,n,t,o])=>add('emo',id,n,t,{p:{a:'smile',...o}}));
+
+[
+ ['cat-happy','Кот доволен',{e:'happy',m:'w',x:['blush']}],
+ ['cat-judge','Кот осуждает',{e:'lid',m:'flat',c:'#b9b9c4'}],
+ ['cat-shock','Кот в шоке',{e:'wide',m:'o',c:'#f4f1ea'}],
+ ['cat-love','Кот влюблён',{e:'heart',m:'w'}],
+ ['cat-angry','Кот злой',{e:'angry',m:'grit',c:'#a3a3b0'}],
+ ['cat-sleep','Кот спит',{e:'sleep',m:'w',x:['zzz'],c:'#b9b9c4'}],
+ ['cat-cool','Кот в очках',{e:'shades',m:'w'}],
+ ['cat-cry','Кот плачет',{e:'sad',m:'frown',x:['tears'],c:'#f4f1ea'}]
+].forEach(([id,n,o])=>add('cat',id,n,'кот котик кошка '+n.toLowerCase(),{p:{a:'cat',...o}}));
+
+const MK=['happy','shock','love','angry','cool','sleepy','cry','sus','lol','dead','judge','genius'];
+Object.keys(AN).filter(k=>k!=='smile'&&k!=='cat').forEach((k,i)=>{
+  const a=AN[k], ms=a.moods||[0,1,2,3,4].map(j=>MK[(i*5+j)%MK.length]);
+  ms.forEach(mk=>add('ani',k+'-'+mk,`${a.n}: ${MOODS[mk].n}`,a.t+' '+MOODS[mk].t,{p:{a:k,...mp(mk)}}));
+});
+
+[
+ ['fire','Огонь','огонь топ горит жара'],['skull','Я умер (череп)','череп смешно умер'],
+ ['coffee','Кофе срочно','кофе утро устал работа'],['hundred','100 из 100','сто идеально точно'],
+ ['ghost','Игнор','призрак гостинг пропал'],['bomb','Бомбит','бомба злость взрыв'],
+ ['heartbreak','Разбитое сердце','любовь грусть расставание'],['potato','Картошка','диван лень овощ']
+].forEach(([id,n,t])=>add('obj',id,n,t,{custom:OBJ[id]}));
+
+[
+ ['ЛОЛ','#ffcd2e',K,-6],['КРИНЖ','#b6dd6b',K,4],['ЖИЗА','#ff5d8f','#fff',-4],['БАЗА','#3a86ff','#fff',5],
+ ['ИМБА','#7c4dff','#fff',-5],['НОРМ','#ffffff',K,3],['ВАУ','#ff6a2b','#fff',-7],['ТОП','#00a86b','#fff',6],
+ ['ЪУЪ','#2b2d42','#fff',-3],['ОК','#ffcd2e',K,8],['F','#2b2d42','#fff',-8],['ХАХА','#ff9ff3',K,4]
+].forEach(([t,b,f,r],i)=>add('word','w'+i,t,'слово стикер надпись '+t.toLowerCase(),{custom:word(t,b,f,r)}));
+
+const byId=id=>items.find(i=>i.id===id);
+[
+ [{a:'smile',...mp('lol'),x:['sparkle']},'КОГДА ПЯТНИЦА','И ДЕДЛАЙН НЕ СЕГОДНЯ','#7c4dff'],
+ [{a:'smile',...mp('sleepy'),c:'#ffd96a'},'Я В 9 УТРА','НА СОЗВОНЕ','#2b2d42'],
+ [{a:'smile',...mp('sus')},'КОГДА КЛИЕНТ ГОВОРИТ','«ТАМ ДЕЛОВ НА 5 МИНУТ»','#ff5d8f'],
+ [{a:'smile',e:'dot',m:'smile',x:['sweat']},'ПРОД УПАЛ','ВСЁ ПОД КОНТРОЛЕМ','#ff6a2b'],
+ [{a:'smile',...mp('genius')},'ПОЧИНИЛ БАГ','САМ НЕ ЗНАЮ КАК','#00a86b'],
+ [{a:'cat',...mp('judge'),c:'#b9b9c4'},'КОТ СМОТРИТ','КАК ТЫ ЕШЬ БЕЗ НЕГО','#ffa94d'],
+ [{a:'panda',...mp('cool')},'ОТПРАВИЛ ОТЧЁТ','В ПЯТНИЦУ В 17:59','#00a86b'],
+ [{a:'capybara',...mp('judge')},'ВОКРУГ ХАОС','А Я КАПИБАРА','#7bd389'],
+ [{a:'raccoon',...mp('sus')},'КТО-ТО СЪЕЛ','МОЙ ТОРТ ИЗ ХОЛОДИЛЬНИКА','#3a86ff'],
+ [{a:'sloth',...mp('sleepy')},'МОЙ ПЛАН НА ВЫХОДНЫЕ','ВОТ ОН','#c39a72'],
+ [{a:'dog',...mp('love')},'КОГДА ХОЗЯИН ДОСТАЛ','ПАКЕТ С ЕДОЙ','#ff5d8f'],
+ [{a:'hamster',...mp('shock')},'КОГДА УВИДЕЛ','СЧЁТ ЗА СВЕТ','#ffcd2e'],
+ [{a:'penguin',...mp('cry')},'+35 НА УЛИЦЕ','А Я ПИНГВИН','#ff6a2b'],
+ [{a:'owl',...mp('genius')},'ЛЁГ СПАТЬ В 3 НОЧИ','ЗАТО ПРИДУМАЛ СТАРТАП','#2b2d42'],
+ [{a:'pig',...mp('lol')},'ДИЕТА С ПОНЕДЕЛЬНИКА','С КАКОГО — НЕ УТОЧНЯЛ','#7c4dff'],
+ [{a:'fox',...mp('smug')},'НАШЁЛ БАГ','У КОЛЛЕГИ, А НЕ У СЕБЯ','#2b2d42']
+].forEach(([p,t,b,bg],i)=>{const n=(t+' '+b).toLowerCase();add('pic','m'+i,n.charAt(0).toUpperCase()+n.slice(1),'мем картинка подпись '+(AN[p.a].t)+' '+n,{p,top:t,bot:b,bg})});
+
+/* ---------- sanitising AI / stored svg ---------- */
+function clean(str){
+  if(typeof str!=='string'||!window.DOMPurify)return null;
+  const frag=DOMPurify.sanitize(str,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['style','foreignObject','image','a','use','script'],FORBID_ATTR:['style','href','xlink:href'],RETURN_DOM_FRAGMENT:true});
+  const el=frag&&frag.querySelector('svg');if(!el)return null;
+  if(!el.getAttribute('viewBox'))el.setAttribute('viewBox','0 0 200 200');
+  ['width','height'].forEach(a=>el.setAttribute(a,'200'));el.setAttribute('x','0');el.setAttribute('y','0');
+  el.removeAttribute('role');
+  return new XMLSerializer().serializeToString(el);
+}
+
+/* ---------- my creations (this browser) ---------- */
+const LS='memoteka-mine-v1';
+let mine=[];
+try{mine=JSON.parse(localStorage.getItem(LS)||'[]');if(!Array.isArray(mine))mine=[]}catch(e){mine=[]}
+const fixColor=c=>/^#[0-9a-f]{6}$/i.test(String(c||''))?c:undefined;
+function safeSpec(s){
+  const sp={top:String(s.top||'').slice(0,60),bot:String(s.bot||'').slice(0,60),bg:s.bg==='none'?'none':(fixColor(s.bg)||'none')};
+  if(s.custom){const c=clean(s.custom);if(!c)return null;sp.custom=c}
+  else{const p=s.p||{};sp.p={a:AN[p.a]?p.a:'smile',e:EYES[p.e]?p.e:'dot',m:MOUTH[p.m]?p.m:'smile',x:(Array.isArray(p.x)?p.x:[]).filter(k=>EX[k]),c:fixColor(p.c)}}
+  return sp;
+}
+function loadMine(){
+  for(let i=items.length-1;i>=0;i--)if(items[i].cat==='mine')items.splice(i,1);
+  mine.forEach(m=>{const sp=safeSpec(m.spec||{});if(sp)items.unshift({cat:'mine',id:m.id,name:String(m.name||'Мой смайл').slice(0,40),tags:'мои мой свой',spec:sp,...build(sp)})});
+}
+const storeMine=()=>{try{localStorage.setItem(LS,JSON.stringify(mine))}catch(e){}};
+
+/* ---------- hero ---------- */
+const setTotal=()=>{document.getElementById('sTotal').textContent=items.filter(i=>i.cat!=='mine').length};
+const pos=[['emo','lol',2,4,32,-8],['ani','koala-cool',38,0,30,6],['word','w2',68,6,30,10],['ani','capybara-judge',70,44,28,-4],['emo','wow',34,40,32,4],['cat','cat-love',2,52,28,-6],['ani','fox-genius',40,74,24,-10]];
+document.getElementById('collage').innerHTML=pos.map(([c,id,l,t,w,r])=>{const it=byId(id)||items.find(i=>i.cat===c);return svgEl(it).replace('<svg ',`<svg style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg)" `)}).join('');
+
+/* ---------- gallery ---------- */
+const CATS=[['all','Все'],['mine','Мои'],['emo','Эмоции'],['ani','Животные'],['cat','Коты'],['obj','Предметы'],['word','Слова'],['pic','Мемы с подписью']];
+let cur='all',q='',limit=60;
+const chips=document.getElementById('chips'),grid=document.getElementById('grid'),found=document.getElementById('found'),moreBtn=document.getElementById('moreBtn');
+function drawChips(){
+  const hasMine=items.some(i=>i.cat==='mine');
+  if(cur==='mine'&&!hasMine)cur='all';
+  chips.innerHTML=CATS.filter(([k])=>k!=='mine'||hasMine).map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');
+}
+function render(){
+  const s=q.trim().toLowerCase().replace(/ё/g,'е');
+  const list=items.filter(i=>(cur==='all'||i.cat===cur)&&(!s||(i.name+' '+i.tags).toLowerCase().replace(/ё/g,'е').includes(s)));
+  found.textContent=`Найдено: ${list.length}`;
+  grid.innerHTML=list.length?list.slice(0,limit).map(i=>`<div class="card"><button class="pv" data-open="${esc(i.id)}" aria-label="Открыть ${esc(i.name)}">${svgEl(i)}</button><div class="nm">${esc(i.name)}</div><div class="act"><button data-png="${esc(i.id)}">PNG</button><button data-svg="${esc(i.id)}">SVG</button><button data-edit="${esc(i.id)}">Изменить</button></div></div>`).join(''):`<div class="empty">Ничего не нашлось. Попробуйте «панда», «шок» — или опишите смайл в мастерской ниже.</div>`;
+  moreBtn.hidden=list.length<=limit;
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;limit=60;drawChips();render()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;limit=60;render()});
+moreBtn.addEventListener('click',()=>{limit+=60;render()});
+
+/* ---------- saving ---------- */
+let dl=null,sample=null;
+try{if(window.claude&&window.claude.use){
+  window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
+  window.claude.use('sample').then(s=>{if(s&&window.DOMPurify){sample=s;document.getElementById('aiDraw').hidden=false}}).catch(()=>{});
+}}catch(e){}
+const toastEl=document.getElementById('toast');let tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2800)}
+async function save(name,data){
+  if(dl){
+    try{await dl.save({filename:name,data});toast('Готово: '+name)}
+    catch(e){const c=e&&e.code;if(c==='declined')return;toast(c==='rate_limited'?'Секунду, и попробуйте ещё раз':'Не получилось скачать — скопируйте SVG')}
+    return;
+  }
+  const b=data instanceof Blob?data:new Blob([data],{type:'image/svg+xml'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Скачиваем '+name);
+}
+function toPng(svg,size,bg){
+  return new Promise((res,rej)=>{
+    const img=new Image(),u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+    img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,size,size)}x.drawImage(img,0,0,size,size);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('png')),'image/png')};
+    img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};img.src=u;
+  });
+}
+const slug=s=>String(s).replace(/[^a-z0-9-]/gi,'').slice(0,40)||'smile';
+async function savePng(it,size,bg){try{await save(`memoteka-${slug(it.id)}-${size}.png`,await toPng(svgEl(it,size),size,bg))}catch(e){toast('Не удалось собрать PNG')}}
+const saveSvg=it=>save(`memoteka-${slug(it.id)}.svg`,svgEl(it,it.vb));
+
+grid.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.open)openDlg(byId(t.dataset.open));
+  else if(t.dataset.png){const it=byId(t.dataset.png);savePng(it,it.vb===400?1080:512,null)}
+  else if(t.dataset.svg)saveSvg(byId(t.dataset.svg));
+  else if(t.dataset.edit)editItem(byId(t.dataset.edit));
+});
+
+/* ---------- dialog ---------- */
+const dlg=document.getElementById('dlg');let open=null;
+function openDlg(it){
+  if(!it)return;open=it;
+  document.getElementById('dT').textContent=it.name;
+  document.getElementById('dPv').innerHTML=svgEl(it);
+  document.getElementById('dTags').textContent='Теги: '+it.tags;
+  document.getElementById('dSize').value=it.vb===400?'1024':'512';
+  document.getElementById('dDel').hidden=it.cat!=='mine';
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+}
+const closeDlg=()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open')};
+document.getElementById('dX').addEventListener('click',closeDlg);
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
+document.getElementById('dPng').addEventListener('click',()=>open&&savePng(open,+document.getElementById('dSize').value,document.getElementById('dWhite').checked?'#ffffff':null));
+document.getElementById('dSvg').addEventListener('click',()=>open&&saveSvg(open));
+document.getElementById('dCopy').addEventListener('click',()=>{
+  if(!open)return;
+  try{navigator.clipboard.writeText(svgEl(open,open.vb)).then(()=>toast('SVG-код скопирован'),()=>toast('Браузер не дал скопировать'))}catch(e){toast('Браузер не дал скопировать')}
+});
+document.getElementById('dEdit').addEventListener('click',()=>{if(open){closeDlg();editItem(open)}});
+document.getElementById('dDel').addEventListener('click',()=>{if(!open)return;mine=mine.filter(m=>m.id!==open.id);storeMine();loadMine();closeDlg();drawChips();render();setTotal();toast('Удалено')});
+
+/* ---------- workshop ---------- */
+const $=id=>document.getElementById(id);
+const wA=$('wA'),wE=$('wE'),wM=$('wM'),wX=$('wX'),wC=$('wC'),wTop=$('wTop'),wBot=$('wBot'),wSw=$('wSw'),wPv=$('wPv'),wNote=$('wNote'),wParams=$('wParams');
+const aiText=$('aiText'),aiSt=$('aiSt'),aiDraw=$('aiDraw'),aiStop=$('aiStop'),aiMod=$('aiMod'),aiModWrap=$('aiModWrap');
+const BGS=['none','#ffffff','#ffd400','#ff5d8f','#3a86ff','#00a86b','#7c4dff','#ff6a2b','#2b2d42'];
+const START={mode:'param',name:'Мой смайл',p:{a:'panda',e:'shades',m:'smirk',x:[],c:AN.panda.c},custom:'',top:'',bot:'',bg:'none'};
+let W=JSON.parse(JSON.stringify(START));
+wA.innerHTML=Object.entries(AN).map(([k,a])=>`<option value="${k}">${a.n}</option>`).join('');
+wE.innerHTML=Object.entries(EYE_N).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+wM.innerHTML=Object.entries(MOUTH_N).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+wX.innerHTML=Object.entries(EX_N).map(([k,n])=>`<button type="button" data-x="${k}" aria-pressed="false">${n}</button>`).join('');
+wSw.innerHTML=BGS.map(c=>`<button type="button" class="${c==='none'?'none':''}" ${c==='none'?'':`style="background:${c}"`} data-bg="${c}" aria-label="${c==='none'?'Прозрачный фон':'Фон '+c}" aria-pressed="false"></button>`).join('');
+const spec=()=>W.mode==='custom'?{custom:W.custom,top:W.top,bot:W.bot,bg:W.bg}:{p:W.p,top:W.top,bot:W.bot,bg:W.bg};
+const wItem=()=>({id:'moy',name:W.name,...build(spec())});
+function renderW(){
+  const p=W.p;
+  wA.value=p.a;wE.value=p.e;wM.value=p.m;wC.value=p.c||AN[p.a].c;
+  wX.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',p.x.includes(b.dataset.x)));
+  wSw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bg===W.bg));
+  wTop.value=W.top;wBot.value=W.bot;
+  wParams.disabled=W.mode==='custom';
+  wNote.textContent=W.mode==='custom'?'Эта картинка готовая или нарисована ИИ: меняйте её описанием выше. Текст и фон работают.':'Если написать текст — получится мем 1080×1080, без текста — смайл с прозрачным фоном.';
+  aiModWrap.hidden=!sample;
+  wPv.innerHTML=svgEl(wItem());
+}
+const toMaker=()=>$('maker').scrollIntoView({behavior:'smooth'});
+function editItem(it){
+  if(!it)return;
+  const sp=it.spec;
+  W={mode:sp.custom?'custom':'param',name:it.name,p:sp.p?{a:sp.p.a||'smile',e:sp.p.e||'dot',m:sp.p.m||'smile',x:[...(sp.p.x||[])],c:sp.p.c||AN[sp.p.a||'smile'].c}:{...START.p,x:[]},custom:sp.custom||'',top:sp.top||'',bot:sp.bot||'',bg:sp.bg||'none'};
+  aiMod.checked=true;aiSt.textContent=`Загружено: «${it.name}». Меняйте настройки или опишите, что поправить.`;
+  renderW();toMaker();
+}
+const toParam=()=>{if(W.mode!=='param'){W.mode='param'}};
+wA.addEventListener('input',()=>{W.p.a=wA.value;W.p.c=AN[wA.value].c;renderW()});
+wE.addEventListener('input',()=>{W.p.e=wE.value;renderW()});
+wM.addEventListener('input',()=>{W.p.m=wM.value;renderW()});
+wC.addEventListener('input',()=>{W.p.c=wC.value;renderW()});
+wX.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x;W.p.x=W.p.x.includes(k)?W.p.x.filter(v=>v!==k):[...W.p.x,k];renderW()});
+wSw.addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(!b)return;W.bg=b.dataset.bg;renderW()});
+wTop.addEventListener('input',()=>{W.top=wTop.value;renderW()});
+wBot.addEventListener('input',()=>{W.bot=wBot.value;renderW()});
+$('wPng').addEventListener('click',()=>{const it=wItem();savePng(it,it.vb===400?1080:1024,null)});
+$('wSvg').addEventListener('click',()=>saveSvg(wItem()));
+$('wReset').addEventListener('click',()=>{W=JSON.parse(JSON.stringify(START));aiMod.checked=false;aiSt.textContent='';renderW()});
+$('wSave').addEventListener('click',()=>{
+  const id='my'+Date.now().toString(36);
+  mine.unshift({id,name:W.name||'Мой смайл',spec:spec()});mine=mine.slice(0,80);storeMine();loadMine();
+  cur='mine';limit=60;drawChips();render();toast('Сохранено в «Мои» в этом браузере');
+});
+
+/* ---------- description parser (works everywhere, no AI) ---------- */
+const w=st=>new RegExp('(^|[^а-я])('+st+')');
+const A_RX=[['кот|кош|кис','cat'],['собак|пес|щен|песик','dog'],['панд','panda'],['медвед|мишк','bear'],['коал','koala'],['лис','fox'],['заяц|зайк|зайч|крол','bunny'],['свин|хрю|порос','pig'],['лягуш|жаб','frog'],['хомяк|хомяч','hamster'],['енот','raccoon'],['обезьян|мартыш','monkey'],['пингвин','penguin'],['сов|филин','owl'],['коров|бык|бурен','cow'],['тигр','tiger'],['единорог|пони','unicorn'],['капибар','capybara'],['ленив','sloth'],['цыпл|куриц|птенц|птичк','chick'],['смайл|колобок|эмодзи|лицо','smile']];
+const M_RX=[['зл|бес|ярост|гнев|бомбит','angry'],['шок|удив|офиг','shock'],['влюб|любов|люблю|сердеч','love'],['очк|крут|чил','cool'],['спит|спя|сплю|сон|устал|сонн','sleepy'],['плач|груст|слез|печал','cry'],['подозр|кос','sus'],['ору|орет|ржет|ржу|смеет|хохоч|лол','lol'],['умер|отключ|мертв','dead'],['осужд|недовол','judge'],['гени|умн|иде','genius'],['хитр','smug'],['кринж|стыд|неловк','cringe'],['холод|мерзн|замерз','cold'],['нерв|страх|боит|стресс|дедлайн','nervous'],['рад|счаст|довол|улыб|кайф','happy']];
+const X_RX=[['нимб|ангел','halo'],['пот|капл','sweat'],['румян|смущ','blush'],['звезд|блест','sparkle'],['вопрос|дума','qm'],['слез','tears']];
+const COL_RX=[['красн','#ff5a4e'],['оранж','#ff9f2e'],['желт','#ffcd2e'],['зелен','#7bd389'],['голуб','#8fd3ff'],['син','#3a86ff'],['фиолет','#a77bff'],['розов','#ffb3c1'],['черн','#3b3b45'],['бел','#ffffff'],['сер','#b9b9c4'],['коричн','#9c6b43']];
+const BG_MAP={'#ff5a4e':'#ff5d8f','#ff9f2e':'#ff6a2b','#ffcd2e':'#ffd400','#7bd389':'#00a86b','#8fd3ff':'#3a86ff','#3a86ff':'#3a86ff','#a77bff':'#7c4dff','#ffb3c1':'#ff5d8f','#3b3b45':'#2b2d42','#ffffff':'#ffffff','#b9b9c4':'#ffffff','#9c6b43':'#2b2d42'};
+function parse(text){
+  let t=' '+text.toLowerCase().replace(/ё/g,'е')+' ';
+  const quotes=[...text.matchAll(/[«"“„]([^»"”“]+)[»"”“]/g)].map(m=>m[1].trim()).filter(Boolean);
+  t=t.replace(/[«"“„][^»"”“]*[»"”“]/g,' ');
+  let bg=null;const fm=t.match(/([а-я]+)\s+фон/);
+  if(fm){const c=COL_RX.find(([r])=>w(r).test(' '+fm[1]));if(c)bg=BG_MAP[c[1]];t=t.replace(fm[0],' ')}
+  const a=(A_RX.find(([r])=>w(r).test(t))||[])[1];
+  const mo=(M_RX.find(([r])=>w(r).test(t))||[])[1];
+  const xs=X_RX.filter(([r])=>w(r).test(t)).map(x=>x[1]);
+  const col=(COL_RX.find(([r])=>w(r).test(t))||[])[1];
+  if(!a&&!mo&&!xs.length&&!col&&!quotes.length&&!bg)return null;
+  const an=a||'smile', base=mo?mp(mo):{e:'dot',m:'smile',x:[]};
+  if(w('очк|очках|очками').test(t))base.e='shades';
+  return {p:{a:an,e:base.e,m:base.m,x:[...new Set([...base.x,...xs])],c:col||AN[an].c},top:quotes.length>1?quotes[0]:'',bot:quotes.length>1?quotes[1]:(quotes[0]||''),bg:bg||(quotes.length?'#ffffff':'none'),
+    name:text.trim().slice(0,40),hit:{a,mo}};
+}
+$('aiLocal').addEventListener('click',()=>{
+  const r=parse(aiText.value);
+  if(!r){aiSt.textContent=sample?'Не узнал слова. Попробуйте «злая панда в очках» или нажмите «Нарисовать с ИИ».':'Не узнал слова. Попробуйте: «злая панда в очках с надписью «понедельник»».';return}
+  W={mode:'param',name:r.name||'Мой смайл',p:r.p,custom:'',top:r.top,bot:r.bot,bg:r.bg};
+  aiSt.textContent=`Собрано: ${AN[r.p.a].n.toLowerCase()}${r.hit.mo?', '+MOODS[r.hit.mo].n:''}. Можно докрутить настройки ниже${sample?' или нарисовать с ИИ':''}.`;
+  renderW();
+});
+const EXS=['злая панда в очках «понедельник»','влюблённый енот на розовом фоне','капибара спит','хитрый лис «план готов»','зелёный кот в шоке','пингвин плачет «+35 на улице»'];
+$('aiEx').innerHTML=EXS.map(s=>`<button type="button">${esc(s)}</button>`).join('');
+$('aiEx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;aiText.value=b.textContent;$('aiLocal').click()});
+
+/* ---------- AI drawing (inside Claude only) ---------- */
+let ctl=null;
+const RULES=`You draw ONE original cartoon sticker / emoji as SVG for a free meme-icon website.
+Style: viewBox="0 0 200 200", centred, transparent background, flat bright colours, thick #141414 outlines (stroke-width 5-7, round joins and caps), simple bold shapes that read at 64px, cute and funny. Use only basic SVG shapes (path, circle, ellipse, rect, polygon, line, g, text, linearGradient). No <style>, <script>, <image>, <foreignObject>, <use>, links, external references or CSS. Any text uses font-family "Impact, Arial Black, sans-serif".
+Never draw copyrighted or trademarked characters, mascots, logos, real people or well-known meme characters. If the request names one, draw a clearly different original character instead (for example a generic panda, cat or round smiley) with none of the original's signature features or names.
+Do not add caption text unless the user explicitly asks for words inside the picture.`;
+aiDraw.addEventListener('click',async()=>{
+  if(!sample)return;
+  const desc=aiText.value.trim();
+  if(!desc){aiSt.textContent='Сначала опишите, что нарисовать.';aiText.focus();return}
+  const modify=aiMod.checked;
+  const cur=svgEl({vb:200,inner:W.mode==='custom'?W.custom:face(W.p)},200);
+  const prompt=RULES+(modify?`\n\nCurrent sticker SVG:\n${cur}\n\nChange it as the user asks (keep everything else and the same style). User request (Russian): ${desc}`:`\n\nUser request (Russian): ${desc}`)+`\n\nReply with only JSON: {"name":"short Russian title, max 3 words","svg":"<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 200 200\\">...</svg>"}`;
+  ctl=new AbortController();
+  aiDraw.disabled=true;aiStop.hidden=false;aiSt.textContent='Рисую… обычно это 20–60 секунд.';
+  try{
+    const r=await sample.json(prompt,{signal:ctl.signal,cache:false});
+    const s=clean(r&&r.svg);
+    if(!s)throw {code:'bad'};
+    W.mode='custom';W.custom=s;W.name=String((r&&r.name)||'Мой смайл').slice(0,40);
+    aiMod.checked=true;
+    aiSt.textContent='Готово! Опишите, что поправить, и нажмите ещё раз — или скачайте.';
+    renderW();
+  }catch(e){
+    const c=e&&e.code;
+    if(c==='cancelled')aiSt.textContent='Остановлено.';
+    else if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){aiSt.textContent='ИИ здесь недоступен — используйте «Собрать по описанию» и настройки.';aiDraw.hidden=true;sample=null;renderW()}
+    else if(c==='rate_limited')aiSt.textContent='Слишком много запросов. Попробуйте через минуту.';
+    else if(c==='refused')aiSt.textContent='Такое нарисовать не получится — измените описание.';
+    else if(c==='session_expired')aiSt.textContent='Нужно заново войти в Claude.';
+    else aiSt.textContent='Не получилось нарисовать. Попробуйте ещё раз или упростите описание.';
+  }finally{aiDraw.disabled=false;aiStop.hidden=true;ctl=null}
+});
+aiStop.addEventListener('click',()=>{if(ctl)ctl.abort()});
+
+/* ---------- sharing ---------- */
+const ART='https://claude.ai/artifact/TgBSvVNi8uyedsEVqTp5cB';
+const inClaude=!!window.claude;
+const siteUrl=()=>inClaude?ART:location.href.split('#')[0];
+const shareDlg=$('shareDlg'),sUrl=$('sUrl'),sNets=$('sNets'),sNative=$('sNative');
+const NETS=[
+ ['Telegram','#229ED9','<path fill="#fff" d="M21.9 4.3 18.6 19.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.1l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.6c.9-.3 1.7.2 1.4 1.7z"/>',(u,t)=>`https://t.me/share/url?url=${u}&text=${t}`],
+ ['WhatsApp','#25D366','<path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/>',(u,t)=>`https://wa.me/?text=${t}%20${u}`],
+ ['ВКонтакте','#0077FF','<path fill="#fff" d="M12.8 18C6 18 2.1 13.3 2 5.5h3.4c.1 5.7 2.6 8.2 4.6 8.7V5.5h3.2v4.9c2-.2 4-2.5 4.7-4.9h3.2c-.5 3-2.8 5.3-4.3 6.2 1.5.8 4 2.7 4.9 6.3h-3.5c-.8-2.4-2.7-4.2-5-4.5V18h-.4z"/>',(u,t)=>`https://vk.com/share.php?url=${u}&title=${t}`],
+ ['X','#141414','<path fill="#fff" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/>',(u,t)=>`https://twitter.com/intent/tweet?url=${u}&text=${t}`]
+];
+let shareCtx=null;
+function openShare(ctx){
+  shareCtx=ctx;
+  const url=ctx.hash?siteUrl()+'#'+ctx.hash:siteUrl();
+  $('sT').textContent=ctx.title;
+  $('sPv').innerHTML=ctx.item?svgEl(ctx.item):'';
+  sUrl.value=url;
+  const u=encodeURIComponent(url),t=encodeURIComponent(ctx.text);
+  sNets.innerHTML=NETS.map(([n,c,ico,f])=>`<a href="${esc(f(u,t))}" target="_blank" rel="noopener" style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg>${n}</a>`).join('');
+  sNative.hidden=inClaude||!navigator.share;
+  sNative.textContent=ctx.item?'Отправить картинку с телефона':'Отправить с телефона';
+  $('sNote').textContent=ctx.note||'';
+  if(dlg.open)closeDlg();
+  if(shareDlg.showModal)shareDlg.showModal();else shareDlg.setAttribute('open','');
+}
+const closeShare=()=>{if(shareDlg.close)shareDlg.close();else shareDlg.removeAttribute('open')};
+$('sX').addEventListener('click',closeShare);
+shareDlg.addEventListener('click',e=>{if(e.target===shareDlg)closeShare()});
+$('sCopy').addEventListener('click',()=>{
+  const done=()=>toast('Ссылка скопирована'),fail=()=>{sUrl.select();toast('Выделил ссылку — скопируйте её вручную')};
+  try{navigator.clipboard.writeText(sUrl.value).then(done,fail)}catch(e){fail()}
+});
+sNative.addEventListener('click',async()=>{
+  const c=shareCtx;if(!c)return;
+  try{
+    if(c.item){
+      const blob=await toPng(svgEl(c.item,1024),1024,null);
+      const f=new File([blob],`memoteka-${slug(c.item.id)}.png`,{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:c.title,text:c.text+' '+sUrl.value});return}
+    }
+    await navigator.share({title:c.title,text:c.text,url:sUrl.value});
+  }catch(e){if(!e||e.name!=='AbortError')toast('Не получилось — используйте кнопки выше')}
+});
+const shareSite=()=>openShare({title:'Поделиться Мемотекой',text:'Бесплатные мемные смайлы, животные и мемы — качай в PNG и SVG или собери свой',note:inClaude?'Ссылка откроется у друзей, когда вы включите доступ к странице через «Поделиться» в Claude.':''});
+$('shareTop').addEventListener('click',shareSite);
+$('shareHero').addEventListener('click',shareSite);
+$('dShare').addEventListener('click',()=>{
+  if(!open)return;
+  const own=open.cat==='mine';
+  openShare({title:'Поделиться картинкой',item:open,hash:own?'':'p-'+open.id,text:own?'Сделал свой смайл на Мемотеке':`«${open.name}» — бесплатно на Мемотеке`,note:own?'Ваша картинка хранится только у вас: скачайте PNG и прикрепите в мессенджере, а ссылка приведёт друзей в Мемотеку.':'По ссылке у друзей сразу откроется эта картинка.'});
+});
+$('wShare').addEventListener('click',()=>openShare({title:'Поделиться своим мемом',item:wItem(),text:'Сделал свой мем на Мемотеке — попробуй тоже',note:'Свою картинку скачайте кнопкой PNG и прикрепите в мессенджере — ссылка приведёт друзей в мастерскую.',hash:'maker'}));
+function fromHash(){
+  const h=location.hash.slice(1);
+  if(h.startsWith('p-')){const it=byId(h.slice(2));if(it&&it.cat!=='mine')openDlg(it)}
+}
+window.addEventListener('hashchange',fromHash);
+
+/* ---------- steps ---------- */
+const STEPS=[
+ ['Найдите картинку','Введите слово в поиск или выберите раздел.','Например, «панда» покажет всех панд.'],
+ ['Скачайте','PNG — для чатов и сторис, SVG — для сайтов и дизайна.','В карточке можно выбрать размер до 2048 px и белый фон.'],
+ ['Опишите свой смайл','В мастерской напишите, что хотите, и нажмите «Собрать по описанию».','«Влюблённый енот на розовом фоне» — и он готов.'],
+ ['Переделайте понравившийся','Кнопка «Изменить» переносит любую картинку в мастерскую.','Поменяйте кота на панду, глаза на очки и допишите текст.']
+];
+$('steps').innerHTML=STEPS.map(([h,p,ex],i)=>`<div class="step"><b>${i+1}</b><h3>${h}</h3><p>${p}</p><p><i>${ex}</i></p></div>`).join('');
+
+loadMine();setTotal();drawChips();render();renderW();fromHash();
+}
+</script>
+</body>
+</html>
