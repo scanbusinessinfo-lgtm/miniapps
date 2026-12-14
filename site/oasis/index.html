@@ -43,8 +43,28 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
  <label>Пароль<input id="lp" name="password" type="password" autocomplete="current-password" required></label>
  <p id="lerr" role="alert"></p>
  <button class="btn" type="submit" style="justify-content:center">Войти</button>
+ <p class="sw"><a href="#" id="toRec">Забыли пароль?</a></p>
  <p class="sw">Хотите сотрудничать с «Оазисом»? <a href="#" id="toReg">Регистрация партнёра</a></p>
 </form>
+<form id="xform" hidden>
+ <h1>Восстановление пароля</h1>
+ <p class="muted" style="margin:-6px 0 4px;font-size:15px">Введите логин и код восстановления, который вы сохранили при регистрации. Нет кода — напишите Андрею, он выдаст временный пароль.</p>
+ <label>Логин<input id="xl" required autocomplete="username"></label>
+ <label>Код восстановления<input id="xc" required placeholder="XXXX-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase;letter-spacing:.08em"></label>
+ <label>Новый пароль<div class="pw"><input id="xp" type="password" required minlength="6" autocomplete="new-password" placeholder="не короче 6 символов"><button type="button" class="gen" data-gen="xp">Сгенерировать</button></div></label>
+ <p id="xerr" role="alert" style="color:#b3261e;font-size:14px;min-height:20px;margin:0"></p>
+ <button class="btn" type="submit" style="justify-content:center">Сменить пароль</button>
+ <p class="sw"><a href="#" class="toLogin2">Вернуться ко входу</a></p>
+</form>
+<div id="codebox" hidden>
+ <h1>Сохраните данные для входа</h1>
+ <p class="muted" style="margin:-4px 0 6px;font-size:15px">Код восстановления нужен, если забудете пароль. Он показывается один раз — сделайте скриншот или скопируйте в заметки.</p>
+ <div class="kv"><span>Логин</span><b id="kvl"></b></div>
+ <div class="kv" id="kvpw"><span>Пароль</span><b id="kvp"></b></div>
+ <div class="kv code"><span>Код восстановления</span><b id="kvc"></b></div>
+ <button class="btn ghost" type="button" id="kvcopy" style="justify-self:center">Скопировать всё</button>
+ <button class="btn" type="button" id="kvok" style="justify-content:center">Я сохранил, продолжить</button>
+</div>
 <form id="rform" hidden autocomplete="on">
  <h1>Стать партнёром</h1>
  <p class="muted" style="margin:-6px 0 4px;font-size:15px">Блогеры, стендаперы, артисты, турфирмы — расскажите о себе и о вашем предложении.</p>
@@ -59,12 +79,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
   <label><input type="radio" name="rb" value="once"> Разово</label>
  </fieldset>
  <label>Логин для входа *<input id="rl" required minlength="3" maxlength="60" autocomplete="username" placeholder="латиница, телефон или email"></label>
- <label>Пароль *<input id="rp" type="password" required minlength="6" autocomplete="new-password" placeholder="не короче 6 символов"></label>
+ <label>Пароль *<div class="pw"><input id="rp" type="password" required minlength="6" autocomplete="new-password" placeholder="не короче 6 символов"><button type="button" class="gen" data-gen="rp">Сгенерировать</button></div></label>
  <p id="rerr" role="alert" style="color:#b3261e;font-size:14px;min-height:20px;margin:0"></p>
  <button class="btn" type="submit" style="justify-content:center">Зарегистрироваться</button>
  <p class="sw">Уже есть аккаунт? <a href="#" id="toLogin">Войти</a></p>
 </form></div>
 <style>
+.pw{display:flex;gap:8px}.pw input{flex:1}
+.gen{border:0;background:var(--soft);color:var(--gold2);border-radius:12px;padding:0 12px;font:500 14px inherit;cursor:pointer;white-space:nowrap;min-height:44px}
+#xform,#codebox{width:min(100%,420px);background:#fff;border-radius:22px;padding:28px;display:grid;gap:12px}
+#xform label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.kv{display:flex;justify-content:space-between;gap:12px;background:var(--soft);border-radius:12px;padding:12px 14px;align-items:center}
+.kv span{color:var(--mute);font-size:14px}.kv b{font:600 16px ui-monospace,Menlo,monospace;overflow-wrap:anywhere;text-align:right}
+.kv.code b{font-size:19px;letter-spacing:.06em;color:var(--gold2)}
 .sw{margin:4px 0 0;font-size:14px;color:var(--mute);text-align:center}.sw a{color:var(--gold2);text-decoration:none}
 #login{align-content:center}
 #rform{width:min(100%,460px);background:#fff;border-radius:22px;padding:28px;display:grid;gap:12px}
@@ -110,6 +137,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .pc .lbl{font-size:12px;color:var(--mute);margin-top:4px}
 .pc select{width:auto;min-height:36px;padding:4px 10px;font-size:14px;background:var(--soft);border-color:transparent}
 .pc .th{display:flex;gap:6px;flex-wrap:wrap}.pc .th img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.rsout:empty{display:none}.rsout{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px}.rsout b{font-family:ui-monospace,Menlo,monospace;font-size:16px}
 .pempty2{background:#fff;border-radius:22px;padding:28px;text-align:center;color:var(--mute);grid-column:1/-1}
 </style>
 <div id="cab" hidden>
@@ -137,6 +165,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
    <label class="btn" style="cursor:pointer;width:max-content">Загрузить фото<input type="file" id="cph" accept="image/*" multiple hidden></label>
    <span class="cmsg" id="phmsg"></span>
    <div class="gal" id="cgal"></div></section>
+  <section class="cbox"><h2>Безопасность</h2>
+   <form class="cform" id="pwform"><div class="two"><label>Текущий пароль<input id="po" type="password" required autocomplete="current-password"></label>
+    <label>Новый пароль<div class="pw"><input id="pn" type="password" required minlength="6" autocomplete="new-password" placeholder="не короче 6 символов"><button type="button" class="gen" data-gen="pn">Сгенерировать</button></div></label></div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit">Сменить пароль</button><button class="btn ghost" type="button" id="newrc">Получить новый код восстановления</button><span class="cmsg" id="pwmsg"></span></div>
+   </form></section>
   <section class="cbox"><h2>Видео</h2>
    <form class="vadd" id="vform"><input id="cv" placeholder="Ссылка на видео: YouTube, TikTok, Instagram…" required><button class="btn" type="submit">Добавить</button></form>
    <div class="vl" id="cvl"></div></section>
@@ -587,7 +620,7 @@ let TOKEN='';try{TOKEN=localStorage.getItem('oasis_t')||''}catch(e){}
 let D=[],P=[],L=[],ME=null,grp='all',pt='blogger',curDir=null;
 async function rpc(fn,args){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:ANON,Authorization:'Bearer '+ANON,'Content-Type':'application/json'},body:JSON.stringify(args)});const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch(e){}throw new Error(m)}return t?JSON.parse(t):null}
 async function fn(body){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,token:TOKEN})});const j=await r.json().catch(()=>({error:'bad_response'}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
-function showLogin(msg){$('app').hidden=true;$('cab').hidden=true;$('login').hidden=false;$('rform').hidden=true;$('lform').hidden=false;$('lerr').textContent=msg||''}
+function showLogin(msg){$('app').hidden=true;$('cab').hidden=true;$('login').hidden=false;showForm('lform');$('lerr').textContent=msg||''}
 let ROLE='',PARTS=[],CP=null;
 async function load(){
  try{const w=await rpc('oasis_whoami',{p_token:TOKEN});ROLE=w.role;
@@ -678,12 +711,30 @@ $('aiform').addEventListener('submit',async e=>{e.preventDefault();const qv=$('a
  const hist=H.filter(m=>!m.wait).map(m=>({role:m.role,text:m.text}));H.push({role:'user',text:qv});const w={role:'assistant',text:'Думаю…',wait:true};H.push(w);aiPaint();
  try{const r=await fn({action:'ask',question:qv,history:hist});w.text=r.answer.replace(/\*\*/g,'');w.wait=false;aiPaint();if(r.changed)await load()}
  catch(err){w.text=err.message==='forbidden'?'Сессия истекла, войдите снова.':'Не получилось: '+err.message;w.wait=false;aiPaint()}});
+// ---- пароли
+function genPass(){const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint32Array(12);crypto.getRandomValues(b);let r='';for(const x of b)r+=a[x%a.length];return r.slice(0,4)+'-'+r.slice(4,8)+'-'+r.slice(8)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gen]');if(!g)return;const i=$(g.dataset.gen);i.value=genPass();i.type='text';g.textContent='Ещё вариант';try{navigator.clipboard.writeText(i.value).catch(()=>{})}catch(_){}});
+function showForm(id){['lform','rform','xform','codebox'].forEach(x=>$(x).hidden=x!==id)}
+$('toRec').addEventListener('click',e=>{e.preventDefault();showForm('xform');$('xl').value=$('lu').value;$('xl').focus()});
+document.querySelector('.toLogin2').addEventListener('click',e=>{e.preventDefault();showForm('lform')});
+let AFTER=null;
+function showCodes(login,pass,code,next){$('kvl').textContent=login;$('kvpw').hidden=!pass;$('kvp').textContent=pass||'';$('kvc').textContent=code;AFTER=next;$('app').hidden=true;$('cab').hidden=true;$('login').hidden=false;showForm('codebox')}
+$('kvcopy').addEventListener('click',()=>{const t=`Оазис — вход для партнёра\nСайт: https://app.scanbusiness.info/oasis/\nЛогин: ${$('kvl').textContent}${$('kvpw').hidden?'':'\nПароль: '+$('kvp').textContent}\nКод восстановления: ${$('kvc').textContent}`;try{navigator.clipboard.writeText(t).then(()=>$('kvcopy').textContent='Скопировано',()=>$('kvcopy').textContent='Не удалось, сделайте скриншот')}catch(_){$('kvcopy').textContent='Сделайте скриншот'}});
+$('kvok').addEventListener('click',()=>{$('kvcopy').textContent='Скопировать всё';const f=AFTER;AFTER=null;if(f)f()});
+$('xform').addEventListener('submit',async e=>{e.preventDefault();$('xerr').textContent='Проверяем…';
+ try{const r=await rpc('oasis_recover',{p_login:$('xl').value,p_code:$('xc').value,p_new:$('xp').value});TOKEN=r.token;try{localStorage.setItem('oasis_t',TOKEN)}catch(_){}const l=$('xl').value.trim().toLowerCase();e.target.reset();$('xerr').textContent='';showCodes(l,'',r.recovery,load)}
+ catch(err){$('xerr').textContent=/bad_code/.test(err.message)?'Неверный логин или код восстановления':/short_password/.test(err.message)?'Пароль должен быть не короче 6 символов':'Ошибка: '+err.message}});
+$('pwform').addEventListener('submit',async e=>{e.preventDefault();$('pwmsg').textContent='Меняем…';
+ try{await rpc('oasis_change_password',{p_token:TOKEN,p_old:$('po').value,p_new:$('pn').value});e.target.reset();$('pn').type='password';$('pwmsg').textContent='Пароль изменён'}
+ catch(err){$('pwmsg').textContent=/bad_password/.test(err.message)?'Текущий пароль неверный':/short_password/.test(err.message)?'Новый пароль короче 6 символов':'Ошибка: '+err.message}});
+$('newrc').addEventListener('click',async()=>{if(!confirmBtn($('newrc'),'Старый код перестанет работать — нажмите ещё раз'))return;try{const c=await rpc('oasis_new_recovery',{p_token:TOKEN});showCodes(CP?CP.login:'','',c,()=>{$('login').hidden=true;$('cab').hidden=false})}catch(err){$('pwmsg').textContent='Ошибка: '+err.message}});
+function confirmBtn(b,txt){if(b.dataset.c==='1'){b.dataset.c='';return true}const o=b.textContent;b.dataset.c='1';b.textContent=txt;setTimeout(()=>{if(b.dataset.c==='1'){b.dataset.c='';b.textContent=o}},4000);return false}
 // ---- регистрация партнёра
-$('toReg').addEventListener('click',e=>{e.preventDefault();$('lform').hidden=true;$('rform').hidden=false;$('rn').focus()});
-$('toLogin').addEventListener('click',e=>{e.preventDefault();$('rform').hidden=true;$('lform').hidden=false});
+$('toReg').addEventListener('click',e=>{e.preventDefault();showForm('rform');$('rn').focus()});
+$('toLogin').addEventListener('click',e=>{e.preventDefault();showForm('lform')});
 const RERR={login_taken:'Такой логин уже занят',short_password:'Пароль должен быть не короче 6 символов',bad_login:'Логин: латиница, цифры, точка, @, + или -, от 3 символов',required:'Заполните обязательные поля',too_many:'Слишком много регистраций, попробуйте позже'};
 $('rform').addEventListener('submit',async e=>{e.preventDefault();const b=document.querySelector('input[name=rb]:checked');$('rerr').textContent='Регистрируем…';
- try{const r=await rpc('oasis_register',{p_login:$('rl').value,p_pass:$('rp').value,p_name:$('rn').value,p_network:$('rnet').value,p_handle:$('rh').value,p_about:$('ra').value,p_offer:$('ro').value,p_basis:b?b.value:''});TOKEN=r.token;try{localStorage.setItem('oasis_t',TOKEN)}catch(_){}e.target.reset();$('rerr').textContent='';await load()}
+ try{const pass=$('rp').value,lg=$('rl').value.trim().toLowerCase();const r=await rpc('oasis_register',{p_login:$('rl').value,p_pass:pass,p_name:$('rn').value,p_network:$('rnet').value,p_handle:$('rh').value,p_about:$('ra').value,p_offer:$('ro').value,p_basis:b?b.value:''});TOKEN=r.token;try{localStorage.setItem('oasis_t',TOKEN)}catch(_){}e.target.reset();$('rp').type='password';$('rerr').textContent='';showCodes(lg,pass,r.recovery,load)}
  catch(err){const k=Object.keys(RERR).find(k=>err.message.includes(k));$('rerr').textContent=k?RERR[k]:'Ошибка: '+err.message}});
 // ---- кабинет партнёра
 const BAS={regular:'Регулярно',periodic:'Периодически',once:'Разово'},ST={new:'Заявка на рассмотрении',work:'В работе',done:'Сотрудничали',declined:'Отказ'},STC={new:'#6e6e73',work:'#0071e3',done:'#2e7d4f',declined:'#b3261e'};
@@ -718,8 +769,10 @@ function renderParts(){const el=$('plst');if(!el)return;
  <div class="lbl">Предложение · ${esc(BAS[p.basis]||'')}</div><p>${esc(p.offer)}</p>${p.about?`<div class="lbl">О себе</div><p>${esc(p.about)}</p>`:''}
  ${(p.photos||[]).length?`<div class="lbl">Фото (${p.photos.length})</div><div class="th">${p.photos.slice(0,8).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('')}</div>`:''}
  ${(p.videos||[]).length?`<div class="lbl">Видео</div>${p.videos.map(u=>`<a href="${esc(safe(u))}" target="_blank" rel="noopener" style="overflow-wrap:anywhere;font-size:14px">${esc(u)}</a>`).join('')}`:''}
- <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:4px"><small class="muted">с ${esc(new Date(p.created_at).toLocaleDateString('ru-RU'))}</small><span style="display:flex;gap:6px;align-items:center"><button type="button" class="btn ghost" data-pd="${esc(p.login)}" style="font-size:13px;color:var(--mute)">Удалить</button><select data-st="${esc(p.login)}" aria-label="Статус">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===p.status?' selected':''}>${k==='new'?'Новая':v}</option>`).join('')}</select></span></div></div>`}).join(''):'<div class="pempty2">Заявок пока нет. Партнёры регистрируются сами по ссылке на сайт: на экране входа есть кнопка «Регистрация партнёра».</div>';
+ <div class="rsout" id="rs-${esc(p.login)}"></div><div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:4px;flex-wrap:wrap"><small class="muted">логин ${esc(p.login)} · с ${esc(new Date(p.created_at).toLocaleDateString('ru-RU'))}</small><span style="display:flex;gap:6px;align-items:center"><button type="button" class="btn ghost" data-rs="${esc(p.login)}" style="font-size:13px">Сбросить пароль</button><button type="button" class="btn ghost" data-pd="${esc(p.login)}" style="font-size:13px;color:var(--mute)">Удалить</button><select data-st="${esc(p.login)}" aria-label="Статус">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===p.status?' selected':''}>${k==='new'?'Новая':v}</option>`).join('')}</select></span></div></div>`}).join(''):'<div class="pempty2">Заявок пока нет. Партнёры регистрируются сами по ссылке на сайт: на экране входа есть кнопка «Регистрация партнёра».</div>';
 }
+$('plst').addEventListener('click',async e=>{const b=e.target.closest('[data-rs]');if(!b)return;if(!confirmBtn(b,'Точно сбросить?'))return;
+ try{const pw=await rpc('oasis_admin_reset',{p_token:TOKEN,p_login:b.dataset.rs});const o=$('rs-'+b.dataset.rs);if(o)o.innerHTML=`Временный пароль: <b>${esc(pw)}</b><br><span class="muted">Отправьте его партнёру, он сможет сменить пароль в кабинете (раздел «Безопасность»).</span>`}catch(err){}});
 $('plst').addEventListener('click',async e=>{const b=e.target.closest('[data-pd]');if(!b)return;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Точно удалить?';setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.textContent='Удалить'}},4000);return}
  try{await rpc('oasis_partner_delete',{p_token:TOKEN,p_login:b.dataset.pd});PARTS=PARTS.filter(x=>x.login!==b.dataset.pd);renderParts()}catch(err){}});
 $('plst').addEventListener('change',async e=>{const s=e.target.closest('[data-st]');if(!s)return;try{await rpc('oasis_partner_status',{p_token:TOKEN,p_login:s.dataset.st,p_status:s.value});const p=PARTS.find(x=>x.login===s.dataset.st);if(p)p.status=s.value}catch(err){}});
@@ -729,7 +782,7 @@ function reveal(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('
  IO=IO||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');IO.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
  document.querySelectorAll('#app section h2,#app .head p,#app .card,#app .pi,#app .flow li,#app .map,#app .box,#app details,#app .pc,#app .pp,#app .strip .wrap>div,#app .hi,#app .band .wrap>*').forEach((el,i)=>{if(el.classList.contains('in'))return;el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';IO.observe(el)});
 }
-if(TOKEN)load();else{showLogin('');if(location.hash==='#register'){$('lform').hidden=true;$('rform').hidden=false}}
+if(TOKEN)load();else{showLogin('');if(location.hash==='#register')showForm('rform')}
 }
 </script>
 </body>
