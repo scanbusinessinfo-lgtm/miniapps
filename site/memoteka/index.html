@@ -95,6 +95,7 @@ html{scroll-padding-top:72px}
   <div class="tools">
     <input class="search" id="q" type="search" placeholder="Найти: панда, кот, шок, пятница…" aria-label="Поиск по картинкам">
     <div class="chips" id="chips"></div>
+    <button class="chip" id="animBtn" aria-pressed="true">Анимация</button>
   </div>
   <div class="found" id="found"></div>
   <div class="grid" id="grid"></div>
@@ -314,6 +315,7 @@ const EYES={
  lid:P('M56 88h32M112 88h32')+C(72,96,7)+C(128,96,7),
  big:C(70,86,26,'#fff',SK)+C(136,92,13,'#fff',SK)+C(78,90,10)+C(134,94,5)
 };
+const BLINK=new Set(['dot','wide','side','lid','big','angry','sad']);
 const INV=new Set(['dot','happy','sleep','x','angry','sad','squint','lid']);
 const MOUTH={
  smile:P('M64 132q36 34 72 0'),
@@ -379,8 +381,18 @@ function face(o){
   if(a.front)s+=a.front(c)+OUT;
   let e=EYES[o.e]||EYES.dot;
   if(a.inv&&INV.has(o.e))e=e.split(K).join('#ffffff');
-  s+=e+(o.x||[]).filter(k=>EX[k]).map(k=>EX[k]).join('')+(MOUTH[o.m]||MOUTH.smile)+(a.nose||'');
-  return s;
+  s+=(BLINK.has(o.e)?`<g class="mt-blink">${e}</g>`:o.e==='heart'?`<g class="mt-pulse">${e}</g>`:o.e==='star'?`<g class="mt-twinkle">${e}</g>`:e);
+  s+=(o.x||[]).filter(k=>EX[k]).map(k=>`<g class="mt-${k}">${EX[k]}</g>`).join('')+(MOUTH[o.m]||MOUTH.smile)+(a.nose||'');
+  return `<g class="mt-${faceAnim(o)}">${s}</g>`;
+}
+function faceAnim(o){
+  const x=o.x||[];
+  if(o.e==='angry'||x.includes('steam'))return 'shake';
+  if(o.e==='heart')return 'pulse';
+  if(o.m==='grin')return 'bounce';
+  if(o.m==='wow'||o.e==='big'||o.e==='wide')return 'pop';
+  if(o.e==='sleep'||o.e==='sad'||o.e==='x')return 'sway';
+  return 'bob';
 }
 
 /* ---------- other art ---------- */
@@ -399,6 +411,7 @@ const OBJ={
  potato:`<path d="M40 110c-6-46 40-80 84-70s56 54 44 90-52 48-86 40-38-24-42-60z" fill="#d9a066"${S()}/>`+C(64,82,4,'#a8743f')+C(146,148,5,'#a8743f')+C(120,62,3,'#a8743f')+C(84,104,7)+C(124,100,7)+P('M88 128q16 14 32-2',6)
 };
 
+const OBJ_ANIM={"fire": "flick", "skull": "sway", "coffee": "bob", "hundred": "pulse", "ghost": "float", "bomb": "shake", "heartbreak": "pulse", "potato": "sway"};
 /* ---------- helpers ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function wrapT(t,n){const out=[];let l='';for(const w of t.split(/\s+/).filter(Boolean)){if((l+' '+w).trim().length>n&&l){out.push(l);l=w}else l=(l+' '+w).trim()}if(l)out.push(l);return out}
@@ -410,12 +423,47 @@ function capt(t,top){
 }
 /* spec: {p|custom, top, bot, bg} -> {inner, vb} */
 function build(sp){
-  const icon=sp.custom||face(sp.p||{});
+  const icon=sp.custom?(sp.custom.includes('mt-')?sp.custom:`<g class="mt-bob">${sp.custom}</g>`):face(sp.p||{});
   const bg=sp.bg&&sp.bg!=='none'?sp.bg:null;
   if((sp.top||'').trim()||(sp.bot||'').trim())return {vb:400,inner:`<rect width="400" height="400" fill="${bg||'#ffffff'}"/><g transform="translate(90 96) scale(1.1)">${icon}</g>`+capt(sp.top,1)+capt(sp.bot,0)};
   return {vb:200,inner:(bg?`<rect width="200" height="200" fill="${bg}"/>`:'')+icon};
 }
-const svgEl=(it,size)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${it.vb} ${it.vb}"${size?` width="${size}" height="${size}"`:''} role="img" aria-label="${esc(it.name||'')}">${it.inner}</svg>`;
+const ANIM_CSS=`.mt-bob,.mt-shake,.mt-pulse,.mt-bounce,.mt-pop,.mt-sway,.mt-blink,.mt-twinkle,.mt-tears,.mt-sweat,.mt-zzz,.mt-steam,.mt-sparkle,.mt-halo,.mt-qm,.mt-wig,.mt-float,.mt-flick{transform-box:fill-box;transform-origin:center}
+.mt-bob{animation:mtBob 3s ease-in-out var(--d,0s) infinite}
+.mt-shake{animation:mtShake 2.4s ease-in-out var(--d,0s) infinite}
+.mt-pulse{animation:mtPulse 1.6s ease-in-out var(--d,0s) infinite}
+.mt-bounce{animation:mtBounce 1.6s ease-in-out var(--d,0s) infinite}
+.mt-pop{animation:mtPop 2.6s ease-in-out var(--d,0s) infinite}
+.mt-sway{animation:mtSway 4s ease-in-out var(--d,0s) infinite}
+.mt-blink{animation:mtBlink 4.5s linear var(--d,0s) infinite}
+.mt-twinkle,.mt-sparkle{animation:mtTwinkle 1.8s ease-in-out var(--d,0s) infinite}
+.mt-tears,.mt-sweat{animation:mtDrip 1.4s ease-in-out infinite}
+.mt-zzz{animation:mtZzz 2.4s ease-in-out infinite}
+.mt-steam{animation:mtPuff 1s ease-in-out infinite}
+.mt-halo,.mt-float{animation:mtFloat 2.6s ease-in-out var(--d,0s) infinite}
+.mt-qm{animation:mtTilt 2s ease-in-out infinite}
+.mt-wig{animation:mtWig 2.2s ease-in-out var(--d,0s) infinite}
+.mt-flick{transform-origin:50% 100%;animation:mtFlick .9s ease-in-out infinite}
+@keyframes mtBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes mtShake{0%,60%,100%{transform:translateX(0)}10%,30%,50%{transform:translateX(-3px)}20%,40%{transform:translateX(3px)}}
+@keyframes mtPulse{0%,30%,100%{transform:scale(1)}15%{transform:scale(1.08)}45%{transform:scale(1.05)}60%{transform:scale(1)}}
+@keyframes mtBounce{0%,50%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-3deg)}75%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes mtPop{0%,70%,100%{transform:scale(1)}82%{transform:scale(1.07)}}
+@keyframes mtSway{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes mtBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mtTwinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.8) rotate(18deg)}}
+@keyframes mtDrip{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@keyframes mtZzz{0%,100%{transform:translate(0,0);opacity:1}50%{transform:translate(4px,-6px);opacity:.55}}
+@keyframes mtPuff{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@keyframes mtFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes mtTilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes mtWig{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(4deg) scale(1.03)}}
+@keyframes mtFlick{0%,100%{transform:scale(1,1)}50%{transform:scale(.96,1.06)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}`;
+{const st=document.createElement('style');st.textContent=ANIM_CSS+'\n.noanim svg *{animation:none!important}';document.head.append(st)}
+const delayOf=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))%997;return -(h%30)/10};
+/* file=true: standalone SVG with its own animation styles */
+const svgEl=(it,size,file)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${it.vb} ${it.vb}"${size?` width="${size}" height="${size}"`:''} style="--d:${delayOf(it.id)}s" role="img" aria-label="${esc(it.name||'')}">${file?`<style>${ANIM_CSS}</style>`:''}${it.inner}</svg>`;
 
 /* ---------- catalogue ---------- */
 const items=[];
@@ -490,13 +538,13 @@ Object.keys(AN).filter(k=>k!=='smile'&&k!=='cat').forEach((k,i)=>{
  ['coffee','Кофе срочно','кофе утро устал работа'],['hundred','100 из 100','сто идеально точно'],
  ['ghost','Игнор','призрак гостинг пропал'],['bomb','Бомбит','бомба злость взрыв'],
  ['heartbreak','Разбитое сердце','любовь грусть расставание'],['potato','Картошка','диван лень овощ']
-].forEach(([id,n,t])=>add('obj',id,n,t,{custom:OBJ[id]}));
+].forEach(([id,n,t])=>add('obj',id,n,t,{custom:`<g class="mt-${OBJ_ANIM[id]}">${OBJ[id]}</g>`}));
 
 [
  ['ЛОЛ','#ffcd2e',K,-6],['КРИНЖ','#b6dd6b',K,4],['ЖИЗА','#ff5d8f','#fff',-4],['БАЗА','#3a86ff','#fff',5],
  ['ИМБА','#7c4dff','#fff',-5],['НОРМ','#ffffff',K,3],['ВАУ','#ff6a2b','#fff',-7],['ТОП','#00a86b','#fff',6],
  ['ЪУЪ','#2b2d42','#fff',-3],['ОК','#ffcd2e',K,8],['F','#2b2d42','#fff',-8],['ХАХА','#ff9ff3',K,4]
-].forEach(([t,b,f,r],i)=>add('word','w'+i,t,'слово стикер надпись '+t.toLowerCase(),{custom:word(t,b,f,r)}));
+].forEach(([t,b,f,r],i)=>add('word','w'+i,t,'слово стикер надпись '+t.toLowerCase(),{custom:`<g class="mt-wig">${word(t,b,f,r)}</g>`}));
 
 const byId=id=>items.find(i=>i.id===id);
 [
@@ -549,7 +597,7 @@ const storeMine=()=>{try{localStorage.setItem(LS,JSON.stringify(mine))}catch(e){
 /* ---------- hero ---------- */
 const setTotal=()=>{document.getElementById('sTotal').textContent=items.filter(i=>i.cat!=='mine').length};
 const pos=[['emo','lol',2,4,32,-8],['ani','koala-cool',38,0,30,6],['word','w2',68,6,30,10],['ani','capybara-judge',70,44,28,-4],['emo','wow',34,40,32,4],['cat','cat-love',2,52,28,-6],['ani','fox-genius',40,74,24,-10]];
-document.getElementById('collage').innerHTML=pos.map(([c,id,l,t,w,r])=>{const it=byId(id)||items.find(i=>i.cat===c);return svgEl(it).replace('<svg ',`<svg style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg)" `)}).join('');
+document.getElementById('collage').innerHTML=pos.map(([c,id,l,t,w,r])=>{const it=byId(id)||items.find(i=>i.cat===c);return svgEl(it).replace('style="',`style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg);`)}).join('');
 
 /* ---------- gallery ---------- */
 const CATS=[['all','Все'],['mine','Мои'],['emo','Эмоции'],['ani','Животные'],['cat','Коты'],['obj','Предметы'],['word','Слова'],['pic','Мемы с подписью']];
@@ -598,7 +646,7 @@ function toPng(svg,size,bg){
 }
 const slug=s=>String(s).replace(/[^a-z0-9-]/gi,'').slice(0,40)||'smile';
 async function savePng(it,size,bg){try{await save(`memoteka-${slug(it.id)}-${size}.png`,await toPng(svgEl(it,size),size,bg))}catch(e){toast('Не удалось собрать PNG')}}
-const saveSvg=it=>save(`memoteka-${slug(it.id)}.svg`,svgEl(it,it.vb));
+const saveSvg=it=>save(`memoteka-${slug(it.id)}.svg`,svgEl(it,it.vb,true));
 
 grid.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
@@ -626,7 +674,7 @@ document.getElementById('dPng').addEventListener('click',()=>open&&savePng(open,
 document.getElementById('dSvg').addEventListener('click',()=>open&&saveSvg(open));
 document.getElementById('dCopy').addEventListener('click',()=>{
   if(!open)return;
-  try{navigator.clipboard.writeText(svgEl(open,open.vb)).then(()=>toast('SVG-код скопирован'),()=>toast('Браузер не дал скопировать'))}catch(e){toast('Браузер не дал скопировать')}
+  try{navigator.clipboard.writeText(svgEl(open,open.vb,true)).then(()=>toast('SVG-код скопирован'),()=>toast('Браузер не дал скопировать'))}catch(e){toast('Браузер не дал скопировать')}
 });
 document.getElementById('dEdit').addEventListener('click',()=>{if(open){closeDlg();editItem(open)}});
 document.getElementById('dDel').addEventListener('click',()=>{if(!open)return;mine=mine.filter(m=>m.id!==open.id);storeMine();loadMine();closeDlg();drawChips();render();setTotal();toast('Удалено')});
@@ -819,6 +867,11 @@ const STEPS=[
 ];
 $('steps').innerHTML=STEPS.map(([h,p,ex],i)=>`<div class="step"><b>${i+1}</b><h3>${h}</h3><p>${p}</p><p><i>${ex}</i></p></div>`).join('');
 
+const animBtn=$('animBtn');
+function setAnim(on){document.body.classList.toggle('noanim',!on);animBtn.setAttribute('aria-pressed',on);animBtn.textContent=on?'Анимация: вкл':'Анимация: выкл';try{localStorage.setItem('memoteka-anim',on?'1':'0')}catch(e){}}
+animBtn.addEventListener('click',()=>setAnim(document.body.classList.contains('noanim')));
+let animOn=true;try{animOn=localStorage.getItem('memoteka-anim')!=='0'}catch(e){}
+setAnim(animOn);
 loadMine();setTotal();drawChips();render();renderW();fromHash();
 }
 </script>
