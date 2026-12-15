@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новогодняя ночь в Oasis Pattaya - бронь столика на 31 декабря</title>
+<meta name="description" content="Встречайте Новый год в Oasis на Пратамнаке: Дед Мороз и Снегурочка, ведущий, игры, флешмобы, бой курантов и розыгрыш подарков. Бронь столика онлайн.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#14080a">
+<meta property="og:title" content="Новогодняя ночь в Oasis Pattaya">
+<meta property="og:description" content="31 декабря, 20:00. Дед Мороз и Снегурочка, игры, бой курантов и розыгрыш подарков. Забронируйте столик.">
+<meta property="og:image" content="https://oasis-pattaya.com/newyear/poster-web.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14080a;--card:#1f0f12;--line:#3a1f22;--ink:#f6ece0;--mute:#c4b2a2;--gold:#e9b949;--red:#c8202b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,#3a0f14 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700;margin:0;line-height:1.05;color:var(--gold)}
+a{color:var(--gold)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.top a{color:var(--mute);text-decoration:none;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start;padding:10px 0 60px}
+.poster{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);border:1px solid var(--line)}
+h1{font-size:clamp(44px,6vw,72px)}
+.date{font-size:20px;font-weight:600;margin:12px 0 18px;color:var(--ink)}
+.date b{color:var(--gold)}
+.lead{color:var(--mute);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,select,textarea{font:16px "Golos Text",sans-serif;color:var(--ink);background:#120709;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:#120709;border:1px solid var(--line);border-radius:12px;min-height:48px;color:var(--ink);font-size:16px;cursor:pointer}
+.seg input{width:auto;min-height:0;accent-color:var(--gold)}
+.seg label:has(input:checked){border-color:var(--gold);background:#2a1411}
+.btn{position:relative;overflow:hidden;display:flex;justify-content:center;align-items:center;gap:8px;min-height:56px;border:0;border-radius:999px;background:linear-gradient(120deg,#e9b949,#f6d27a 50%,#e9b949);background-size:200% 100%;color:#2a0d0f;font:700 18px "Golos Text",sans-serif;cursor:pointer;animation:bg 4s ease-in-out infinite}
+.btn::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:sweep 2.8s ease-in-out infinite}
+@keyframes sweep{0%{left:-60%}55%,100%{left:130%}}@keyframes bg{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.btn:disabled{opacity:.6;cursor:wait}
+.err{color:#ff8a80;font-size:14px;min-height:20px;margin:0}
+.note{font-size:13px;color:var(--mute);margin:0}
+.ok{text-align:center;display:grid;gap:12px;justify-items:center}
+.ok .num{font:700 34px "Golos Text",sans-serif;color:var(--gold);letter-spacing:.04em}
+.ok .tick{width:72px;height:72px;border-radius:50%;background:var(--gold);color:#2a0d0f;display:grid;place-items:center;font-size:38px;font-weight:700}
+.prog{padding:0 0 70px}
+.prog h2{font-size:clamp(34px,4.5vw,50px);margin-bottom:20px;text-align:center}
+.tl{display:grid;gap:10px;max-width:760px;margin:0 auto}
+.tl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.tl b{color:var(--gold);font-weight:700}
+.tl span small{display:block;color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.tl div{grid-template-columns:90px minmax(0,1fr)}}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.btn,.btn::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a href="/">← Oasis Pattaya</a><a href="tel:+66951369603">+66 95 136 9603</a></div>
+ <section class="hero">
+  <img class="poster" src="poster-web.jpg" alt="Афиша: Новогодняя ночь в Oasis, Дед Мороз и Снегурочка" width="1240" height="1754">
+  <div>
+   <h1>Новогодняя ночь в Oasis</h1>
+   <p class="date"><b>31 декабря</b> · начало в <b>20:00</b> · Пратамнак, Русский рынок</p>
+   <p class="lead">Дед Мороз и Снегурочка, ведущий, командные игры, флешмобы, бой курантов с шампанским и розыгрыш подарков. Забронируйте столик - места ограничены.</p>
+   <div class="card">
+    <form id="f" novalidate>
+     <label>Ваше имя<input id="n" required maxlength="80" autocomplete="name" placeholder="Например, Анна"></label>
+     <label>Телефон или WhatsApp<input id="p" required type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="+66 … или +7 …"></label>
+     <div class="two">
+      <label>Сколько гостей<select id="g"></select></label>
+      <div><div style="font-size:14px;color:var(--mute);margin-bottom:6px">Будут дети?</div>
+       <div class="seg"><label><input type="radio" name="k" value="0" checked> Нет</label><label><input type="radio" name="k" value="1"> Да</label></div></div>
+     </div>
+     <label id="kcw" hidden>Сколько детей<select id="kc"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+     <p class="err" id="e" role="alert"></p>
+     <button class="btn" type="submit" id="b">Подтвердить бронь</button>
+     <p class="note">Мы свяжемся с вами для подтверждения. Ваши данные нужны только для брони.</p>
+    </form>
+    <div class="ok" id="ok" hidden>
+     <div class="tick">✓</div>
+     <h2 style="font-size:36px">Бронь принята!</h2>
+     <div>Номер вашей брони</div>
+     <div class="num" id="num"></div>
+     <p class="lead" style="margin:0" id="okt"></p>
+     <p class="note">Сделайте скриншот этого экрана. Вопросы - <a href="https://wa.me/66951369603">WhatsApp +66 95 136 9603</a></p>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="prog">
+  <h2>Программа вечера</h2>
+  <div class="tl" id="tl"></div>
+  <p class="note" style="text-align:center;margin-top:14px">Тайминг примерный, ведущий может его сдвинуть.</p>
+ </section>
+</div>
+<footer>Oasis Pattaya · Русский рынок, Пратамнак · <a href="tel:+66951369603">+66 95 136 9603</a></footer>
+<script>
+{
+const SB='https://roqmejclibyyjlnxshzu.supabase.co',ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvcW1lamNsaWJ5eWpsbnhzaHp1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxMzQ5OTcsImV4cCI6MjEwMTcxMDk5N30.Y4FhKvSa8b515buVumv3UTzX6mLti1aEmbrL38Jnvuc';
+const $=id=>document.getElementById(id);
+$('g').innerHTML=Array.from({length:20},(_,i)=>`<option value="${i+1}"${i===1?' selected':''}>${i+1}</option>`).join('');
+const P=[['20:00','Встреча гостей','Номерки для финального розыгрыша, приветствие ведущего'],['20:30','Интерактив «Итоги года»','Истории гостей, призы за лучшие'],['20:50','Деление на команды','По столикам: название, девиз, капитан'],['21:00','«100 к одному»','«Без чего не обходится Новый год»'],['21:40','Музыкальный флешмоб','Все команды одновременно'],['22:00','«Слово за слово»','Командная игра на ассоциации'],['22:30','«Битва полов»','Мужчины против девушек, награждение'],['23:10','Танцевальный флешмоб','Все на танцпол'],['23:30','Дед Мороз','Эстафета «Ёлочка-модель»'],['23:55','Встреча Нового года','Бой курантов, поздравление, шампанское'],['00:05','Розыгрыш подарков','Лототрон: сертификаты, напитки, сюрпризы']];
+$('tl').innerHTML=P.map(([t,a,b])=>`<div><b>${t}</b><span>${a}<small>${b}</small></span></div>`).join('');
+document.querySelectorAll('input[name=k]').forEach(r=>r.addEventListener('change',()=>{$('kcw').hidden=document.querySelector('input[name=k]:checked').value!=='1'}));
+const ERR={bad_name:'Укажите имя',bad_phone:'Проверьте номер телефона',bad_guests:'Укажите число гостей',duplicate:'Эта бронь уже отправлена',too_many:'Слишком много заявок, попробуйте через пару минут'};
+$('f').addEventListener('submit',async e=>{e.preventDefault();const kids=document.querySelector('input[name=k]:checked').value==='1';
+ if($('n').value.trim().length<2){$('e').textContent=ERR.bad_name;$('n').focus();return}
+ if($('p').value.replace(/\D/g,'').length<7){$('e').textContent=ERR.bad_phone;$('p').focus();return}
+ $('e').textContent='';$('b').disabled=true;$('b').textContent='Отправляем…';
+ try{const r=await fetch(SB+'/rest/v1/rpc/oasis_ny_book',{method:'POST',headers:{apikey:ANON,Authorization:'Bearer '+ANON,'Content-Type':'application/json'},body:JSON.stringify({p_name:$('n').value,p_phone:$('p').value,p_guests:Number($('g').value),p_kids:kids,p_kids_count:kids?Number($('kc').value):0,p_comment:''})});
+  const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch(_){}throw new Error(m)}const d=JSON.parse(t);
+  $('num').textContent=d.number;const g=Number($('g').value);$('okt').textContent=`${$('n').value.trim()}, ждём вас 31 декабря в 20:00. Гостей: ${g}${kids?', из них детей: '+$('kc').value:''}.`;
+  $('f').hidden=true;$('ok').hidden=false;$('ok').scrollIntoView({behavior:'smooth',block:'center'})}
+ catch(err){const k=Object.keys(ERR).find(k=>err.message.includes(k));$('e').textContent=k?ERR[k]:'Не получилось отправить. Попробуйте ещё раз или напишите нам в WhatsApp.'}
+ finally{$('b').disabled=false;$('b').textContent='Подтвердить бронь'}});
+}
+</script>
+</body>
+</html>

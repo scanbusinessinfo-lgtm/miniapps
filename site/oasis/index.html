@@ -195,7 +195,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--gold)}
   <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="var(--gold)" stroke-width="1.5"/><path d="M18 28V14M18 14c-3-4-8-4-10-2 3-1 6 0 10 2zm0 0c3-4 8-4 10-2-3-1-6 0-10 2zm0 0c-1-4-4-6-7-6 2 1 5 3 7 6zm0 0c1-4 4-6 7-6-2 1-5 3-7 6z" fill="var(--gold)"/></svg>
   <span><b>ОАЗИС</b><small>Паттайя · развитие бизнеса</small></span>
  </a>
- <nav><a href="#directions">Направления</a><a href="#tourists">Туристы</a><a href="#production">Производство</a><a href="#tasks" id="navTasks" hidden>Мои задачи</a><a href="#partners">Партнёры</a><a href="#people">Блогеры и стендап</a><a href="#points">Точки</a><a href="#team">Команда</a><a href="#faq">Вопросы</a></nav>
+ <nav><a href="#directions">Направления</a><a href="#tourists">Туристы</a><a href="#production">Производство</a><a href="#tasks" id="navTasks" hidden>Мои задачи</a><a href="#newyear">Новый год</a><a href="#partners">Партнёры</a><a href="#people">Блогеры и стендап</a><a href="#points">Точки</a><a href="#team">Команда</a><a href="#faq">Вопросы</a></nav>
  <span id="who" class="muted" style="font-size:14px"></span><button class="btn ghost" id="logout" type="button">Выйти</button>
 </div></header>
 
@@ -411,6 +411,27 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--gold)}
 .pp .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:20px;min-width:32px;min-height:32px}
 .pempty{grid-column:1/-1;border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mute);background:var(--soft)}
 </style>
+<style>
+.nyb{padding:96px 0;background:#fff}
+.nyb .head{text-align:center;margin-bottom:24px}.nyb .head p{margin:10px auto 0;max-width:60ch;font-size:19px}
+.nyk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.nyk div{background:var(--soft);border-radius:18px;padding:16px 18px}.nyk b{display:block;font-size:34px;font-weight:600;line-height:1.1}.nyk span{font-size:13px;color:var(--mute)}
+.nyt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.nyl{display:grid;gap:10px}
+.nyr{display:grid;grid-template-columns:70px minmax(0,1.4fr) minmax(0,1.2fr) 90px 110px 150px auto;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 16px;font-size:15px}
+.nyr.cancelled{opacity:.5}
+.nyr .no{font-weight:600;color:var(--mute)}.nyr b{font-weight:600}.nyr a{color:var(--gold2);text-decoration:none}
+.nyr select{width:auto;min-height:36px;padding:4px 10px;font-size:14px;background:#fff;border-color:transparent}
+.nyr .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:13px}
+.nyr small{display:block;color:var(--mute);font-size:12px}
+@media(max-width:900px){.nyk{grid-template-columns:repeat(2,minmax(0,1fr))}.nyr{grid-template-columns:1fr 1fr}}
+</style>
+<section class="nyb" id="newyear"><div class="wrap">
+ <div class="head"><h2>Новый год: бронь столиков</h2><p class="muted">Заявки со страницы <a href="https://oasis-pattaya.com/newyear/" target="_blank" rel="noopener" style="color:var(--gold2)">oasis-pattaya.com/newyear</a> и QR-кода на афише. Видите только вы и Янис.</p></div>
+ <div class="nyk" id="nyk"></div>
+ <div class="nyt"><button class="btn ghost" type="button" id="nyRef">Обновить</button><button class="btn ghost" type="button" id="nyCopy">Скопировать список</button><a class="btn ghost" href="https://oasis-pattaya.com/newyear/" target="_blank" rel="noopener">Открыть страницу записи</a></div>
+ <div class="nyl" id="nyl"></div>
+</div></section>
 <section class="partners" id="partners"><div class="wrap">
  <div class="head"><h2>Заявки партнёров</h2><p class="muted">Люди, которые сами зарегистрировались, чтобы сотрудничать: их предложение, основа сотрудничества, фото и видео из кабинета.</p></div>
  <div class="plst" id="plst"></div>
@@ -697,7 +718,7 @@ let ROLE='',PARTS=[],CP=null;
 async function load(){
  try{const w=await rpc('oasis_whoami',{p_token:TOKEN});ROLE=w.role;
   if(ROLE==='partner'){CP=await rpc('oasis_partner_me',{p_token:TOKEN});$('login').hidden=true;$('app').hidden=true;$('cab').hidden=false;paintCab();return}
-  const [d,pl]=await Promise.all([rpc('oasis_data',{p_token:TOKEN}),rpc('oasis_partners_list',{p_token:TOKEN})]);ME=d.me;D=d.directions||[];P=d.people||[];L=d.log||[];PARTS=pl||[];$('login').hidden=true;$('cab').hidden=true;$('app').hidden=false;paint();reveal();$('navTasks').hidden=ROLE!=='admin';route()}
+  const [d,pl]=await Promise.all([rpc('oasis_data',{p_token:TOKEN}),rpc('oasis_partners_list',{p_token:TOKEN})]);ME=d.me;D=d.directions||[];P=d.people||[];L=d.log||[];PARTS=pl||[];$('login').hidden=true;$('cab').hidden=true;$('app').hidden=false;paint();reveal();$('navTasks').hidden=ROLE!=='admin';route();loadNY()}
  catch(e){if(/forbidden/.test(e.message)){try{localStorage.removeItem('oasis_t')}catch(_){}TOKEN='';showLogin('')}else showLogin('Нет связи с сервером. Обновите страницу.')}
 }
 $('lform').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textContent='Входим…';
@@ -783,6 +804,16 @@ $('aiform').addEventListener('submit',async e=>{e.preventDefault();const qv=$('a
  const hist=H.filter(m=>!m.wait).map(m=>({role:m.role,text:m.text}));H.push({role:'user',text:qv});const w={role:'assistant',text:'Думаю…',wait:true};H.push(w);aiPaint();
  try{const r=await fn({action:'ask',question:qv,history:hist});w.text=r.answer.replace(/\*\*/g,'').replace(/[-–]/g,'-');w.wait=false;aiPaint();if(r.changed)await load()}
  catch(err){w.text=err.message==='forbidden'?'Сессия истекла, войдите снова.':'Не получилось: '+err.message;w.wait=false;aiPaint()}});
+// ---- Новый год: брони
+let NY=[];const NYS={new:'Новая',confirmed:'Подтверждена',cancelled:'Отмена'};
+async function loadNY(){try{NY=await rpc('oasis_ny_list',{p_token:TOKEN})||[];paintNY()}catch(e){$('nyl').innerHTML='<p class="muted">Не удалось загрузить: '+esc(e.message)+'</p>'}}
+function paintNY(){const act=NY.filter(b=>b.status!=='cancelled');
+ $('nyk').innerHTML=`<div><b>${act.length}</b><span>броней</span></div><div><b>${act.reduce((a,b)=>a+b.guests,0)}</b><span>гостей всего</span></div><div><b>${act.reduce((a,b)=>a+(b.kids?b.kids_count:0),0)}</b><span>из них детей</span></div><div><b>${act.filter(b=>b.status==='new').length}</b><span>ждут подтверждения</span></div>`;
+ $('nyl').innerHTML=NY.length?NY.map(b=>{const ph=String(b.phone).replace(/[^0-9+]/g,'');const wa=ph.replace(/\D/g,'');return `<div class="nyr ${b.status}"><span class="no">NY-${String(b.id).padStart(3,'0')}</span><span><b>${esc(b.name)}</b><small>${esc(new Date(b.created_at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</small></span><span><a href="tel:${esc(ph)}">${esc(b.phone)}</a><small><a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a></small></span><span>${b.guests} гост.</span><span>${b.kids?'дети: '+b.kids_count:'без детей'}</span><select data-nys="${b.id}" aria-label="Статус">${Object.entries(NYS).map(([k,v])=>`<option value="${k}"${k===b.status?' selected':''}>${v}</option>`).join('')}</select><button class="x" type="button" data-nyd="${b.id}">Удалить</button></div>`}).join(''):'<div class="pempty2" style="background:var(--soft)">Броней пока нет.</div>';}
+$('nyRef').addEventListener('click',loadNY);
+$('nyl').addEventListener('change',async e=>{const s=e.target.closest('[data-nys]');if(!s)return;const b=NY.find(x=>x.id==s.dataset.nys);b.status=s.value;paintNY();try{await rpc('oasis_ny_status',{p_token:TOKEN,p_id:b.id,p_status:b.status})}catch(err){loadNY()}});
+$('nyl').addEventListener('click',async e=>{const b=e.target.closest('[data-nyd]');if(!b||!confirmBtn(b,'Точно?'))return;try{await rpc('oasis_ny_delete',{p_token:TOKEN,p_id:Number(b.dataset.nyd)});loadNY()}catch(err){}});
+$('nyCopy').addEventListener('click',()=>{const t='Новый год в Oasis, брони:\n'+NY.filter(b=>b.status!=='cancelled').map((b,i)=>`${i+1}. ${b.name}, ${b.phone}, гостей ${b.guests}${b.kids?', детей '+b.kids_count:''} (${NYS[b.status]})`).join('\n')+`\nИтого гостей: ${NY.filter(b=>b.status!=='cancelled').reduce((a,b)=>a+b.guests,0)}`;try{navigator.clipboard.writeText(t).then(()=>$('nyCopy').textContent='Скопировано',()=>{})}catch(_){}});
 // ---- задачи (только Андрей)
 let TK=[],CT=[],tfp='',dragId=null;
 const TST={todo:'К выполнению',doing:'В работе',done:'Готово'},TPR={high:'Высокий',normal:'Обычный',low:'Низкий'};
