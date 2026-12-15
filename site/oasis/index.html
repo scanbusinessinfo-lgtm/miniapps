@@ -195,7 +195,7 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--gold)}
   <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="var(--gold)" stroke-width="1.5"/><path d="M18 28V14M18 14c-3-4-8-4-10-2 3-1 6 0 10 2zm0 0c3-4 8-4 10-2-3-1-6 0-10 2zm0 0c-1-4-4-6-7-6 2 1 5 3 7 6zm0 0c1-4 4-6 7-6-2 1-5 3-7 6z" fill="var(--gold)"/></svg>
   <span><b>ОАЗИС</b><small>Паттайя · развитие бизнеса</small></span>
  </a>
- <nav><a href="#directions">Направления</a><a href="#tourists">Туристы</a><a href="#production">Производство</a><a href="#partners">Партнёры</a><a href="#people">Блогеры и стендап</a><a href="#points">Точки</a><a href="#team">Команда</a><a href="#faq">Вопросы</a></nav>
+ <nav><a href="#directions">Направления</a><a href="#tourists">Туристы</a><a href="#production">Производство</a><a href="#tasks" id="navTasks" hidden>Мои задачи</a><a href="#partners">Партнёры</a><a href="#people">Блогеры и стендап</a><a href="#points">Точки</a><a href="#team">Команда</a><a href="#faq">Вопросы</a></nav>
  <span id="who" class="muted" style="font-size:14px"></span><button class="btn ghost" id="logout" type="button">Выйти</button>
 </div></header>
 
@@ -237,6 +237,74 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--gold)}
  <form id="aiform"><input id="aiq" placeholder="Спросить ИИ: что сделано по квасу? · добавь стендапера… · запиши в обеды…" aria-label="Вопрос ИИ" autocomplete="off"><button class="btn" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Спросить</button></form>
 </div></section>
 
+<style>
+#taskboard{padding:56px 0 96px;background:#fff}
+.tbh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.tbh p{margin:8px 0 0;color:var(--mute)}
+.tbk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.tbk div{background:var(--soft);border-radius:18px;padding:16px 18px}
+.tbk b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.tbk span{font-size:13px;color:var(--mute)}
+.tbk .warn b{color:#b3261e}
+.tbf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.tbf select,.tbf input{width:auto;min-height:40px;background:var(--soft);border-color:transparent;font-size:15px}
+.tbf input{flex:1;min-width:180px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.col{background:var(--soft);border-radius:22px;padding:14px;min-height:180px}
+.col h3{font-size:15px;font-weight:600;display:flex;justify-content:space-between;margin:2px 4px 12px}
+.col h3 span{color:var(--mute);font-weight:500}
+.col.drop{outline:2px dashed var(--gold);outline-offset:-4px}
+.tk{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;display:grid;gap:8px;border-left:4px solid transparent}
+.tk.high{border-left-color:#b3261e}.tk.low{opacity:.85}
+.tk b{font-weight:600;font-size:16px;line-height:1.3}
+.tk .m{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mute)}
+.tk .due.over{color:#b3261e;font-weight:600}.tk .due.today{color:#c27a00;font-weight:600}
+.chip{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--ink)}
+.tk .mv{display:flex;gap:6px}.tk .mv button{border:0;background:var(--soft);border-radius:999px;font-size:12px;padding:5px 10px;cursor:pointer;color:var(--ink)}
+.done .tk b{text-decoration:line-through;color:var(--mute)}
+.ppl{margin-top:28px;background:var(--soft);border-radius:22px;padding:20px}
+.ppl h3{font-size:20px;margin-bottom:12px}
+.pgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.pc2{background:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer;text-align:left;border:0;font:inherit;color:inherit}
+.pc2 .av{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+.pc2 small{display:block;color:var(--mute);font-size:13px}
+.pc2.sel{outline:2px solid var(--gold)}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.tbk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#tdlg .db{display:grid;gap:12px}#tdlg label,#cdlg label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{display:flex!important;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:6px 12px;color:var(--ink)!important;cursor:pointer}
+.pick input{width:auto;min-height:0;accent-color:var(--gold)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.row3{grid-template-columns:1fr}}
+.dact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dact .sp{margin-left:auto}
+</style>
+<section id="taskboard" hidden><div class="wrap">
+ <div class="tbh"><div><h2>Мои задачи</h2><p>Видите только вы. Задачи и люди, которые к ним относятся.</p></div>
+  <div style="display:flex;gap:10px"><button class="btn ghost" type="button" id="addPerson">+ Человек</button><button class="btn" type="button" id="addTask">+ Задача</button></div></div>
+ <div class="tbk" id="tbk"></div>
+ <div class="tbf"><input id="tq" type="search" placeholder="Поиск по задачам" aria-label="Поиск по задачам"><select id="tfp" aria-label="Человек"><option value="">Все люди</option></select><select id="tfd" aria-label="Направление"><option value="">Все направления</option></select><select id="tfr" aria-label="Приоритет"><option value="">Любой приоритет</option><option value="high">Высокий</option><option value="normal">Обычный</option><option value="low">Низкий</option></select></div>
+ <div class="cols" id="cols"></div>
+ <div class="ppl"><h3>Люди</h3><div class="pgrid2" id="pgrid2"></div></div>
+</div></section>
+<dialog id="tdlg" aria-labelledby="tdT"><form method="dialog" id="tform"><div class="dh"><button class="dx" type="button" data-close aria-label="Закрыть">×</button><div><small>Задача</small><h3 id="tdT">Новая задача</h3></div></div>
+ <div class="db"><input type="hidden" id="tid">
+  <label>Что сделать *<input id="tt" required maxlength="300" placeholder="Например: договориться с гидом о заездах по средам"></label>
+  <label>Подробности<textarea id="tn" rows="3" maxlength="5000"></textarea></label>
+  <div class="row3"><label>Статус<select id="ts"><option value="todo">К выполнению</option><option value="doing">В работе</option><option value="done">Готово</option></select></label>
+  <label>Приоритет<select id="tp"><option value="normal">Обычный</option><option value="high">Высокий</option><option value="low">Низкий</option></select></label>
+  <label>Срок<input id="tdue" type="date"></label></div>
+  <label>Направление<select id="tdir"><option value="">Без направления</option></select></label>
+  <div><div style="font-size:14px;color:var(--mute);margin-bottom:6px">Люди</div><div class="pick" id="tpick"></div><button class="btn ghost" type="button" id="tnewp" style="padding:0;margin-top:6px">+ Новый человек</button></div>
+  <div class="dact"><button class="btn" type="submit">Сохранить</button><span class="cmsg" id="tmsg"></span><button class="btn ghost sp" type="button" id="tdel" style="color:#b3261e">Удалить</button></div>
+ </div></form></dialog>
+<dialog id="cdlg" aria-labelledby="cdT"><form method="dialog" id="cform2"><div class="dh"><button class="dx" type="button" data-close aria-label="Закрыть">×</button><div><small>Человек</small><h3 id="cdT">Новый человек</h3></div></div>
+ <div class="db" style="display:grid;gap:12px"><input type="hidden" id="cid">
+  <label>Имя *<input id="cnm" required maxlength="80"></label>
+  <div class="row3" style="grid-template-columns:1fr 1fr"><label>Кто это<input id="crole" maxlength="80" placeholder="гид, повар, блогер…"></label><label>Контакт<input id="cct" maxlength="200" placeholder="телефон, @telegram, ссылка"></label></div>
+  <label>Заметка<textarea id="cnote" rows="2" maxlength="1000"></textarea></label>
+  <div class="dact"><button class="btn" type="submit">Сохранить</button><span class="cmsg" id="cmsg2"></span><button class="btn ghost sp" type="button" id="cdel" style="color:#b3261e">Удалить</button></div>
+ </div></form></dialog>
 <style>
 .strip{border-bottom:1px solid var(--line)}
 .strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:26px;padding-bottom:26px}
@@ -629,7 +697,7 @@ let ROLE='',PARTS=[],CP=null;
 async function load(){
  try{const w=await rpc('oasis_whoami',{p_token:TOKEN});ROLE=w.role;
   if(ROLE==='partner'){CP=await rpc('oasis_partner_me',{p_token:TOKEN});$('login').hidden=true;$('app').hidden=true;$('cab').hidden=false;paintCab();return}
-  const [d,pl]=await Promise.all([rpc('oasis_data',{p_token:TOKEN}),rpc('oasis_partners_list',{p_token:TOKEN})]);ME=d.me;D=d.directions||[];P=d.people||[];L=d.log||[];PARTS=pl||[];$('login').hidden=true;$('cab').hidden=true;$('app').hidden=false;paint();reveal()}
+  const [d,pl]=await Promise.all([rpc('oasis_data',{p_token:TOKEN}),rpc('oasis_partners_list',{p_token:TOKEN})]);ME=d.me;D=d.directions||[];P=d.people||[];L=d.log||[];PARTS=pl||[];$('login').hidden=true;$('cab').hidden=true;$('app').hidden=false;paint();reveal();$('navTasks').hidden=ROLE!=='admin';route()}
  catch(e){if(/forbidden/.test(e.message)){try{localStorage.removeItem('oasis_t')}catch(_){}TOKEN='';showLogin('')}else showLogin('Нет связи с сервером. Обновите страницу.')}
 }
 $('lform').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textContent='Входим…';
@@ -715,6 +783,51 @@ $('aiform').addEventListener('submit',async e=>{e.preventDefault();const qv=$('a
  const hist=H.filter(m=>!m.wait).map(m=>({role:m.role,text:m.text}));H.push({role:'user',text:qv});const w={role:'assistant',text:'Думаю…',wait:true};H.push(w);aiPaint();
  try{const r=await fn({action:'ask',question:qv,history:hist});w.text=r.answer.replace(/\*\*/g,'').replace(/[-–]/g,'-');w.wait=false;aiPaint();if(r.changed)await load()}
  catch(err){w.text=err.message==='forbidden'?'Сессия истекла, войдите снова.':'Не получилось: '+err.message;w.wait=false;aiPaint()}});
+// ---- задачи (только Андрей)
+let TK=[],CT=[],tfp='',dragId=null;
+const TST={todo:'К выполнению',doing:'В работе',done:'Готово'},TPR={high:'Высокий',normal:'Обычный',low:'Низкий'};
+const ymd=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+async function loadTasks(){try{const d=await rpc('oasis_tasks_data',{p_token:TOKEN});TK=d.tasks||[];CT=d.contacts||[];paintTasks()}catch(e){$('cols').innerHTML='<p class="muted">Не удалось загрузить задачи: '+esc(e.message)+'</p>'}}
+function showTasks(on){$('taskboard').hidden=!on;document.querySelectorAll('#app > section:not(#taskboard):not(.ai), #app > footer').forEach(x=>x.style.display=on?'none':'');if(on){loadTasks();window.scrollTo(0,0)}}
+function route(){if(ROLE!=='admin'){showTasks(false);return}showTasks(location.hash==='#tasks')}
+addEventListener('hashchange',route);
+function paintTasks(){
+ const today=ymd(new Date()),q=$('tq').value.trim().toLowerCase(),fd=$('tfd').value,fr=$('tfr').value;
+ const cname=id=>(CT.find(c=>c.id===id)||{}).name;
+ const list=TK.filter(t=>(!tfp||t.contact_ids.includes(Number(tfp)))&&(!fd||t.direction===fd)&&(!fr||t.priority===fr)&&(!q||(t.title+' '+t.notes+' '+t.contact_ids.map(cname).join(' ')).toLowerCase().includes(q)));
+ const over=TK.filter(t=>t.status!=='done'&&t.due&&t.due<today).length;
+ $('tbk').innerHTML=`<div><b>${TK.filter(t=>t.status!=='done').length}</b><span>открытых задач</span></div><div><b>${TK.filter(t=>t.status==='doing').length}</b><span>в работе</span></div><div class="${over?'warn':''}"><b>${over}</b><span>просрочено</span></div><div><b>${TK.filter(t=>t.status==='done').length}</b><span>готово</span></div>`;
+ const pr={high:0,normal:1,low:2};
+ $('cols').innerHTML=Object.keys(TST).map(st=>{const l=list.filter(t=>t.status===st).sort((a,b)=>st==='done'?String(b.done_at).localeCompare(String(a.done_at)):(pr[a.priority]-pr[b.priority])||String(a.due||'9999').localeCompare(String(b.due||'9999')));
+  return `<div class="col ${st}" data-col="${st}"><h3>${TST[st]}<span>${l.length}</span></h3>${l.map(t=>{const dd=t.due?(t.due<today&&st!=='done'?'over':t.due===today&&st!=='done'?'today':''):'';const dir=D.find(d=>d.id===t.direction);
+   return `<div class="tk ${t.priority}" draggable="true" data-tk="${t.id}"><b>${esc(t.title)}</b><div class="m">${t.due?`<span class="due ${dd}">${dd==='over'?'просрочено · ':dd==='today'?'сегодня · ':''}${esc(new Date(t.due+'T00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}))}</span>`:''}${dir?`<span class="chip">${esc(dir.t)}</span>`:''}${t.contact_ids.map(id=>cname(id)?`<span class="chip">${esc(cname(id))}</span>`:'').join('')}</div>
+   <div class="mv">${st!=='todo'?`<button type="button" data-mv="${st==='done'?'doing':'todo'}">← ${st==='done'?'В работу':'Назад'}</button>`:''}${st!=='done'?`<button type="button" data-mv="${st==='todo'?'doing':'done'}">${st==='todo'?'В работу →':'Готово ✓'}</button>`:''}</div></div>`}).join('')||'<p class="muted" style="font-size:14px;margin:4px">Пусто</p>'}</div>`}).join('');
+ const sel=$('tfp').value;$('tfp').innerHTML='<option value="">Все люди</option>'+CT.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');$('tfp').value=sel;
+ const sd=$('tfd').value;const dopts=D.filter(d=>!d.soon).map(d=>`<option value="${esc(d.id)}">${esc(d.t)}</option>`).join('');$('tfd').innerHTML='<option value="">Все направления</option>'+dopts;$('tfd').value=sd;$('tdir').innerHTML='<option value="">Без направления</option>'+dopts;
+ $('pgrid2').innerHTML=CT.map(c=>{const n=TK.filter(t=>t.status!=='done'&&t.contact_ids.includes(c.id)).length;return `<button type="button" class="pc2${String(c.id)===tfp?' sel':''}" data-ct="${c.id}"><span class="av">${esc(c.name[0]||'?')}</span><span><b>${esc(c.name)}</b><small>${esc([c.role,c.contact].filter(Boolean).join(' · '))}${n?` · задач: ${n}`:''}</small></span></button>`}).join('')||'<p class="muted" style="margin:0">Добавьте людей кнопкой «+ Человек».</p>';
+}
+['tq','tfd','tfr'].forEach(id=>$(id).addEventListener('input',paintTasks));
+$('tfp').addEventListener('change',()=>{tfp=$('tfp').value;paintTasks()});
+function pickPeople(sel){$('tpick').innerHTML=CT.map(c=>`<label><input type="checkbox" value="${c.id}"${sel.includes(c.id)?' checked':''}> ${esc(c.name)}</label>`).join('')||'<span class="muted" style="font-size:14px">Людей пока нет</span>'}
+function openTask(t){t=t||{status:'todo',priority:'normal',contact_ids:[]};$('tid').value=t.id||'';$('tdT').textContent=t.id?'Задача':'Новая задача';$('tt').value=t.title||'';$('tn').value=t.notes||'';$('ts').value=t.status;$('tp').value=t.priority;$('tdue').value=t.due||'';$('tdir').value=t.direction||'';pickPeople(t.contact_ids);$('tdel').hidden=!t.id;$('tmsg').textContent='';$('tdlg').showModal();$('tt').focus()}
+function openContact(c){c=c||{};$('cid').value=c.id||'';$('cdT').textContent=c.id?c.name:'Новый человек';$('cnm').value=c.name||'';$('crole').value=c.role||'';$('cct').value=c.contact||'';$('cnote').value=c.note||'';$('cdel').hidden=!c.id;$('cmsg2').textContent='';$('cdlg').showModal();$('cnm').focus()}
+$('addTask').addEventListener('click',()=>openTask());$('addPerson').addEventListener('click',()=>openContact());
+document.querySelectorAll('#tdlg [data-close],#cdlg [data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+$('cols').addEventListener('click',async e=>{const mv=e.target.closest('[data-mv]');const card=e.target.closest('[data-tk]');if(!card)return;const t=TK.find(x=>x.id==card.dataset.tk);
+ if(mv){e.stopPropagation();t.status=mv.dataset.mv;paintTasks();try{await rpc('oasis_task_status',{p_token:TOKEN,p_id:t.id,p_status:t.status})}catch(err){loadTasks()}return}openTask(t)});
+$('cols').addEventListener('dragstart',e=>{const c=e.target.closest('[data-tk]');if(c){dragId=Number(c.dataset.tk);e.dataTransfer.effectAllowed='move'}});
+$('cols').addEventListener('dragover',e=>{const c=e.target.closest('[data-col]');if(c&&dragId){e.preventDefault();document.querySelectorAll('.col').forEach(x=>x.classList.toggle('drop',x===c))}});
+$('cols').addEventListener('drop',async e=>{const c=e.target.closest('[data-col]');document.querySelectorAll('.col').forEach(x=>x.classList.remove('drop'));if(!c||!dragId)return;e.preventDefault();const t=TK.find(x=>x.id===dragId);dragId=null;if(!t||t.status===c.dataset.col)return;t.status=c.dataset.col;paintTasks();try{await rpc('oasis_task_status',{p_token:TOKEN,p_id:t.id,p_status:t.status})}catch(err){loadTasks()}});
+$('cols').addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('.col').forEach(x=>x.classList.remove('drop'))});
+$('tform').addEventListener('submit',async e=>{e.preventDefault();$('tmsg').textContent='Сохраняем…';
+ try{await rpc('oasis_task_save',{p_token:TOKEN,p:{id:$('tid').value,title:$('tt').value,notes:$('tn').value,status:$('ts').value,priority:$('tp').value,due:$('tdue').value,direction:$('tdir').value,contact_ids:[...document.querySelectorAll('#tpick input:checked')].map(x=>Number(x.value))}});$('tdlg').close();loadTasks()}catch(err){$('tmsg').textContent='Ошибка: '+err.message}});
+$('tdel').addEventListener('click',async()=>{if(!confirmBtn($('tdel'),'Точно удалить?'))return;try{await rpc('oasis_task_delete',{p_token:TOKEN,p_id:Number($('tid').value)});$('tdlg').close();loadTasks()}catch(err){$('tmsg').textContent='Ошибка: '+err.message}});
+$('tnewp').addEventListener('click',()=>{const sel=[...document.querySelectorAll('#tpick input:checked')].map(x=>Number(x.value));openContact();$('cdlg').dataset.back=JSON.stringify(sel)});
+$('cform2').addEventListener('submit',async e=>{e.preventDefault();$('cmsg2').textContent='Сохраняем…';
+ try{const id=await rpc('oasis_contact_save',{p_token:TOKEN,p:{id:$('cid').value,name:$('cnm').value,role:$('crole').value,contact:$('cct').value,note:$('cnote').value}});$('cdlg').close();const d=await rpc('oasis_tasks_data',{p_token:TOKEN});TK=d.tasks||[];CT=d.contacts||[];paintTasks();
+  if($('cdlg').dataset.back){const sel=JSON.parse($('cdlg').dataset.back);delete $('cdlg').dataset.back;if($('tdlg').open)pickPeople([...sel,id])}}catch(err){$('cmsg2').textContent='Ошибка: '+err.message}});
+$('cdel').addEventListener('click',async()=>{if(!confirmBtn($('cdel'),'Удалить? Из задач тоже уберётся'))return;try{await rpc('oasis_contact_delete',{p_token:TOKEN,p_id:Number($('cid').value)});$('cdlg').close();if(tfp===$('cid').value)tfp='';loadTasks()}catch(err){$('cmsg2').textContent='Ошибка: '+err.message}});
+$('pgrid2').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;const c=CT.find(x=>String(x.id)===b.dataset.ct);if(e.detail===2||b.classList.contains('sel')){openContact(c);return}tfp=String(c.id);$('tfp').value=tfp;paintTasks()});
 // ---- пароли
 function genPass(){const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint32Array(12);crypto.getRandomValues(b);let r='';for(const x of b)r+=a[x%a.length];return r.slice(0,4)+'-'+r.slice(4,8)+'-'+r.slice(8)}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-gen]');if(!g)return;const i=$(g.dataset.gen);i.value=genPass();i.type='text';g.textContent='Ещё вариант';try{navigator.clipboard.writeText(i.value).catch(()=>{})}catch(_){}});
