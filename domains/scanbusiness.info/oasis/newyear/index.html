@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Новогодняя ночь в Oasis Pattaya - бронь столика на 31 декабря</title>
-<meta name="description" content="Встречайте Новый год в Oasis на Пратамнаке: Дед Мороз и Снегурочка, ведущий, игры, флешмобы, бой курантов и розыгрыш подарков. Бронь столика онлайн.">
+<meta name="description" content="Вход 1 500 бат с человека, праздничное меню включено. Встречайте Новый год в Oasis на Пратамнаке: Дед Мороз и Снегурочка, ведущий, игры, флешмобы, бой курантов и розыгрыш подарков. Бронь столика онлайн.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -45,6 +45,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .btn:disabled{opacity:.6;cursor:wait}
 .err{color:#ff8a80;font-size:14px;min-height:20px;margin:0}
 .note{font-size:13px;color:var(--mute);margin:0}
+.price{margin-bottom:16px;border-color:#5a3a1a;background:linear-gradient(160deg,#2a1410,#1f0f12)}
+.pr{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pr span{color:var(--mute);font-size:16px}.pr b{font:700 clamp(38px,5vw,52px)/1 "Golos Text",sans-serif;color:var(--gold)}
+.inc{margin:0 0 10px;font-weight:600}
+.menu,.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.menu li,.facts li{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start}
+.menu i,.facts i,.price .note i{font-style:normal}
+.price .note{margin-top:12px;font-size:14px}
+.facts{margin:0 0 16px;padding:4px 4px}
+.facts .warn{color:#ffd27a;font-weight:600}
 .where .btn{text-decoration:none;color:#2a0d0f}
 .where .alt{display:flex;gap:10px;margin-top:12px}.where .alt a{flex:1;text-align:center;border:1px solid var(--line);border-radius:999px;padding:13px 10px;text-decoration:none;font-weight:600;color:var(--ink);background:#120709}
 .ok{text-align:center;display:grid;gap:12px;justify-items:center}
@@ -71,7 +81,25 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
   <div>
    <h1>Новогодняя ночь в Oasis</h1>
    <p class="date"><b>31 декабря</b> · начало в <b>20:00</b> · Пратамнак, Русский рынок</p>
-   <p class="lead">Дед Мороз и Снегурочка, ведущий, командные игры, флешмобы, бой курантов с шампанским и розыгрыш подарков. Места ограничены - бронь столиков через администратора кафе.</p>
+   <p class="lead">Праздничный ужин, Дед Мороз и Снегурочка, ведущий, конкурсы, танцы, бой курантов с шампанским и розыгрыш подарков.</p>
+   <div class="card price">
+    <div class="pr"><span>Вход</span><b>1 500 ฿</b><span>с человека</span></div>
+    <p class="inc">В стоимость включено праздничное меню:</p>
+    <ul class="menu">
+     <li><i>🥗</i>Три салата: Оливье, Цезарь и Греческий</li>
+     <li><i>🧀</i>Сырно-мясная тарелка</li>
+     <li><i>🍇</i>Фруктовая нарезка</li>
+     <li><i>🍖</i>Горячее блюдо и гарнир на выбор</li>
+     <li><i>🍹</i>Графин компота или морса</li>
+    </ul>
+    <p class="note"><i>🍾</i> Дополнительные блюда и алкоголь можно заказать заранее за отдельную плату.</p>
+   </div>
+   <ul class="facts">
+    <li><i>🎅</i>Вас ждут Дед Мороз, Снегурочка, конкурсы, танцы и розыгрыш подарков!</li>
+    <li><i>📍</i>Русский рынок, Пратамнак, Паттайя</li>
+    <li><i>🕗</i>31 декабря, начало в 20:00</li>
+    <li class="warn"><i>❗</i>Количество мест ограничено! Бронирование столиков у администратора кафе.</li>
+   </ul>
    <div class="card where">
     <h2 style="font-size:34px;margin-bottom:8px">Как нас найти</h2>
     <p class="lead" style="margin:0 0 18px">Кафе Oasis на Русском рынке, Пратамнак, Паттайя. Бронь столиков через администратора кафе.</p>
