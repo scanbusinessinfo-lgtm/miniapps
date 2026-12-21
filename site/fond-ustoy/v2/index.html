@@ -44,6 +44,27 @@ input,textarea{font:inherit;font-size:16px}
 .foot{padding-top:56px!important}
 }
 
+
+.hpart{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);cursor:pointer;font-family:inherit}
+.hdr .hpart{padding:0 18px}
+@media (min-width:861px) and (max-width:1500px){.hdr{column-gap:18px!important}.hdr #menu{gap:8px 16px!important;flex-basis:420px!important}.hdr .nl{font-size:14px}}
+.hpart:hover{background:rgba(255,255,255,.24)}
+.mpart{display:none}
+.pmodal{position:fixed;inset:0;z-index:1000;background:rgba(8,12,28,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .25s}
+.pmodal.on{opacity:1}.pmodal[hidden]{display:none!important}
+.pbox{font-family:var(--bf,Inter),system-ui,sans-serif;position:relative;width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border-radius:28px;padding:34px 32px 30px;box-shadow:0 30px 80px rgba(8,12,28,.35);transform:translateY(14px);transition:transform .25s;box-sizing:border-box}
+.pmodal.on .pbox{transform:none}
+.pbox h2{margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:38px;line-height:1.05;color:#101828}
+.pbox .psub{margin:10px 0 22px;font-size:15px;line-height:1.5;color:#5B6474}
+.pbox form{display:flex;flex-direction:column;gap:14px}
+.pbox label{display:flex;flex-direction:column;gap:7px;font-size:14px;color:#3A4352}
+.pbox input[type=text]{min-height:50px;padding:0 16px;border-radius:14px;border:1px solid #D5DBE5;background:#F6F8FB;color:#101828;font:inherit;font-size:16px;box-sizing:border-box}
+.pbox input[type=text]:focus{outline:2px solid #2F6BFF;outline-offset:1px;background:#fff}
+.pbox .pcons{flex-direction:row;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:#5B6474}
+.pbox .pcons input{width:20px;height:20px;margin:0;flex:none}
+.pclose{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:#F0F2F6;color:#101828;font-size:20px;cursor:pointer}
+.phoney{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:860px){.hpart{display:none!important}.mpart{display:block}.pbox{padding:28px 20px 22px;border-radius:22px}.pbox h2{font-size:32px}}
 </style>
 <style>html{scroll-behavior:smooth}form button{font:inherit}</style>
 
@@ -155,8 +176,9 @@ input,textarea{font:inherit;font-size:16px}
 <img class="hlogo" src="../img/logo_white.png" alt="Устой — благотворительный фонд" style="height: 50px; width: auto; display: block">
 </a>
 <nav id="menu" aria-label="Главное меню" style="display: flex; flex-wrap: wrap; gap: 8px 26px; flex: 1 1 480px; justify-content: center">
-<a class="nl" href="#about">О фонде</a><a class="nl" href="#directions">Направления</a><a class="nl" href="#help">Как помогаем</a><a class="nl" href="#projects">Проекты</a><a class="nl" href="#trustees">Попечители</a><a class="nl" href="#news">Новости</a><a class="nl" href="#contacts">Контакты</a>
+<a class="nl" href="#about">О фонде</a><a class="nl" href="#directions">Направления</a><a class="nl" href="#help">Как помогаем</a><a class="nl" href="#projects">Проекты</a><a class="nl" href="#trustees">Попечители</a><a class="nl" href="#news">Новости</a><a class="nl" href="#contacts">Контакты</a><a class="nl mpart" href="#partner" data-partner>Стать партнёром</a>
 </nav>
+<button type="button" class="pill hpart" data-partner>Стать партнёром</button>
 <a class="pill hcta" href="#join" style="background: #FF5A36; color: #FFFFFF">Предложить проект</a>
 <button type="button" class="burger" aria-label="Меню" aria-controls="menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
 </header>
@@ -374,6 +396,7 @@ input,textarea{font:inherit;font-size:16px}
 <li style="font-size: 15px; line-height: 1.5; color: #E2DCD0"><b style="color: #FFFFFF">Волонтёрам</b> — участие в мероприятиях и проектах фонда</li>
 </ul>
 <p style="margin: 18px 0 0; font-size: 14px; color: #CFC8BB">Онлайн-пожертвования появятся после подключения платёжной системы.</p>
+<button type="button" class="pill hpart" data-partner style="margin-top:24px;display:inline-flex">Стать партнёром фонда →</button>
 </div>
 <form class="glass jform" style="flex: 1 1 420px; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #E2DCD0">Кто вы<select name="category" style="min-height: 50px; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.22); background: #1E1B2B; color: #FFFFFF; font: inherit; font-size: 16px"><option value="nko">НКО или творческий коллектив</option><option value="company">Компания</option><option value="edu">Учебное заведение</option><option value="volunteer">Волонтёр</option><option value="private">Частное лицо</option></select></label>
@@ -498,5 +521,44 @@ if(sec&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: 
 function set(f){r.style.setProperty('--bf',f);bs.forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});try{localStorage.setItem('ustoy_bf',f)}catch(e){}}
 bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.f)));
 let f='Inter';try{f=localStorage.getItem('ustoy_bf')||f}catch(e){}set(f);}</script>
+
+<div class="pmodal" id="partner" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden>
+<div class="pbox">
+<button type="button" class="pclose" aria-label="Закрыть">✕</button>
+<h2 id="ptitle">Стать партнёром</h2>
+<p class="psub">Оставьте контакты — команда фонда свяжется с вами и расскажет о форматах партнёрства.</p>
+<form class="pform" novalidate>
+<label>Имя<input type="text" name="name" required maxlength="120" autocomplete="name"></label>
+<label>Должность<input type="text" name="position" required maxlength="120" autocomplete="organization-title"></label>
+<label>Компания<input type="text" name="company" required maxlength="160" autocomplete="organization"></label>
+<label>Контакты<input type="text" name="contact" required maxlength="160" placeholder="Телефон, e-mail или Telegram"></label>
+<div class="phoney" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+<label class="pcons"><input type="checkbox" name="consent" required>Согласен на обработку персональных данных</label>
+<button type="submit" class="pill" style="border:0;justify-content:center;background:#FF5A36;color:#fff;cursor:pointer;font-family:inherit">Отправить заявку</button>
+<p class="pstat" role="status" style="margin:0;font-size:14px;line-height:1.45"></p>
+</form>
+</div>
+</div>
+<script>{
+const PARTNER_EMAIL='fond@ustoy-m.ru';
+const SB='https://roqmejclibyyjlnxshzu.supabase.co/rest/v1/rpc/',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvcW1lamNsaWJ5eWpsbnhzaHp1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxMzQ5OTcsImV4cCI6MjEwMTcxMDk5N30.Y4FhKvSa8b515buVumv3UTzX6mLti1aEmbrL38Jnvuc';
+const m=document.getElementById('partner'),f=m.querySelector('form'),st=m.querySelector('.pstat'),b=f.querySelector('button[type=submit]');let last=null;
+function open(e){if(e)e.preventDefault();last=document.activeElement;const mn=document.getElementById('menu');if(mn)mn.classList.remove('open');m.hidden=false;requestAnimationFrame(()=>m.classList.add('on'));document.documentElement.style.overflow='hidden';setTimeout(()=>f.querySelector('input').focus(),60);}
+function close(){m.classList.remove('on');document.documentElement.style.overflow='';setTimeout(()=>{m.hidden=true},250);if(last)last.focus();}
+document.querySelectorAll('[data-partner]').forEach(x=>x.addEventListener('click',open));
+m.querySelector('.pclose').addEventListener('click',close);m.addEventListener('click',e=>{if(e.target===m)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
+if(location.hash==='#partner')open();
+f.addEventListener('submit',async e=>{e.preventDefault();
+ if(!f.checkValidity()){f.reportValidity();return}
+ const d=new FormData(f);if(d.get('_honey'))return;
+ const v=k=>(d.get(k)||'').trim();const name=v('name'),pos=v('position'),comp=v('company'),cont=v('contact');
+ b.disabled=true;const t0=b.textContent;b.textContent='Отправляем…';st.textContent='';
+ const mail=fetch('https://formsubmit.co/ajax/'+PARTNER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({'Имя':name,'Должность':pos,'Компания':comp,'Контакты':cont,_subject:'Новый партнёр фонда «Устой»: '+comp,_template:'table',_captcha:'false'})}).then(r=>r.json()).then(j=>String(j.success)==='true').catch(()=>false);
+ const db=fetch(SB+'fond_submit_application',{method:'POST',headers:{'apikey':SK,'Content-Type':'application/json'},body:JSON.stringify({p_category:'partner',p_name:name,p_contact:cont,p_message:'Должность: '+pos+'\nКомпания: '+comp})}).then(r=>r.ok).catch(()=>false);
+ const [okM,okD]=await Promise.all([mail,db]);
+ if(okM||okD){f.reset();b.textContent='Заявка отправлена';st.style.color='#1F7A4D';st.textContent='Спасибо! Мы свяжемся с вами в ближайшее время.';setTimeout(()=>{b.textContent=t0;b.disabled=false;close();st.textContent=''},3500);}
+ else{b.textContent=t0;b.disabled=false;st.style.color='#C2410C';st.textContent='Не удалось отправить. Проверьте интернет и попробуйте ещё раз.';}
+});
+}</script>
 </body>
 </html>
