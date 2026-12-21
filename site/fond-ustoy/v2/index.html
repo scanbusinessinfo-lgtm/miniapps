@@ -82,10 +82,6 @@ input,textarea{font:inherit;font-size:16px}
 
 .word{font-family:Commissioner,sans-serif!important;font-weight:500!important;font-size:min(9.2vw,148px)!important;letter-spacing:.2em!important;padding-left:.2em!important}
 @media (max-width:860px){.word{font-size:12.2vw!important;letter-spacing:.12em!important;padding-left:.12em!important}}
-
-.ovid{position:absolute;left:50%;width:var(--pw);bottom:calc(var(--pb) - var(--pw) * .1604);transform:translateX(-50%);pointer-events:none}
-.ovid video{display:block;width:100%;height:auto;background:transparent}
-@media (max-width:860px){.ovid{transform:translateX(-58%)}}
 </style>
 <style>html{scroll-behavior:smooth}form button{font:inherit}</style>
 
@@ -165,8 +161,8 @@ input,textarea{font:inherit;font-size:16px}
 <div class="ly land" id="land">
 <img class="volc" id="volc" src="../img/v2/volcano.webp" alt="Заснеженный вулкан Камчатки">
 <div class="seafill" id="seafill"></div>
-<img class="tb" id="tb" src="../img/v2/ocean2.webp" alt="" aria-hidden="true">
-<div class="ovid" id="ovidw"><video id="ovid" muted loop playsinline autoplay preload="auto" poster="../img/v2/whale_ocean_poster.webp" aria-label="Тихий океан у берегов Камчатки: горбатый кит выпрыгивает из воды"><source src="../video/whale_ocean.webm" type='video/webm; codecs="vp09.00.10.08"'><source src="../video/whale_ocean.mp4" type="video/mp4"></video></div>
+<img class="tb" id="tb" src="../img/v2/ocean2.webp" alt="Тихий океан у берегов Камчатки">
+<div class="whw" id="whw" aria-hidden="true"><img class="whale" id="whale" src="../img/v2/whale.webp" alt=""></div>
 </div>
 <div class="ly mist" id="mist" aria-hidden="true"></div>
 <img class="ly fog" id="fog1" src="../img/v2/fog.webp" alt="">
@@ -482,7 +478,7 @@ function frame(){
   word.style.opacity=(.9*ease(cl(p,.3,.44))).toFixed(3);P=p;
   const s=1.22-.22*reveal;
   land.style.transform=`translateY(${(1-reveal)*5}vh) scale(${s})`;
-  const flt=`brightness(${.55+.5*reveal+.05*dawn}) sepia(${.22*dawn}) saturate(${.85+.25*dawn})`;volc.style.filter=flt;const tf=`brightness(${.4+.3*reveal+.3*dawn}) saturate(${.5+.4*dawn}) sepia(${.28*dawn}) hue-rotate(${-8*dawn}deg)`;tb.style.filter=tf;seafill.style.filter=tf;{const ov=$('ovid');if(ov)ov.style.filter=`brightness(${(.72+.2*reveal+.08*dawn).toFixed(3)}) saturate(${(.95+.1*dawn).toFixed(3)})`;}mist.style.opacity=(1-fogOut).toFixed(3);
+  const flt=`brightness(${.55+.5*reveal+.05*dawn}) sepia(${.22*dawn}) saturate(${.85+.25*dawn})`;volc.style.filter=flt;const tf=`brightness(${.4+.3*reveal+.3*dawn}) saturate(${.5+.4*dawn}) sepia(${.28*dawn}) hue-rotate(${-8*dawn}deg)`;tb.style.filter=tf;seafill.style.filter=tf;{const w=rm?1:ease(cl(p,.14,.62));const wh=$('whale');wh.style.transform=`translateY(${((1-w)*100).toFixed(2)}%) rotate(${(-6*(1-w)).toFixed(2)}deg)`;wh.style.opacity=Math.min(1,w*1.6).toFixed(3);wh.style.filter=tf;}mist.style.opacity=(1-fogOut).toFixed(3);
   f1.style.transform=`translate(${-fogOut*45}vw,${-18+fogOut*26}vh)`;
   f2.style.transform=`translate(${fogOut*45}vw,${-14+fogOut*24}vh) scaleX(-1)`;
   f1.style.opacity=f2.style.opacity=1-.55*fogOut;
@@ -583,13 +579,5 @@ f.addEventListener('submit',async e=>{e.preventDefault();
  else{b.textContent=t0;b.disabled=false;st.style.color='#C2410C';st.textContent='Не удалось отправить. Проверьте интернет и попробуйте ещё раз.';}
 });
 }</script>
-<script>{
-const v=document.getElementById('ovid');if(v){
- const ua=navigator.userAgent,safari=/Safari\//.test(ua)&&!/Chrome|Chromium|CriOS|FxiOS|Android|Edg\//.test(ua),ios=/iP(hone|ad|od)/.test(ua);
- if(safari||ios){v.innerHTML='<source src="../video/whale_ocean.mp4" type="video/mp4">';v.removeAttribute('poster');v.load();}
- const sc=document.querySelector('.scene');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
- else if('IntersectionObserver' in window){new IntersectionObserver(e=>{if(e[0].isIntersecting){v.play().catch(()=>{})}else v.pause()},{threshold:0}).observe(sc)}
-}}</script>
 </body>
 </html>
