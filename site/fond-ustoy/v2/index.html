@@ -72,6 +72,11 @@ input,textarea{font:inherit;font-size:16px}
 @media (max-width:860px){.hdr .hpart{display:inline-flex!important;min-height:40px;padding:0 13px;font-size:13px;margin-left:auto}.hdr .hpart svg{display:none}.hdr .burger{margin-left:0!important}.mpart{display:block}.pbox{padding:28px 20px 22px;border-radius:22px}.pbox h2{font-size:32px}}
 
 #stars{z-index:3}.stage .hdr{z-index:7!important}.word,.kick{z-index:4}.word{text-shadow:0 2px 24px rgba(10,20,45,.45),0 0 60px rgba(120,180,255,.25)}.pwrap{z-index:6}
+
+.whw{position:absolute;left:calc(50% + var(--pw) * .12);width:calc(var(--pw) * .26);aspect-ratio:1100/638;bottom:calc(var(--pb) + var(--pw) / 6 * .42);overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,0) 0%,#000 9%);mask-image:linear-gradient(0deg,rgba(0,0,0,0) 0%,#000 9%)}
+.whale{display:block;width:100%;height:auto;transform:translateY(100%);opacity:0;transform-origin:30% 100%;will-change:transform,opacity;transition:transform .9s cubic-bezier(.22,.61,.36,1),opacity .9s ease-out}
+@media (max-width:860px){.whw{left:24vw;width:70vw}}
+@media (prefers-reduced-motion:reduce){.whale{transition:none}}
 </style>
 <style>html{scroll-behavior:smooth}form button{font:inherit}</style>
 
@@ -88,7 +93,7 @@ input,textarea{font:inherit;font-size:16px}
 .scene{--pw:max(100vw,1100px);--pb:6vh}
 .volc{position:absolute;left:50%;width:var(--vw);transform:translateX(-50%);bottom:calc(var(--pb) + var(--pw) / 6 - 3px)}
 .tb{position:absolute;left:50%;bottom:var(--pb);width:var(--pw);transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 78%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 78%,rgba(0,0,0,0) 100%)}
-.seafill{position:absolute;left:0;right:0;bottom:0;height:calc(var(--pb) + var(--pw) / 6 * .45);background:linear-gradient(180deg,#9FB0C4 0%,#B9C5D3 45%,#DDE3EA 80%,#F3F5F8 100%)}
+.seafill{position:absolute;left:0;right:0;bottom:0;height:calc(var(--pb) + var(--pw) / 6 * .45);background:linear-gradient(180deg,#002C4B 0%,#2E5677 30%,#9DB2C7 70%,#F3F5F8 100%)}
 .mist{left:0;right:0;bottom:0;height:62%;background:linear-gradient(0deg,rgba(214,222,234,.97) 0%,rgba(214,222,234,.9) 50%,rgba(214,222,234,0) 100%);pointer-events:none}
 .fog{bottom:-8vh;width:170vw;left:-35vw;pointer-events:none}
 .fogb{left:0;right:0;bottom:0;height:12vh;background:linear-gradient(0deg,#F3F5F8 8%,rgba(243,245,248,0))}
@@ -151,7 +156,8 @@ input,textarea{font:inherit;font-size:16px}
 <div class="ly land" id="land">
 <img class="volc" id="volc" src="../img/v2/volcano.webp" alt="Заснеженный вулкан Камчатки">
 <div class="seafill" id="seafill"></div>
-<img class="tb" id="tb" src="../img/v2/ocean.webp" alt="Тихий океан у берегов Камчатки, плавник косатки над водой">
+<img class="tb" id="tb" src="../img/v2/ocean2.webp" alt="Тихий океан у берегов Камчатки">
+<div class="whw" id="whw" aria-hidden="true"><img class="whale" id="whale" src="../img/v2/whale.webp" alt=""></div>
 </div>
 <div class="ly mist" id="mist" aria-hidden="true"></div>
 <img class="ly fog" id="fog1" src="../img/v2/fog.webp" alt="">
@@ -467,7 +473,7 @@ function frame(){
   word.style.opacity=(.9*ease(cl(p,.3,.44))).toFixed(3);P=p;
   const s=1.22-.22*reveal;
   land.style.transform=`translateY(${(1-reveal)*5}vh) scale(${s})`;
-  const flt=`brightness(${.55+.5*reveal+.05*dawn}) sepia(${.22*dawn}) saturate(${.85+.25*dawn})`;volc.style.filter=flt;const tf=`brightness(${.4+.3*reveal+.3*dawn}) saturate(${.5+.4*dawn}) sepia(${.28*dawn}) hue-rotate(${-8*dawn}deg)`;tb.style.filter=tf;seafill.style.filter=tf;mist.style.opacity=(1-fogOut).toFixed(3);
+  const flt=`brightness(${.55+.5*reveal+.05*dawn}) sepia(${.22*dawn}) saturate(${.85+.25*dawn})`;volc.style.filter=flt;const tf=`brightness(${.4+.3*reveal+.3*dawn}) saturate(${.5+.4*dawn}) sepia(${.28*dawn}) hue-rotate(${-8*dawn}deg)`;tb.style.filter=tf;seafill.style.filter=tf;{const w=rm?1:ease(cl(p,.14,.62));const wh=$('whale');wh.style.transform=`translateY(${((1-w)*100).toFixed(2)}%) rotate(${(-6*(1-w)).toFixed(2)}deg)`;wh.style.opacity=Math.min(1,w*1.6).toFixed(3);wh.style.filter=tf;}mist.style.opacity=(1-fogOut).toFixed(3);
   f1.style.transform=`translate(${-fogOut*45}vw,${-18+fogOut*26}vh)`;
   f2.style.transform=`translate(${fogOut*45}vw,${-14+fogOut*24}vh) scaleX(-1)`;
   f1.style.opacity=f2.style.opacity=1-.55*fogOut;
