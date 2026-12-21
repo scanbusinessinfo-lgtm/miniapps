@@ -214,7 +214,8 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(17,21,27,.12
 .stat span,.hstats span{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.stat span{font-size:15px;line-height:1.45}
 @media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stat{padding:20px 16px}.stat b{font-size:36px}.stat span{font-size:13.5px}}
 
-/* ===== Inter headings, 3D ===== */
+/* ===== Inter headings (flat, no text effects) ===== */
+.h1,.h2,.sub-h,.z-h,.c-title,.tl-y,.stat b,.hstats b,.bento b,.pcard b,.notice h2,.tg h3,.mbox h3,.ql span{text-shadow:none!important}
 .h1,.h2,.sub-h,.z-h,.c-title,.tl-y,.stat b,.hstats b,.bento b,.pcard b,.notice h2,.tg h3,.mbox h3,.vcard h3,.person b{font-family:var(--fh)}
 .h1{font-weight:800;letter-spacing:-.025em;line-height:1.02;font-size:clamp(38px,5.6vw,76px)}
 .phero .h1{font-size:clamp(34px,4.6vw,62px)}
@@ -223,18 +224,6 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(17,21,27,.12
 .sub-h,.z-h,.tg h3,.mbox h3{font-weight:700;letter-spacing:-.01em}
 .stat b,.hstats b,.tl-y{font-weight:800;letter-spacing:-.03em}
 .bento b,.pcard b{font-weight:700;letter-spacing:-.01em}.quote{font-family:var(--fb);font-weight:500;font-style:italic}
-/* extrusion on dark backgrounds */
-.hero .h1,.dark .h2,.dark2 .h2,.notice h2,.dark .sub-h,.tg h3,.stat b,.hstats b{
- text-shadow:0 1px 0 #C9D0D9,0 2px 0 #9EA8B4,0 3px 0 #7A8592,0 4px 0 #5B6573,0 5px 0 #414A56,0 8px 12px rgba(0,0,0,.55),0 16px 30px rgba(0,0,0,.35)}
-.hero .h1 em,.dark .h2 em,.dark2 .h2 em{text-shadow:0 1px 0 #F09A47,0 2px 0 #D9771A,0 3px 0 #B86012,0 4px 0 #94490C,0 5px 0 #6E3508,0 8px 14px rgba(0,0,0,.55),0 16px 30px rgba(0,0,0,.35)}
-.tl-y{text-shadow:0 1px 0 #D9771A,0 2px 0 #B86012,0 3px 0 #7A3F0B,0 6px 10px rgba(0,0,0,.5)}
-/* extrusion on light backgrounds */
-.light .h2,.white .h2,.light .sub-h,.white .sub-h,.art .h2,.mbox h3,.z-h{
- text-shadow:0 1px 0 #D3D8DF,0 2px 0 #C2C8D1,0 3px 0 #AEB6C1,0 4px 0 #9AA3AF,0 7px 10px rgba(17,21,27,.18),0 14px 24px rgba(17,21,27,.10)}
-.light .h2 em,.white .h2 em{text-shadow:0 1px 0 #E5893A,0 2px 0 #CF7420,0 3px 0 #B05F14,0 4px 0 #8C4A0E,0 7px 10px rgba(17,21,27,.2)}
-.sub-h,.light .sub-h,.white .sub-h{text-shadow:0 1px 0 #CFD5DC,0 2px 0 #B3BBC5,0 4px 6px rgba(17,21,27,.14)}
-.dark .sub-h{text-shadow:0 1px 0 #8C96A3,0 2px 0 #4E5864,0 4px 8px rgba(0,0,0,.5)}
-.bento b,.pcard b,.ql span{text-shadow:0 1px 0 rgba(0,0,0,.6),0 2px 0 rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.6)}
 /* ===== 3D panels ===== */
 .card,.person,.vcard,.cards .logo,.light .g-it,.white .g-it,.tbl,.light .tl-b,.white .tl-b{
  border:1px solid #E1E5EA;
@@ -252,7 +241,7 @@ a.card:hover,.vcard:hover,.person:hover{transform:translateY(-5px);box-shadow:in
 .bento a:hover,.pcard:hover,.ql a:hover{transform:translateY(-5px)}
 .ql a::before,.bento a::before,.pcard::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none;z-index:1}
 /* 3D buttons */
-.btn-a{background:linear-gradient(180deg,#FF9A3D,#F7861E 55%,#EC7A12);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 #D06A0C,0 2px 0 #BF600A,0 3px 0 #AD5608,0 4px 0 #9A4C07,0 10px 18px rgba(247,134,30,.35);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.btn-a{background:linear-gradient(180deg,#FF9A3D,#F7861E 55%,#EC7A12);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 #D06A0C,0 2px 0 #BF600A,0 3px 0 #AD5608,0 4px 0 #9A4C07,0 10px 18px rgba(247,134,30,.35)}
 .btn-a:hover{background:linear-gradient(180deg,#FFAE5E,#FF9230 55%,#F7861E);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 0 #D06A0C,0 2px 0 #BF600A,0 3px 0 #AD5608,0 4px 0 #9A4C07,0 5px 0 #8A4406,0 6px 0 #7A3C05,0 16px 26px rgba(247,134,30,.4)}
 .btn-a:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 0 #BF600A,0 5px 10px rgba(247,134,30,.3)}
 .btn-o{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 0 rgba(0,0,0,.4),0 2px 0 rgba(0,0,0,.35),0 3px 0 rgba(0,0,0,.3),0 8px 16px rgba(0,0,0,.3)}
@@ -260,5 +249,4 @@ a.card:hover,.vcard:hover,.person:hover{transform:translateY(-5px);box-shadow:in
 .btn-o:active,.btn-od:active{transform:translateY(3px)}
 .vsw button[aria-selected=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 #BF600A,0 2px 0 #9A4C07,0 6px 12px rgba(247,134,30,.3)}
 .tag{box-shadow:inset 0 1px 0 #fff,0 1px 0 #F0CFA9,0 2px 0 #E6BC8C}
-.c-kick,.kick{text-shadow:0 1px 0 rgba(0,0,0,.15)}
 @media(prefers-reduced-motion:reduce){a.card:hover,.vcard:hover,.person:hover,.bento a:hover,.pcard:hover,.ql a:hover,.doc:hover,.btn-a:hover{transform:none}}
