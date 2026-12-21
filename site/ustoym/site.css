@@ -1,7 +1,7 @@
 
 :root{--bg:#0D1015;--bg2:#141920;--card:#1A2028;--card2:#202832;--line:rgba(255,255,255,.09);--ink:#11151B;--muted:#5D6673;--mute2:#9AA3AF;
 --light:#F3F4F6;--acc:#F7861E;--acc2:#FFB061;--accd:#D96F0E;--r:18px;--wrap:1240px;
---fh:'Playfair Display',Georgia,serif;--fb:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+--fh:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--fb:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font:16px/1.65 var(--fb);color:var(--ink);background:var(--light);overflow-x:clip}
 img{max-width:100%;display:block}a{color:inherit}
@@ -213,3 +213,52 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(17,21,27,.12
 @media(max-width:560px){.vsw{width:100%}.vsw button{flex:1;padding:12px 8px;font-size:13px}.vscreen{border-radius:14px}}
 .stat span,.hstats span{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.stat span{font-size:15px;line-height:1.45}
 @media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stat{padding:20px 16px}.stat b{font-size:36px}.stat span{font-size:13.5px}}
+
+/* ===== Inter headings, 3D ===== */
+.h1,.h2,.sub-h,.z-h,.c-title,.tl-y,.stat b,.hstats b,.bento b,.pcard b,.notice h2,.tg h3,.mbox h3,.vcard h3,.person b{font-family:var(--fh)}
+.h1{font-weight:800;letter-spacing:-.025em;line-height:1.02;font-size:clamp(38px,5.6vw,76px)}
+.phero .h1{font-size:clamp(34px,4.6vw,62px)}
+.h2,.notice h2{font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.h2-long{font-weight:700;letter-spacing:-.01em}
+.sub-h,.z-h,.tg h3,.mbox h3{font-weight:700;letter-spacing:-.01em}
+.stat b,.hstats b,.tl-y{font-weight:800;letter-spacing:-.03em}
+.bento b,.pcard b{font-weight:700;letter-spacing:-.01em}.quote{font-family:var(--fb);font-weight:500;font-style:italic}
+/* extrusion on dark backgrounds */
+.hero .h1,.dark .h2,.dark2 .h2,.notice h2,.dark .sub-h,.tg h3,.stat b,.hstats b{
+ text-shadow:0 1px 0 #C9D0D9,0 2px 0 #9EA8B4,0 3px 0 #7A8592,0 4px 0 #5B6573,0 5px 0 #414A56,0 8px 12px rgba(0,0,0,.55),0 16px 30px rgba(0,0,0,.35)}
+.hero .h1 em,.dark .h2 em,.dark2 .h2 em{text-shadow:0 1px 0 #F09A47,0 2px 0 #D9771A,0 3px 0 #B86012,0 4px 0 #94490C,0 5px 0 #6E3508,0 8px 14px rgba(0,0,0,.55),0 16px 30px rgba(0,0,0,.35)}
+.tl-y{text-shadow:0 1px 0 #D9771A,0 2px 0 #B86012,0 3px 0 #7A3F0B,0 6px 10px rgba(0,0,0,.5)}
+/* extrusion on light backgrounds */
+.light .h2,.white .h2,.light .sub-h,.white .sub-h,.art .h2,.mbox h3,.z-h{
+ text-shadow:0 1px 0 #D3D8DF,0 2px 0 #C2C8D1,0 3px 0 #AEB6C1,0 4px 0 #9AA3AF,0 7px 10px rgba(17,21,27,.18),0 14px 24px rgba(17,21,27,.10)}
+.light .h2 em,.white .h2 em{text-shadow:0 1px 0 #E5893A,0 2px 0 #CF7420,0 3px 0 #B05F14,0 4px 0 #8C4A0E,0 7px 10px rgba(17,21,27,.2)}
+.sub-h,.light .sub-h,.white .sub-h{text-shadow:0 1px 0 #CFD5DC,0 2px 0 #B3BBC5,0 4px 6px rgba(17,21,27,.14)}
+.dark .sub-h{text-shadow:0 1px 0 #8C96A3,0 2px 0 #4E5864,0 4px 8px rgba(0,0,0,.5)}
+.bento b,.pcard b,.ql span{text-shadow:0 1px 0 rgba(0,0,0,.6),0 2px 0 rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.6)}
+/* ===== 3D panels ===== */
+.card,.person,.vcard,.cards .logo,.light .g-it,.white .g-it,.tbl,.light .tl-b,.white .tl-b{
+ border:1px solid #E1E5EA;
+ box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(17,21,27,.05),0 1px 0 #D9DEE4,0 2px 0 #D1D6DD,0 3px 0 #C8CED6,0 4px 0 #BFC6CF,0 10px 18px rgba(17,21,27,.10),0 22px 40px rgba(17,21,27,.08);
+ transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+a.card:hover,.vcard:hover,.person:hover{transform:translateY(-5px);box-shadow:inset 0 1px 0 #fff,0 1px 0 #D9DEE4,0 2px 0 #D1D6DD,0 3px 0 #C8CED6,0 4px 0 #BFC6CF,0 5px 0 #B6BDC7,0 6px 0 #ADB5BF,0 20px 34px rgba(17,21,27,.16),0 34px 60px rgba(17,21,27,.10)}
+.dark .card,.dark2 .card,.tl-b,.feat>div,.cgrid>div,.doc,.dark .g-it,.vsw,.stats,.hstats,.notice,.tg{
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.4),0 1px 0 #07090C,0 2px 0 #06080B,0 3px 0 #05070A,0 4px 0 #040609,0 12px 22px rgba(0,0,0,.45),0 26px 50px rgba(0,0,0,.35)}
+.dark .card,.dark2 .card,.tl-b,.feat>div,.cgrid>div,.doc{background-image:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 40%)}
+.dark a.card:hover,.doc:hover{transform:translateY(-5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 0 #07090C,0 2px 0 #06080B,0 3px 0 #05070A,0 4px 0 #040609,0 5px 0 #030508,0 6px 0 #020407,0 22px 40px rgba(0,0,0,.55)}
+.doc{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .2s}
+.notice{background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 35%),linear-gradient(135deg,#1A2028,#141920)}
+.hstats{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 0 rgba(0,0,0,.5),0 2px 0 rgba(0,0,0,.45),0 3px 0 rgba(0,0,0,.4),0 4px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.45)}
+.bento a,.pcard,.ql a,.vscreen,.yt,.split .ph,.fig:not(.fig-t){box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 0 rgba(0,0,0,.25),0 2px 0 rgba(0,0,0,.22),0 3px 0 rgba(0,0,0,.19),0 4px 0 rgba(0,0,0,.16),0 14px 26px rgba(0,0,0,.25),0 28px 50px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.bento a:hover,.pcard:hover,.ql a:hover{transform:translateY(-5px)}
+.ql a::before,.bento a::before,.pcard::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none;z-index:1}
+/* 3D buttons */
+.btn-a{background:linear-gradient(180deg,#FF9A3D,#F7861E 55%,#EC7A12);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 #D06A0C,0 2px 0 #BF600A,0 3px 0 #AD5608,0 4px 0 #9A4C07,0 10px 18px rgba(247,134,30,.35);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.btn-a:hover{background:linear-gradient(180deg,#FFAE5E,#FF9230 55%,#F7861E);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 0 #D06A0C,0 2px 0 #BF600A,0 3px 0 #AD5608,0 4px 0 #9A4C07,0 5px 0 #8A4406,0 6px 0 #7A3C05,0 16px 26px rgba(247,134,30,.4)}
+.btn-a:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 0 #BF600A,0 5px 10px rgba(247,134,30,.3)}
+.btn-o{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 0 rgba(0,0,0,.4),0 2px 0 rgba(0,0,0,.35),0 3px 0 rgba(0,0,0,.3),0 8px 16px rgba(0,0,0,.3)}
+.light .btn-o,.btn-od{box-shadow:inset 0 1px 0 #fff,0 1px 0 #D5DAE0,0 2px 0 #C9CFD7,0 3px 0 #BDC4CD,0 8px 14px rgba(17,21,27,.1)}
+.btn-o:active,.btn-od:active{transform:translateY(3px)}
+.vsw button[aria-selected=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 #BF600A,0 2px 0 #9A4C07,0 6px 12px rgba(247,134,30,.3)}
+.tag{box-shadow:inset 0 1px 0 #fff,0 1px 0 #F0CFA9,0 2px 0 #E6BC8C}
+.c-kick,.kick{text-shadow:0 1px 0 rgba(0,0,0,.15)}
+@media(prefers-reduced-motion:reduce){a.card:hover,.vcard:hover,.person:hover,.bento a:hover,.pcard:hover,.ql a:hover,.doc:hover,.btn-a:hover{transform:none}}
