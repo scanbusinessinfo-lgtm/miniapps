@@ -77,6 +77,8 @@ input,textarea{font:inherit;font-size:16px}
 .whale{display:block;width:100%;height:auto;transform:translateY(100%);opacity:0;transform-origin:30% 100%;will-change:transform,opacity;transition:transform .9s cubic-bezier(.22,.61,.36,1),opacity .9s ease-out}
 @media (max-width:860px){.whw{left:24vw;width:70vw}}
 @media (prefers-reduced-motion:reduce){.whale{transition:none}}
+
+.word{font-weight:600!important;color:#F7F9FC!important;text-shadow:0.0025em 0.006em 0 #DCE4EE,0.0050em 0.012em 0 #CFD9E4,0.0075em 0.018em 0 #C2CEDB,0.0100em 0.024em 0 #B5C3D2,0.0125em 0.030em 0 #A8B8C9,0.0150em 0.036em 0 #9BADC0,0.0175em 0.042em 0 #8EA2B6,0.0200em 0.048em 0 #8197AD,0.0225em 0.054em 0 #748CA3,0.0250em 0.060em 0 #68819A,0.0275em 0.066em 0 #5B7690,0.0300em 0.072em 0 #4F6B86,.04em .09em .03em rgba(8,18,40,.5),.06em .15em .18em rgba(8,18,40,.38),0 0 .5em rgba(120,180,255,.2)!important}
 </style>
 <style>html{scroll-behavior:smooth}form button{font:inherit}</style>
 
@@ -490,9 +492,9 @@ let P=0;{const kp=document.getElementById('kpath');if(kp){const L=Math.ceil(kp.g
 const cv=$('stars'),cx=cv.getContext('2d');let pts=[],W=0,H=0,dpr=1;
 function sample(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
  const cs=getComputedStyle(word),fs=parseFloat(cs.fontSize),ls=parseFloat(cs.letterSpacing)||0,txt=word.textContent;
- const oc=document.createElement('canvas'),o=oc.getContext('2d');o.font=`500 ${fs}px "Cormorant Garamond", serif`;
+ const oc=document.createElement('canvas'),o=oc.getContext('2d');o.font=`${cs.fontWeight} ${fs}px "Cormorant Garamond", serif`;
  let tw=0;const ws=[...txt].map(ch=>{const w=o.measureText(ch).width;tw+=w+ls;return w});
- oc.width=Math.ceil(tw);oc.height=Math.ceil(fs*1.1);o.font=`500 ${fs}px "Cormorant Garamond", serif`;o.textBaseline='middle';o.fillStyle='#fff';
+ oc.width=Math.ceil(tw);oc.height=Math.ceil(fs*1.1);o.font=`${cs.fontWeight} ${fs}px "Cormorant Garamond", serif`;o.textBaseline='middle';o.fillStyle='#fff';
  let x=0;[...txt].forEach((ch,i)=>{o.fillText(ch,x,oc.height/2);x+=ws[i]+ls});
  const d=o.getImageData(0,0,oc.width,oc.height).data,step=Math.max(3,Math.round(fs/34)),cand=[];
  for(let y=0;y<oc.height;y+=step)for(let xx=0;xx<oc.width;xx+=step){if(d[(y*oc.width+xx)*4+3]>128)cand.push([xx,y])}
