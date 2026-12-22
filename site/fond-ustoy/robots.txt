@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /v1/
+Disallow: /v2/
+
+Sitemap: https://fond-ustoy.ru/sitemap.xml
