@@ -26,7 +26,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,syste
 img{display:block;max-width:100%}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.band{padding:clamp(48px,7vw,96px) 0}
+.band{padding:clamp(64px,8vw,112px) 0}
 .kick{display:block;color:var(--sky);font-weight:700;font-size:14px;margin-bottom:6px}
 h2{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0 0 12px;text-wrap:balance;letter-spacing:-.01em}
 .sub{color:var(--mut);max-width:640px;margin:0 0 32px}
@@ -97,7 +97,7 @@ svg.i{width:20px;height:20px;flex:none}
 .stats svg{width:34px;height:34px;flex:none;opacity:.95}
 .stats b{display:block;font-size:24px;line-height:1.1}
 .stats span{font-size:13px;opacity:.9}
-.hero .stats{margin-bottom:-8px}
+.hero .stats{margin-bottom:28px}
 @media(max-width:860px){.hgrid{grid-template-columns:1fr}.next{max-width:420px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.stats div:nth-child(3){border:0}}
 @media(max-width:420px){.stats div{padding:6px 10px}.stats b{font-size:20px}}
 </style>
@@ -186,7 +186,7 @@ svg.i{width:20px;height:20px;flex:none}
 @media(max-width:700px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.pgrid{grid-template-columns:1fr}.pk.best{transform:none}}
 </style>
-<section class="band" id="packs">
+<section class="band alt" id="packs">
   <div class="wrap">
     <div class="center"><span class="kick">Акции</span><h2>Пакетные туры со скидкой</h2><p class="sub">Несколько экскурсий одним бронированием — дешевле, чем по отдельности. Цена за взрослого.</p></div>
     <div class="pgrid" id="pgrid"></div>
@@ -219,7 +219,7 @@ svg.i{width:20px;height:20px;flex:none}
 </section>
 
 <style>
-.cats{background:linear-gradient(180deg,var(--deep),var(--deep2));color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(110px,10vw,140px)}
+.cats{background:linear-gradient(180deg,var(--deep),var(--deep2));color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(120px,11vw,160px)}
 .cats::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(ellipse at center,rgba(74,168,255,.35),transparent 65%)}
 .cats .kick{color:#8fc8ff}
 .cats .sub{color:#c4d6ea}
@@ -243,7 +243,7 @@ svg.i{width:20px;height:20px;flex:none}
 </section>
 
 <style>
-.plan{margin-top:-56px;position:relative;z-index:3}
+.plan{margin-top:-64px;position:relative;z-index:3}
 .pbox{border-radius:26px;padding:26px clamp(18px,3vw,34px);background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(230,242,255,.92));border:1px solid #fff;box-shadow:0 24px 60px rgba(10,42,74,.18)}
 .pbox h2{font-size:clamp(24px,3vw,34px);text-align:center;margin-bottom:18px}
 .pform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;align-items:end}
