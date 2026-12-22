@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Админка — Tanya Pattaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Админка туров Tanya Pattaya: спокойный рабочий экран, тот же синий, что на сайте */
+:root{--sky:#1f7ae0;--deep:#0a2a4a;--coral:#ff6b4a;--wa:#25d366;--bg:#f3f7fc;--ink:#0d1b2a;--mut:#5b6b7d;--line:#e3ebf5;--red:#d93b3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:#bcd3ee}
+.btn.pri{background:var(--sky);border-color:var(--sky);color:#fff}
+.btn.dan{color:var(--red)}
+.btn.sm{min-height:34px;padding:0 10px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #4aa8ff;outline-offset:2px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px}
+textarea{resize:vertical;min-height:90px;line-height:1.5}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--mut)}
+label small{font-weight:500}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+.top .in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top b{font-size:17px}
+.top .sp{flex:1}
+.top a{color:#cfe3ff;font-weight:600;font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tabs button{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:#fff;color:var(--deep)}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 80px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.bar label{flex:1 1 200px}
+.note{color:var(--mut);font-size:13px;margin:0 0 14px}
+.empty{padding:40px;text-align:center;color:var(--mut);background:#fff;border-radius:16px}
+</style>
+<header class="top">
+  <div class="in">
+    <b>Tanya Pattaya · админка</b>
+    <nav class="tabs" id="tabs" role="tablist">
+      <button type="button" data-v="tours" aria-selected="true">Туры</button>
+      <button type="button" data-v="packs" aria-selected="false">Пакеты</button>
+      <button type="button" data-v="transfers" aria-selected="false">Трансфер</button>
+      <button type="button" data-v="trash" aria-selected="false">Корзина</button>
+    </nav>
+    <span class="sp"></span>
+    <a href="../" target="_blank" rel="noopener">Открыть сайт ↗</a>
+  </div>
+</header>
+
+<style>
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+.row.off{opacity:.55}
+.row img{width:64px;height:48px;object-fit:cover;border-radius:8px;background:#dbe9f7}
+.row h3{margin:0;font-size:15px;line-height:1.25}
+.row .meta{font-size:12px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;margin-top:3px}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e8f1fc;color:var(--sky)}
+.chip.sale{background:#ffe6df;color:#c4401f}.chip.soon{background:#fff3cf;color:#8a6400}.chip.off{background:#eee;color:#666}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.grp{margin:22px 0 8px;font-size:13px;font-weight:800;color:var(--mut);text-transform:none}
+@media(max-width:640px){.row{grid-template-columns:52px minmax(0,1fr)}.row img{width:52px;height:40px}.acts{grid-column:1/-1;justify-content:flex-start}}
+</style>
+<main>
+  <div id="msg" class="empty">Загрузка…</div>
+  <section id="vTours" hidden>
+    <div class="bar">
+      <label>Поиск<input id="q" type="search" placeholder="Название тура"></label>
+      <label>Раздел<select id="fSec"></select></label>
+      <button class="btn pri" type="button" id="addTour">+ Добавить тур</button>
+    </div>
+    <p class="note">Порядок стрелками ↑↓ — так туры идут на сайте внутри раздела. «Скрыть» убирает тур с сайта, не удаляя. Изменения видны на сайте после обновления страницы.</p>
+    <div id="tourList"></div>
+  </section>
+  <section id="vPacks" hidden>
+    <div class="bar"><button class="btn pri" type="button" id="addPack">+ Добавить пакет</button></div>
+    <div id="packList"></div>
+  </section>
+  <section id="vTransfers" hidden>
+    <div class="bar"><button class="btn pri" type="button" id="addTr">+ Добавить аэропорт</button></div>
+    <div id="trList"></div>
+  </section>
+  <section id="vTrash" hidden>
+    <p class="note">Удалённое лежит здесь, на сайте его нет. «Вернуть» — восстановить как было.</p>
+    <div id="trashList"></div>
+  </section>
+</main>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(5,20,40,.55);display:none;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto}
+.dlg.open{display:flex}
+.box{background:#fff;border-radius:20px;width:min(860px,100%);padding:22px;position:relative}
+.box h2{margin:0 0 16px;font-size:22px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fg .w{grid-column:1/-1}
+.chk{flex-direction:row;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+.chk input{width:20px;height:20px}
+.imgs{display:flex;flex-wrap:wrap;gap:10px}
+.im{position:relative;width:118px}
+.im img{width:118px;height:88px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#dbe9f7}
+.im .ia{display:flex;gap:4px;margin-top:4px}
+.im .ia button{flex:1;min-height:30px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}
+.im .first{position:absolute;top:4px;left:4px;background:var(--sky);color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px}
+.drop{width:118px;height:88px;border:2px dashed #bcd3ee;border-radius:10px;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--mut);cursor:pointer;background:#f7fbff}
+.foot{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;position:sticky;bottom:-22px;background:#fff;padding:12px 0}
+.x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#eef3f9;font-size:22px;cursor:pointer}
+@media(max-width:640px){.fg{grid-template-columns:1fr}.box{padding:16px}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}.toast.err{background:var(--red)}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <form class="box" id="form" novalidate>
+    <button class="x" type="button" id="dlgX" aria-label="Закрыть">×</button>
+    <h2 id="dlgT">Тур</h2>
+    <div id="fields"></div>
+    <div class="foot"><button class="btn" type="button" id="cancel">Отмена</button><button class="btn pri" type="submit" id="saveBtn">Сохранить</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+
+<script>
+{
+const SB='https://roqmejclibyyjlnxshzu.supabase.co',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvcW1lamNsaWJ5eWpsbnhzaHp1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxMzQ5OTcsImV4cCI6MjEwMTcxMDk5N30.Y4FhKvSa8b515buVumv3UTzX6mLti1aEmbrL38Jnvuc';
+const SECTIONS=[['author','Авторские туры'],['sea','Морские туры'],['culture','Познавательные'],['bangkok','Бангкок'],['nature','Природа и приключения'],['twoday','Двухдневные'],['zoo','Зоопарки, фермы, сады'],['active','Активный отдых'],['fishing','Рыбалка'],['abroad','Соседние страны'],['shows','Шоу и вечер'],['transfer','Служебное (не показывается)']];
+const secName=s=>(SECTIONS.find(x=>x[0]===s)||[,s])[1];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=u=>!u?'':/^https?:/.test(u)?u:'../'+u;
+const $=id=>document.getElementById(id);
+let TOKEN=new URLSearchParams(location.search).get('t');
+try{if(TOKEN)localStorage.setItem('tp_admin',TOKEN);else TOKEN=localStorage.getItem('tp_admin')}catch(e){}
+let DB={tours:[],packs:[],transfers:[]},view='tours';
+
+const toast=(m,err)=>{const t=$('toast');t.textContent=m;t.className='toast on'+(err?' err':'');clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',err?5000:2200)};
+async function rpc(fn,args){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p_token:TOKEN},args))});
+ const tx=await r.text();if(!r.ok){let m=tx;try{m=JSON.parse(tx).message}catch(e){}throw new Error(m==='forbidden'?'Ссылка админки неверна или устарела':m||('Ошибка '+r.status))}return tx?JSON.parse(tx):null}
+async function load(){try{DB=await rpc('tanya_admin_data',{});$('msg').hidden=true;show(view)}catch(e){$('msg').hidden=false;$('msg').textContent=e.message}}
+
+/* views */
+const live=r=>!r.deleted_at;
+function show(v){view=v;for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.v===v);
+ for(const [k,id] of [['tours','vTours'],['packs','vPacks'],['transfers','vTransfers'],['trash','vTrash']])$(id).hidden=k!==v;
+ ({tours:renderTours,packs:renderPacks,transfers:renderTr,trash:renderTrash})[v]()}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)};
+$('fSec').innerHTML='<option value="">Все разделы</option>'+SECTIONS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+try{$('fSec').value=localStorage.getItem('tp_admin_sec')||''}catch(e){}
+$('q').oninput=renderTours;$('fSec').onchange=()=>{try{localStorage.setItem('tp_admin_sec',$('fSec').value)}catch(e){}renderTours()};
+
+const arrows=(kind,id,first,last)=>`<button class="btn sm" type="button" data-up="${kind}:${id}" ${first?'disabled':''} aria-label="Выше">↑</button><button class="btn sm" type="button" data-dn="${kind}:${id}" ${last?'disabled':''} aria-label="Ниже">↓</button>`;
+function renderTours(){const q=$('q').value.trim().toLowerCase(),sec=$('fSec').value;
+ let html='';for(const [k,n] of SECTIONS){if(sec&&k!==sec)continue;
+  const all=DB.tours.filter(t=>live(t)&&t.section===k);const list=all.filter(t=>!q||t.title.toLowerCase().includes(q));if(!list.length)continue;
+  html+=`<div class="grp">${esc(n)} · ${all.length}</div>`+list.map(t=>{const i=all.indexOf(t);return`<div class="row${t.active?'':' off'}"><img src="${esc(src(t.images[0]))}" alt="" loading="lazy"><div><h3>${esc(t.title)}</h3><div class="meta">${t.price?`<span>${esc(t.price)} ฿</span>`:'<span>цена не указана</span>'}${t.tag?`<span>${esc(t.tag)}</span>`:''}${t.badge==='sale'?'<span class="chip sale">Акция</span>':t.badge==='soon'?'<span class="chip soon">Скоро</span>':''}${t.active?'':'<span class="chip off">Скрыт</span>'}<span>${t.images.length} фото</span></div></div><div class="acts">${q?'':arrows('tour',t.id,i===0,i===all.length-1)}<button class="btn sm" type="button" data-hide="${t.id}">${t.active?'Скрыть':'Показать'}</button><button class="btn sm" type="button" data-edit="tour:${t.id}">Редактировать</button><button class="btn sm dan" type="button" data-del="tour:${t.id}">Удалить</button></div></div>`}).join('')}
+ $('tourList').innerHTML=html||'<div class="empty">Ничего не найдено</div>'}
+function renderPacks(){const all=DB.packs.filter(live);$('packList').innerHTML=all.map((p,i)=>`<div class="row${p.active?'':' off'}"><div style="font-size:26px;text-align:center">🎁</div><div><h3>${esc(p.name)} — ${esc(p.price)} ฿ ${p.old_price?`<s style="color:var(--mut);font-weight:500">${esc(p.old_price)} ฿</s>`:''}</h3><div class="meta">${p.items.map(esc).join(' · ')}</div></div><div class="acts">${arrows('pack',p.id,i===0,i===all.length-1)}<button class="btn sm" type="button" data-edit="pack:${p.id}">Редактировать</button><button class="btn sm dan" type="button" data-del="pack:${p.id}">Удалить</button></div></div>`).join('')||'<div class="empty">Пакетов нет</div>'}
+function renderTr(){const all=DB.transfers.filter(live);$('trList').innerHTML=all.map((r,i)=>`<div class="row"><div style="font-size:26px;text-align:center">✈️</div><div><h3>${esc(r.airport)}${r.note?` <small style="color:var(--mut)">${esc(r.note)}</small>`:''}</h3><div class="meta"><span>Седан ${esc(r.sedan)} ฿</span><span>Innova ${esc(r.innova)} ฿</span><span>Минибас ${esc(r.minibus)} ฿</span></div></div><div class="acts">${arrows('transfer',r.id,i===0,i===all.length-1)}<button class="btn sm" type="button" data-edit="transfer:${r.id}">Редактировать</button><button class="btn sm dan" type="button" data-del="transfer:${r.id}">Удалить</button></div></div>`).join('')||'<div class="empty">Нет строк</div>'}
+function renderTrash(){const it=[...DB.tours.filter(t=>t.deleted_at).map(t=>['tour',t.id,t.title,'Тур · '+secName(t.section),t.deleted_at]),...DB.packs.filter(p=>p.deleted_at).map(p=>['pack',p.id,p.name,'Пакет',p.deleted_at]),...DB.transfers.filter(r=>r.deleted_at).map(r=>['transfer',r.id,r.airport,'Трансфер',r.deleted_at])].sort((a,b)=>b[4].localeCompare(a[4]));
+ $('trashList').innerHTML=it.map(([k,id,n,w,d])=>`<div class="row"><div style="font-size:24px;text-align:center">🗑</div><div><h3>${esc(n)}</h3><div class="meta"><span>${esc(w)}</span><span>удалено ${new Date(d).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div></div><div class="acts"><button class="btn sm" type="button" data-restore="${k}:${id}">Вернуть</button></div></div>`).join('')||'<div class="empty">Корзина пуста</div>'}
+
+const coll=k=>({tour:'tours',pack:'packs',transfer:'transfers'})[k];
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ try{
+ if(d.edit){const [k,id]=d.edit.split(':');edit(k,DB[coll(k)].find(r=>r.id===id))}
+ else if(d.del){const [k,id]=d.del.split(':');b.disabled=true;await rpc('tanya_trash',{p_kind:k,p_id:id,p_restore:false});const r=DB[coll(k)].find(x=>x.id===id);r.deleted_at=new Date().toISOString();show(view);toast('Перенесено в корзину')}
+ else if(d.restore){const [k,id]=d.restore.split(':');await rpc('tanya_trash',{p_kind:k,p_id:id,p_restore:true});DB[coll(k)].find(x=>x.id===id).deleted_at=null;show(view);toast('Возвращено')}
+ else if(d.hide){const t=DB.tours.find(x=>x.id===d.hide);const r=await rpc('tanya_save',{p_kind:'tour',p_row:{id:t.id,active:!t.active}});Object.assign(t,r);renderTours();toast(t.active?'Тур снова на сайте':'Тур скрыт с сайта')}
+ else if(d.up||d.dn){const [k,id]=(d.up||d.dn).split(':');await move(k,id,d.up?-1:1)}
+ }catch(err){toast(err.message,true);b.disabled=false}});
+
+async function move(k,id,dir){const arr=DB[coll(k)].slice().sort((a,b)=>a.sort-b.sort);const me=arr.find(r=>r.id===id);
+ const peers=arr.filter(r=>live(r)&&(k!=='tour'||r.section===me.section));const i=peers.indexOf(me),j=i+dir;if(j<0||j>=peers.length)return;
+ const other=peers[j];const a=arr.indexOf(me),b=arr.indexOf(other);[arr[a],arr[b]]=[arr[b],arr[a]];
+ await rpc('tanya_reorder',{p_kind:k,p_ids:arr.map(r=>r.id)});arr.forEach((r,n)=>r.sort=(n+1)*10);DB[coll(k)]=arr;show(view)}
+
+/* editor */
+let ED=null,IMGS=[];
+const F={
+ tour:r=>`<div class="fg">
+  <label class="w">Название<input name="title" required value="${esc(r.title)}" placeholder="Например: НеКвай 1 день"></label>
+  <label>Раздел<select name="section">${SECTIONS.map(([k,n])=>`<option value="${k}" ${k===r.section?'selected':''}>${n}</option>`).join('')}</select></label>
+  <label>Цена, ฿ <small>взрослый / детский, например 3900 / 3400</small><input name="price" value="${esc(r.price)}" placeholder="3900 / 3400"></label>
+  <label>Метка на фото <small>длительность или время, например «2 дня»</small><input name="tag" value="${esc(r.tag)}"></label>
+  <label>Значок<select name="badge"><option value="" ${!r.badge?'selected':''}>Нет</option><option value="sale" ${r.badge==='sale'?'selected':''}>Акция</option><option value="soon" ${r.badge==='soon'?'selected':''}>Скоро</option></select></label>
+  <label class="w">Коротко для карточки <small>1–2 предложения; если пусто — возьмём начало программы</small><textarea name="excerpt" rows="2" style="min-height:60px">${esc(r.excerpt)}</textarea></label>
+  <label class="w">Описание и программа <small>каждый пункт с новой строки, переносы сохраняются на сайте</small><textarea name="description" rows="14">${esc(r.description)}</textarea></label>
+  <div class="w"><label style="margin-bottom:8px">Фото <small>первое — обложка карточки; можно выбрать несколько сразу</small></label><div class="imgs" id="imgs"></div></div>
+  <label class="chk w"><input type="checkbox" name="active" ${r.active!==false?'checked':''}> Показывать на сайте</label></div>`,
+ pack:r=>`<div class="fg">
+  <label class="w">Название<input name="name" required value="${esc(r.name)}" placeholder="Пакет 6"></label>
+  <label>Цена, ฿<input name="price" inputmode="numeric" value="${esc(r.price)}" placeholder="7400"></label>
+  <label>Старая цена, ฿ <small>будет зачёркнута</small><input name="old_price" inputmode="numeric" value="${esc(r.old_price)}" placeholder="8000"></label>
+  <label class="w">Что входит <small>каждая экскурсия с новой строки</small><textarea name="items" rows="6">${esc((r.items||[]).join('\n'))}</textarea></label>
+  <label class="chk w"><input type="checkbox" name="active" ${r.active!==false?'checked':''}> Показывать на сайте</label></div>`,
+ transfer:r=>`<div class="fg">
+  <label>Аэропорт<input name="airport" required value="${esc(r.airport)}"></label>
+  <label>Подпись <small>например «Бангкок»</small><input name="note" value="${esc(r.note)}"></label>
+  <label>Седан, до 3 чел., ฿<input name="sedan" value="${esc(r.sedan)}"></label>
+  <label>Innova, до 5 чел., ฿<input name="innova" value="${esc(r.innova)}"></label>
+  <label>Минибас, до 9 чел., ฿<input name="minibus" value="${esc(r.minibus)}"></label>
+  <label class="chk w"><input type="checkbox" name="active" ${r.active!==false?'checked':''}> Показывать на сайте</label></div>`};
+const TITLES={tour:['Новый тур','Редактировать тур'],pack:['Новый пакет','Редактировать пакет'],transfer:['Новый аэропорт','Редактировать трансфер']};
+function edit(k,r){ED={k,id:r&&r.id};r=r||{section:$('fSec').value||'author',title:'',price:'',tag:'',badge:'',excerpt:'',description:'',images:[],active:true,name:'',items:[],old_price:'',airport:'',note:'',sedan:'',innova:'',minibus:''};
+ $('dlgT').textContent=TITLES[k][r.id?1:0];$('fields').innerHTML=F[k](r);IMGS=(r.images||[]).slice();if(k==='tour')drawImgs();
+ $('dlg').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('form').querySelector('input').focus(),30)}
+function closeDlg(){$('dlg').classList.remove('open');document.body.style.overflow='';ED=null}
+$('dlgX').onclick=$('cancel').onclick=closeDlg;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ED)closeDlg()});
+$('addTour').onclick=()=>edit('tour');$('addPack').onclick=()=>edit('pack');$('addTr').onclick=()=>edit('transfer');
+
+function drawImgs(){$('imgs').innerHTML=IMGS.map((u,i)=>`<div class="im">${i===0?'<span class="first">обложка</span>':''}<img src="${esc(src(u))}" alt=""><div class="ia"><button type="button" data-mi="${i}:-1" ${i===0?'disabled':''} aria-label="Левее">←</button><button type="button" data-mi="${i}:1" ${i===IMGS.length-1?'disabled':''} aria-label="Правее">→</button><button type="button" data-rm="${i}" aria-label="Убрать фото">✕</button></div></div>`).join('')+`<div class="drop" id="drop" role="button" tabindex="0">＋<br>Добавить фото</div>`;
+ $('drop').onclick=()=>$('file').click();$('drop').onkeydown=e=>{if(e.key==='Enter')$('file').click()}}
+$('fields').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rm){IMGS.splice(+b.dataset.rm,1);drawImgs()}
+ if(b.dataset.mi){const [i,d]=b.dataset.mi.split(':').map(Number);[IMGS[i],IMGS[i+d]]=[IMGS[i+d],IMGS[i]];drawImgs()}});
+$('fields').addEventListener('dragover',e=>{if(e.target.closest('#drop'))e.preventDefault()});
+$('fields').addEventListener('drop',e=>{if(!e.target.closest('#drop'))return;e.preventDefault();upload([...e.dataTransfer.files])});
+$('file').onchange=()=>{upload([...$('file').files]);$('file').value=''};
+
+function shrink(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height));const c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('Не удалось обработать фото')),'image/webp',.82)};i.onerror=()=>rej(new Error('Это не картинка: '+f.name));i.src=u})}
+async function upload(files){files=files.filter(f=>/^image\//.test(f.type));if(!files.length)return;const sb=$('saveBtn');sb.disabled=true;
+ for(const [n,f] of files.entries()){toast(`Загружаю фото ${n+1} из ${files.length}…`);
+  try{const b=await shrink(f);const fd=new FormData();fd.append('token',TOKEN);fd.append('file',new File([b],'photo.webp',{type:'image/webp'}));
+   const r=await fetch(SB+'/functions/v1/tanya-upload',{method:'POST',body:fd});const j=await r.json();if(!r.ok)throw new Error(j.error||'Ошибка загрузки');IMGS.push(j.url);drawImgs()}catch(e){toast(e.message,true)}}
+ sb.disabled=false;toast('Фото добавлены — не забудьте «Сохранить»')}
+
+$('form').onsubmit=async e=>{e.preventDefault();if(!ED)return;const fd=new FormData($('form')),k=ED.k,row={};
+ for(const [n,v] of fd.entries())row[n]=String(v).trim();row.active=!!$('form').querySelector('[name=active]').checked;
+ if(k==='tour'){if(!row.title)return toast('Введите название',true);row.images=IMGS;row.price=row.price.replace(/\s*\/\s*/g,' / ').replace(/\s*฿\s*/g,'')}
+ if(k==='pack'){if(!row.name)return toast('Введите название',true);row.items=row.items.split('\n').map(s=>s.trim()).filter(Boolean)}
+ if(k==='transfer'&&!row.airport)return toast('Введите аэропорт',true);
+ if(ED.id)row.id=ED.id;const sb=$('saveBtn');sb.disabled=true;
+ try{const r=await rpc('tanya_save',{p_kind:k,p_row:row});const list=DB[coll(k)];const i=list.findIndex(x=>x.id===r.id);if(i>=0)list[i]=r;else list.push(r);
+  closeDlg();show(view);toast(ED===null&&i<0?'Добавлено на сайт':'Сохранено')}catch(err){toast(err.message,true)}finally{sb.disabled=false}};
+
+if(!TOKEN){$('msg').textContent='Откройте админку по ссылке с токеном (…/admin/?t=…)'}else load();
+}
+</script>
+</body>
+</html>
