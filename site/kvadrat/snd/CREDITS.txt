@@ -1,0 +1,12 @@
+Звуки игры «Чёрный квадрат» / Sound credits
+
+Ноты инструментов / instrument notes: FluidR3 GM soundfont by Frank Wen, pre-rendered by Benjamin Gleitzman
+(github.com/gleitz/midi-js-soundfonts), CC BY 3.0, https://creativecommons.org/licenses/by/3.0/ (trimmed, re-encoded)
+
+Животные и предметы / animals and objects: freesound.org clips selected in ESC-50 (K. J. Piczak), trimmed and filtered.
+CC0: cat (tuberatanka 110010, 110011), dog (nfrae 100032), pig (TheAcidRomance 260640), sheep (odilonmarcenaro 121951),
+rooster (Charliefarley 34119), crow (nigelcoop 75162), clock (life_interconnected 62849), fire (Everard 17808)
+CC BY 3.0: cow (Benboncan 58277), hen (dobroide 31251), frog (WIM 18755), birds (soundbytez 100038),
+bees (J.Zazvurek 73585), engine (BoilingSand 50661), train (Benboncan 119125)
+
+Барабаны, робот, кит, слон и остальные голоса синтезируются в браузере / synthesised in the browser.
