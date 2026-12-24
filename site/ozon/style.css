@@ -129,3 +129,7 @@ html.sb{scrollbar-width:none}html.sb::-webkit-scrollbar{display:none}
 #thumb:hover,#thumb.on{background:linear-gradient(#1d38c4 0 72%,#b91556)}#thumb.on{cursor:grabbing}#thumb[hidden]{display:none}
 @media(max-width:600px){#thumb{width:20px;right:1px;height:80px;border-radius:10px}#thumb span{font-size:14px}}
 @media print{#thumb{display:none}}
+/* оценка с Авито */
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:#fff;border-radius:20px;padding:20px 24px;margin-bottom:34px;text-decoration:none}
+.rate b{font:700 44px/1 Geologica,sans-serif}.stars{display:flex;gap:3px}.stars svg{width:24px;height:24px;fill:#f5a800}
+.rate .who{display:grid;font-weight:600;flex:1 1 220px}.rate small{font-weight:400;font-size:14px;color:var(--soft)}.go2{color:var(--blue);font-weight:600;text-decoration:underline;padding:10px 0}
