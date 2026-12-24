@@ -35,4 +35,16 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)
   if(!v&&r.top>0)return;io.unobserve(e);e.style.setProperty('--d',Math.min(k++,5)*.09+'s');e.classList.add('in');
   setTimeout(()=>{e.classList.remove('rv','in');e.style.removeProperty('--d')},1600)})},{rootMargin:'0px 0px -7% 0px'});
  list.forEach(e=>io.observe(e));
+}
+/* Бегунок прокрутки */
+{
+ const THUMB='Озон',H=document.documentElement,t=document.createElement('div');
+ t.id='thumb';t.setAttribute('aria-hidden','true');t.innerHTML='<span></span>';t.firstChild.textContent=THUMB;document.body.append(t);H.classList.add('sb');
+ const room=()=>innerHeight-t.offsetHeight-84,max=()=>H.scrollHeight-innerHeight;let busy=0,grab=null;
+ const place=()=>{busy=0;t.hidden=max()<40;if(!t.hidden)t.style.transform='translateY('+Math.min(1,Math.max(0,scrollY/max()))*room()+'px)'};
+ const ask=()=>{if(!busy)busy=requestAnimationFrame(place)};
+ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);const size=new ResizeObserver(ask);size.observe(document.body);
+ t.addEventListener('pointerdown',e=>{if(e.button)return;grab={y:e.clientY,s:scrollY};t.setPointerCapture(e.pointerId);t.classList.add('on');e.preventDefault()});
+ t.addEventListener('pointermove',e=>{if(grab)scrollTo({top:grab.s+(e.clientY-grab.y)/room()*max(),behavior:'instant'})});
+ const drop=()=>{grab=null;t.classList.remove('on')};t.addEventListener('pointerup',drop);t.addEventListener('pointercancel',drop);place();
 }}

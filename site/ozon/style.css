@@ -121,3 +121,11 @@ footer .cols{justify-content:center}footer>p{margin:auto;text-align:center}.top1
 .rv{opacity:0;transform:translateY(34px)}
 .rv.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.duo img+img{animation:drift linear both;animation-timeline:view()}@keyframes drift{from{transform:translateY(36px)}to{transform:translateY(-22px)}}}}
+/* бегунок прокрутки. Надпись меняется в app.js, строка THUMB */
+html{scrollbar-color:#2a4bea #dde4ff}
+html.sb{scrollbar-width:none}html.sb::-webkit-scrollbar{display:none}
+#thumb{position:fixed;z-index:9;top:76px;right:3px;width:24px;height:92px;border-radius:12px;background:linear-gradient(#2a4bea 0 72%,#d81f68);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #fff,0 6px 16px rgba(16,27,77,.28);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+#thumb span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 15px/1 Geologica,Onest,sans-serif;letter-spacing:.06em}
+#thumb:hover,#thumb.on{background:linear-gradient(#1d38c4 0 72%,#b91556)}#thumb.on{cursor:grabbing}#thumb[hidden]{display:none}
+@media(max-width:600px){#thumb{width:20px;right:1px;height:80px;border-radius:10px}#thumb span{font-size:14px}}
+@media print{#thumb{display:none}}
