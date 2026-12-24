@@ -12,7 +12,7 @@ if(f){
   let bad='';
   if(!(v>=RATE.min&&v<=RATE.max))bad='Укажите номинал от 500 до 250 000 ₽.';
   else if(!sell&&v<RATE.buyMin&&!wholesale)bad='Номинал меньше 1 000 ₽ продаём партией: 500 ₽ от 100 штук.';
-  const sum=v*q*(sell?RATE.sell:wholesale?RATE.bulk:RATE.buy);
+  const sum=v*q*(sell?RATE.sell:wholesale?RATE.bulk:+f.dataset.buy||RATE.buy);
   put('nom',v>0?rub(v):'0 ₽');put('cnt',q>1?q.toLocaleString('ru-RU')+' шт.':'');
   $('cap').textContent=sell?'Вы получите до':'Вы заплатите';$('sum').textContent=bad?'по запросу':rub(sum);
   put('msg',bad||(sell?'Выкупаем до 75% номинала. Точную сумму менеджер назовёт до того, как вы отправите код.':'Ваша экономия '+rub(v*q-sum)+'. Наличие и цену менеджер подтвердит перед оплатой.'));
