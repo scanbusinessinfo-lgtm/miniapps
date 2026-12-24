@@ -135,3 +135,5 @@ html.sb{scrollbar-width:none}html.sb::-webkit-scrollbar{display:none}
 .rate .who{display:grid;font-weight:600;flex:1 1 220px}.rate small{font-weight:400;font-size:14px;color:var(--soft)}.go2{color:var(--blue);font-weight:600;text-decoration:underline;padding:10px 0}
 .more{display:grid;gap:4px;background:#d81f68;color:#fff;border-radius:16px;padding:14px 18px;text-decoration:none;font-size:16px;line-height:1.4;max-width:520px}.more b{font:700 19px/1.2 Geologica,sans-serif}.more:hover{background:#b91556}
 @media(min-width:1241px){.top1 picture img{top:auto;bottom:24px;height:auto}}
+/* место под бегунок, чтобы он не закрывал правую колонку таблиц */
+@media(max-width:760px){.two table{width:calc(100% - 14px)}}
