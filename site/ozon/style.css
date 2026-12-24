@@ -137,3 +137,4 @@ html.sb{scrollbar-width:none}html.sb::-webkit-scrollbar{display:none}
 @media(min-width:1241px){.top1 picture img{top:auto;bottom:24px;height:auto}}
 /* место под бегунок, чтобы он не закрывал правую колонку таблиц */
 @media(max-width:760px){.two table{width:calc(100% - 14px)}}
+@media(max-width:389px){.bar{gap:8px;padding-inline:14px}.logo{font-size:17px;gap:7px}.logo svg{width:28px;height:20px}.bar .btn{font-size:15px;padding:8px 11px}}
