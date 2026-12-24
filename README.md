@@ -27,3 +27,4 @@
 Подключены: foodbotmenu.ru, scanbusiness.info. Подготовлен: xn--90aihqiaaun.xn--p1ai (ооотимбер.рф, ООО «ТИМБЕР»). Новый домен сначала нужно прописать в Caddy (репозиторий server).
 - `domains/icertificates.ru/` — iCertificates, боевой сайт → https://icertificates.ru/ (Caddy: files/caddy/sites/icertificates.caddy в репозитории server; проверка без домена: https://icertificates.161-104-29-62.sslip.io/)
 - `site/ozon/` — iCertificates (icertificates.ru), новый дизайн, демо для клиента, закрыто от индексации → https://app.scanbusiness.info/ozon/
+- `site/prestige/` — «Престиж Окна Строй» (дома, окна, балконы, Петропавловск-Камчатский), новый сайт вместо prestigeoknastroy.ru на Тильде, демо для клиента, закрыто от индексации → https://app.scanbusiness.info/prestige/
