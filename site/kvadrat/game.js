@@ -142,7 +142,7 @@ function make(spec,o={}){
     L.sort((a,b)=>b.v-a.v);const pick=new Set(L.slice(0,8));L.filter(l=>l.low).slice(0,6).forEach(l=>pick.add(l));
     for(const l of pick)b.addShape(new C.Box(new C.Vec3(...l.h.toArray().map(v=>Math.max(v,.008)))),new C.Vec3(...l.c.toArray()),new C.Quaternion(l.q.x,l.q.y,l.q.z,l.q.w));
   }
-  if(!isStatic(it)&&it.mount!=='air'&&playOf(spec)){b.fixedRotation=true;b.updateMassProperties()}
+  if(!isStatic(it)&&it.mount!=='air'&&(playOf(spec)||spec.special)){b.fixedRotation=true;b.updateMassProperties()}
   it.loop=Array.isArray(o.loop)?o.loop.slice(0,200):[];it.inst=INST[o.inst]?o.inst:null;
   it.wall=num(o.wall,2,0,3)|0;it.roll=num(o.roll,0,-1e4,1e4);it.home=num(o.home,1.35+Math.random()*.35,0,H);
   const p=o.p?vec(o.p):null;
@@ -431,12 +431,15 @@ async function feed(it,h){if(it.suck||guest)return;pick(null);const o=dump(it),w
   const s=it.spec,note=el('input',{id:'note',maxLength:140,placeholder:'Приходи, у меня спрятан подарок'}),[cl,ci]=check(`Показать мой номер №${me?.num??''}, чтобы меня нашли`,true);
   const res=await box2(`Бросить в чёрную дыру: ${s.name}`,[para('Предмет исчезнет у тебя и вывалится в случайном чужом квадрате.'),line('Записка (можно пусто)',note),cl],[['Бросить',async()=>{try{return await net('throw',{spec:{...s,from:undefined},note:note.value,showNum:ci.checked})}catch(e){oops(e);return false}},1],['Оставить себе']]);
   if(!res)return back();
-  it.suck.done=()=>{kill(it);save();say(res.held?'Улетело к модератору. После проверки видео попадёт в чужой квадрат.':res.landed?'Предмет выпал в чьём-то квадрате.':'Предмет летит в темноте и выпадет в первом же новом квадрате.')};it.suck.go=1;tone(420,1.4,.3,'sine',34);noise(1.3,.3,300)}
+  it.suck.done=()=>{kill(it);save();if(res.held)return say('Улетело к модератору. После проверки видео попадёт в чужой квадрат.');if(!res.landed)return say('Предмет летит в темноте и выпадет в первом же новом квадрате.');journal().then(d=>{const x=d[0];if(x?.to)say(`${x.name}: выпало в квадрате №${x.to}${x.title?` «${x.title}»`:''}`,'Заглянуть',()=>go(x.to),12000);else say('Предмет выпал в чьём-то квадрате.')}).catch(()=>say('Предмет выпал в чьём-то квадрате.'));setTimeout(poll,9000)};it.suck.go=1;tone(420,1.4,.3,'sine',34);noise(1.3,.3,300)}
 function arrive(d){if(guest||mode!=='in'||items.length>70)return;const x=(Math.random()*2-1)*1.6,z=(Math.random()*2-1)*1.4+.3,s={...d.spec,from:{num:d.from,note:d.note,drop:d.id}};
   let g;try{g=build(LIB.hole);build(s)}catch{return}const w=new T.Group();w.add(g);g.position.y=-.5;w.position.set(x,2.55,z);w.scale.setScalar(.001);scene.add(w);tone(40,1,.3,'sine',300);noise(1,.2,400);
   portals.push({g:w,t:0,f:()=>{const it=make(s,s.mount==='wall'||s.mount==='ceiling'?{}:{p:[x,1.95,z]});it.pop=0;setTimeout(()=>sing(it),500);save();say(`Из чёрной дыры выпало: ${s.name}`+(d.from?` из квадрата №${d.from}`:'')+(d.note?`. «${d.note}»`:''),d.from?'Найти его':0,()=>go(d.from),12000)}})}
 const go=n=>{save();try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}location.href=`${location.pathname}?n=${n}`};
-function holeInfo(){box2('Чёрная дыра',[para(me?.sub?'Поднеси к ней любой предмет или брось его туда. Он вывалится в случайном чужом квадрате вместе с твоим номером.':'Портал в чужие квадраты. Брось в него лист, кассету или видео со своей рекламой, укажи номер, и к тебе придут разгадывать.'),para(me?.sub?`Подписка до ${new Date(me.sub_until).toLocaleDateString('ru-RU')}. До 20 бросков в день.`:'Появляется только при подписке.')])}
+async function journal(){const r=await fetch(NET.replace('square-net','square-where'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:KEY2})});if(!r.ok)throw 0;return(await r.json()).drops}
+async function holeInfo(){let log=[];if(me?.sub)try{log=await journal()}catch{}const ST={flying:'летит',held:'на проверке',rejected:'отклонено',reported:'снято'};
+  const list=log.length?[el('p',{className:'promo',textContent:'Куда улетели твои предметы'}),...log.map(x=>el('div',{className:'j'},el('span',{textContent:`${x.name}: ${ST[x.status]||(x.to?`№${x.to}${x.title?` «${x.title}»`:''}`:'чужой квадрат')}`}),x.to&&x.status==='landed'?el('button',{type:'button',textContent:'Заглянуть',onclick:()=>go(x.to)}):null))]:[];
+  box2('Чёрная дыра',[para(me?.sub?'Поднеси к ней любой предмет или брось его туда. Он вывалится в случайном чужом квадрате вместе с твоим номером.':'Портал в чужие квадраты. Брось в него лист, кассету или видео со своей рекламой, укажи номер, и к тебе придут разгадывать.'),para(me?.sub?`Подписка до ${new Date(me.sub_until).toLocaleDateString('ru-RU')}. До 20 бросков в день.`:'Появляется только при подписке.'),...list])}
 
 /* ---------- лист, кассета, экран ---------- */
 const mine=it=>!guest&&!it.spec.from,urls=new Map();
@@ -518,5 +521,5 @@ async function start(saved){
   try{window.claude?.hot?.snapshot?.(state)}catch{}
 }
 const LAYOUT=[['rug',{p:[.1,.02,.5]}],['sofa',{p:[-1.95,.35,.3],yaw:Math.PI/2}],['table',{p:[.05,.3,.45]}],['lamp',{p:[-2.45,.6,-1.75]}],['plant',{p:[-.35,.5,-2.5]}],['piano',{p:[-1.55,.6,-2.55]}],['chair',{p:[1.75,.4,-.9],yaw:-.7}],['picture',{wall:2,p:[-2.996,1.95,.3]}],['shelf',{wall:3,p:[2.996,1.7,.2]}],['lantern',{p:[.6,H,-.3]}],['football',{p:[1.5,.3,1.9]}],['mpc',{p:[-.9,.3,1.95],yaw:.35}],['cat',{p:[.75,.3,1.75],yaw:.5}],['robot',{p:[2.25,.4,1],yaw:-.9}],['tree',{p:[2.3,.8,-2.2]}],['gift',{p:[1.5,.3,-2.2],yaw:.4}],['ball_bunny',{p:[-.75,1.6,1.7],home:1.25}],['whale',{p:[.9,2.3,-1],home:2.15,k:.75}]];
-window.__g={net:v=>{me=v},arrive,feed,visit,face,get me(){return me},get guest(){return guest},pick,sing,playOf,voiceOf,play,done,hit,band,partMap,get cur(){return cur},fast(n){frame.dry=1;for(let i=0;i<n;i++)frame(.033);frame.dry=0},items,make,open,shut,seek,frame,orb,cam,setDay,LIB:()=>LIB,setHide:i=>hideId=i,render:()=>R.render(scene,cam),build,set sample(v){sample=v}};
+window.__g={dump,kill,bbox:g=>{const b=new T.Box3().setFromObject(g);return{c:b.getCenter(new T.Vector3()).toArray(),r:b.getSize(new T.Vector3()).length()/2}},setDay2:v=>setDay(v),net:v=>{me=v},arrive,feed,visit,face,get me(){return me},get guest(){return guest},pick,sing,playOf,voiceOf,play,done,hit,band,partMap,get cur(){return cur},fast(n){frame.dry=1;for(let i=0;i<n;i++)frame(.033);frame.dry=0},items,make,open,shut,seek,frame,orb,cam,setDay,LIB:()=>LIB,setHide:i=>hideId=i,render:()=>R.render(scene,cam),build,set sample(v){sample=v}};
 window.claude?.hot?.ready?claude.hot.ready(start):start(window.claude?.hot?.data??{});
