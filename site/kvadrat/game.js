@@ -1,6 +1,7 @@
 import * as T from 'three';
 import * as C from 'cannon-es';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {MapControls} from 'three/addons/controls/MapControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {ac,audio,snd,mute,tone,noise,note,drum,load,voice,clip,purr,INST,KIT,VOICES} from './sound.js?v=2';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -193,7 +194,7 @@ const box=new T.Box3Helper(new T.Box3(),'#d3202a');box.visible=false;scene.add(b
 const aim=e=>{mouse.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(mouse,cam);ray.far=99};
 const itemOf=o=>{while(o&&!o.userData.it)o=o.parent;return o?.userData.it};
 function pick(it){sel=it;$('play').hidden=!it||!playOf(it.spec);useUI(it);$('tools').hidden=!it;box.visible=!!it;if(it)$('hide').textContent=hideId===it.id?'Ты прячешься тут':'Спрятаться тут'}
-R.domElement.addEventListener('pointerdown',e=>{audio();if(mode==='seek')return touch(e);if(mode==='play')return hit3d(e);if(mode!=='in'||drag)return;aim(e);
+R.domElement.addEventListener('pointerdown',e=>{audio();if(mode==='world')return worldDown(e);if(mode==='seek')return touch(e);if(mode==='play')return hit3d(e);if(mode!=='in'||drag)return;aim(e);
   const h=ray.intersectObjects([...items.filter(i=>i.g.visible).map(i=>i.g),...WALLS.map(w=>w.m),floor],true)[0],it=h&&itemOf(h.object);
   drag={x:e.clientX,y:e.clientY,it,on:false,id:e.pointerId,t:new T.Vector3()};
   if(it){orb.enabled=false;R.domElement.setPointerCapture(e.pointerId);const n=cam.getWorldDirection(new T.Vector3());drag.pl=new T.Plane().setFromNormalAndCoplanarPoint(n,h.point);drag.off=new T.Vector3().copy(it.b.position).sub(h.point)}},{capture:true});
@@ -301,8 +302,8 @@ function hit3d(e){aim(e);const h=ray.intersectObject(cur.g,true)[0];if(!h)return
 function focus(){const it=cur,f=new T.Vector3(0,0,1).applyQuaternion(it.g.quaternion);f.y=0;if(f.lengthSq()<.1)f.set(0,0,1);f.normalize();const M=[...partMap(it).keys()],keyed=M.length>6&&playOf(it.spec)!=='drums',flat=keyed||it.size.y<.55,b=new T.Box3();sync(it);it.g.updateMatrixWorld(true);if(keyed)M.forEach(o=>b.expandByObject(o));else b.setFromObject(it.g);const c=b.getCenter(new T.Vector3()),r=b.getSize(new T.Vector3()).length()/2*(keyed?1.12:1),el=(flat?52:20)*rad;
   const ph=$('pl').offsetHeight,vh=Math.max(.25,(innerHeight-ph-60)/innerHeight),d=Math.max(.7,r/Math.sin(19*rad)/Math.min(vh,innerWidth/innerHeight)*(flat?.8:.92));camTo(c.clone().addScaledVector(f,Math.cos(el)*d).add(new T.Vector3(0,Math.sin(el)*d,0)),c,1)}
 function play(it){pick(null);hush();cur=it;mode='play';orb.enabled=false;oct=0;const k=playOf(it.spec);view2=kitOf(it)?'pads':STR.has(k)&&k!=='harp'?'ch':'keys';load(instOf(it));
-  $('dock').hidden=$('sunl').hidden=$('close').hidden=true;$('pl').hidden=false;$('plname').textContent=it.spec.name;board();bandUI();focus()}
-function done(){mode='in';cur=null;if(band.rec)band.rec=false;$('pl').hidden=true;$('dock').hidden=$('sunl').hidden=$('close').hidden=false;orb.enabled=true;bandUI();inside();save()}
+  $('dock').hidden=$('sunl').hidden=$('close').hidden=$('wld').hidden=true;$('pl').hidden=false;$('plname').textContent=it.spec.name;board();bandUI();focus()}
+function done(){mode='in';cur=null;if(band.rec)band.rec=false;$('pl').hidden=true;$('dock').hidden=$('sunl').hidden=$('close').hidden=false;$('wld').hidden=!NET||!!guest;orb.enabled=true;bandUI();inside();save()}
 $('play').onclick=()=>{audio();play(sel)};$('pldone').onclick=done;
 const PC=['KeyZ','KeyX','KeyC','KeyV','KeyA','KeyS','KeyD','KeyF','KeyQ','KeyW','KeyE','KeyR','Digit1','Digit2','Digit3','Digit4'],KC=['KeyA','KeyW','KeyS','KeyE','KeyD','KeyF','KeyT','KeyG','KeyY','KeyH','KeyU','KeyJ','KeyK','KeyO','KeyL'];
 function board(){const it=cur,B=$('board'),tabs=[];if(kitOf(it))tabs.push(['pads','Пэды']);if(STR.has(instOf(it)))tabs.push(['ch','Аккорды']);tabs.push(['keys','Клавиши']);if(!tabs.some(t=>t[0]===view2))view2=tabs[0][0];
@@ -358,22 +359,23 @@ function shelf(){const pr=R.getPixelRatio();R.setPixelRatio(1);R.setSize(148,132
 let fly=null;const far=()=>{const a=innerWidth/innerHeight;return Math.max(1,1.08/a)};
 function camTo(p,t,d=1.6){fly={a:cam.position.clone(),b:p,ta:orb.target.clone(),tb:t,k:0,d:calm?.01:d}}
 const frontZ=()=>S/2+S/2/Math.tan(19*rad)/Math.min((innerHeight-250)/innerHeight,.86*innerWidth/innerHeight);
+const placeFront=()=>{fly=null;cam.position.set(0,CY,frontZ());orb.target.set(0,CY,0);cam.lookAt(orb.target)};
 const front=()=>camTo(new T.Vector3(0,CY,frontZ()),new T.Vector3(0,CY,0));
 const inside=()=>camTo(new T.Vector3(3.7,4,9.8).multiplyScalar(Math.min(1.8,far()*1.14)).add(new T.Vector3(0,.2,0)),new T.Vector3(0,innerHeight>innerWidth?.9:.75,0),2);
 const acts=(...l)=>$('acts').replaceChildren(...l.map(([t,f,r])=>{const b=document.createElement('button');b.textContent=t;if(r)b.className='r';b.onclick=()=>{audio();f()};return b}));
-function open(){mode='in';openTo=1;orb.enabled=true;inside();$('seek').hidden=true;$('dock').hidden=false;$('sunl').hidden=$('close').hidden=false;bandUI();noise(.9,.25,500);tone(130,1.4,.12,'sine',390);save();if(NET&&!guest)setTimeout(poll,1800)}
+function open(){clearMarks();mode='in';if($('seek').classList.contains('card'))$('seek').classList.remove('card');$('wld').hidden=!NET||!!guest;openTo=1;orb.enabled=true;inside();$('seek').hidden=true;$('dock').hidden=false;$('sunl').hidden=$('close').hidden=false;bandUI();noise(.9,.25,500);tone(130,1.4,.12,'sine',390);save();if(NET&&!guest)setTimeout(poll,1800)}
 function shut(){if(!hideId){const l=items.filter(i=>i.mount!=='ceiling');if(!l.length)return say('Сначала поставь хоть один предмет.');return say('Выбери предмет и нажми «Спрятаться тут».')}
-  hush();stopBand();pick(null);mode='ready';openTo=0;orb.enabled=false;front();$('dock').hidden=true;$('sunl').hidden=$('close').hidden=$('band').hidden=true;$('seek').hidden=false;$('dots').hidden=true;$('say').textContent='Квадрат закрыт. Передай телефон тому, кто будет искать, или отправь ссылку: у него 10 касаний.';acts(...(NET?[['Отправить ссылку',publish,1],['Искать здесь',seek]]:[['Искать',seek,1]]),['Открыть',open]);tone(200,.8,.15,'sine',60)}
+  hush();stopBand();pick(null);mode='ready';openTo=0;orb.enabled=false;front();$('dock').hidden=true;$('sunl').hidden=$('close').hidden=$('band').hidden=$('wld').hidden=true;$('seek').hidden=false;$('dots').hidden=true;$('say').textContent='Квадрат закрыт. Передай телефон тому, кто будет искать, или отправь ссылку: у него 10 касаний.';acts(...(NET?[['Отправить ссылку',publish,1],['Искать здесь',seek],['В мир',globe]]:[['Искать',seek,1]]),['Открыть',open]);tone(200,.8,.15,'sine',60)}
 $('close').onclick=()=>{audio();if(guest)home();else shut()};
 let left=10,hb=0,hot=0;
-function seek(){mode='seek';left=10;hot=0;$('dots').hidden=false;dots();acts();$('say').textContent='Трогай чёрное. Предметы отзовутся, а чем чаще сердце, тем ближе спрятавшийся.'}
+function seek(){clearMarks();mode='seek';left=10;hot=0;$('dots').hidden=false;dots();acts();$('say').textContent='Трогай чёрное. Предметы отзовутся, а чем чаще сердце, тем ближе спрятавшийся.'}
 const dots=()=>$('dots').replaceChildren(...Array.from({length:10},(_,i)=>{const d=document.createElement('i');if(i>=left)d.className='u';return d}));
 function touch(e){if(guest)return guestTouch(e);if(openT>.02||left<1)return;aim(e);if(!ray.intersectObject(shell).length)return;left--;dots();
   const hits=ray.intersectObjects(items.map(i=>i.g),true),first=hits[0]&&itemOf(hits[0].object),h=items.find(i=>i.id===hideId);if(!h)return open();
   const c=new T.Box3().setFromObject(h.g).getCenter(new T.Vector3()),d=ray.ray.distanceToPoint(c),r=document.createElement('div');r.className='rip';r.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--k:${first?9:4}`;document.body.append(r);setTimeout(()=>r.remove(),1200);
   if(first)sing(first,1);else noise(.35,.12,400);
-  hot=T.MathUtils.clamp(1-d/3.2,0,1);navigator.vibrate?.(20+hot*80);
-  if(hits.some(x=>itemOf(x.object)===h)||d<.22){mode='won';$('say').textContent=`Нашёл! ${h.spec.name}. Касаний: ${10-left}.`;hideId=0;hot=0;setTimeout(()=>{open();say(`Нашли за ${10-left}. Теперь твоя очередь прятаться.`)},1300);chime('bell',1);return}
+  hot=T.MathUtils.clamp(1-d/3.2,0,1);mark(e)(hot);navigator.vibrate?.(20+hot*80);
+  if(hits.some(x=>itemOf(x.object)===h)||d<.22||d<h.size.length()/2&&ray.ray.intersectsBox(new T.Box3().setFromObject(h.g).expandByScalar(.06))){mode='won';$('say').textContent=`Нашёл! ${h.spec.name}. Касаний: ${10-left}.`;hideId=0;hot=0;setTimeout(()=>{open();say(`Нашли за ${10-left}. Теперь твоя очередь прятаться.`)},1300);chime('bell',1);return}
   const S={wood:'Дерево.',metal:'Металл.',glass:'Стекло.',soft:'Что-то мягкое.',air:'Что-то парит.',water:'Плеск.',bell:'Звон.'};
   $('say').textContent=(first?playOf(first.spec)?'Музыка!':ALIVE.has(voiceOf(first.spec))?'Кто-то живой.':S[first.spec.sound]||'Что-то есть.':'Пусто.')+' '+(hot>.8?'Сердце колотится!':hot>.6?'Сердце стучит чаще.':hot>.35?'Тепло.':'Далеко.');
   if(!left){mode='lost';hot=0;$('say').textContent='Касания кончились. Квадрат остался чёрным, и ты не узнаешь, что там было.';acts(['Ещё раз',seek,1],['Я хозяин, открыть',open])}}
@@ -385,39 +387,88 @@ function box2(title,nodes,btns=[['Закрыть']]){return new Promise(y=>{cons
 const line=(l,i)=>el('label',{},el('span',{textContent:l}),i),check=(l,v)=>{const i=el('input',{type:'checkbox',checked:!!v});return[el('label',{className:'c'},i,el('span',{textContent:l})),i]},para=t=>el('p',{textContent:t});
 
 /* ---------- сеть квадратов ---------- */
-const ERR={flagged:'Текст не прошёл проверку: в нём нашлось грубое или опасное. Перепиши его и попробуй снова.',limit:'Дневной лимит исчерпан: 20 бросков и 15 загрузок. Новый начнётся в 7:00 по Вьетнаму.',sub:'Чёрная дыра работает по подписке. Проверь её срок в админке.',none:'Такого квадрата нет, или он ещё не закрыт хозяином.',own:'Это твой собственный квадрат.',media:'Это чужая запись, перебросить её нельзя. Сделай свою: возьми с полки новый лист или кассету.',media_bad:'Файл не прошёл проверку: внутри нашлось грубое или запрещённое. Выбери другой.',media_new:'Файл не догрузился. Проверь интернет и нажми «Сохранить» ещё раз.',too_big:'Слишком тяжело. Убери часть предметов или возьми файл меньше.',type:'Этот файл не подходит по формату. Кассете нужен звук, экрану видео, листу картинка.',banned:'Квадрат заблокирован.',no_touches:'Касания на сегодня кончились.',moderation:'Проверка сейчас недоступна. Попробуй позже.'};
+const ERR={flagged:'Текст не прошёл проверку: в нём нашлось грубое или опасное. Перепиши его и попробуй снова.',limit:'Дневной лимит исчерпан: 20 бросков и 15 загрузок. Новый начнётся в 7:00 по Вьетнаму.',sub:'Чёрная дыра работает по подписке. Проверь её срок в админке.',none:'Такого квадрата нет, или он ещё не закрыт хозяином.',own:'Это твой собственный квадрат.',media:'Это чужая запись, перебросить её нельзя. Сделай свою: возьми с полки новый лист или кассету.',media_bad:'Файл не прошёл проверку: внутри нашлось грубое или запрещённое. Выбери другой.',media_new:'Файл не догрузился. Проверь интернет и нажми «Сохранить» ещё раз.',too_big:'Слишком тяжело. Убери часть предметов или возьми файл меньше.',type:'Этот файл не подходит по формату. Кассете нужен звук, экрану видео, листу картинка.',banned:'Квадрат заблокирован.',no_touches:'Касания на сегодня кончились. Новые 10 будут завтра после 7:00.',moderation:'Проверка сейчас недоступна. Попробуй позже.'};
 const oops=e=>{const t=ERR[e?.code]||'Связь прервалась. Попробуй ещё раз.',d=$('dlg');if(!d.open)return say(t);let p=d.querySelector('.st');if(!p){p=el('p',{className:'st',role:'status'});d.append(p)}p.textContent=t};
 function key(){let k=null;try{k=localStorage.getItem('black-square-key')}catch{}if(!/^[0-9a-f]{48}$/.test(k||'')){k=[...crypto.getRandomValues(new Uint8Array(24))].map(b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('black-square-key',k)}catch{}}return k}
 const KEY2=NET?key():'';
-async function net(a,d={}){const r=await fetch(NET,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...d,a,key:KEY2})}),j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.error||'server'};return j}
+const limit=ms=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
+async function net(a,d={}){const r=await fetch(NET,{method:'POST',signal:limit(a==='touch'?8000:['publish','throw','uploaded'].includes(a)?90000:15000),headers:{'content-type':'application/json'},body:JSON.stringify({...d,a,key:KEY2})}),j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.error||'server'};return j}
 let reg=null;const joined=()=>reg??=net('register').then(r=>(me??={num:r.num,sub:false},number(),r)).catch(e=>{reg=null;throw e});
 function number(){$('no').textContent=guest?`№${guest.num}`:me?`№${me.num}`:''}
 async function poll(){if(guest||document.hidden||mode!=='in')return;try{await joined();const was=me?.sub,m=await net('me');me=m;number();if(!m.sub)for(const h of items.filter(i=>i.spec.special==='hole'))kill(h);if(was!==m.sub)shelf();m.inbox.forEach((d,i)=>setTimeout(()=>arrive(d),600+i*2600))}catch{}}
 function join(){joined().catch(()=>{});setInterval(poll,45000);addEventListener('visibilitychange',()=>setTimeout(poll,300))}
-async function findNum(){const i=el('input',{id:'fnum',inputMode:'numeric',maxLength:9,placeholder:'1001'});const v=await box2('Найти квадрат',[line('Номер квадрата',i)],[['Искать',()=>i.value.replace(/\D/g,'')||false,1],['Отмена']]);if(v)visit(v)}
-const home=()=>{location.href=location.pathname};
-async function visit(n){n=String(n).replace(/\D/g,'').slice(0,9);if(!n)return;$('say').textContent=`Ищу квадрат №${n}…`;acts();
-  try{await joined();const d=await net('visit',{num:+n});clearTimeout(st);if(items.length)try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}
+async function findNum(){const i=el('input',{id:'fnum',inputMode:'numeric',maxLength:9,placeholder:'1001'});const v=await box2('Найти квадрат',[line('Номер квадрата',i)],[['Искать',()=>i.value.replace(/\D/g,'')||false,1],['Отмена']]);if(v){if(mode==='world'){const c=cubes.find(c=>c.q.n===+v);if(c)return choose(c)}visit(v)}}
+const home=()=>{try{sessionStorage.setItem('w',guest?.num||'')}catch{}location.href=location.pathname};
+async function visit(n){n=String(n).replace(/\D/g,'').slice(0,9);if(!n)return;$('say').textContent=`Ищу квадрат №${n}…`;acts();if(mode!=='shut'){mode='shut';openT=openTo=0;drawShell();placeFront()}
+  try{document.body.classList.remove('w');$('seek').classList.remove('card');await joined();const d=await net('visit',{num:+n});clearTimeout(st);if(items.length)try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}
     guest={...d};for(const it of [...items])kill(it);hideId=0;stopBand();for(const o of d.room.items)try{make(o.spec,o)}catch{}setDay(num(d.room.day,.22,0,1));number();left=d.left;
     if(d.won)return welcome();
-    if(left<1){$('say').textContent=`Квадрат №${d.num} остался чёрным: касания на сегодня кончились. Приходи завтра.`;return acts(['В свой квадрат',home,1])}
-    $('say').textContent=`Квадрат №${d.num}. Внутри кто-то спрятался.`+(d.hasBonus?' Нашедшему оставлен бонус.':'');acts(['Искать',()=>{mode='seek';hot=0;$('dots').hidden=false;dots();acts();$('say').textContent='Трогай чёрное. Чем чаще сердце, тем ближе спрятавшийся.'},1],['В свой квадрат',home])
-  }catch(e){$('say').textContent=ERR[e?.code]||'Связь прервалась. Попробуй ещё раз.';acts(['В свой квадрат',home,1],['Другой номер',findNum])}}
+    if(left<1){$('say').textContent=`Квадрат №${d.num} остался чёрным: касания на сегодня кончились. Приходи завтра.`;return acts(['В мир',home,1])}
+    $('say').textContent=`Квадрат №${d.num}. Внутри кто-то спрятался.`+(d.hasBonus?' Нашедшему оставлен бонус.':'');acts(['Искать',()=>{mode='seek';hot=0;$('dots').hidden=false;dots();acts();$('say').textContent='Коснись любого места на чёрном. Красная метка горячее серой: он ближе.';acts(['В мир',home])},1],['В мир',home])
+  }catch(e){$('say').textContent=ERR[e?.code]||'Связь прервалась. Попробуй ещё раз.';acts(['В мир',home,1],['Другой номер',findNum])}}
 let busy=false;
-async function guestTouch(e){if(busy||openT>.02||left<1)return;aim(e);if(!ray.intersectObject(shell).length)return;busy=true;
-  const hits=ray.intersectObjects(items.map(i=>i.g),true),ids=[...new Set(hits.map(x=>itemOf(x.object)?.id))],first=hits[0]&&itemOf(hits[0].object),q=el('div',{className:'rip'});q.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--k:${first?9:4}`;document.body.append(q);setTimeout(()=>q.remove(),1200);
-  if(first)sing(first,1);else noise(.35,.12,400);
-  try{const a=await net('touch',{num:guest.num,o:ray.ray.origin.toArray(),d:ray.ray.direction.toArray(),ids});left=a.left;dots();hot=a.hot;navigator.vibrate?.(20+hot*80);
-    if(a.won){mode='won';hot=0;guest.bonus=a.bonus;const h=items.find(i=>i.id===a.hide);$('say').textContent=`Нашёл! ${h?h.spec.name:''}. Касаний: ${10-left}.`;chime('bell',1);setTimeout(welcome,1300)}
-    else{$('say').textContent=(first?ALIVE.has(voiceOf(first.spec))?'Кто-то живой.':playOf(first.spec)?'Музыка!':'Что-то есть.':'Пусто.')+' '+(hot>.8?'Сердце колотится!':hot>.6?'Сердце стучит чаще.':hot>.35?'Тепло.':'Далеко.');
-      if(!left){mode='lost';hot=0;$('say').textContent='Касания кончились. Квадрат остался чёрным. Завтра можно попробовать снова.';acts(['В свой квадрат',home,1])}}
-  }catch(x){$('say').textContent=ERR[x?.code]||'Связь прервалась, касание не засчитано.'}busy=false}
-function welcome(){open();$('dock').hidden=$('sunl').hidden=true;$('close').textContent='Домой';
+const clearMarks=()=>document.querySelectorAll('.mark').forEach(m=>m.remove());
+function mark(e){const m=el('div',{className:'mark'});m.style.left=e.clientX+'px';m.style.top=e.clientY+'px';document.body.append(m);return v=>{if(v==null)return m.remove();m.style.background=`color-mix(in srgb,#ff3b30 ${Math.round(v*100)}%,#5a6670)`;m.classList.add('set')}}
+async function guestTouch(e){if(openT>.02||left<1)return;aim(e);if(!ray.intersectObject(shell).length)return void($('say').textContent='Касайся самого чёрного квадрата.');if(busy)return void($('say').textContent='Подожди секунду, слушаю темноту…');
+  busy=true;const done1=mark(e);let hits=[],first=null;
+  try{$('say').textContent='Слушаю темноту…';hits=ray.intersectObjects(items.map(i=>i.g),true);first=hits[0]&&itemOf(hits[0].object);
+    const q=el('div',{className:'rip'});q.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--k:${first?9:4}`;document.body.append(q);setTimeout(()=>q.remove(),1200);
+    try{if(first)sing(first,1);else noise(.35,.12,400)}catch{}
+    const a=await net('touch',{num:guest.num,o:ray.ray.origin.toArray(),d:ray.ray.direction.toArray(),ids:[...new Set([...hits.map(x=>itemOf(x.object)?.id),...items.filter(i=>ray.ray.intersectsBox(new T.Box3().setFromObject(i.g).expandByScalar(.06))).map(i=>i.id)])]});left=a.left;dots();hot=a.hot;done1(a.hot);navigator.vibrate?.(20+hot*80);
+    if(a.won){mode='won';hot=0;guest.bonus=a.bonus;const h=items.find(i=>i.id===a.hide);acts();$('say').textContent=`Нашёл! ${h?h.spec.name:''}. Касаний: ${10-left}.`;chime('bell',1);setTimeout(welcome,1300)}
+    else if(!left){mode='lost';hot=0;$('say').textContent='Касания кончились. Квадрат остался чёрным. Завтра можно попробовать снова.';acts(['В мир',home,1])}
+    else $('say').textContent=(first?ALIVE.has(voiceOf(first.spec))?'Кто-то живой.':playOf(first.spec)?'Музыка!':'Здесь что-то есть.':'Пусто.')+' '+(hot>.8?'Сердце колотится, он рядом!':hot>.6?'Горячо.':hot>.35?'Тепло.':'Далеко, ищи в другой стороне.')+` Осталось касаний: ${left}.`;
+  }catch(x){done1(null);$('say').textContent=ERR[x?.code]||'Связь зависла. Проверь интернет и коснись ещё раз.'}finally{busy=false}}
+function welcome(){clearMarks();open();$('dock').hidden=$('sunl').hidden=true;$('close').textContent='Домой';
   setTimeout(()=>box2(`Квадрат №${guest.num} раскрыт`,[para(guest.bonus?'Хозяин оставил тебе бонус:':'Осмотрись: предметы можно трогать и слушать.'),guest.bonus?el('p',{className:'bonus',textContent:guest.bonus}):null].filter(Boolean),[['Осмотреться',null,1]]),1700)}
 async function publish(){const i=el('textarea',{id:'bonus',maxLength:200,rows:3,placeholder:'Например: скажи слово «кит» и получи кофе в подарок'}),h=items.find(x=>x.id===hideId);if(!h)return open();
   const ok=await box2('Отправить квадрат',[para('Любой, кто знает номер, сможет искать тебя в этой комнате.'),line('Бонус тому, кто найдёт (можно пусто)',i)],[['Закрыть квадрат и дать ссылку',async()=>{try{await joined();const b=new T.Box3().setFromObject(h.g);await net('publish',{items:items.filter(x=>!x.suck).map(x=>dump(x)),day,bonus:i.value,hide:{id:h.id,c:b.getCenter(new T.Vector3()).toArray(),r:b.getSize(new T.Vector3()).length()/2}});return true}catch(e){oops(e);return false}},1],['Отмена']]);if(!ok)return;
   const url=`${location.origin}${location.pathname}?n=${me.num}`,t=`Я спрятался в чёрном квадрате №${me.num}. Найди меня за 10 касаний`;
   $('say').textContent=`Квадрат №${me.num} ждёт гостей.`;await box2(`Твой квадрат №${me.num}`,[para('Отправь ссылку или просто назови номер.'),el('input',{id:'lnk',readOnly:true,value:url,onfocus:e=>e.target.select()})],[[navigator.share?'Поделиться':'Скопировать',async()=>{try{if(navigator.share)await navigator.share({text:t,url});else{await navigator.clipboard.writeText(url);say('Ссылка скопирована')}}catch{}return false},1],['Готово']])}
+
+/* ---------- мир: все квадраты над облаками ---------- */
+let WS=null,wc=null,mc=null,cubes=[],aimC=null,dive=null,wfly=null,wt=0,wd=null,WD=null;const MIR=t=>{t.wrapS=t.wrapT=T.MirroredRepeatWrapping;t.colorSpace=T.SRGBColorSpace;return t};
+async function worldInit(){if(WS)return;WD=await fetch('world.json?v=1').then(r=>r.json()).catch(()=>({horizon:'#f0c8a0',top:'#7fa3ad'}));WS=new T.Scene();WS.background=new T.Color(WD.top);WS.environment=scene.environment;WS.environmentIntensity=.5;WS.fog=new T.Fog(WD.horizon,32,118);
+  wc=new T.PerspectiveCamera(46,1,.1,400);const s=new T.DirectionalLight('#ffd9ae',3.2);s.position.set(8,9,-12);const s2=new T.DirectionalLight('#dfeaf2',1.1);s2.position.set(-6,7,12);WS.add(s,s2,new T.HemisphereLight('#fff1df','#c9b8b0',1.1));
+  const sky=MIR(tl.load('sky.jpg'));sky.repeat.set(4,1);const d=new T.Mesh(new T.CylinderGeometry(130,130,96,64,1,true),new T.MeshBasicMaterial({map:sky,side:T.BackSide,fog:false,toneMapped:false}));d.position.y=41;const cl=MIR(tl.load('clouds.jpg'));cl.repeat.set(12,12);cl.anisotropy=8;const sea=new T.Mesh(new T.CircleGeometry(131,64),new T.MeshBasicMaterial({map:cl,toneMapped:false}));sea.rotation.x=-Math.PI/2;sea.position.y=-7;WS.add(d,sea);WS.userData={d,sea,cl};
+  mc=new MapControls(wc,R.domElement);Object.assign(mc,{enableDamping:true,dampingFactor:.06,minDistance:7,maxDistance:58,minPolarAngle:.55,maxPolarAngle:1.5,screenSpacePanning:false,zoomSpeed:1.1,panSpeed:1.3});mc.enabled=false;
+  const put=(k,x,y,z,sc,ry)=>{if(!WD[k])return;try{const g=build(WD[k]);g.traverse(o=>{o.castShadow=o.receiveShadow=false});g.scale.setScalar(sc);g.position.set(x,y,z);g.rotation.y=ry;WS.add(g);(WS.userData.fl??=[]).push({g,y,k,p:Math.random()*6})}catch{}};
+  put('isle',-15,-5,-13,4.2,.5);put('rock',18,-6,-6,3.8,-.6);put('rock',-26,-6.5,14,3,1.4);put('isle',30,-5.5,-34,5,-.9);put('aerostat',9,4,-20,1.5,0);put('aerostat',-20,7,-32,1.8,1);put('aerostat',24,6,16,1.3,2)}
+function plate(a,b,red){const c=el('canvas',{width:512,height:b?176:112}),x=c.getContext('2d');x.fillStyle=red?'#d3202a':'#fffffff2';x.fillRect(0,0,512,c.height);x.fillStyle=red?'#fff':'#0c0c0d';x.textAlign='center';x.font='600 72px Unbounded,"Golos Text",sans-serif';x.fillText(a,256,82,490);if(b){x.font='42px "Golos Text",sans-serif';x.fillText(b,256,146,490)}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:t,depthWrite:false,toneMapped:false,fog:false}));s.scale.set(3.4,3.4*c.height/512,1);return s}
+const boxM={},hash=n=>{const x=Math.sin(n*127.1)*43758.5;return x-Math.floor(x)};
+function cube(q,p,sz,own){const g=new T.Group(),M=boxM[q.o||own?'a':'b']??=new T.MeshStandardMaterial(q.o||own?{color:'#09090a',roughness:.38}:{color:'#2a2c2e',roughness:.8,transparent:true,opacity:.5}),m=new T.Mesh(new T.BoxGeometry(sz,sz,sz),M);g.add(m);
+  if(own||q.w)g.add(new T.LineSegments(new T.EdgesGeometry(m.geometry),new T.LineBasicMaterial({color:own?'#ff3b30':'#ffc36b',fog:false})));
+  const s=plate(`№${q.n}`,own?'твой':q.w?(q.t?q.t+': раскрыт':'раскрыт'):q.t||(q.o?'':'ещё пустой'),own);s.position.y=sz/2+1;g.add(s);
+  const sh=new T.Mesh(new T.CircleGeometry(sz*.85,24),new T.MeshBasicMaterial({color:'#7d5d55',transparent:true,opacity:.28,depthWrite:false}));sh.rotation.x=-Math.PI/2;g.add(sh);g.position.set(...p);g.rotation.y=(hash(q.n+3)-.5)*.9;WS.add(g);const c={q,g,m,sh,y:p[1],sz,own,p:hash(q.n)*6};cubes.push(c);return c}
+async function globe(){await worldInit();save();stopBand();pick(null);hush();clearMarks();fly=null;openT=openTo=0;drawShell();mode='world';orb.enabled=false;for(const i of['dock','sunl','close','band','wld','dots','pl'])$(i).hidden=true;$('seek').hidden=false;$('seek').classList.add('card');document.body.classList.add('w');wc.aspect=innerWidth/innerHeight;
+  if(!mc.enabled){let w=null;try{w=+sessionStorage.getItem('w')||null;sessionStorage.removeItem('w')}catch{}wc.position.set(0,innerHeight>innerWidth?15:11,innerHeight>innerWidth?34:27);mc.target.set(0,1.5,0);mc.enabled=true;mc.update();WS.userData.back=w}
+  $('say').textContent='Собираю мир…';acts(['Войти в мой квадрат',()=>plunge(null),1]);draw([]);
+  try{await joined().catch(()=>{});const r=await fetch(NET.replace('square-net','square-world'),{method:'POST',signal:limit(12000),headers:{'content-type':'application/json'},body:JSON.stringify({key:KEY2})});if(!r.ok)throw 0;const d=await r.json();if(mode!=='world')return;draw(d.squares);const b=cubes.find(c=>c.q.n===WS.userData.back);WS.userData.back=null;if(b)choose(b);else idle()}
+  catch{if(mode!=='world')return;$('say').textContent='Не удалось загрузить чужие квадраты. Проверь интернет.';acts(['Повторить',globe,1],['Войти в мой квадрат',()=>plunge(null)])}}
+function draw(L){for(const c of cubes){WS.remove(c.g);c.g.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose()})}cubes=[];aimC=null;cube({n:me?.num||0,o:true},[0,1.8,0],3.6,true);
+  L.filter(q=>q.n!==me?.num).forEach((q,i)=>{const a=i*2.39996+.6,r=8.5+5.4*Math.sqrt(i);cube(q,[Math.cos(a)*r,.4+hash(q.n)*3.6,Math.sin(a)*r],2.5)})}
+function idle(){aimC=null;const n=cubes.length-1,o=cubes.filter(c=>!c.own&&c.q.o&&!c.q.w).length;$('say').textContent=`Квадратов: ${n}, не разгадано: ${o}. Тяни, чтобы лететь, и коснись любого.`;acts(['Мой квадрат',()=>plunge(cubes[0]),1],['Дальше',next],['По номеру',findNum])}
+const near=(c,k=1)=>{const p=c.g.position,v=new T.Vector3().subVectors(wc.position,mc.target).setY(0);if(v.lengthSq()<.01)v.set(0,0,1);v.normalize();const d=c.sz*(innerHeight>innerWidth?5.2:3.8)*k;return{t:p.clone(),p:p.clone().addScaledVector(v,d).add(new T.Vector3(0,d*.32,0))}};
+function choose(c){aimC=c;const n=near(c);wfly={a:wc.position.clone(),b:n.p,ta:mc.target.clone(),tb:n.t,k:0,d:calm?.01:1.5,up:Math.min(7,wc.position.distanceTo(n.p)*.18)};mc.enabled=false;const q=c.q,nx=['Дальше',next],bk=['Обзор',over];tone(300,.3,.12,'sine',480);
+  if(c.own){$('say').textContent=`Твой квадрат${me?` №${me.num}`:''}.`;return acts(['Войти',()=>plunge(c),1],nx,bk)}
+  $('say').textContent=`№${q.n}${q.t?` «${q.t}»`:''}. `+(!q.o?'Хозяин ещё не спрятался. Загляни позже.':q.w?'Ты его уже разгадал.':q.l<1?'Касания на сегодня кончились, новые будут завтра.':'Внутри кто-то спрятался.'+(q.b?' Нашедшему оставлен бонус.':'')+(q.l<10?` Осталось касаний: ${q.l}.`:''));
+  acts(...(q.o&&q.l>0?[[q.w?'Заглянуть':'Лететь внутрь',()=>plunge(c),1]]:[]),nx,bk)}
+function next(){const L=cubes.filter(c=>c.q.o),i=L.indexOf(aimC),f=L.slice(i+1).concat(L.slice(0,i+1)).find(c=>!c.own&&!c.q.w&&c.q.l>0)||L[(i+1)%L.length];choose(f)}
+function over(){wfly={a:wc.position.clone(),b:new T.Vector3(0,innerHeight>innerWidth?24:18,innerHeight>innerWidth?44:34),ta:mc.target.clone(),tb:new T.Vector3(0,1.5,0),k:0,d:calm?.01:1.6,up:3};mc.enabled=false;idle()}
+function plunge(c){c??=cubes[0];if(!c||dive)return;audio();acts();$('say').textContent='';wfly=null;mc.enabled=false;tone(90,1.1,.25,'sine',30);noise(.9,.2,260);dive={c,k:0,a:wc.position.clone(),t:mc.target.clone()}}
+function worldDown(e){if(dive)return;if(wd){wd=null;return}wd={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId};if(wfly){wfly=null;mc.enabled=true}}
+addEventListener('pointerup',e=>{const w=wd;wd=null;if(mode!=='world'||!w||w.id!==e.pointerId||dive||performance.now()-w.t>600||Math.hypot(e.clientX-w.x,e.clientY-w.y)>12||e.target!==R.domElement)return;
+  mouse.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(mouse,wc);ray.far=200;const h=ray.intersectObjects(cubes.map(c=>c.m))[0];let c=h&&cubes.find(x=>x.m===h.object);
+  if(!c){let b=46;for(const x of cubes){V.copy(x.g.position).setY(x.g.position.y+x.sz*.5).project(wc);if(V.z>1)continue;const d=Math.hypot((V.x+1)/2*innerWidth-e.clientX,(1-V.y)/2*innerHeight-e.clientY);if(d<b){b=d;c=x}}}if(c)choose(c)});
+function worldStep(dt){wt+=dt;const U=WS.userData;for(const c of cubes){c.g.position.y=c.y+Math.sin(wt*.5+c.p)*.28;c.sh.position.y=-6.85-c.g.position.y;if(c===aimC)c.g.rotation.y+=dt*.12}for(const f of U.fl||[]){f.g.position.y=f.y+Math.sin(wt*.35+f.p)*(f.k==='aerostat'?.9:.2);if(f.k==='aerostat')f.g.rotation.y+=dt*.05}
+  if(wfly){const w=wfly;w.k=Math.min(1,w.k+dt/w.d);const e=w.k*w.k*(3-2*w.k);wc.position.lerpVectors(w.a,w.b,e);wc.position.y+=Math.sin(e*Math.PI)*w.up;mc.target.lerpVectors(w.ta,w.tb,e);wc.lookAt(mc.target);if(w.k===1){wfly=null;mc.enabled=true}}
+  else if(dive){dive.k=Math.min(1,dive.k+dt/(calm?.05:1));const e=dive.k**2.4;wc.position.lerpVectors(dive.a,dive.c.g.position,e*.94);mc.target.lerpVectors(dive.t,dive.c.g.position,Math.min(1,e*2.5));wc.lookAt(mc.target);$('fade').style.opacity=Math.max(0,dive.k*2.6-1.6);
+    if(dive.k===1){const c=dive.c;dive=null;$('seek').classList.remove('card');document.body.classList.remove('w');placeFront();mode='shut';if(c.own)open();else visit(c.q.n);setTimeout(()=>$('fade').style.opacity=0,120);return}}
+  else{mc.update();const t=mc.target,r=Math.hypot(t.x,t.z),m=14+5.6*Math.sqrt(cubes.length);if(r>m){t.x*=m/r;t.z*=m/r}wc.position.y=Math.max(1,wc.position.y)}
+  U.d.position.x=U.sea.position.x=wc.position.x;U.d.position.z=U.sea.position.z=wc.position.z;U.cl.offset.set(wc.position.x/262*12+wt*.004,-wc.position.z/262*12);
+  if(frame.dry)return;const a=innerWidth/innerHeight;if(wc.aspect!==a||!wc.view){wc.aspect=a}wc.setViewOffset(innerWidth,innerHeight,0,Math.min(110,$('seek').offsetHeight*.4),innerWidth,innerHeight);R.toneMappingExposure=1;R.render(WS,wc);R.toneMappingExposure=1.05}
+$('wld').onclick=()=>{audio();globe()};
 
 /* ---------- чёрная дыра ---------- */
 const holeNear=(it,d)=>it.spec.special==='hole'?null:items.find(h=>h.spec.special==='hole'&&h.b.position.distanceTo(it.b.position)<d);
@@ -502,10 +553,11 @@ $('sun').oninput=e=>{setDay(e.target.value/100);save()};
 
 function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;shift()}
 let dy=50;function shift(){cam.setViewOffset(innerWidth,innerHeight,0,dy,innerWidth,innerHeight)}
-addEventListener('resize',()=>{size();if(mode==='in')inside();else if(mode==='play')focus();else front()});
+addEventListener('resize',()=>{size();clearMarks();if(mode==='world')return;if(mode==='in')inside();else if(mode==='play')focus();else front()});
 
 let last=performance.now();
 function frame(dt){
+  if(mode==='world')return worldStep(dt);
   if(openT!==openTo){openT=calm?openTo:T.MathUtils.clamp(openT+Math.sign(openTo-openT)*dt/1.7,0,1);drawShell()}
   if(fly){fly.k=Math.min(1,fly.k+dt/fly.d);const e=1-(1-fly.k)**3;cam.position.lerpVectors(fly.a,fly.b,e);orb.target.lerpVectors(fly.ta,fly.tb,e);cam.lookAt(orb.target);if(fly.k===1)fly=null}else if(mode==='in')orb.update();else if(mode==='play')cam.lookAt(orb.target);
   const ty=mode==='play'?($('pl').offsetHeight-50)/2:mode==='in'&&innerHeight>innerWidth?70:50;if(Math.abs(ty-dy)>.2){dy+=(ty-dy)*Math.min(1,dt*4);shift()}
@@ -531,12 +583,12 @@ async function start(saved){
   if(s?.items){for(const o of s.items)try{make(o.spec,o)}catch{}hideId=s.hideId||0;day=num(s.day,.22,0,1);$('sun').value=day*100;band.bpm=num(s.bpm,92,50,180)}
   else for(const [k,o] of LAYOUT)if(LIB[k])make(LIB[k],o);
   lights();shelf();drawShell();
-  cam.position.set(0,CY,frontZ());orb.target.set(0,CY,0);cam.lookAt(orb.target);orb.enabled=false;
+  placeFront();orb.enabled=false;
   const n=new URLSearchParams(location.search).get('n');
-  if(n&&NET)visit(n);else if(saved?.in){openT=openTo=1;drawShell();open()}else acts(['Войти в квадрат',open,1],...(NET?[['Найти по номеру',findNum]]:[]));
+  if(n&&NET)visit(n);else if(saved?.in){openT=openTo=1;drawShell();open()}else if(NET)globe();else acts(['Войти в квадрат',open,1]);
   if(NET)join();
   try{window.claude?.hot?.snapshot?.(state)}catch{}
 }
 const LAYOUT=[['rug',{p:[.1,.02,.5]}],['sofa',{p:[-1.95,.35,.3],yaw:Math.PI/2}],['table',{p:[.05,.3,.45]}],['lamp',{p:[-2.45,.6,-1.75]}],['plant',{p:[-.35,.5,-2.5]}],['piano',{p:[-1.55,.6,-2.55]}],['chair',{p:[1.75,.4,-.9],yaw:-.7}],['picture',{wall:2,p:[-2.996,1.95,.3]}],['shelf',{wall:3,p:[2.996,1.7,.2]}],['lantern',{p:[.6,H,-.3]}],['football',{p:[1.5,.3,1.9]}],['mpc',{p:[-.9,.3,1.95],yaw:.35}],['cat',{p:[.75,.3,1.75],yaw:.5}],['robot',{p:[2.25,.4,1],yaw:-.9}],['tree',{p:[2.3,.8,-2.2]}],['gift',{p:[1.5,.3,-2.2],yaw:.4}],['ball_bunny',{p:[-.75,1.6,1.7],home:1.25}],['whale',{p:[.9,2.3,-1],home:2.15,k:.75}]];
-window.__g={dump,kill,bbox:g=>{const b=new T.Box3().setFromObject(g);return{c:b.getCenter(new T.Vector3()).toArray(),r:b.getSize(new T.Vector3()).length()/2}},setDay2:v=>setDay(v),net:v=>{me=v},arrive,feed,visit,face,get me(){return me},get guest(){return guest},pick,sing,playOf,voiceOf,play,done,hit,band,partMap,get cur(){return cur},fast(n){frame.dry=1;for(let i=0;i<n;i++)frame(.033);frame.dry=0},items,make,open,shut,seek,frame,orb,cam,setDay,LIB:()=>LIB,setHide:i=>hideId=i,render:()=>R.render(scene,cam),build,set sample(v){sample=v}};
+window.__g={globe,choose,plunge,get cubes(){return cubes},get mode(){return mode},dump,kill,bbox:g=>{const b=new T.Box3().setFromObject(g);return{c:b.getCenter(new T.Vector3()).toArray(),r:b.getSize(new T.Vector3()).length()/2}},setDay2:v=>setDay(v),net:v=>{me=v},arrive,feed,visit,face,get me(){return me},get guest(){return guest},pick,sing,playOf,voiceOf,play,done,hit,band,partMap,get cur(){return cur},fast(n){frame.dry=1;for(let i=0;i<n;i++)frame(.033);frame.dry=0},items,make,open,shut,seek,frame,orb,cam,setDay,LIB:()=>LIB,setHide:i=>hideId=i,render:()=>R.render(scene,cam),build,set sample(v){sample=v}};
 window.claude?.hot?.ready?claude.hot.ready(start):start(window.claude?.hot?.data??{});
