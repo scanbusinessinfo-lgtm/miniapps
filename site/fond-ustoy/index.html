@@ -176,7 +176,30 @@ input,textarea{font:inherit;font-size:16px}
 @media (max-width:370px){.hdr .hlogo{width:34px!important;height:34px!important;object-fit:cover;object-position:left center}}
 @media (max-width:330px){.hdr .hpart .hpt{font-size:12px!important}.hdr .hpart{padding:0 10px!important}}
 </style>
-</head>
+<style id="newscss">
+.ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.ncard{font-family:Inter,system-ui,sans-serif;padding:0;border-radius:24px;background:#fff;border:1px solid #E3E7EE;text-decoration:none;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .25s,box-shadow .25s}
+.ncard:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(16,24,40,.10)}
+.ncard .ncv{aspect-ratio:16/10;width:100%;object-fit:cover;display:block;background:#EEF1F5}
+.ncard .ncb{padding:24px 26px 28px;display:flex;flex-direction:column;gap:12px}
+.ndate{font-size:13px;color:#5B6474;letter-spacing:.02em}
+.ncard .ntt{font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1.1;color:#101828}
+.ncard .nex{font-size:15px;line-height:1.55;color:#4B5565;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nmore{margin:22px auto 0;display:flex;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid #CBD2DC;background:#fff;cursor:pointer;font:inherit;font-weight:600;color:#101828}
+.nmod{position:fixed;inset:0;z-index:80;background:rgba(10,14,30,.6);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:5vh 14px}
+.nmod[hidden]{display:none}
+.nmin{position:relative;font-family:Inter,system-ui,sans-serif;width:100%;max-width:820px;background:#fff;border-radius:26px;overflow:hidden}
+.nmin .nhero{width:100%;max-height:62vh;object-fit:cover;display:block;background:#EEF1F5}
+.nmbody{padding:30px clamp(20px,5vw,48px) 40px}
+.nmbody h3{margin:10px 0 18px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.05;color:#101828}
+.nmbody p{margin:0 0 14px;font-size:17px;line-height:1.7;color:#344054}
+.ngal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:22px}
+.ngal button{padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3;background:#EEF1F5}
+.ngal img{width:100%;height:100%;object-fit:cover;display:block}
+.ngal button.on{outline:3px solid #1F6F86;outline-offset:2px}
+.nclose{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(16,24,40,.7);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+@media(max-width:600px){.nmod{padding:0}.nmin{border-radius:0;min-height:100%}}
+</style></head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1F2937; background: #F3F5F8; overflow-x: clip">
 
@@ -422,7 +445,7 @@ input,textarea{font:inherit;font-size:16px}
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #101828">Новости</h2>
 <a href="#" style="font-size: 15px; color: #D9452B">Telegram-канал фонда →</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px">
+<div id="newsCards" class="ncards">
 <a href="#" style="padding: 30px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E3E7EE; text-decoration: none; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; color: #5B6474">[дата]</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.1; color: #101828">Старт дан! Фонд «Устой» в деле</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Фонд начал работу с премьеры фильма «Камчатский блюз».</span></a>
 <a href="#" style="padding: 30px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E3E7EE; text-decoration: none; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; color: #5B6474">[дата]</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.1; color: #101828">Сафронов и Сигал — в Попечительском совете</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Оба передают привет Камчатке и собираются в гости.</span></a>
 <a href="#" style="padding: 30px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E3E7EE; text-decoration: none; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; color: #5B6474">[дата]</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.1; color: #101828">20 лет добрых дел «Устой-М»</span><span style="font-size: 15px; line-height: 1.55; color: #4B5565">Истории ребят, которых поддержала компания. [Текст от фонда]</span></a>
@@ -444,7 +467,7 @@ input,textarea{font:inherit;font-size:16px}
 <li style="font-size: 15px; line-height: 1.5; color: #E2DCD0"><b style="color: #FFFFFF">Волонтёрам</b> — участие в мероприятиях и проектах фонда</li>
 </ul>
 <p style="margin: 18px 0 0; font-size: 14px; color: #CFC8BB">Онлайн-пожертвования появятся после подключения платёжной системы.</p>
-<button type="button" class="pill hpart" data-partner style="margin-top:26px;display:inline-flex;min-height:56px;padding:0 30px;font-size:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l2 2a1 1 0 0 0 1.4 0l4.6-4.6a2 2 0 0 0 0-2.8L15 7.6"/><path d="M14 14l-2.5-2.5a1.5 1.5 0 0 0-2.1 0L8 13"/><path d="M3 11l4-4 3 1 2-1"/><path d="M21 11l-4-4-3 1"/><path d="M3 11l5 5"/></svg>Пожертвовать фонду фонда →</button>
+<button type="button" class="pill hpart" data-partner style="margin-top:26px;display:inline-flex;min-height:56px;padding:0 30px;font-size:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l2 2a1 1 0 0 0 1.4 0l4.6-4.6a2 2 0 0 0 0-2.8L15 7.6"/><path d="M14 14l-2.5-2.5a1.5 1.5 0 0 0-2.1 0L8 13"/><path d="M3 11l4-4 3 1 2-1"/><path d="M21 11l-4-4-3 1"/><path d="M3 11l5 5"/></svg>Пожертвовать фонду →</button>
 </div>
 <form class="glass jform" style="flex: 1 1 420px; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #E2DCD0">Кто вы<select name="category" style="min-height: 50px; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.22); background: #1E1B2B; color: #FFFFFF; font: inherit; font-size: 16px"><option value="nko">НКО или творческий коллектив</option><option value="company">Компания</option><option value="edu">Учебное заведение</option><option value="volunteer">Волонтёр</option><option value="private">Частное лицо</option></select></label>
@@ -604,5 +627,34 @@ f.addEventListener('submit',async e=>{e.preventDefault();
  else{b.textContent=t0;b.disabled=false;st.style.color='#C2410C';st.textContent='Не удалось отправить. Проверьте интернет и попробуйте ещё раз.';}
 });
 }</script>
+<script>(()=>{
+const SBN='https://roqmejclibyyjlnxshzu.supabase.co/rest/v1/rpc/fond_news_list',KN='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvcW1lamNsaWJ5eWpsbnhzaHp1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxMzQ5OTcsImV4cCI6MjEwMTcxMDk5N30.Y4FhKvSa8b515buVumv3UTzX6mLti1aEmbrL38Jnvuc';
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const fd=d=>{const [y,m,dd]=d.split('-');return (+dd)+' '+MON[m-1]+' '+y};
+const box=document.getElementById('newsCards');if(!box)return;
+let items=[],shown=6;
+const mod=document.createElement('div');mod.className='nmod';mod.hidden=true;mod.setAttribute('role','dialog');mod.setAttribute('aria-modal','true');
+mod.innerHTML='<article class="nmin"><button class="nclose" type="button" aria-label="Закрыть">✕</button><img class="nhero" alt=""><div class="nmbody"><span class="ndate"></span><h3></h3><div class="ntext"></div><div class="ngal"></div></div></article>';
+document.body.append(mod);
+const close=()=>{mod.hidden=true;document.body.style.overflow='';if(/^#news-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#news')};
+mod.querySelector('.nclose').onclick=close;mod.onclick=e=>{if(e.target===mod)close()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!mod.hidden)close()});
+function open(n,push){const h=mod.querySelector('.nhero');h.hidden=!n.photos.length;if(n.photos[0])h.src=n.photos[0];h.alt=n.title;
+  mod.querySelector('.ndate').textContent=fd(n.news_date);mod.querySelector('h3').textContent=n.title;
+  const t=mod.querySelector('.ntext');t.textContent='';n.body.split(/\n\s*\n/).filter(x=>x.trim()).forEach(p=>{const e=document.createElement('p');e.textContent=p.trim();t.append(e)});
+  const g=mod.querySelector('.ngal');g.textContent='';if(n.photos.length>1)n.photos.forEach((u,i)=>{const b=document.createElement('button');b.type='button';b.className=i?'':'on';b.setAttribute('aria-label','Фото '+(i+1));
+    const im=document.createElement('img');im.src=u;im.alt='';im.loading='lazy';b.append(im);b.onclick=()=>{h.src=u;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));h.scrollIntoView({behavior:'smooth',block:'nearest'})};g.append(b)});
+  mod.hidden=false;mod.scrollTop=0;document.body.style.overflow='hidden';mod.querySelector('.nclose').focus();if(push)history.replaceState(null,'','#news-'+n.id)}
+function render(){box.textContent='';items.slice(0,shown).forEach(n=>{const b=document.createElement('button');b.type='button';b.className='ncard';
+    if(n.photos[0]){const im=document.createElement('img');im.className='ncv';im.src=n.photos[0];im.alt='';im.loading='lazy';b.append(im)}
+    const c=document.createElement('span');c.className='ncb';
+    const d=document.createElement('span');d.className='ndate';d.textContent=fd(n.news_date);
+    const t=document.createElement('span');t.className='ntt';t.textContent=n.title;
+    const x=document.createElement('span');x.className='nex';x.textContent=n.body.replace(/\s+/g,' ');
+    c.append(d,t,x);b.append(c);b.onclick=()=>open(n,true);box.append(b)});
+  let m=document.getElementById('newsMore');
+  if(items.length>shown){if(!m){m=document.createElement('button');m.id='newsMore';m.type='button';m.className='nmore';m.textContent='Показать ещё';m.onclick=()=>{shown+=6;render()};box.after(m)}}else if(m)m.remove()}
+fetch(SBN,{method:'POST',headers:{apikey:KN,'Content-Type':'application/json'},body:'{"p_limit":200}'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{if(!Array.isArray(d)||!d.length)return;items=d;render();
+  const m=location.hash.match(/^#news-(\d+)$/);if(m){const n=items.find(z=>z.id==m[1]);if(n){document.getElementById('news').scrollIntoView();open(n,false)}}}).catch(()=>{});
+})()</script>
 </body>
 </html>

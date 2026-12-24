@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Заявки — фонд «Устой»</title>
+<title>Админка — фонд «Устой»</title>
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -60,12 +60,49 @@ header h1{margin:0;font:600 26px/1 'Cormorant Garamond',serif;flex:1}
 .toast.show{opacity:1}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 @media(max-width:600px){.tabs{gap:6px}.tab{min-height:40px;padding:0 12px;font-size:14px;gap:6px}.tab b{min-width:22px;padding:0 6px;font-size:12px}.chip{min-height:36px;padding:0 12px;font-size:13px}header h1{display:none}header .wrap{gap:8px}header .hl{height:32px;margin-right:auto}.hbtn{min-height:38px;padding:0 12px;font-size:13px}.lg{display:none}.id{margin-left:0}.app{padding:16px}}
+
+.mode{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08)}
+.mode button{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer;font-weight:600}
+.mode button.on{background:#fff;color:#0E1430}
+.nbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:20px 0 14px}
+.nbar h2{margin:0;font:600 30px/1 'Cormorant Garamond',serif;flex:1}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:default}
+.ncard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:16px;align-items:center}
+.ncard .th{width:120px;height:84px;border-radius:12px;object-fit:cover;background:var(--bg);flex:none}
+.ncard .nb{flex:1;display:grid;gap:4px}
+.ncard .nt{font-weight:700;font-size:17px}
+.ncard .nx{color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.badge{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:#FFF1EC;color:var(--coral)}
+.ed{position:fixed;inset:0;background:rgba(16,24,40,.5);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:4vh 12px;z-index:20}
+.edin{width:100%;max-width:760px;background:#fff;border-radius:22px;padding:26px;display:grid;gap:16px}
+.edin h3{margin:0;font:600 28px/1.1 'Cormorant Garamond',serif}
+.fl{display:grid;gap:6px;font-size:14px;font-weight:600}
+.fl input,.fl textarea{min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:16px;font-weight:400;background:#fff}
+.fl textarea{min-height:240px;resize:vertical;line-height:1.55}
+.row2{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.row2>.fl{flex:0 1 220px}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;min-height:46px}
+.chk input{width:22px;height:22px}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.pi{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.pi img{width:100%;height:100%;object-fit:cover;display:block}
+.pi .cv{position:absolute;left:6px;top:6px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--teal);color:#fff}
+.pi .pa{position:absolute;right:4px;bottom:4px;display:flex;gap:4px}
+.pi .pa button{width:34px;height:34px;border-radius:10px;border:0;background:rgba(16,24,40,.72);color:#fff;cursor:pointer;font-size:16px;line-height:1}
+.pi.up{display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+.add{aspect-ratio:4/3;border-radius:12px;border:2px dashed #C6CEDA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--teal);font-weight:700;font-size:14px;text-align:center;padding:8px}
+.add input{display:none}
+.edact{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media(max-width:600px){.ncard{flex-wrap:wrap}.ncard .th{width:100%;height:160px}.edin{padding:18px;border-radius:18px}.ed{padding:0}.edin{min-height:100%;border-radius:0}.mode button{padding:0 12px;font-size:13px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <img class="hl" src="../img/logo_white.png" alt="Устой — благотворительный фонд">
-<h1>Заявки</h1>
+<h1>Админка</h1>
+<div class="mode" id="mode" hidden><button type="button" data-m="apps" class="on">Заявки</button><button type="button" data-m="news">Новости</button></div>
 <button class="hbtn" id="refresh" type="button" hidden>Обновить</button>
 <button class="hbtn" id="csv" type="button" hidden><span class="lg">Скачать </span>CSV</button>
 <button class="hbtn" id="logout" type="button" hidden>Выйти</button>
@@ -81,6 +118,10 @@ header h1{margin:0;font:600 26px/1 'Cormorant Garamond',serif;flex:1}
 <div class="err" id="loginErr" role="alert"></div>
 </section>
 
+<section id="news" hidden>
+<div class="nbar"><h2>Новости</h2><button class="btn" id="nAdd" type="button">+ Новая статья</button></div>
+<div class="list" id="nList" aria-live="polite"></div>
+</section>
 <section id="app" hidden>
 <nav class="tabs" id="tabs" aria-label="Категории"></nav>
 <div class="bar">
@@ -90,6 +131,16 @@ header h1{margin:0;font:600 26px/1 'Cormorant Garamond',serif;flex:1}
 <div class="list" id="list" aria-live="polite"></div>
 </section>
 </main>
+<div class="ed" id="ed" hidden role="dialog" aria-modal="true" aria-labelledby="edT"><form class="edin" id="edF">
+<h3 id="edT">Новая статья</h3>
+<label class="fl">Заголовок<input name="title" required maxlength="300"></label>
+<div class="row2"><label class="fl">Дата публикации<input type="date" name="date" required></label>
+<label class="chk"><input type="checkbox" name="pub" checked>Опубликовать на сайте</label></div>
+<label class="fl">Текст статьи<textarea name="body" maxlength="50000" placeholder="Пустая строка — новый абзац"></textarea></label>
+<div class="fl">Фотографии <span style="font-weight:400;color:var(--muted);font-size:13px">первая — обложка; стрелками можно поменять порядок</span>
+<div class="ph" id="ph"></div></div>
+<div class="edact"><button type="button" class="btn ghost" id="edC">Отмена</button><button type="submit" class="btn" id="edS">Сохранить</button></div>
+</form></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>{
@@ -155,21 +206,77 @@ async function update(r,patch,quiet){try{const u=await rpc('fond_admin_update',O
   Object.assign(r,u);if(!quiet)render();toast(quiet?'Заметка сохранена':'Статус: '+STNAME[u.status])}catch(e){toast('Не удалось сохранить')}}
 
 async function fetchAll(silent){try{const prevNew=rows.filter(r=>r.status==='new').length;rows=await rpc('fond_admin_list',{p_token:token});
-  $('loginBox').hidden=true;$('app').hidden=false;['refresh','csv','logout'].forEach(id=>$(id).hidden=false);render();
+  $('loginBox').hidden=true;$('app').hidden=false;['refresh','csv','logout','mode'].forEach(id=>$(id).hidden=false);if(window.__mode==='news'){$('app').hidden=true;$('news').hidden=false}render();
   const nowNew=rows.filter(r=>r.status==='new').length;if(silent&&nowNew>prevNew)toast('Новая заявка!');return true}
   catch(e){if(e.forbidden){store('fond_admin_t',null);showLogin(token?'Ключ не подошёл':'')}else if(!silent)toast('Нет связи с сервером');return false}}
 
-function showLogin(msg){$('app').hidden=true;['refresh','csv','logout'].forEach(id=>$(id).hidden=true);$('loginBox').hidden=false;$('loginErr').textContent=msg||'';$('key').focus()}
+function showLogin(msg){$('app').hidden=true;$('news').hidden=true;['refresh','csv','logout','mode'].forEach(id=>$(id).hidden=true);$('loginBox').hidden=false;$('loginErr').textContent=msg||'';$('key').focus()}
 
 let timer=null;const startPoll=()=>{if(!timer)timer=setInterval(()=>fetchAll(true),60000)};
 $('enter').onclick=async()=>{token=$('key').value.trim();if(!token)return;if(await fetchAll()){store('fond_admin_t',token);startPoll()}};
 $('key').onkeydown=e=>{if(e.key==='Enter')$('enter').click()};
-$('refresh').onclick=()=>fetchAll().then(ok=>ok&&toast('Обновлено'));
+$('refresh').onclick=()=>window.__mode==='news'?loadNews().then(()=>toast('Обновлено')):fetchAll().then(ok=>ok&&toast('Обновлено'));
 $('logout').onclick=()=>{store('fond_admin_t',null);token='';rows=[];showLogin()};
 $('q').oninput=e=>{q=e.target.value;render()};
 $('csv').onclick=()=>{const f=filtered();const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const lines=[['№','Дата','Категория','Имя','Контакт','Сообщение','Статус','Заметка'].map(esc).join(';')].concat(f.map(r=>[r.id,fmt(r.created_at),CATNAME[r.category],r.name,r.contact,r.message,STNAME[r.status],r.note].map(esc).join(';')));
   const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zayavki-fond-ustoy.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+
+// ===== Новости =====
+const FN='https://roqmejclibyyjlnxshzu.supabase.co/functions/v1/fond-news-upload';
+let news=[],edId=null,edPhotos=[],busy=0;
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const fdate=d=>{const [y,m,dd]=d.split('-');return (+dd)+' '+MON[m-1]+' '+y};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function setMode(m){window.__mode=m;document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  $('app').hidden=m!=='apps';$('news').hidden=m!=='news';$('csv').hidden=m!=='apps';if(m==='news')loadNews()}
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+async function loadNews(){try{news=await rpc('fond_admin_news_list',{p_token:token});renderNews()}catch(e){toast('Не удалось загрузить новости')}}
+function renderNews(){const l=$('nList');l.textContent='';
+  if(!news.length){const e=document.createElement('div');e.className='empty';e.textContent='Новостей пока нет. Нажмите «+ Новая статья».';l.append(e);return}
+  news.forEach(n=>{const a=document.createElement('article');a.className='ncard';
+    const im=document.createElement('img');im.className='th';im.alt='';if(n.photos[0])im.src=n.photos[0];else im.hidden=true;
+    const b=document.createElement('div');b.className='nb';
+    const top=document.createElement('div');top.className='top';const d=document.createElement('span');d.className='date';d.textContent=fdate(n.news_date);top.append(d);
+    if(!n.published){const bd=document.createElement('span');bd.className='badge';bd.textContent='Черновик';top.append(bd)}
+    if(n.photos.length){const pc=document.createElement('span');pc.className='date';pc.textContent='фото: '+n.photos.length;top.append(pc)}
+    const t=document.createElement('div');t.className='nt';t.textContent=n.title;
+    const x=document.createElement('div');x.className='nx';x.textContent=n.body;
+    const ac=document.createElement('div');ac.className='acts';
+    const e=document.createElement('button');e.type='button';e.className='st';e.textContent='Редактировать';e.onclick=()=>openEd(n);
+    const del=document.createElement('button');del.type='button';del.className='del';del.textContent='Удалить';
+    del.onclick=async()=>{if(!confirm('Удалить статью «'+n.title+'»?'))return;try{await rpc('fond_admin_news_delete',{p_token:token,p_id:n.id});news=news.filter(z=>z.id!==n.id);renderNews();toast('Статья удалена')}catch(er){toast('Не удалось удалить')}};
+    ac.append(e,del);b.append(top,t,x,ac);a.append(im,b);l.append(a)})}
+function openEd(n){edId=n?n.id:null;edPhotos=n?[...n.photos]:[];const f=$('edF');
+  $('edT').textContent=n?'Редактировать статью':'Новая статья';f.title.value=n?n.title:'';f.body.value=n?n.body:'';
+  f.date.value=n?n.news_date:today();f.pub.checked=n?n.published:true;renderPh();$('ed').hidden=false;document.body.style.overflow='hidden';f.title.focus()}
+function closeEd(){if(busy&&!confirm('Фото ещё загружаются. Закрыть?'))return;$('ed').hidden=true;document.body.style.overflow=''}
+$('edC').onclick=closeEd;$('ed').addEventListener('keydown',e=>{if(e.key==='Escape')closeEd()});
+$('nAdd').onclick=()=>openEd(null);
+function renderPh(){const p=$('ph');p.textContent='';
+  edPhotos.forEach((u,i)=>{const d=document.createElement('div');d.className='pi';const im=document.createElement('img');im.src=u;im.alt='Фото '+(i+1);d.append(im);
+    if(i===0){const c=document.createElement('span');c.className='cv';c.textContent='Обложка';d.append(c)}
+    const pa=document.createElement('div');pa.className='pa';
+    const mk=(t,l,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.title=l;b.setAttribute('aria-label',l);b.onclick=fn;pa.append(b)};
+    if(i>0)mk('←','Переместить левее',()=>{[edPhotos[i-1],edPhotos[i]]=[edPhotos[i],edPhotos[i-1]];renderPh()});
+    if(i<edPhotos.length-1)mk('→','Переместить правее',()=>{[edPhotos[i+1],edPhotos[i]]=[edPhotos[i],edPhotos[i+1]];renderPh()});
+    mk('✕','Убрать фото',()=>{edPhotos.splice(i,1);renderPh()});d.append(pa);p.append(d)});
+  for(let k=0;k<busy;k++){const d=document.createElement('div');d.className='pi up';d.textContent='Загрузка…';p.append(d)}
+  const a=document.createElement('label');a.className='add';a.innerHTML='<span style="font-size:28px;line-height:1">+</span><span>Добавить фото</span>';
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.onchange=()=>{addFiles([...inp.files]);inp.value=''};a.append(inp);p.append(a)}
+async function shrink(file){const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});const M=1800;const k=Math.min(1,M/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));const buf=new Uint8Array(await blob.arrayBuffer());let s='';for(let i=0;i<buf.length;i+=32768)s+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));return btoa(s)}
+async function addFiles(files){files=files.filter(f=>/^image\//.test(f.type));if(!files.length)return;busy+=files.length;renderPh();$('edS').disabled=true;
+  for(const f of files){try{const data=await shrink(f);const r=await fetch(FN,{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({token,contentType:'image/jpeg',data})});
+      const j=await r.json();if(!r.ok||!j.url)throw new Error(j.error||r.status);edPhotos.push(j.url)}catch(e){toast('Не удалось загрузить '+f.name)}
+    busy--;renderPh()}
+  $('edS').disabled=busy>0}
+$('edF').onsubmit=async e=>{e.preventDefault();if(busy)return;const f=$('edF');$('edS').disabled=true;
+  try{const r=await rpc('fond_admin_news_save',{p_token:token,p_id:edId,p_title:f.title.value,p_body:f.body.value,p_date:f.date.value,p_photos:edPhotos,p_published:f.pub.checked});
+    const i=news.findIndex(z=>z.id===r.id);if(i>=0)news[i]=r;else news.push(r);news.sort((a,b)=>b.news_date.localeCompare(a.news_date)||b.id-a.id);
+    renderNews();$('ed').hidden=true;document.body.style.overflow='';toast(r.published?'Статья опубликована':'Черновик сохранён')}
+  catch(er){toast('Не удалось сохранить')}finally{$('edS').disabled=false}};
 
 const urlT=new URLSearchParams(location.search).get('t');
 if(urlT){token=urlT;store('fond_admin_t',urlT);history.replaceState(null,'',location.pathname)}else token=load('fond_admin_t')||'';
