@@ -1,0 +1,140 @@
+/* Палитра: кобальт, малиновый, светлые голубой и розовый. Оттенки свои, не из брендбука Ozon. Полосатый узор не использовать */
+:root{color-scheme:light;--ink:#101b4d;--soft:#4d5880;--lilac:#e6ebff;--pale:#f3f5ff;--orange:#d81f68;--peach:#ffe1ec;--line:#d5dcf5;--white:#fff;--blue:#2a4bea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#dde4ff;color:var(--ink);font:400 17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Geologica,Onest,sans-serif;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(33px,5.2vw,56px);font-weight:700}
+h2{font-size:clamp(27px,3.8vw,42px);font-weight:700}
+h3{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+img,svg{max-width:100%}img{height:auto}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(48px,7vw,96px) clamp(20px,4.4vw,60px)}
+.lilac{background:var(--lilac)}.pale{background:var(--pale)}.ink{background:#1a2fb0;color:#fff}
+.lead{font-size:clamp(18px,2vw,20px);color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:600 17px/1.2 Onest,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover{background:#1d38c4}.btn.alt{background:var(--orange)}.btn.alt:hover{background:#b91556}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+/* шапка */
+header{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:26px;min-height:68px;padding:0 clamp(20px,4.4vw,60px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px/1 Geologica,sans-serif;text-decoration:none;margin-right:auto;min-height:44px}
+.logo svg{width:34px;height:24px}
+.bar nav{display:flex;gap:22px;font-size:16px}.bar nav a{text-decoration:none;padding:11px 0}.bar nav a:hover,.bar nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--orange)}
+.bar .btn{min-height:44px;padding:8px 18px;font-size:16px}
+#menu{display:none}
+@media(max-width:940px){
+ #menu{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:var(--lilac);cursor:pointer}
+ .bar{gap:10px;flex-wrap:wrap;padding-block:12px}.bar nav{display:none;order:9;width:100%;flex-direction:column;gap:0}.bar nav.open{display:flex}.bar nav a{padding:12px 0;border-top:1px solid var(--line)}}
+/* шаги, ответы, таблицы */
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.head{display:grid;gap:14px;margin-bottom:clamp(26px,4vw,44px)}
+.stack{display:grid;gap:20px;align-content:start}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+ol.steps li{counter-increment:s;display:grid;gap:8px;align-content:start;border-top:3px solid currentColor;padding-top:18px}
+ol.steps li::before{content:counter(s);font:700 44px/1 Geologica,sans-serif}
+ol.steps.col{grid-template-columns:1fr}
+ol.steps.col li{grid-template-columns:52px minmax(0,1fr);border-top:1px solid var(--line)}ol.steps.col li>*{grid-column:2}ol.steps.col li::before{grid-row:1/4;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--soft);font-size:15px;padding-bottom:12px}
+th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-weight:500;font-size:15px;color:var(--soft)}tbody th{font-weight:600}
+td:last-child,th:last-child{text-align:right;padding-right:0}td b{font:700 20px/1.2 Geologica,sans-serif;white-space:nowrap}
+.faq details{border-bottom:1px solid var(--line)}.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{display:flex;gap:16px;justify-content:space-between;cursor:pointer;padding:20px 0;list-style:none}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;margin:5px 5px 0;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}.faq [open] summary::after{transform:translateY(6px) rotate(225deg)}
+.faq details p{padding:0 40px 22px 0;color:var(--soft)}
+.note{background:var(--peach);border-radius:18px;padding:22px 24px}
+.fine{font-size:15px;color:var(--soft)}
+.ink .fine,.ink .lead{color:#d3dcff}
+.crumbs{font-size:15px;color:var(--soft);margin-bottom:20px}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:10px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 36px}
+.links a{display:grid;gap:4px;padding:20px 0;border-top:3px solid var(--ink);text-decoration:none}.links a:hover h3{text-decoration:underline}
+footer{padding:48px clamp(20px,4.4vw,60px);background:var(--pale);font-size:15px}
+footer .cols{display:flex;flex-wrap:wrap;gap:20px 40px;margin-bottom:26px}footer a{display:inline-block;padding:6px 0}
+@media(max-width:800px){.two,ol.steps{grid-template-columns:minmax(0,1fr)}ol.steps li{grid-template-columns:52px minmax(0,1fr)}ol.steps li>*{grid-column:2}ol.steps li::before{grid-row:1/4}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* калькулятор с картой */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(32px,5vw,72px)}
+.card{position:relative;color:#fff;aspect-ratio:1.586;border-radius:clamp(18px,2.4vw,28px);background:linear-gradient(160deg,#4666f5,#2340d6);padding:clamp(18px,2.6vw,32px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 2px 0 #1a2fb0,0 30px 50px -22px rgba(16,27,77,.5)}
+.card::before{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;right:-22%;top:-52%;background:#f23d82}
+.card>*{position:relative}.card .top{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:clamp(14px,1.5vw,17px)}
+.card .nom{font:700 clamp(38px,5.6vw,66px)/1 Geologica,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.strip{position:relative;height:clamp(70px,8.5vw,96px);border-radius:12px;background:#fff;color:var(--ink);overflow:hidden;display:grid;align-content:center;justify-items:center;text-align:center;line-height:1.15}
+.strip small{font-size:14px;color:var(--soft)}.strip output{font:700 clamp(23px,3vw,34px)/1.1 Geologica,sans-serif;white-space:nowrap}
+.strip svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.strip path{stroke-dasharray:100;stroke-dashoffset:0}.go path{animation:rub .75s ease-out}@keyframes rub{from{stroke-dashoffset:100}}
+.calc{display:grid;gap:16px;margin-top:26px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:14px;padding:5px}
+.seg label{position:relative;display:grid;place-items:center;min-height:46px;border-radius:10px;font-weight:600;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.seg label:has(:checked){background:var(--blue);color:#fff}.seg label:has(:focus-visible){outline:3px solid var(--orange)}
+.fields{display:grid;grid-template-columns:3fr 2fr;gap:12px}.fields label{display:grid;gap:6px;font-size:15px}
+.fields input{width:100%;height:54px;border:2px solid transparent;border-radius:14px;background:#fff;padding:0 16px;font:600 19px Onest,sans-serif;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#fff;font:500 16px Onest,sans-serif;color:var(--ink);cursor:pointer}.chips button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.calc .btn{width:100%}#msg{font-size:15px;color:var(--soft);min-height:3em}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* отзывы */
+.revs{columns:3 300px;column-gap:36px}.revs blockquote{break-inside:avoid;margin:0 0 30px;display:grid;gap:8px}.revs footer{all:unset;font-size:15px;color:var(--soft)}
+
+/* лист на цветном фоне */
+.sheet{max-width:1280px;margin:clamp(0px,2.6vw,36px) auto;background:#fff;border-radius:clamp(0px,2.6vw,30px);overflow:clip}
+header{border:0}.bar .btn{background:var(--orange)}.bar .btn:hover{background:#b91556}
+.lilac{margin:0 clamp(10px,1.8vw,24px);border-radius:26px;padding-inline:clamp(18px,3.2vw,42px)}
+.ink{margin:0 clamp(10px,1.8vw,24px);border-radius:26px;padding-inline:clamp(18px,3.2vw,42px)}
+/* первый экран */
+.top1{position:relative;margin:0 clamp(10px,1.8vw,24px);border-radius:26px;overflow:hidden;background:#2040d8;color:#fff;min-height:min(560px,45vw);display:flex;align-items:flex-end}
+.top1 picture,.top1 picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 60%}
+.top1 .in{position:relative;padding:clamp(24px,4vw,52px);display:grid;gap:18px;width:min(49%,620px)}
+.top1 .lead{color:#dfe6ff;max-width:46ch}
+.find{background:#fff;color:var(--ink);border-radius:22px;padding:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.find .seg{background:var(--lilac);grid-template-columns:auto auto}.find .seg label{padding:0 16px;min-height:44px}
+.find .f{display:grid;padding:0 8px;font-size:14px;color:var(--soft)}.find .f input{border:0;padding:0;width:100%;height:30px;font:700 22px Geologica,sans-serif;color:var(--ink);background:none;outline-offset:6px}
+.find .res{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:4px 10px 6px}.find output{font:700 26px/1.1 Geologica,sans-serif;color:var(--orange);white-space:nowrap}
+/* плитки разделов */
+.tiles h3{align-self:center}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:14px clamp(10px,1.8vw,24px) 0}
+.tiles a{display:grid;grid-template-rows:1fr auto;border-radius:20px;overflow:hidden;background:var(--pale);text-decoration:none;text-align:center}.tiles img{display:block;width:100%;aspect-ratio:1.45;object-fit:cover}.tiles h3{font-size:18px;padding:15px 8px}.tiles a:hover h3{color:var(--blue)}
+/* доверие */
+.trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;background:var(--lilac);border-radius:18px;padding:20px}.nums div:nth-child(2){background:var(--orange);color:#fff}.nums dd{margin:0;font:700 clamp(22px,2.7vw,34px)/1.1 Geologica,sans-serif;white-space:nowrap}.nums dt{font-size:15px}
+.duo{position:relative;padding:0 22% 60px 0}.duo img{display:block;border-radius:22px}.duo img+img{position:absolute;right:0;bottom:0;width:56%;border:8px solid #fff;border-radius:28px}
+.mid{justify-items:center;text-align:center}
+.help{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.help div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 20px;display:grid;gap:8px;align-content:start}.help svg{width:38px;height:38px;fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}.help p{font-size:16px;color:var(--soft)}
+.lots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.lots a{display:grid;gap:12px;text-decoration:none;background:#fff;border-radius:22px;padding:10px 10px 18px}.lots .mini{aspect-ratio:1.5;border-radius:16px;padding:16px;color:#fff;background:radial-gradient(circle at 100% 0,#5673f5 42%,#0000 42.5%),#2a4bea;display:grid;align-content:space-between;font-size:14px}.lots a:nth-child(2) .mini{background:radial-gradient(circle at 100% 0,#ee4c8a 42%,#0000 42.5%),#d81f68}.lots a:nth-child(3) .mini{color:var(--ink);background:radial-gradient(circle at 100% 0,#dfe6ff 42%,#0000 42.5%),#b9c8ff}.lots a:nth-child(4) .mini{color:var(--ink);background:radial-gradient(circle at 100% 0,#ffe3ed 42%,#0000 42.5%),#ffc4da}
+.lots .mini b{font:700 clamp(22px,2.6vw,32px)/1 Geologica,sans-serif;white-space:nowrap}.lots .p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;padding:0 8px}.lots .p b{font:700 20px/1.2 Geologica,sans-serif}.lots .p span{font-size:15px;color:var(--soft)}
+.end{display:grid;justify-items:center;gap:6px;text-align:center;padding-top:8px}.end .logo{margin:0}
+footer .cols{justify-content:center}footer>p{margin:auto;text-align:center}.top1 h1{font-size:clamp(32px,4.1vw,50px)}
+.pic{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}.pic>img{border-radius:22px;display:block}
+@media(max-width:860px){.trust,.pic{grid-template-columns:minmax(0,1fr)}.tiles,.help,.lots{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles h3{font-size:16px}
+.help div{padding:18px 14px}.lots .mini{padding:12px;font-size:13px}}
+@media(max-width:1240px){.top1{min-height:0;padding-bottom:35vw}.top1 picture img{top:auto;height:auto;bottom:0}.top1 .in{width:100%}}
+@media(max-width:600px){.top1{align-items:flex-start;padding-bottom:76vw}.top1 picture img{object-position:50% 100%;top:auto;height:auto;bottom:0}.top1 .in{padding:24px 16px 0}.find{grid-template-columns:1fr auto}.find .seg{grid-column:1/-1;grid-template-columns:1fr 1fr}.nums div{padding:16px 14px}.bar .btn{padding:8px 14px}}
+/* движение: дыхание кнопок и появление блоков при прокрутке */
+.btn{position:relative;animation:breathe 3.8s ease-in-out infinite}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 8px 24px 0 rgba(42,75,234,.5);opacity:0;pointer-events:none;animation:glow 3.8s ease-in-out infinite}
+.btn.alt::after,.bar .btn::after{box-shadow:0 8px 24px 0 rgba(216,31,104,.5)}
+.btn:hover,.btn:hover::after,.btn:active{animation-play-state:paused}
+@keyframes breathe{50%{transform:scale(1.03)}}
+@keyframes glow{50%{opacity:.8}}
+.calc .btn{animation-name:breathe-s}@keyframes breathe-s{50%{transform:scale(1.015)}}
+.rv{opacity:0;transform:translateY(34px)}
+.rv.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.duo img+img{animation:drift linear both;animation-timeline:view()}@keyframes drift{from{transform:translateY(36px)}to{transform:translateY(-22px)}}}}
+/* бегунок прокрутки. Надпись меняется в app.js, строка THUMB */
+html{scrollbar-color:#2a4bea #dde4ff}
+html.sb{scrollbar-width:none}html.sb::-webkit-scrollbar{display:none}
+#thumb{position:fixed;z-index:9;top:76px;right:3px;width:24px;height:92px;border-radius:12px;background:linear-gradient(#2a4bea 0 72%,#d81f68);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #fff,0 6px 16px rgba(16,27,77,.28);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+#thumb span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 15px/1 Geologica,Onest,sans-serif;letter-spacing:.06em}
+#thumb:hover,#thumb.on{background:linear-gradient(#1d38c4 0 72%,#b91556)}#thumb.on{cursor:grabbing}#thumb[hidden]{display:none}
+@media(max-width:600px){#thumb{width:20px;right:1px;height:80px;border-radius:10px}#thumb span{font-size:14px}}
+@media print{#thumb{display:none}}
+/* оценка с Авито */
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:#fff;border-radius:20px;padding:20px 24px;margin-bottom:34px;text-decoration:none}
+.rate b{font:700 44px/1 Geologica,sans-serif}.stars{display:flex;gap:3px}.stars svg{width:24px;height:24px;fill:#f5a800}
+.rate .who{display:grid;font-weight:600;flex:1 1 220px}.rate small{font-weight:400;font-size:14px;color:var(--soft)}.go2{color:var(--blue);font-weight:600;text-decoration:underline;padding:10px 0}
+.more{display:grid;gap:4px;background:#d81f68;color:#fff;border-radius:16px;padding:14px 18px;text-decoration:none;font-size:16px;line-height:1.4;max-width:520px}.more b{font:700 19px/1.2 Geologica,sans-serif}.more:hover{background:#b91556}
+@media(min-width:1241px){.top1 picture img{top:auto;bottom:24px;height:auto}}
+/* место под бегунок, чтобы он не закрывал правую колонку таблиц */
+@media(max-width:760px){.two table{width:calc(100% - 14px)}}
+@media(max-width:389px){.bar{gap:8px;padding-inline:14px}.logo{font-size:17px;gap:7px}.logo svg{width:28px;height:20px}.bar .btn{font-size:15px;padding:8px 11px}}
