@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Чёрный квадрат: админка</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#efeeea;color:#0c0c0d;font:16px/1.45 system-ui,sans-serif;padding:20px 16px 60px;max-width:900px;margin:auto}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:28px 0 10px}button,input{font:inherit;min-height:44px;border:0;padding:0 14px}button{background:#0c0c0d;color:#fff;cursor:pointer}button.r{background:#d3202a}button.l{background:#fff;color:inherit}
+input{border:2px solid #0c0c0d;width:120px;background:#fff}form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.i{background:#fff;padding:12px 14px;margin-bottom:6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.i>div{flex:1 1 240px;overflow-wrap:anywhere}small{color:#6a6965;display:block}video,audio,img{max-width:100%;max-height:260px;display:block}#s{min-height:24px;color:#d3202a}
+</style></head><body><h1>Чёрный квадрат</h1><p id="s" role="status"></p>
+<h2>Выдать подписку</h2><form id="f"><input id="n" inputmode="numeric" placeholder="Квадрат №" aria-label="Номер квадрата"><input id="d" inputmode="numeric" value="30" aria-label="Дней"><span>дней</span><button>Выдать</button></form>
+<h2>На проверке</h2><div id="m"></div><h2>Броски в чёрную дыру</h2><div id="r"></div><h2>Квадраты</h2><div id="q"></div>
+<script>{
+const $=i=>document.getElementById(i),U='https://huzlvcwhazixscihbagg.supabase.co/functions/v1/square-net',K=location.hash.slice(1);
+const el=(t,a={},...c)=>{const e=Object.assign(document.createElement(t),a);e.append(...c.filter(Boolean));return e},dt=s=>s?new Date(s).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}):'';
+const ST={flying:'летит',landed:'выпал',held:'ждёт проверки',rejected:'отклонён',reported:'жалоба'};
+const b=(t,d,c='')=>el('button',{textContent:t,className:c,onclick:()=>go(d)});
+async function go(d={}){$('s').textContent='Загружаю…';try{const r=await fetch(U,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:'admin',admin:K,...d})}),j=await r.json();if(!r.ok)throw Error(j.error==='key'?'Неверная ссылка админки':j.error==='none'?'Такого квадрата нет':'Не получилось: '+j.error);draw(j);$('s').textContent=''}catch(e){$('s').textContent=e.message}}
+function draw(j){const now=Date.now(),none=t=>el('p',{textContent:t});
+ $('m').replaceChildren(...(j.media.length?j.media.map(m=>el('div',{className:'i'},el('div',{},el('small',{textContent:`Квадрат №${m.num}, ${dt(m.created_at)}`}),m.kind==='image'?el('img',{src:m.url}):el(m.kind,{src:m.url,controls:true})),b('Одобрить',{do:'media',id:m.id,ok:true}),b('Отклонить',{do:'media',id:m.id,ok:false},'r'))):[none('Пусто')]));
+ $('r').replaceChildren(...(j.drops.length?j.drops.map(d=>el('div',{className:'i'},el('div',{},`${d.name}: №${d.from_num} → ${d.to_num?'№'+d.to_num:'первый новый'}`,el('small',{textContent:[ST[d.status],dt(d.created_at),d.ad&&[d.ad.promo&&'реклама',d.ad.who,d.ad.title,d.ad.text].filter(Boolean).join(', '),d.note].filter(Boolean).join(' · ')})),d.status==='flying'&&b('Снять',{do:'drop',id:d.id},'l'))):[none('Пока никто ничего не бросал')]));
+ $('q').replaceChildren(...j.squares.map(q=>{const s=q.sub_until&&new Date(q.sub_until)>now;return el('div',{className:'i'},el('div',{},`№${q.num}${q.banned?' (заблокирован)':''}`,el('small',{textContent:[s?'подписка до '+dt(q.sub_until):'без подписки',q.published_at&&'опубликован',q.bonus&&'бонус: '+q.bonus,'был '+dt(q.seen_at)].filter(Boolean).join(' · ')})),s?b('Снять подписку',{do:'sub',num:q.num,days:0},'l'):b('+30 дней',{do:'sub',num:q.num,days:30},'l'),b(q.banned?'Разблокировать':'Блок',{do:'ban',num:q.num,on:!q.banned},'l'))}))}
+$('f').onsubmit=e=>{e.preventDefault();const n=+$('n').value.replace(/\D/g,''),d=+$('d').value;if(n&&d>0)go({do:'sub',num:n,days:d});else $('s').textContent='Укажи номер квадрата и число дней'};go()}
+</script></body></html>

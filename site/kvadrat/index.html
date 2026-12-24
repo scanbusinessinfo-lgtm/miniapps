@@ -33,26 +33,27 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 #snd{width:44px;padding:10px}#snd .x,#snd.off .w{display:none}#snd.off .x{display:inline}
 #band{background:var(--ink);color:#fff;font-weight:600;padding:0 12px;font-size:14px}
 #close{background:var(--red);color:#fff;font-weight:600;padding:0 14px}
-@media(max-width:520px){header{gap:6px;padding-inline:12px}h1{font-size:14px}input[type=range]{width:74px}}
+@media(max-width:520px){header{gap:6px;padding-inline:12px}h1{font-size:14px}input[type=range]{width:74px}.sun span{display:none}#close{padding:0 12px;font-size:15px}}
 </style>
-<header><h1>Чёрный квадрат</h1><label class="sun" id="sunl" hidden>Свет <input id="sun" type="range" min="0" max="100" value="22" aria-label="Время суток: от дня до ночи"></label><button id="band" type="button" hidden>Играть бит</button><button id="snd" aria-pressed="true" aria-label="Звук"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><button id="close" type="button" hidden>Закрыть</button></header>
+<header><h1>Чёрный квадрат <span id="no"></span></h1><label class="sun" id="sunl" hidden><span>Свет</span> <input id="sun" type="range" min="0" max="100" value="22" aria-label="Время суток: от дня до ночи"></label><button id="band" type="button" hidden>Играть бит</button><button id="snd" aria-pressed="true" aria-label="Звук"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><button id="close" type="button" hidden>Закрыть</button></header>
 <style>
 #tools{position:fixed;left:50%;top:62px;transform:translateX(-50%);display:flex;background:var(--ink);color:#fff;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
 #tools button{padding:0 12px;font-size:14px;white-space:nowrap;flex:none}
-#tools button:hover{background:#333}#tools #hide{background:var(--red)}#tools #play{background:#fff;color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 2px var(--ink)}
-#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:222px;background:#fff;padding:9px 14px;font-size:15px;max-width:min(440px,calc(100vw - 32px));display:flex;gap:12px;align-items:center;box-shadow:0 2px 14px #0002;pointer-events:none}
-#msg button{pointer-events:auto;color:var(--red);font-weight:600;min-height:32px;padding:0}
+#tools button:hover{background:#333}#tools #hide{background:var(--red)}#tools.no{display:none}#tools #play,#tools #use{background:#fff;color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 2px var(--ink)}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:222px;background:#fff;padding:9px 14px;font-size:15px;width:max-content;max-width:min(440px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;box-shadow:0 2px 14px #0002;pointer-events:none}
+#msg button{flex:none;pointer-events:auto;color:var(--red);font-weight:600;min-height:32px;padding:0}
 #dock{position:fixed;inset:auto 0 0 0;padding:0 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(#efeeea00,#efeeea 34%)}
 #shelf{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
-#shelf button{flex:none;width:82px;padding:4px 4px 6px;background:#fff;font-size:13px;line-height:1.15}
+#shelf button{flex:none;width:90px;padding:4px 4px 6px;background:#fff;font-size:13px;line-height:1.15}
 #shelf button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
-#shelf img{display:block;width:74px;height:66px;object-fit:contain}
+#shelf .lock{position:relative;background:#0c0c0d;color:#fff}#shelf .lock::after{content:'подписка';position:absolute;top:0;right:0;background:var(--red);color:#fff;font-size:13px;padding:1px 5px}
+#shelf img{display:block;margin:auto;width:74px;height:66px;object-fit:contain}
 #shelf span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.3em}
 #ask{display:flex;gap:8px;padding:0 16px;max-width:760px;margin:auto}
 #wish{flex:1;height:50px;border:2px solid var(--ink);background:#fff;padding:0 14px;border-radius:0}
 #ask button{height:50px;padding:0 16px;background:var(--ink);color:#fff;font-weight:600}
 </style>
-<div id="tools" hidden><button id="play" hidden>Играть</button><button id="hide">Спрятаться тут</button><button id="rot">Повернуть</button><button id="big">Крупнее</button><button id="small">Мельче</button><button id="copy">Копия</button><button id="del">Убрать</button></div>
+<div id="tools" hidden><button id="play" hidden>Играть</button><button id="use" hidden></button><button id="goto" hidden></button><button id="report" hidden>Пожаловаться</button><button id="hide">Спрятаться тут</button><button id="rot">Повернуть</button><button id="big">Крупнее</button><button id="small">Мельче</button><button id="copy">Копия</button><button id="del">Убрать</button></div>
 <div id="msg" role="status" hidden><span></span><button hidden></button></div>
 <div id="dock" hidden><div id="shelf"></div><form id="ask"><input id="wish" maxlength="200" autocomplete="off" placeholder="Хочу розовый шарик…" aria-label="Что должно появиться в квадрате"><button>Создать</button></form></div>
 <style>
@@ -92,6 +93,25 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 @keyframes rip{to{transform:scale(var(--k,7));opacity:0}}
 </style>
 <div id="seek"><div id="dots" hidden></div><p id="say">Снаружи он просто чёрный. Внутри может быть что угодно.</p><div class="row" id="acts"></div><a href="snd/CREDITS.txt" style="display:inline-block;margin-top:12px;font-size:13px;color:var(--soft)">Авторы звуков</a></div>
+<style>
+#no{white-space:nowrap;color:var(--red)}
+dialog{border:0;padding:20px;width:min(460px,calc(100vw - 24px));max-height:88dvh;overflow:auto;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#0c0c0dbb}
+dialog h2{font:600 20px/1.2 Unbounded,"Golos Text",sans-serif;margin:0 0 12px}
+dialog p{margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog label{display:block;margin:0 0 14px}dialog label[hidden]{display:none}
+dialog label span{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+dialog .c{display:flex;gap:10px;align-items:center;min-height:44px}dialog .c span{font-size:16px;color:var(--ink);margin:0}
+dialog input:not([type=checkbox]):not([type=file]),dialog textarea{width:100%;min-height:46px;border:2px solid var(--ink);border-radius:0;background:#fff;padding:9px 12px;font:inherit;color:inherit}
+dialog input[type=checkbox]{width:24px;height:24px;accent-color:var(--red);flex:none}
+dialog input[type=file]{width:100%;padding:8px 0}
+dialog img,dialog video{display:block;width:100%;max-height:48vh;object-fit:contain;background:var(--bg);margin-bottom:14px}
+dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+dialog button{background:var(--bg);padding:0 16px;min-height:48px;font-weight:600}dialog button.r{background:var(--red);color:#fff}
+dialog .promo{font-size:14px;color:var(--soft)}dialog .st{color:var(--red);min-height:1.4em;margin:0}
+dialog .bonus{background:var(--ink);color:#fff;padding:14px;font-size:18px}
+</style>
+<dialog id="dlg"></dialog>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/","cannon-es":"./lib/cannon-es.js"}}</script>
-<script type="module" src="game.js?v=2"></script>
+<script type="module" src="game.js?v=3"></script>
 </body></html>
