@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Чёрный квадрат</title>
+<meta name="description" content="Загадай любой предмет, расставь его в своей 3D-комнате, спрячься и закрой чёрный квадрат. У друга 10 касаний, чтобы тебя найти.">
+<meta property="og:title" content="Чёрный квадрат">
+<meta property="og:description" content="Загадай любой предмет, расставь его в своей 3D-комнате, спрячься и закрой чёрный квадрат. У друга 10 касаний, чтобы тебя найти.">
+<meta property="og:url" content="https://app.scanbusiness.info/kvadrat/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#efeeea;--ink:#0c0c0d;--red:#d3202a;--soft:#6a6965}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Golos Text",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+</style></head><body>
+<canvas id="c" aria-label="Трёхмерная комната внутри чёрного квадрата"></canvas>
+<style>
+header{position:fixed;inset:0 0 auto 0;display:flex;align-items:center;gap:12px;padding:10px 16px;pointer-events:none}
+header>*{pointer-events:auto}
+h1{font:600 17px/1.05 Unbounded,"Golos Text",sans-serif;margin:0 auto 0 0}
+.sun{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px}
+input[type=range]{appearance:none;width:92px;height:28px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-9px;background:var(--red)}
+input[type=range]::-moz-range-track{height:4px;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:0;background:var(--red)}
+#snd{width:44px;padding:10px}#snd .x,#snd.off .w{display:none}#snd.off .x{display:inline}
+#close{background:var(--red);color:#fff;font-weight:600;padding:0 14px}
+@media(max-width:520px){header{gap:6px;padding-inline:12px}h1{font-size:14px}input[type=range]{width:74px}}
+</style>
+<header><h1>Чёрный квадрат</h1><label class="sun" id="sunl" hidden>Свет <input id="sun" type="range" min="0" max="100" value="22" aria-label="Время суток: от дня до ночи"></label><button id="snd" aria-pressed="true" aria-label="Звук"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><button id="close" type="button" hidden>Закрыть</button></header>
+<style>
+#tools{position:fixed;left:50%;top:62px;transform:translateX(-50%);display:flex;background:var(--ink);color:#fff;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+#tools button{padding:0 12px;font-size:14px;white-space:nowrap;flex:none}
+#tools button:hover{background:#333}#tools #hide{background:var(--red)}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:222px;background:#fff;padding:9px 14px;font-size:15px;max-width:min(440px,calc(100vw - 32px));display:flex;gap:12px;align-items:center;box-shadow:0 2px 14px #0002;pointer-events:none}
+#msg button{pointer-events:auto;color:var(--red);font-weight:600;min-height:32px;padding:0}
+#dock{position:fixed;inset:auto 0 0 0;padding:0 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(#efeeea00,#efeeea 34%)}
+#shelf{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+#shelf button{flex:none;width:82px;padding:4px 4px 6px;background:#fff;font-size:13px;line-height:1.15}
+#shelf button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+#shelf img{display:block;width:74px;height:66px;object-fit:contain}
+#shelf span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.3em}
+#ask{display:flex;gap:8px;padding:0 16px;max-width:760px;margin:auto}
+#wish{flex:1;height:50px;border:2px solid var(--ink);background:#fff;padding:0 14px;border-radius:0}
+#ask button{height:50px;padding:0 16px;background:var(--ink);color:#fff;font-weight:600}
+</style>
+<div id="tools" hidden><button id="hide">Спрятаться тут</button><button id="rot">Повернуть</button><button id="big">Крупнее</button><button id="small">Мельче</button><button id="copy">Копия</button><button id="del">Убрать</button></div>
+<div id="msg" role="status" hidden><span></span><button hidden></button></div>
+<div id="dock" hidden><div id="shelf"></div><form id="ask"><input id="wish" maxlength="200" autocomplete="off" placeholder="Хочу розовый шарик…" aria-label="Что должно появиться в квадрате"><button>Создать</button></form></div>
+<style>
+#seek{position:fixed;inset:auto 0 0 0;padding:18px 16px max(20px,env(safe-area-inset-bottom));text-align:center}
+#seek p{margin:0 auto 12px;max-width:34em}
+#seek .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#seek button{background:var(--ink);color:#fff;padding:0 20px;min-height:50px;font-weight:600}
+#seek button.r{background:var(--red)}
+#dots{display:flex;gap:7px;justify-content:center;margin-bottom:12px}
+#dots i{width:14px;height:14px;background:var(--ink)}#dots i.u{background:none;box-shadow:inset 0 0 0 2px #0c0c0d55}
+.rip{position:fixed;width:20px;height:20px;margin:-10px;border:2px solid #fff;border-radius:50%;pointer-events:none;animation:rip 1.1s ease-out forwards}
+@keyframes rip{to{transform:scale(var(--k,7));opacity:0}}
+</style>
+<div id="seek"><div id="dots" hidden></div><p id="say">Снаружи он просто чёрный. Внутри может быть что угодно.</p><div class="row" id="acts"></div></div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/","cannon-es":"./lib/cannon-es.js"}}</script>
+<script type="module" src="game.js"></script>
+</body></html>
