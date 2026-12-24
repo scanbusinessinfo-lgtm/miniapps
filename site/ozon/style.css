@@ -133,3 +133,5 @@ html.sb{scrollbar-width:none}html.sb::-webkit-scrollbar{display:none}
 .rate{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:#fff;border-radius:20px;padding:20px 24px;margin-bottom:34px;text-decoration:none}
 .rate b{font:700 44px/1 Geologica,sans-serif}.stars{display:flex;gap:3px}.stars svg{width:24px;height:24px;fill:#f5a800}
 .rate .who{display:grid;font-weight:600;flex:1 1 220px}.rate small{font-weight:400;font-size:14px;color:var(--soft)}.go2{color:var(--blue);font-weight:600;text-decoration:underline;padding:10px 0}
+.more{display:grid;gap:4px;background:#d81f68;color:#fff;border-radius:16px;padding:14px 18px;text-decoration:none;font-size:16px;line-height:1.4;max-width:520px}.more b{font:700 19px/1.2 Geologica,sans-serif}.more:hover{background:#b91556}
+@media(min-width:1241px){.top1 picture img{top:auto;bottom:24px;height:auto}}
