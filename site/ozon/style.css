@@ -110,3 +110,14 @@ footer .cols{justify-content:center}footer>p{margin:auto;text-align:center}.top1
 .help div{padding:18px 14px}.lots .mini{padding:12px;font-size:13px}}
 @media(max-width:1240px){.top1{min-height:0;padding-bottom:35vw}.top1 picture img{top:auto;height:auto;bottom:0}.top1 .in{width:100%}}
 @media(max-width:600px){.top1{align-items:flex-start;padding-bottom:76vw}.top1 picture img{object-position:50% 100%;top:auto;height:auto;bottom:0}.top1 .in{padding:24px 16px 0}.find{grid-template-columns:1fr auto}.find .seg{grid-column:1/-1;grid-template-columns:1fr 1fr}.nums div{padding:16px 14px}.bar .btn{padding:8px 14px}}
+/* движение: дыхание кнопок и появление блоков при прокрутке */
+.btn{position:relative;animation:breathe 3.8s ease-in-out infinite}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 8px 24px 0 rgba(42,75,234,.5);opacity:0;pointer-events:none;animation:glow 3.8s ease-in-out infinite}
+.btn.alt::after,.bar .btn::after{box-shadow:0 8px 24px 0 rgba(216,31,104,.5)}
+.btn:hover,.btn:hover::after,.btn:active{animation-play-state:paused}
+@keyframes breathe{50%{transform:scale(1.03)}}
+@keyframes glow{50%{opacity:.8}}
+.calc .btn{animation-name:breathe-s}@keyframes breathe-s{50%{transform:scale(1.015)}}
+.rv{opacity:0;transform:translateY(34px)}
+.rv.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.duo img+img{animation:drift linear both;animation-timeline:view()}@keyframes drift{from{transform:translateY(36px)}to{transform:translateY(-22px)}}}}

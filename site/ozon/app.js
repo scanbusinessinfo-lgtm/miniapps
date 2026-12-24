@@ -25,4 +25,14 @@ if(f){
  f.addEventListener('submit',e=>e.preventDefault());
  f.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){nom.value=b.dataset.v;draw()}});
  draw();
+}
+/* Появление при прокрутке. Без JS и при «уменьшении движения» всё видно сразу */
+if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const list=[];
+ document.querySelectorAll('.head,.tiles a,.trust>*,.two>*,.steps li,.help>div,.lots a,.revs blockquote,.note,.links a').forEach(e=>{
+  if(e.getBoundingClientRect().top>innerHeight*.92&&!e.parentElement.closest('.rv')){e.classList.add('rv');list.push(e)}});
+ const io=new IntersectionObserver(es=>{let k=0;es.forEach(({target:e,isIntersecting:v,boundingClientRect:r})=>{
+  if(!v&&r.top>0)return;io.unobserve(e);e.style.setProperty('--d',Math.min(k++,5)*.09+'s');e.classList.add('in');
+  setTimeout(()=>{e.classList.remove('rv','in');e.style.removeProperty('--d')},1600)})},{rootMargin:'0px 0px -7% 0px'});
+ list.forEach(e=>io.observe(e));
 }}
