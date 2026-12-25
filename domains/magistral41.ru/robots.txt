@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://magistral41.ru/sitemap.xml
