@@ -32,3 +32,5 @@
 - `domains/scanbusiness.info/magistral/` — картинки и шрифт для сайта «Магистраль» на Тильде (magistral41.ru). Не удалять: на них ссылается живой сайт
 - `site/stonetravel/` — Stone Travel (джип-туры по Камчатке), новый сайт вместо stonetravel.site на Тильде, демо для клиента, закрыто от индексации → https://app.scanbusiness.info/stonetravel/
   - `site/stonetravel/admin/` — админка туров (открывать по ссылке с ключом `#КЛЮЧ`). Данные — таблица `stone_tours`, RPC `stone_*`, загрузка фото — функция `stone-upload`, бакет `stone-media` в Supabase (проект la-ban-vietnam-compass). Страницы собраны заранее, правки из админки подставляет `assets/app.js`; новые туры открываются на `tur/?id=…`
+
+- `site/ksir/` — КСИР, ассоциация «Камчатский союз инфраструктурного развития», лендинг с анкетой и PDF, демо для клиента, закрыто от индексации → https://app.scanbusiness.info/ksir/. Заявки пока не отправляются: нужен PHP-обработчик на хостинге (`api` в `assets/config.js`)
