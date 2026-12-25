@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Заказы по столам</title>
+<meta name="claude:search" content="Приложение официанта для приёма заказов в ресторане. Официант выбирает стол и гостя, нажимает на фото блюда, и оно попадает в корзину этого гостя; заказ делится на список для кухни и список для бара, а счёт делится по гостям. Гранатовая шапка, крупные фото блюд, цветные метки гостей. Waiter order pad, restaurant POS, table ordering.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#7d1231">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0d12);--ink:light-dark(#260d15,#fbeef0);--dim:light-dark(#74535d,#c9a5af);--line:light-dark(#ecdfe2,#432630);--soft:light-dark(#f8eff1,#2b161d);--pom:#7d1231;--act:light-dark(#a3173f,#e0476f);--on:light-dark(#fff,#1b0d12);--gold:#ffc46b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Onest,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+.go{background:var(--act);color:var(--on);border-radius:12px;padding:12px 18px;font-weight:600;min-height:50px}.go:disabled{opacity:.4;cursor:default}
+.alt{background:var(--soft);border-radius:12px;padding:10px 16px;font-weight:500}
+input{background:var(--soft);border:1px solid var(--line);border-radius:12px;height:46px;padding:0 14px;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script src="menu.js?v=1"></script></head><body>
+
+<style>
+.screen{height:100%;display:flex;flex-direction:column}
+.top{background:var(--pom);color:#fff;padding:14px 16px;flex:none}
+#hall .top{padding:22px 16px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between}
+#hall h1{font-size:32px;line-height:1.05;font-weight:700}
+#sum{opacity:.9}
+#hall .in{overflow:auto;flex:1;padding:16px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;max-width:1240px;margin:auto}
+.tb{height:112px;border-radius:18px;background:var(--soft);text-align:left;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.tb b{font-size:34px;line-height:1;font-weight:700}.tb span{font-size:14px;line-height:1.25;color:var(--dim)}
+.tb.on{background:var(--pom);color:#fff}.tb.on span{color:#fff}
+.tb.new{background:var(--gold);color:#2b0a14}.tb.new span{color:#2b0a14}
+.row{display:flex;flex-wrap:wrap;gap:10px;max-width:1240px;margin:16px auto 0}
+</style>
+<section id="hall" class="screen">
+<div class="top"><h1>Заказы по столам</h1><p id="sum"></p></div>
+<div class="in"><div id="grid"></div>
+<div class="row"><button class="alt" id="addT">Добавить стол</button><button class="alt" id="delT">Убрать последний</button><button class="alt" id="stopB">Стоп-лист</button><button class="alt" id="histB">Закрытые столы</button></div></div>
+</section>
+
+<style>
+#work{flex-direction:row}
+#menu{flex:1;display:flex;flex-direction:column;height:100%}
+#menu .top{padding:8px 12px 12px}
+.bar1{display:flex;gap:8px;align-items:center}
+.bar1 h2{flex:none;margin-right:8px;font-size:22px;white-space:nowrap}
+.ic{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;background:#ffffff1f}
+.ic svg,.x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#q{background:#ffffff1f;border-color:transparent;color:#fff;height:44px;margin-left:auto;max-width:340px}#q::placeholder{color:#f2ccd6}
+#who{display:flex;gap:8px;overflow-x:auto;margin:10px -12px 0;padding:3px 12px;scrollbar-width:none}
+.g{flex:none;display:flex;align-items:center;gap:8px;height:48px;padding:0 14px 0 8px;border-radius:24px;background:#ffffff1f;color:#fff;font-weight:500;max-width:220px}
+.g em,.dot{flex:none;font-style:normal;font-weight:700;font-size:15px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:#200a10}
+.g span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g.on{background:#fff;color:#260d15;font-weight:700}.g.add{padding:0 16px}
+#tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:10px 12px 2px;padding:4px;background:var(--soft);border-radius:14px;flex:none}#tabs button{border-radius:11px;font-weight:600;color:var(--dim)}#tabs .on{background:var(--act);color:var(--on)}
+#cats{display:flex;gap:4px;overflow-x:auto;padding:6px 8px;border-bottom:1px solid var(--line);flex:none;scrollbar-width:none}
+#cats button{flex:none;padding:0 14px;border-radius:12px;font-weight:500;color:var(--dim)}#cats .on{background:var(--soft);color:var(--act);font-weight:700}
+#list{flex:1;overflow:auto;padding:4px 12px 100px;position:relative}
+#list h3{font-size:20px;padding:16px 0 10px}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.d{position:relative;border-radius:16px;background:var(--soft);display:flex;flex-direction:column;overflow:hidden}
+.d.has{box-shadow:0 0 0 3px var(--c)}
+.d .tap{flex:1;text-align:left;padding:0;display:flex;flex-direction:column;width:100%}
+.d .tap:active{opacity:.7}
+.d img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
+.d .t{padding:10px 12px 4px;font-weight:600;line-height:1.25;font-size:15px}
+.d .w{padding:0 12px;font-size:13px;color:var(--dim);line-height:1.3}
+.d .p{padding:6px 12px 12px;font-weight:700;margin-top:auto}
+.n{position:absolute;top:8px;right:8px;min-width:36px;height:36px;border-radius:18px;padding:0 9px;background:var(--c);color:#200a10;font-weight:700;display:grid;place-items:center;font-size:18px;pointer-events:none}
+.less{position:absolute;top:4px;left:4px;width:44px;height:44px;display:grid;place-items:center;padding:0}
+.less i{width:36px;height:36px;border-radius:50%;background:#fff;color:#260d15;display:grid;place-items:center;font:700 24px/1 Onest,sans-serif}
+.d.plain{align-self:start}.d.plain .t{padding:14px 58px 4px 12px}.d.plain .less{left:auto;right:4px;top:auto;bottom:2px}
+.d.off{opacity:.45}.d.off .p::after{content:" · нет";font-weight:500}
+#cart{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px;min-height:58px;box-shadow:0 6px 20px #0005}
+#menu{position:relative}
+#order{background:var(--bg);display:flex;flex-direction:column;height:100%}
+.oh{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex:none}.oh h2{font-size:22px;flex:1}
+.x{width:44px;padding:0;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+#lines{flex:1;overflow:auto;padding:0 16px 16px}
+.gh{display:flex;align-items:center;gap:10px;padding:16px 0 6px}
+.gh button{display:flex;align-items:center;gap:10px;flex:1;text-align:left;padding:0;font-weight:700;font-size:17px}.gh u{font-size:14px;font-weight:400;color:var(--dim);text-underline-offset:3px}
+.al{background:var(--gold);color:#2b0a14;border-radius:10px;padding:8px 12px;font-weight:600;margin:2px 0 6px;overflow-wrap:anywhere}
+.l{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.l .nm{text-align:left;padding:0;line-height:1.3;font-weight:500}.l small{display:block;color:var(--dim);font-size:14px;font-weight:400;overflow-wrap:anywhere}
+.l small.c{color:var(--act);font-weight:600}
+.st{display:flex;align-items:center;background:var(--soft);border-radius:12px}.st button{width:44px;font-size:22px;padding:0}.st b{min-width:22px;text-align:center}
+.sent{font-size:14px;color:var(--dim);text-align:right}.sent b{color:var(--ink);font-size:16px}
+.of{border-top:1px solid var(--line);padding:12px 16px 14px;flex:none;display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty{padding:40px 10px;text-align:center;color:var(--dim)}.empty b{display:block;color:var(--ink);font-size:19px;margin-bottom:6px}
+@media(max-width:899px){#order{position:fixed;inset:0;z-index:5;visibility:hidden;transform:translateY(30px);opacity:0;transition:.16s}#order.open{visibility:visible;transform:none;opacity:1}}
+@media(min-width:900px){#order{width:390px;flex:none;border-left:1px solid var(--line)}#order .x,#cart{display:none!important}#list{padding:4px 20px 24px}.dishes{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+</style>
+<section id="work" class="screen" hidden>
+<div id="menu"><div class="top">
+<div class="bar1"><button class="ic" id="back" aria-label="К столам"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="tn"></h2><input id="q" type="search" placeholder="Найти блюдо" aria-label="Найти блюдо" autocomplete="off"></div>
+<div id="who" role="group" aria-label="Кому записываем"></div></div>
+<div id="tabs" role="group" aria-label="Раздел меню"><button data-b="0">Кухня</button><button data-b="1">Бар</button></div><div id="cats"></div><div id="list"></div>
+<button class="go" id="cart"></button></div>
+<aside id="order" aria-label="Заказ стола"><div class="oh"><h2 id="on"></h2><button class="x" id="shut" aria-label="Вернуться в меню"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="lines"></div><div class="of" id="foot"></div></aside>
+</section>
+
+<style>
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(480px,calc(100vw - 24px));max-height:calc(100% - 24px);padding:20px;overflow:auto}
+dialog::backdrop{background:#1b0d12b3}
+dialog h2{font-size:22px;line-height:1.2;margin-bottom:14px}
+dialog .bt{display:grid;gap:10px;margin-top:18px}
+dialog label{display:block;font-weight:500;margin:12px 0 6px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ch button{padding:0 14px;background:var(--soft);border-radius:12px;font-weight:500;display:flex;align-items:center;gap:8px}.ch .on{background:var(--act);color:var(--on)}
+.opt{display:flex;justify-content:space-between;width:100%;min-height:58px;padding:0 16px;align-items:center;background:var(--soft);border-radius:12px;font-weight:600;margin-bottom:10px;text-align:left}
+.k{display:grid;grid-template-columns:44px 1fr;padding:10px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:600;line-height:1.3}.k b{font-size:24px;line-height:1}.k small{display:block;font-size:14px;font-weight:400;color:var(--dim)}.k .c{color:var(--act);font-size:16px;font-weight:600}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.ph h3{font-size:20px;color:var(--act)}
+.note{font-size:14px;color:var(--dim);margin-top:12px}
+.br{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.br.h{font-weight:700;padding-top:14px}.br span:last-child{white-space:nowrap}.br.m{color:var(--dim)}
+#toast{position:fixed;left:12px;bottom:82px;z-index:9;background:#260d15;color:#fff;border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);min-height:50px;box-shadow:0 0 0 1px #ffffff30}
+#toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#toast button{color:var(--gold);font-weight:700;padding:0 12px;flex:none}
+@media(max-width:899px){body:has(#order.open) #toast{bottom:204px}}@media(min-width:900px){#toast{bottom:16px}}
+</style>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const money=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.')+' ₫',time=t=>new Date(t).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'});
+const plural=(n,a,b,c)=>n+' '+(n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c);
+const COL=['#ffc46b','#7fd6ff','#b9e36b','#ff9fb8','#cdb2ff','#6fe0c0','#ff9b6a','#e8e06a'],D={};
+MENU.forEach(c=>c.items.forEach(d=>{D[d.id]=d;d.bar=!!c.bar}));
+const KEY='waiter-orders-1',norm=s=>s.toLowerCase().replace(/ё/g,'е');
+let S={count:12,tables:{},stop:[],closed:[],view:null,guest:1,bar:0},undo=null,tt,saveBad=false;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S={...S,...v}}catch(e){}
+const T=()=>S.tables[S.view];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveBad=false}catch(e){if(!saveBad)toast('Память телефона недоступна: не закрывайте страницу');saveBad=true}};
+const color=g=>g==0?'#fff':COL[(g-1)%COL.length],mark=g=>g==0?'∑':g;
+const gname=(t,g)=>g==0?'На весь стол':t.guests.find(x=>x.id==g)?.name||'Гость '+g;
+const price=l=>{const d=D[l.d];return l.p??d.p},lname=l=>D[l.d].n+(l.v?', '+l.v:''),qty=l=>D[l.d].unit?l.q*100+' г':l.q;
+const total=(t,g)=>t.lines.reduce((s,l)=>s+(g==null||l.g==g?l.q*price(l):0),0);
+const pend=t=>t.lines.filter(l=>!l.s),cnt=ls=>ls.reduce((s,l)=>s+(D[l.d].unit?1:l.q),0);
+const dot=g=>`<i class="dot" style="--c:${color(g)};${g==0?'box-shadow:inset 0 0 0 2px #7d1231':''}">${mark(g)}</i>`;
+
+function toast(msg,fn){clearTimeout(tt);$('toast').innerHTML=`<span>${esc(msg)}</span>`+(fn?'<button id="un">Отменить</button>':'<i></i>');$('toast').hidden=false;if(fn)$('un').onclick=()=>{fn();$('toast').hidden=true};tt=setTimeout(()=>$('toast').hidden=true,3500)}
+const snap=()=>{const id=S.view,c=JSON.stringify(T());return()=>{S.tables[id]=JSON.parse(c);save();if(S.view==id)draw()}};
+
+function hall(){
+ let open=0,sum=0,h='';
+ for(let i=1;i<=S.count;i++){const t=S.tables[i],on=t&&t.lines.length;
+  if(on){open++;sum+=total(t)}
+  const p=on&&pend(t).length;
+  h+=`<button class="tb ${p?'new':on?'on':''}" data-t="${i}" aria-label="Стол ${i}"><b>${i}</b><span>${on?(p?'Не передан':plural(t.guests.length,'гость','гостя','гостей')+', '+time(t.at))+'<br>'+money(total(t)):'Свободен'}</span></button>`}
+ $('grid').innerHTML=h;$('sum').textContent=open?`Занято ${open} из ${S.count}, на ${money(sum)}`:'Нажмите на стол, чтобы принять заказ';
+}
+function show(){$('toast').hidden=true;const w=S.view!=null;$('hall').hidden=w;$('work').hidden=!w;$('order').classList.remove('open');if(w){$('q').value='';menu();draw();$('list').scrollTop=0}else hall()}
+$('grid').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.view=+b.dataset.t;if(!T())S.tables[S.view]={at:Date.now(),guests:[{id:1},{id:2}],lines:[]};S.guest=T().guests[0].id;save();show()};
+$('back').onclick=()=>{if(!T().lines.length&&!T().guests.some(g=>g.name||g.a))delete S.tables[S.view];S.view=null;save();show()};
+$('addT').onclick=()=>{S.count++;save();hall()};
+$('delT').onclick=()=>{if(S.count<2)return;if(S.tables[S.count]?.lines.length)return toast(`Стол ${S.count} занят`);delete S.tables[S.count];S.count--;save();hall()};
+
+function menu(){
+ const q=norm($('q').value.trim());let h='',c='';
+ for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.b==S.bar);
+ for(const m of MENU){if(!q&&!!m.bar!=!!+S.bar)continue;const it=m.items.filter(d=>!q||norm(d.n+' '+(d.d||'')+' '+(d.s||'')).includes(q));if(!it.length)continue;
+  c+=`<button data-c="${m.id}">${m.n}</button>`;
+  h+=`<h3 id="c-${m.id}">${m.n}</h3><div class="dishes">`+it.map(d=>`<div class="d ${d.img?'':'plain'}" data-d="${d.id}"><button class="tap">${d.img?`<img loading="lazy" alt="" src="img/${d.img===1?d.id:d.img}.jpg">`:''}<span class="t">${d.n}</span>${d.w?`<span class="w">${d.w}</span>`:''}<span class="p">${d.v&&d.v.some(v=>v[1]!=d.p)?'от ':''}${d.p?money(d.p):'По просьбе'}</span></button></div>`).join('')+'</div>'}
+ $('cats').innerHTML=c;$('cats').hidden=$('tabs').hidden=!!q;$('list').innerHTML=h||'<p class="empty"><b>Ничего не нашлось</b>Попробуйте другое слово</p>';spy();
+}
+function spy(){const top=$('list').scrollTop+60;let cur;for(const h of $('list').querySelectorAll('h3'))if(!cur||h.offsetTop<=top)cur=h;if(!cur)return;
+ const id=cur.id.slice(2);for(const b of $('cats').children){const on=b.dataset.c==id;if(on&&!b.classList.contains('on'))$('cats').scrollTo({left:b.offsetLeft-60});b.classList.toggle('on',on)}}
+$('list').onscroll=spy;
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.bar=+b.dataset.b;save();menu();$('list').scrollTop=0;$('cats').scrollLeft=0;draw()};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(b)$('list').scrollTop=$('c-'+b.dataset.c).offsetTop};
+$('q').oninput=()=>{menu();$('list').scrollTop=0;draw()};
+
+function draw(){
+ const t=T();if(!t)return;
+ $('tn').textContent='Стол '+S.view;$('on').textContent='Стол '+S.view+', заказ';
+ if(S.guest&&!t.guests.some(g=>g.id==S.guest))S.guest=t.guests[0].id;
+ const sl=$('who').scrollLeft;
+ $('who').innerHTML=[...t.guests.map(g=>g.id),0].map(g=>{const n=cnt(t.lines.filter(l=>l.g==g));return`<button class="g ${g==S.guest?'on':''}" data-g="${g}" aria-pressed="${g==S.guest}"><em style="--c:${g==0?'#f3dfe4':color(g)}">${mark(g)}</em><span>${esc(gname(t,g))}${n?' · '+n:''}</span></button>`}).join('')+'<button class="g add" data-add>+ Гость</button>';
+ $('who').scrollLeft=sl;
+ const c=S.guest?color(S.guest):'#f3dfe4';
+ for(const el of $('list').querySelectorAll('.d')){const id=el.dataset.d,ls=t.lines.filter(l=>l.d==id&&l.g==S.guest),n=ls.reduce((s,l)=>s+l.q,0);
+  el.style.setProperty('--c',c);el.classList.toggle('has',!!n);el.classList.toggle('off',S.stop.includes(id));
+  el.querySelectorAll('.n,.less').forEach(x=>x.remove());
+  if(n)el.insertAdjacentHTML('beforeend',`<span class="n">${D[id].unit?n*100+' г':n}</span>`+(ls.some(l=>!l.s)?`<button class="less" aria-label="Убрать одну: ${D[id].n}"><i>−</i></button>`:''))}
+ const p=pend(t),all=cnt(t.lines);
+ $('cart').innerHTML=all?`<span>Заказ: ${plural(all,'позиция','позиции','позиций')}</span><span>${money(total(t))}</span>`:'<span>Заказ пуст</span>';
+ $('cart').disabled=!all;
+ let h='';
+ for(const g of [...t.guests.map(x=>x.id),0]){const ls=t.lines.filter(l=>l.g==g),a=g&&t.guests.find(x=>x.id==g).a;if(!ls.length&&!a)continue;
+  h+=`<div class="gh">${g?`<button data-ge="${g}">${dot(g)}<span>${esc(gname(t,g))}<br><u>Имя, аллергия</u></span></button>`:`<button disabled>${dot(0)}<span style="color:var(--ink)">На весь стол</span></button>`}<b>${money(total(t,g))}</b></div>`+(a?`<p class="al">Аллергия: ${esc(a)}</p>`:'')+ls.map(l=>{const i=t.lines.indexOf(l);return`<div class="l"><button class="nm" data-l="${i}">${lname(l)}${l.n?`<small class="c">${esc(l.n)}</small>`:''}<small>${price(l)?money(price(l)*l.q):'Бесплатно'}${l.s?'':' · изменить'}</small></button>${l.s?`<div class="sent"><b>${qty(l)}</b><br>передано ${time(l.s)}</div>`:`<div class="st"><button data-m="${i}" aria-label="Меньше">−</button><b>${qty(l)}</b><button data-p="${i}" aria-label="Больше">+</button></div>`}</div>`}).join('')}
+ $('lines').innerHTML=h||'<p class="empty"><b>Пока пусто</b>Выберите гостя сверху и нажимайте на блюда</p>';
+ $('foot').innerHTML=`<div class="tot"><span>Итого</span><span>${money(total(t))}</span></div><button class="go" id="send" ${p.length?'':'disabled'}>${p.length?'Передать заказ: '+cnt(p):all?'Всё передано':'Передать заказ'}</button><div class="two"><button class="alt" id="bill" ${all?'':'disabled'}>Счёт</button><button class="alt" id="clear" ${all?'':'disabled'}>Очистить стол</button></div>`;
+ $('send').onclick=ticket;$('bill').onclick=bill;$('clear').onclick=clearT;
+}
+function add(id,x={}){const t=T(),u=snap(),k=t.lines.find(l=>!l.s&&l.d==id&&l.g==S.guest&&(l.v||'')==(x.v||'')&&(l.n||'')==(x.n||''));
+ if(!t.lines.length)t.at=Date.now();
+ k?k.q++:t.lines.push({d:id,g:S.guest,q:1,...x});save();draw();toast(`${D[id].n} → ${gname(t,S.guest)}`,u)}
+$('list').onclick=e=>{const el=e.target.closest('.d');if(!el)return;const id=el.dataset.d,d=D[id];
+ if(e.target.closest('.less')){const t=T(),i=t.lines.findLastIndex(l=>!l.s&&l.d==id&&l.g==S.guest);if(i>-1){const u=snap();if(--t.lines[i].q<1)t.lines.splice(i,1);save();draw();toast('Убрано: '+d.n,u)}return}
+ if(!e.target.closest('.tap'))return;
+ if(S.stop.includes(id))return toast(d.n+': сегодня нет');
+ if(d.v){box(`<h2>${d.n}</h2>`+d.v.map((v,i)=>`<button class="opt" data-i="${i}"><span>${v[0]}</span><span>${money(v[1])}</span></button>`).join('')+'<button class="alt" data-x>Отмена</button>',b=>{const v=d.v[b.dataset.i];if(v){close();add(id,{v:v[0],p:v[1]})}});return}
+ if(d.opts){let sel=[];const f=()=>{box(`<h2>${d.n}: выберите ${d.opts.word}</h2>`+d.opts.of.map((o,i)=>{const n=sel.filter(x=>x==o).length;return`<button class="opt" data-i="${i}"><span>${o}</span><span>${n||''}</span></button>`}).join('')+`<div class="bt"><button class="go" data-ok ${sel.length==d.opts.count?'':'disabled'}>Добавить (${sel.length} из ${d.opts.count})</button><button class="alt" data-r>${sel.length?'Сбросить':'Отмена'}</button></div>`,b=>{if(b.dataset.i!=null){if(sel.length<d.opts.count)sel.push(d.opts.of[b.dataset.i]);f()}else if('ok'in b.dataset){close();add(id,{n:d.opts.of.filter(o=>sel.includes(o)).map(o=>o.toLowerCase()+' '+sel.filter(x=>x==o).length).join(', ')})}else if(sel.length){sel=[];f()}else close()})};f();return}
+ add(id)};
+$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=T();
+ if('add'in b.dataset){const id=Math.max(...t.guests.map(g=>g.id))+1;t.guests.push({id});S.guest=id;save();draw();$('who').querySelector('.on').scrollIntoView({inline:'center',block:'nearest'})}
+ else if(+b.dataset.g==S.guest&&S.guest)guest(S.guest);else{S.guest=+b.dataset.g;save();draw()}};
+$('cart').onclick=()=>{$('toast').hidden=true;$('order').classList.add('open')};$('shut').onclick=()=>$('order').classList.remove('open');
+$('lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=T(),s=b.dataset;
+ if(s.ge)return guest(+s.ge);if(s.l)return line(+s.l);
+ if(s.p){t.lines[s.p].q++;save();draw()}
+ if(s.m){const l=t.lines[s.m],u=snap();if(--l.q<1){t.lines.splice(s.m,1);toast('Убрано: '+D[l.d].n,u)}save();draw()}};
+
+let act;const close=()=>$('dlg').close();
+function box(h,f){act=f;$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()}
+$('dlg').onclick=e=>{if(e.target==$('dlg')){const r=$('dlg').getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)close();return}const b=e.target.closest('button');if(!b||b.disabled)return;if('x'in b.dataset)return close();act?.(b)};
+
+function guest(g){const t=T(),o=t.guests.find(x=>x.id==g);
+ box(`<h2>${esc(gname(t,g))}</h2><label for="gn">Как узнать гостя</label><input id="gn" maxlength="30" placeholder="Например: у окна, в синей рубашке" value="${esc(o.name)}"><label for="ga">Аллергия или непереносимость</label><input id="ga" maxlength="80" placeholder="Например: орехи" value="${esc(o.a)}"><div class="bt"><button class="go" data-s>Сохранить</button>${t.guests.length>1?'<button class="alt" data-del>Убрать гостя</button>':''}<button class="alt" data-x>Отмена</button></div>`,b=>{
+  if('s'in b.dataset){o.name=$('gn').value.trim();o.a=$('ga').value.trim()}
+  else{if(t.lines.some(l=>l.g==g)){close();return toast('Сначала перенесите или уберите его блюда')}t.guests=t.guests.filter(x=>x!=o)}
+  save();close();draw()})}
+function line(i){const t=T(),l=t.lines[i];let to=l.g;const quick=D[l.d].bar?['без льда','со льдом','без сахара','с лимоном','подать сразу']:['без лука','без зелени','не острое','поострее','подать сразу','с собой'];
+ box(`<h2>${lname(l)}</h2>${l.s?`<p>Передано в ${time(l.s)}. Если убираете позицию, предупредите ${D[l.d].bar?'бар':'кухню'}.</p>`:`<label for="ln">Пожелание</label><input id="ln" maxlength="100" placeholder="Например: ${D[l.d].bar?'без льда':'без сметаны'}" value="${esc(l.n)}"><div class="ch">${quick.map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div>`}<label>Кто заказал</label><div class="ch" id="mv">${[...t.guests.map(g=>g.id),0].map(g=>`<button data-g="${g}" class="${g==to?'on':''}">${dot(g)}${esc(gname(t,g))}</button>`).join('')}</div><div class="bt"><button class="go" data-s>Сохранить</button><button class="alt" data-del>Убрать из заказа</button><button class="alt" data-x>Отмена</button></div>`,b=>{const s=b.dataset;
+  if(s.q){const v=$('ln').value.trim();if(!v.includes(s.q))$('ln').value=v?v+', '+s.q:s.q;return}
+  if(s.g!=null){to=+s.g;for(const c of $('mv').children)c.classList.toggle('on',c==b);return}
+  const u=snap();if('del'in s){t.lines.splice(i,1);toast('Убрано: '+D[l.d].n,u)}else{if($('ln'))l.n=$('ln').value.trim();l.g=to;
+   const k=t.lines.find(m=>m!=l&&m.d==l.d&&m.g==l.g&&(m.v||'')==(l.v||'')&&(m.n||'')==(l.n||'')&&m.s==l.s);if(k){k.q+=l.q;t.lines.splice(i,1)}}
+  save();close();draw()})}
+async function copy(txt,b){try{await navigator.clipboard.writeText(txt);b.textContent='Скопировано'}catch(e){b.textContent='Не удалось скопировать'}}
+function ticket(){const t=T(),m=new Map;for(const l of pend(t)){const k=[l.d,l.v,l.n].join('|');if(!m.has(k))m.set(k,{...l,q:0,who:[]});const o=m.get(k);o.q+=l.q;o.who.push(gname(t,l.g))}
+ const ord=Object.keys(D),r=[...m.values()].sort((a,b)=>ord.indexOf(a.d)-ord.indexOf(b.d)),al=t.guests.filter(g=>g.a).map(g=>gname(t,g.id)+': '+g.a);
+ const cat=o=>D[o.d].unit?`${o.q*100} г`:o.q;
+ const part=[['Кухня',r.filter(o=>!D[o.d].bar)],['Бар',r.filter(o=>D[o.d].bar)]].filter(x=>x[1].length);
+ const txt=([n,ls])=>[`${n}. Стол ${S.view}, ${time(Date.now())}`,...al.map(a=>'АЛЛЕРГИЯ! '+a),...ls.map(o=>`${cat(o)}${D[o.d].unit?'':' ×'} ${lname(o)}${o.n?' ('+o.n+')':''} [${o.who.join(', ')}]`)].join('\n');
+ box(`<h2>Стол ${S.view}, передать</h2>${al.map(a=>`<p class="al">Аллергия. ${esc(a)}</p>`).join('')}${part.map(([n,ls],i)=>`<div class="ph"><h3>${n}</h3><button class="alt" data-c="${i}">Скопировать</button></div>${ls.map(o=>`<div class="k"><b style="${D[o.d].unit?'font-size:15px;line-height:1.5':''}">${cat(o)}</b><div>${lname(o)}${o.n?`<small class="c">${esc(o.n)}</small>`:''}<small>${esc(o.who.join(', '))}</small></div></div>`).join('')}`).join('')}<p class="note">Покажите экран или скопируйте список в чат. Автоматической отправки пока нет.</p><div class="bt"><button class="go" data-s>Всё передано</button><button class="alt" data-x>Назад</button></div>`,b=>{
+  if('c'in b.dataset)return copy(txt(part[b.dataset.c]),b);const u=snap(),n=Date.now();pend(t).forEach(l=>l.s=n);save();close();draw();toast('Заказ отмечен как переданный',u)})}
+function bill(){const t=T(),sh=total(t,0),n=t.guests.filter(g=>total(t,g.id)).length?t.guests.filter(g=>total(t,g.id)):t.guests,part=Math.floor(sh/n.length);
+ let h='',x=[`Стол ${S.view}, счёт`];const ln=l=>{h+=`<div class="br"><span>${lname(l)}${D[l.d].unit||l.q>1?' × '+qty(l):''}</span><span>${money(price(l)*l.q)}</span></div>`;x.push(`  ${lname(l)} × ${qty(l)}: ${money(price(l)*l.q)}`)};
+ n.forEach((g,i)=>{const p=i==n.length-1?sh-part*(n.length-1):part,s=total(t,g.id)+p;h+=`<div class="br h"><span>${esc(gname(t,g.id))}</span><span>${money(s)}</span></div>`;x.push(`${gname(t,g.id)}: ${money(s)}`);t.lines.filter(l=>l.g==g.id&&price(l)).forEach(ln);if(p){h+=`<div class="br m"><span>Доля общих блюд</span><span>${money(p)}</span></div>`;x.push(`  Доля общих блюд: ${money(p)}`)}});
+ if(sh){h+=`<div class="br h"><span>Общие блюда, уже поделены</span><span>${money(sh)}</span></div>`;x.push('Общие блюда, уже поделены:');t.lines.filter(l=>l.g==0&&price(l)).forEach(ln)}
+ x.push('Итого: '+money(total(t)));
+ box(`<h2>Стол ${S.view}, счёт</h2>${h}<div class="tot" style="margin-top:16px;border-top:2px solid;padding-top:12px"><span>Итого</span><span>${money(total(t))}</span></div>${pend(t).length?'<p class="al" style="margin-top:12px">Есть блюда, которые ещё не переданы</p>':''}<div class="bt"><button class="go" data-s>Оплачено, закрыть стол</button><button class="alt" data-c>Скопировать счёт</button><button class="alt" data-x>Назад</button></div>`,b=>{
+  if('c'in b.dataset)return copy(x.join('\n'),b);S.closed.unshift({no:S.view,end:Date.now(),sum:total(t),t});S.closed=S.closed.slice(0,200);delete S.tables[S.view];S.view=null;save();close();show()})}
+function clearT(){box(`<h2>Очистить стол ${S.view}?</h2><p>Все блюда и гости будут удалены без счёта.</p><div class="bt"><button class="go" data-s>Очистить</button><button class="alt" data-x>Оставить</button></div>`,()=>{const id=S.view,o=T();delete S.tables[id];S.view=null;save();close();show();toast('Стол '+id+' очищен',()=>{if(S.tables[id]?.lines.length)return;S.tables[id]=o;save();show()})})}
+$('stopB').onclick=()=>{const f=()=>{const y=$('dlg').open?$('dlg').scrollTop:0;box(`<h2>Чего сегодня нет</h2>${MENU.map(m=>`<label>${m.n}</label><div class="ch">${m.items.map(d=>`<button data-i="${d.id}" class="${S.stop.includes(d.id)?'on':''}" aria-pressed="${S.stop.includes(d.id)}">${d.n}</button>`).join('')}</div>`).join('')}<div class="bt"><button class="go" data-x>Готово</button></div>`,b=>{const i=b.dataset.i;S.stop=S.stop.includes(i)?S.stop.filter(x=>x!=i):[...S.stop,i];save();f()});$('dlg').scrollTop=y};f()};
+$('histB').onclick=()=>{const day=new Date().toDateString(),c=S.closed.filter(x=>new Date(x.end).toDateString()==day);
+ box(`<h2>Закрыты сегодня</h2>${c.length?`<div class="tot"><span>${plural(c.length,'стол','стола','столов')}</span><span>${money(c.reduce((s,x)=>s+x.sum,0))}</span></div><p class="note">Нажмите на строку, чтобы вернуть стол в работу</p><br>`+c.map(x=>`<button class="opt" data-i="${S.closed.indexOf(x)}"><span>Стол ${x.no}, ${time(x.end)}</span><span>${money(x.sum)}</span></button>`).join(''):'<p>Здесь появятся оплаченные столы.</p>'}<div class="bt"><button class="alt" data-x>Закрыть</button></div>`,b=>{const x=S.closed[b.dataset.i];if(S.tables[x.no]?.lines.length){close();return toast(`Стол ${x.no} сейчас занят`)}S.closed.splice(b.dataset.i,1);S.tables[x.no]=x.t;S.count=Math.max(S.count,x.no);save();close();hall()})};
+const start=d=>{if(d?.S)S=d.S;if(S.view!=null&&!T())S.view=null;show()};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
