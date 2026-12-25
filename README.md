@@ -29,3 +29,4 @@
 - `site/ozon/` — iCertificates (icertificates.ru), новый дизайн, демо для клиента, закрыто от индексации → https://app.scanbusiness.info/ozon/
 - `site/prestige/` — «Престиж Окна Строй» (дома, окна, балконы, Петропавловск-Камчатский), новый сайт вместо prestigeoknastroy.ru на Тильде, демо для клиента, закрыто от индексации → https://app.scanbusiness.info/prestige/
 - `domains/magistral41.ru/` — «Магистраль» (щебень, ПГС, отсев, Камчатка), новый сайт вместо Тильды → https://magistral41.ru/ (Caddy: files/caddy/sites/magistral41.caddy в репозитории server; проверка без домена: https://magistral41.161-104-29-62.sslip.io/)
+- `domains/scanbusiness.info/magistral/` — картинки и шрифт для сайта «Магистраль» на Тильде (magistral41.ru). Не удалять: на них ссылается живой сайт
