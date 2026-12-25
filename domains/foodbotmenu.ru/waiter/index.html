@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<title>Заказы по столам</title>
-<meta name="claude:search" content="Приложение официанта для приёма заказов в ресторане. Официант выбирает стол и гостя, нажимает на фото блюда, и оно попадает в корзину этого гостя; заказ делится на список для кухни и список для бара, а счёт делится по гостям. Гранатовая шапка, крупные фото блюд, цветные метки гостей. Waiter order pad, restaurant POS, table ordering.">
+<title>Армения, заказы по столам</title>
+<meta name="claude:search" content="Приложение официанта ресторана «Армения» (Муйне, Вьетнам) для приёма заказов. Официант выбирает стол и гостя, нажимает на фото блюда, и оно попадает в корзину этого гостя; заказ делится на список для кухни и список для бара, а счёт делится по гостям. Гранатовая шапка, крупные фото блюд, цветные метки гостей. Waiter order pad, restaurant POS, table ordering.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#7d1231">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
@@ -35,7 +35,7 @@ input{background:var(--soft);border:1px solid var(--line);border-radius:12px;hei
 .row{display:flex;flex-wrap:wrap;gap:10px;max-width:1240px;margin:16px auto 0}
 </style>
 <section id="hall" class="screen">
-<div class="top"><h1>Заказы по столам</h1><p id="sum"></p></div>
+<div class="top"><div><h1>Армения</h1><p>Муйне, Вьетнам</p></div><p id="sum"></p></div>
 <div class="in"><div id="grid"></div>
 <div class="row"><button class="alt" id="addT">Добавить стол</button><button class="alt" id="delT">Убрать последний</button><button class="alt" id="stopB">Стоп-лист</button><button class="alt" id="histB">Закрытые столы</button></div></div>
 </section>
@@ -239,11 +239,11 @@ function ticket(){const t=T(),m=new Map;for(const l of pend(t)){const k=[l.d,l.v
  box(`<h2>Стол ${S.view}, передать</h2>${al.map(a=>`<p class="al">Аллергия. ${esc(a)}</p>`).join('')}${part.map(([n,ls],i)=>`<div class="ph"><h3>${n}</h3><button class="alt" data-c="${i}">Скопировать</button></div>${ls.map(o=>`<div class="k"><b style="${D[o.d].unit?'font-size:15px;line-height:1.5':''}">${cat(o)}</b><div>${lname(o)}${o.n?`<small class="c">${esc(o.n)}</small>`:''}<small>${esc(o.who.join(', '))}</small></div></div>`).join('')}`).join('')}<p class="note">Покажите экран или скопируйте список в чат. Автоматической отправки пока нет.</p><div class="bt"><button class="go" data-s>Всё передано</button><button class="alt" data-x>Назад</button></div>`,b=>{
   if('c'in b.dataset)return copy(txt(part[b.dataset.c]),b);const u=snap(),n=Date.now();pend(t).forEach(l=>l.s=n);save();close();draw();toast('Заказ отмечен как переданный',u)})}
 function bill(){const t=T(),sh=total(t,0),n=t.guests.filter(g=>total(t,g.id)).length?t.guests.filter(g=>total(t,g.id)):t.guests,part=Math.floor(sh/n.length);
- let h='',x=[`Стол ${S.view}, счёт`];const ln=l=>{h+=`<div class="br"><span>${lname(l)}${D[l.d].unit||l.q>1?' × '+qty(l):''}</span><span>${money(price(l)*l.q)}</span></div>`;x.push(`  ${lname(l)} × ${qty(l)}: ${money(price(l)*l.q)}`)};
+ let h='',x=['Ресторан «Армения», Муйне, Вьетнам',`Стол ${S.view}, счёт`];const ln=l=>{h+=`<div class="br"><span>${lname(l)}${D[l.d].unit||l.q>1?' × '+qty(l):''}</span><span>${money(price(l)*l.q)}</span></div>`;x.push(`  ${lname(l)} × ${qty(l)}: ${money(price(l)*l.q)}`)};
  n.forEach((g,i)=>{const p=i==n.length-1?sh-part*(n.length-1):part,s=total(t,g.id)+p;h+=`<div class="br h"><span>${esc(gname(t,g.id))}</span><span>${money(s)}</span></div>`;x.push(`${gname(t,g.id)}: ${money(s)}`);t.lines.filter(l=>l.g==g.id&&price(l)).forEach(ln);if(p){h+=`<div class="br m"><span>Доля общих блюд</span><span>${money(p)}</span></div>`;x.push(`  Доля общих блюд: ${money(p)}`)}});
  if(sh){h+=`<div class="br h"><span>Общие блюда, уже поделены</span><span>${money(sh)}</span></div>`;x.push('Общие блюда, уже поделены:');t.lines.filter(l=>l.g==0&&price(l)).forEach(ln)}
  x.push('Итого: '+money(total(t)));
- box(`<h2>Стол ${S.view}, счёт</h2>${h}<div class="tot" style="margin-top:16px;border-top:2px solid;padding-top:12px"><span>Итого</span><span>${money(total(t))}</span></div>${pend(t).length?'<p class="al" style="margin-top:12px">Есть блюда, которые ещё не переданы</p>':''}<div class="bt"><button class="go" data-s>Оплачено, закрыть стол</button><button class="alt" data-c>Скопировать счёт</button><button class="alt" data-x>Назад</button></div>`,b=>{
+ box(`<h2>Стол ${S.view}, счёт</h2><p class="note" style="margin:-10px 0 0">Ресторан «Армения», Муйне, Вьетнам</p>${h}<div class="tot" style="margin-top:16px;border-top:2px solid;padding-top:12px"><span>Итого</span><span>${money(total(t))}</span></div>${pend(t).length?'<p class="al" style="margin-top:12px">Есть блюда, которые ещё не переданы</p>':''}<div class="bt"><button class="go" data-s>Оплачено, закрыть стол</button><button class="alt" data-c>Скопировать счёт</button><button class="alt" data-x>Назад</button></div>`,b=>{
   if('c'in b.dataset)return copy(x.join('\n'),b);S.closed.unshift({no:S.view,end:Date.now(),sum:total(t),t});S.closed=S.closed.slice(0,200);delete S.tables[S.view];S.view=null;save();close();show()})}
 function clearT(){box(`<h2>Очистить стол ${S.view}?</h2><p>Все блюда и гости будут удалены без счёта.</p><div class="bt"><button class="go" data-s>Очистить</button><button class="alt" data-x>Оставить</button></div>`,()=>{const id=S.view,o=T();delete S.tables[id];S.view=null;save();close();show();toast('Стол '+id+' очищен',()=>{if(S.tables[id]?.lines.length)return;S.tables[id]=o;save();show()})})}
 $('stopB').onclick=()=>{const f=()=>{const y=$('dlg').open?$('dlg').scrollTop:0;box(`<h2>Чего сегодня нет</h2>${MENU.map(m=>`<label>${m.n}</label><div class="ch">${m.items.map(d=>`<button data-i="${d.id}" class="${S.stop.includes(d.id)?'on':''}" aria-pressed="${S.stop.includes(d.id)}">${d.n}</button>`).join('')}</div>`).join('')}<div class="bt"><button class="go" data-x>Готово</button></div>`,b=>{const i=b.dataset.i;S.stop=S.stop.includes(i)?S.stop.filter(x=>x!=i):[...S.stop,i];save();f()});$('dlg').scrollTop=y};f()};
