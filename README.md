@@ -31,3 +31,4 @@
 - `domains/magistral41.ru/` — «Магистраль» (щебень, ПГС, отсев, Камчатка), новый сайт вместо Тильды → https://magistral41.ru/ (Caddy: files/caddy/sites/magistral41.caddy в репозитории server; проверка без домена: https://magistral41.161-104-29-62.sslip.io/)
 - `domains/scanbusiness.info/magistral/` — картинки и шрифт для сайта «Магистраль» на Тильде (magistral41.ru). Не удалять: на них ссылается живой сайт
 - `site/stonetravel/` — Stone Travel (джип-туры по Камчатке), новый сайт вместо stonetravel.site на Тильде, демо для клиента, закрыто от индексации → https://app.scanbusiness.info/stonetravel/
+  - `site/stonetravel/admin/` — админка туров (открывать по ссылке с ключом `#КЛЮЧ`). Данные — таблица `stone_tours`, RPC `stone_*`, загрузка фото — функция `stone-upload`, бакет `stone-media` в Supabase (проект la-ban-vietnam-compass). Страницы собраны заранее, правки из админки подставляет `assets/app.js`; новые туры открываются на `tur/?id=…`
