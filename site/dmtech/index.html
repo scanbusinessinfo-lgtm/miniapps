@@ -98,15 +98,20 @@ details p{margin-top:12px;color:#c3c3ca;font-size:15px}
  #hero .copy p{font-size:16px;max-width:34ch}
  .tag>span{left:22px;bottom:14px;font-size:13px;padding:7px 9px}.tag.l>span{right:22px}
  .tag::before{width:27px}
- .panel>div{right:16px;width:auto;bottom:18px}
+ .panel>div{left:0;right:0;width:auto;bottom:0;padding:8px 16px 18px}
  .more h2{font-size:24px;padding-top:8px}.more p{margin-top:8px}.links{margin-top:12px}.links .btn{padding:0 14px;min-height:44px}
- #graph .copy{right:0;max-width:none;padding:0}#graph .step{padding:20px var(--g) 5vh}
- #pip{width:36vw;top:112px;bottom:auto;right:16px}#pip span{font-size:12px;padding:4px 7px}
+ #pip{display:none}
+ .copy,.copy.right,#hero .copy,#graph .copy{left:0;right:0;bottom:0;width:auto;max-width:none;padding:0}
+ .copy:not(.steps),.step,#graph .step,.panel.on>div{background:var(--now,transparent)}
+ .copy:not(.steps),#hero .copy,.step,#graph .step{padding:10px var(--g) 4.5vh}
+ .copy:not(.steps)::before,.step::before,.panel.on>div::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:30px;background:linear-gradient(to top,var(--now,transparent),transparent);pointer-events:none}
+ .step{position:relative}
+ #graph .step+.step h2{font-size:clamp(23px,6.6vw,40px)}
  .art a,.art a.b{grid-column:1/-1;min-height:170px}
  footer{grid-template-columns:minmax(0,1fr)}
 }
 /* без WebGL: обычная страница, всё видно */
-.nogl .nav{position:absolute}.nogl .pin{padding:110px var(--g) 60px}
+.nogl .copy,.nogl .step{background:none!important}.nogl .step::before,.nogl .copy::before,.nogl .panel>div::before{display:none}.nogl .nav{position:absolute}.nogl .pin{padding:110px var(--g) 60px}
 .nogl .copy,.nogl .copy.right,.nogl #hero .copy{position:relative;inset:0;margin-top:24px}
 .nogl .tag{position:static;opacity:1;transform:none;display:inline-block;margin:0 10px 10px 0}.nogl .tag>span{position:static;display:block}.nogl .tag::before,.nogl .tag::after{display:none}
 .nogl #graph .step{background:none;padding:0}.nogl .steps{gap:44px}
@@ -4253,6 +4258,7 @@ bgS.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({de
  fragmentShader:`varying vec2 v;uniform vec3 a,b;uniform float y,r,n;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5);}
  void main(){float c=1./n,cy=c*r;float d=y-v.y;float row=floor(d/cy);float k=h(vec2(floor(v.x/c),7.));float on=d<0.?0.:step(k*4.,row+.99);gl_FragColor=vec4(mix(a,b,on),1.);}`})));
 const raw=c=>{const n=parseInt(c.slice(1),16);return[(n>>16)/255,(n>>8&255)/255,(n&255)/255]};
+const css=c=>`rgba(${c.map(x=>Math.round(x*255))},.996)`;
 const setRaw=(u,c)=>u.value.setRGB(c[0],c[1],c[2],THREE.LinearSRGBColorSpace);
 
 /* ---------- режиссура: состояние блоков, камера, фон по прогрессу главы ---------- */
@@ -4281,7 +4287,15 @@ const place=(k,w,h,uw,uh,sx,sy,mx=0,my=0)=>{const T=Math.tan(15*Math.PI/180),asp
 
 let W=0,H=0,VH=0,sy=scrollY,mx=0,my=0,tx=0,ty=0,ptr=false,phoneUI=false,last=0,slow=0,fr=0,intro=calm?1:0,active=-1;
 const size=()=>{W=document.documentElement.clientWidth;H=canvas.clientHeight;VH=secs[0].pin.clientHeight;phoneUI=W<=820;R.setPixelRatio(dpr);R.setSize(W,H,false);bgU.r.value=W/H;
-  secs.forEach(s=>{s.top=s.el.offsetTop;s.len=s.el.offsetHeight-VH});end=$('#more').offsetTop};let end=1e9;
+  secs.forEach(s=>{s.top=s.el.offsetTop;s.len=s.el.offsetHeight-VH});end=$('#more').offsetTop;
+  // высота текста каждого шага: на телефоне объект занимает только место над ним
+  secs.forEach(s=>s.th=(s.steps.length?s.steps:$$('.copy',s.el)).map(e=>e.offsetHeight));
+  pth=$$('.panel').map(P=>{if(phoneUI)P.style.cssText=`left:0;width:${W}px`;return $('h3',P).offsetHeight+$('.more>div',P).scrollHeight+26});nav=$('#nav').offsetHeight};let pth=[],nav=80;
+// верх текста в главе s при прогрессе p; на стыке шагов меняется плавно
+const textTop=(s,p)=>{const c=cuts[s.id]||[];let h=s.th[0]||0;c.forEach((x,i)=>h=mix(h,s.th[i+1],span(p,x-.05,x+.05)));return VH-h};
+// кадр на телефоне: доля высоты под объект и сдвиг его центра
+const zone=(top,bot,h)=>[Math.max(.08,(bot-top)/h)*.94,.5-(top+bot)/2/h];
+const phoneCam=(s,k)=>{if(phoneUI&&s.id=='phone'){k[0]=k[1]=k[2]=0;k[5]=20;k[6]=31}return k};let end=1e9;
 size();addEventListener('resize',size);document.fonts.ready.then(size);
 if(matchMedia('(hover:hover)').matches&&!calm)addEventListener('pointermove',e=>{tx=e.clientX/W*2-1;ty=e.clientY/H*2-1;ptr=true});
 
@@ -4293,9 +4307,10 @@ const adj=nodes.map((_,i)=>edges.flatMap(([a,b])=>a==i?[b]:b==i?[a]:[]));const r
 const onRoute=(t,o)=>{const i=Math.floor(t)%(route.length-1),f=ease(t%1),a=nodes[route[i]],b=nodes[route[i+1]];return o.set(mix(a[0],b[0],f),mix(a[1],b[1],f),mix(a[2],b[2],f))};
 const c2p=new THREE.Vector3(0,4,10),c2l=new THREE.Vector3(),dir=new THREE.Vector3();
 
-const panels=$$('.panel'),pc=['#005cfa','#764aef','#07c755'].map(c=>new THREE.Color(c));
-const PK=[[0,1,0,0],[.14,.34,.33,.33],[.24,.6,.2,.2],[.4,.6,.2,.2],[.48,.2,.6,.2],[.64,.2,.6,.2],[.72,.2,.2,.6],[.86,.2,.2,.6],[.97,0,0,1],[1,0,0,1]];
-const weights=p=>{let i=0;while(i<PK.length-2&&p>PK[i+1][0])i++;const a=PK[i],b=PK[i+1],t=ease((p-a[0])/(b[0]-a[0]));return[1,2,3].map(j=>mix(a[j],b[j],t))};
+const pcs=['#005cfa','#764aef','#07c755'],panels=$$('.panel'),pc=pcs.map(c=>new THREE.Color(c));panels.forEach((P,i)=>P.firstElementChild.style.setProperty('--now',pcs[i]+'fe'));
+const PD=[[0,1,0,0],[.14,.34,.33,.33],[.24,.6,.2,.2],[.4,.6,.2,.2],[.48,.2,.6,.2],[.64,.2,.6,.2],[.72,.2,.2,.6],[.86,.2,.2,.6],[.97,0,0,1],[1,0,0,1]];
+const PM=[[0,1,0,0],[.14,.68,.16,.16],[.4,.68,.16,.16],[.48,.24,.6,.16],[.64,.24,.6,.16],[.72,.24,.14,.62],[.86,.24,.14,.62],[.97,0,0,1],[1,0,0,1]];
+const weights=p=>{const PK=phoneUI?PM:PD;let i=0;while(i<PK.length-2&&p>PK[i+1][0])i++;const a=PK[i],b=PK[i+1],t=ease((p-a[0])/(b[0]-a[0]));return[1,2,3].map(j=>mix(a[j],b[j],t))};
 
 function frame(now){requestAnimationFrame(frame);
   const dt=Math.min(.05,(now-last)/1000||.016);last=now;
@@ -4313,19 +4328,19 @@ function frame(now){requestAnimationFrame(frame);
   // состояние кубиков
   let A,B,T;if(w.t>0){A=s.st.at(-1);B=n.st[0];T=w.t}else if(s.st.length>1){A=s.st[0];B=s.st[1];T=s.id=='house'?span(w.p,.32,.7):span(w.p,.36,.72)}else{A=B=s.st[0];T=0}
   U.uA.value=A;U.uB.value=B;U.uT.value=T;
-  const e=ease(w.t),sh=x=>phoneUI?[0,{phone:.14,growth:.12}[x.id]??.2]:x.sh;
-  let k=camAt(s,w.p),o=sh(s);
+  const e=ease(w.t),sh=(x,p)=>{if(!phoneUI)return x.sh;const z=x.id=='trio'?zone(nav+4,VH*(w.t?1:.68)-pth[p>.5?2:0]-14,H):zone(nav+6,textTop(x,p)-14,H);return[0,z[1],z[0]]};
+  let k=phoneCam(s,camAt(s,w.p)),o=sh(s,w.p);
   const wt=s.id=='trio'?weights(w.p):null;
-  if(s.id=='trio'){k=[w.p>.5?DX:-DX,0,0,0,0,22,21];o=phoneUI?[0,.2]:[0,.12]}
-  if(w.t>0){let b=camAt(n,0),oo=sh(n);if(n.id=='trio'){b=[-DX,0,0,0,0,22,21];oo=phoneUI?[0,.2]:[0,.12]}
+  if(s.id=='trio'){k=[w.p>.5?DX:-DX,0,0,0,0,22,21];if(!phoneUI)o=[0,.12]}
+  if(w.t>0){let b=phoneCam(n,camAt(n,0)),oo=sh(n,0);if(n.id=='trio'){b=[-DX,0,0,0,0,22,21];if(!phoneUI)oo=[0,.12]}
     while(b[3]-k[3]>Math.PI)b[3]-=2*Math.PI;while(b[3]-k[3]<-Math.PI)b[3]+=2*Math.PI;
-    k=k.map((x,i)=>mix(x,b[i],e));k[5]+=Math.sin(e*Math.PI)*10;k[6]+=Math.sin(e*Math.PI)*8;o=[mix(o[0],oo[0],e),mix(o[1],oo[1],e)]}
-  const uw=phoneUI?.94:.56,uh=phoneUI?.54:.86;
+    k=k.map((x,i)=>mix(x,b[i],e));k[5]+=Math.sin(e*Math.PI)*10;k[6]+=Math.sin(e*Math.PI)*8;o=o.map((x,i)=>mix(x,oo[i],e))}
+  const uw=phoneUI?.94:.56,uh=phoneUI?o[2]:.86;
 
   // свет следует за целью, тени считаются один раз на кадр
   const Lx=wt?0:k[0],ex=wt||n?.id=='trio'?58:36,sc=sun.shadow.camera;if(sc.right!=ex){sc.right=ex;sc.left=-ex;sc.updateProjectionMatrix()}sun.target.position.set(Lx,k[1],k[2]);sun.position.set(Lx+16,k[1]+38,k[2]+34);
   const fs=w.t>.5?n:s,fo=w.t?Math.abs(w.t*2-1):1;floor.visible=!!fs.fo;if(fs.fo){floor.position.y=fs.floor;floor.material.opacity=fs.fo*ease(fo)}
-  const gi=s.id=='graph'&&!w.t?1:0;pulse.visible=!!gi;const rt=(calm?2.4:time*.55);
+  const gi=s.id=='graph'&&!w.t?1:0,pip=gi&&!phoneUI;pulse.visible=!!gi;const rt=(calm?2.4:time*.55);
   if(gi)onRoute(rt,pulse.position);
   R.shadowMap.needsUpdate=true;
 
@@ -4349,7 +4364,8 @@ function frame(now){requestAnimationFrame(frame);
       R.setViewport(x,y,pw,ph);R.setScissor(x,y,pw,ph);R.setClearColor(pc[i],1);R.clear();
       const turn=(calm?.5:Math.sin(time*.35+i)*.35+w.p*1.6-.7+(i==1?.35:0));
       const open=span(q,.3,.6);
-      if(phoneUI)place([(i-1)*DX,0,0,turn,.2,20,21],pw,ph,mix(.42,.8,open),mix(i?.86:.5,i?.5:.42,open),mix(.22,0,open),mix(i?0:-.17,i?.2:.15,open));
+      if(phoneUI){const top=i?10:nav+2,zo=zone(top,lp-pth[i]-12,ph),zc=zone(top,lp-10,ph);
+        place([(i-1)*DX,0,0,turn,.2,20,22],pw,ph,mix(.4,.8,open),mix(zc[0],zo[0],open),mix(.26,0,open),mix(zc[1],zo[1],open))}
       else place([(i-1)*DX,0,0,turn+mx*.1,.18+my*.05,18,21],pw,ph,mix(.86,.8,open),mix(.6,.55,open),0,.15);
       U.uX.value=(i-1)*DX;R.render(scene,cam);U.uX.value=999});
     R.setScissorTest(false);R.setClearColor(0,1)}
@@ -4357,16 +4373,17 @@ function frame(now){requestAnimationFrame(frame);
   if(!wt&&n?.id=='trio')panels.forEach((P,i)=>{P.style.cssText=i?'visibility:hidden':'inset:0';P.classList.toggle('on',!i)});
 
   // камера 2
-  if(gi){const r=$('#pip').getBoundingClientRect();onRoute(rt+.12,c2l);onRoute(rt-.35,dir);dir.sub(c2l);if(dir.length()<.5)dir.set(0,0,1);dir.normalize();
+  if(pip){const r=$('#pip').getBoundingClientRect();onRoute(rt+.12,c2l);onRoute(rt-.35,dir);dir.sub(c2l);if(dir.length()<.5)dir.set(0,0,1);dir.normalize();
     v.copy(pulse.position).addScaledVector(dir,8);v.y+=3.4;c2p.lerp(v,calm?1:.05);cam2.position.copy(c2p);cam2.lookAt(pulse.position);cam2.aspect=r.width/r.height;cam2.updateProjectionMatrix();
     const y=H-r.bottom;R.setScissorTest(true);R.setViewport(r.left,y,r.width,r.height);R.setScissor(r.left,y,r.width,r.height);R.setClearColor('#2a1470',1);R.clear();R.render(scene,cam2);R.setScissorTest(false);R.setClearColor(0,1)}
 
   // шаги и метки, привязанные к точкам 3D-объекта
   secs.forEach(c=>{if(Math.abs(c.i-wy.i)>1)return;const out=clamp((Y-c.top-c.len)/VH);
-    c.text.forEach(el=>{el.style.opacity=1-span(out,.06,phoneUI?.3:.5)});const p=clamp((Y-c.top)/c.len);
+    c.pin.style.setProperty('--now',css(bgAt(c,clamp((Y-c.top)/c.len))));
+    c.text.forEach(el=>{el.style.opacity=1-(phoneUI?span(out,.01,.1):span(out,.06,.5))});const p=clamp((Y-c.top)/c.len);
     if(c.steps.length){const j=cuts[c.id].filter(x=>p>=x).length;c.steps.forEach((el,i)=>el.classList.toggle('on',i==j))}
     c.tags.forEach(el=>{const id=el.dataset.a,a=anchors[id],r=show[id],on=c==s&&!w.t&&w.p>=r[0]&&w.p<=r[1]&&(w.i<1||intro>=1);
-      if(c!=s){el.classList.remove('on');return}v.set(a[0],id=='you'?mix(9.4,2.3,T):a[1],a[2]).project(cam);el.classList.toggle('on',on&&Math.abs(v.x)<1&&(.5-v.y*.5)*H<VH-10&&v.y<.92);
+      if(c!=s){el.classList.remove('on');return}v.set(a[0],id=='you'?mix(9.4,2.3,T):a[1],a[2]).project(cam);el.classList.toggle('on',on&&Math.abs(v.x)<1&&(.5-v.y*.5)*H<(phoneUI?textTop(s,w.p)-6:VH-10)&&v.y<.92);
       const x=clamp((v.x*.5+.5)*W,12,W-12),yy=clamp((.5-v.y*.5)*H,70,VH-20),sp=el.firstElementChild.offsetWidth+(phoneUI?22:46);
       const base=el.dataset.l??=el.classList.contains('l')?'1':'';el.classList.toggle('l',base?x-sp>8:x+sp>W-8);
       el.style.transform=`translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0)`})});
