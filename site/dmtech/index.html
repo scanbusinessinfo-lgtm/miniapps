@@ -123,20 +123,20 @@ details p{margin-top:12px;color:#c3c3ca;font-size:15px}
 
 <header class="nav" id="nav">
   <a class="logo" href="#hero" aria-label="Детмир Тех, наверх">детмир<br>тех</a>
-  <a href="https://dmtech.team/developers">Инженеры</a>
-  <a href="https://dmtech.team/designers">Дизайнеры</a>
-  <a href="https://dmtech.team/products">Продакты</a>
-  <a href="https://dmtech.team/researchers">UX-исследователи</a>
-  <a href="https://dmtech.team/managers">Проджекты</a>
+  <a href="developers/">Инженеры</a>
+  <a href="designers/">Дизайнеры</a>
+  <a href="products/">Продакты</a>
+  <a href="researchers/">UX-исследователи</a>
+  <a href="managers/">Проджекты</a>
   <a class="btn" href="https://hh.ru/employer/4880#tex">Вакансии</a>
   <button id="burger" aria-expanded="false" aria-controls="menu">Меню</button>
 </header>
 <nav id="menu" hidden aria-label="Меню">
-  <a href="https://dmtech.team/developers">Инженеры</a>
-  <a href="https://dmtech.team/designers">Дизайнеры</a>
-  <a href="https://dmtech.team/products">Продакты</a>
-  <a href="https://dmtech.team/researchers">UX-исследователи</a>
-  <a href="https://dmtech.team/managers">Проджекты</a>
+  <a href="developers/">Инженеры</a>
+  <a href="designers/">Дизайнеры</a>
+  <a href="products/">Продакты</a>
+  <a href="researchers/">UX-исследователи</a>
+  <a href="managers/">Проджекты</a>
   <a href="https://blog.dmte.ch/">Блог</a>
   <a href="https://www.youtube.com/@detmirtech">Ютуб-канал</a>
 </nav>
@@ -214,11 +214,11 @@ details p{margin-top:12px;color:#c3c3ca;font-size:15px}
   </div>
   <h2>Команды</h2>
   <div class="teams">
-    <a href="https://dmtech.team/developers">Инженеры<span>→</span></a>
-    <a href="https://dmtech.team/designers">Дизайнеры<span>→</span></a>
-    <a href="https://dmtech.team/products">Продакты<span>→</span></a>
-    <a href="https://dmtech.team/researchers">Исследователи<span>→</span></a>
-    <a href="https://dmtech.team/managers">Проджекты<span>→</span></a>
+    <a href="developers/">Инженеры<span>→</span></a>
+    <a href="designers/">Дизайнеры<span>→</span></a>
+    <a href="products/">Продакты<span>→</span></a>
+    <a href="researchers/">UX-исследователи<span>→</span></a>
+    <a href="managers/">Проджекты<span>→</span></a>
   </div>
   <footer>
     <div><a class="logo" style="text-decoration:none;font-size:30px" href="#hero">детмир<br>тех</a><p style="margin-top:12px;max-width:24ch">Делаем IT для Детского мира, Зоозавра и Ещё</p></div>
@@ -4325,6 +4325,7 @@ function frame(now){requestAnimationFrame(frame);
   // цвет навигации по тому, что под ней
   const under=Y+44>end?null:secs.filter(s=>s.top<=Y+44).pop();$('#nav').style.color=!menu.hidden?'#0b0b0d':under?(under.id=='trio'&&where(sy).p>.9?'#0b0b0d':under.ink):'#fff';
   $('#nav').style.background=under||!menu.hidden?'':'#0b0b0dfa';
+  canvas.style.visibility=Y>end?'hidden':'';
   if(Y>end)return;
   if(document.visibilityState=='hidden')return;
   if(fr++>40&&dt<.05){slow=mix(slow,dt,.05);if(slow>.026&&dpr>1){dpr=Math.max(1,dpr-.25);slow=0;size()}}
