@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Большой Ковш</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Экскаваторы, погрузчики, тракторы и уборочные машины из Китая: проверка на месте, оформление и доставка.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--teal:#0b7c74;--ink:#16191a;--mute:#566063;--line:#d5dbdc;--g:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,76px)}h3{font-size:clamp(22px,2.2vw,32px);line-height:1.12}p{margin:0;text-wrap:pretty}
+a{color:inherit}a,button,input,select{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;background:var(--ink);color:#fff;font:600 17px "Golos Text",sans-serif;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);transition:background .2s,color .2s}
+.btn:hover{background:var(--teal)}
+section{background:#fff}section:not(#hero){border-top:3px solid var(--ink)}
+#gl{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s}#gl.on{opacity:1}
+.up{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<style>
+#hero{height:100svh;min-height:600px;touch-action:pan-y;overflow:clip}
+nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:20px var(--g);font-weight:500}
+nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav a:hover:not(.logo){text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.logo{font:400 19px/1 "Dela Gothic One",sans-serif;gap:12px;margin-right:auto}.logo svg{width:52px;height:30px;overflow:visible}
+#hero h1{position:relative;z-index:2;pointer-events:none;padding:clamp(92px,13svh,132px) var(--g) 0;font-size:clamp(38px,8.3vw,150px);letter-spacing:-.015em;line-height:.98}
+#hero .foot{position:absolute;z-index:2;left:var(--g);bottom:clamp(22px,5svh,52px);width:min(370px,calc(100% - 2*var(--g)))}
+#hero .foot p{font-size:18px;margin-bottom:20px;font-weight:500}
+#hint{position:absolute;z-index:2;right:var(--g);bottom:16px;font-size:15px;font-weight:500;text-align:right}
+@media(max-width:760px){nav .l:not(:last-child){display:none}#hero .foot p{font-size:16px;margin-bottom:14px}#hint{display:none}#hero h1{font-size:clamp(35px,11.2vw,84px);padding-top:86px}}
+</style>
+<section id="hero">
+  <nav>
+    <a class="logo" href="#hero"><svg viewBox="0 0 52 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5 12 3 21 9 31 12 33 26 48 27 50 13 31 12"/><g fill="currentColor" stroke="none"><circle cx="2" cy="5" r="3"/><circle cx="12" cy="3" r="3"/><circle cx="21" cy="9" r="3"/><circle cx="31" cy="12" r="3"/><circle cx="33" cy="26" r="3"/><circle cx="48" cy="27" r="3"/><circle cx="50" cy="13" r="3"/></g></svg>Большой Ковш</a>
+    <a class="l" href="#park">Техника</a><a class="l" href="#check">Проверка</a><a class="l" href="#route">Маршрут</a><a class="l" href="#price">Цена</a><a class="l" href="#order">Заявка</a>
+  </nav>
+  <h1>Тяжёлая техника из&nbsp;Китая</h1>
+  <div class="foot"><p>Экскаваторы, погрузчики, тракторы и уборочные машины. Проверяем на месте, оформляем и привозим к вам на площадку.</p><a class="btn" href="#park">Посмотреть технику</a></div>
+  <p id="hint">Ведите курсором: ковш идёт следом</p>
+</section>
+
+<style>
+#park{padding:clamp(56px,9svh,110px) var(--g) clamp(48px,8svh,90px);position:relative;z-index:2}
+#park ul{list-style:none;margin:clamp(28px,5svh,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(36px,5vw,72px) clamp(24px,3.5vw,56px)}
+#park li{grid-column:span 2;display:flex;flex-direction:column}#park li:nth-child(-n+2){grid-column:span 3}
+.shot{display:flex;align-items:flex-end;justify-content:center;height:clamp(200px,24vw,340px);margin-bottom:22px}#park li:nth-child(-n+2) .shot{height:clamp(230px,34vw,500px)}
+.shot img{max-width:100%;max-height:100%;width:auto;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.shot:hover img{transform:scale(1.035)}
+#park p{color:var(--mute);margin:8px 0 6px}.go{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--teal);text-underline-offset:5px;text-decoration-thickness:2px}
+@media(max-width:860px){#park ul{grid-template-columns:minmax(0,1fr)}#park li,#park li:nth-child(-n+2){grid-column:auto}.shot,#park li:nth-child(-n+2) .shot{height:min(74vw,420px)}}
+</style>
+<section id="park"><h2>Пять машин. Каждую можно разобрать</h2><ul><li><a class="shot" href="#xd20ev" aria-label="Разобрать: Rhinoceros XD20EV"><img src="img/m-ev.webp" alt="Rhinoceros XD20EV" width="1485" height="1407"></a><h3>Rhinoceros XD20EV</h3><p>Электрический мини-экскаватор, 2 т, глубина 2,15 м</p><a class="go" href="#xd20ev">Разобрать</a></li><li><a class="shot" href="#sl60w" aria-label="Разобрать: Shantui SL60W"><img src="img/m-sl.webp" alt="Shantui SL60W" width="1571" height="834"></a><h3>Shantui SL60W</h3><p>Фронтальный погрузчик 6 т, ковш 3,5 м³</p><a class="go" href="#sl60w">Разобрать</a></li><li><a class="shot" href="#xgh1900x" aria-label="Разобрать: XCMG XGH1900X"><img src="img/m-sw.webp" alt="XCMG XGH1900X" width="1575" height="1540"></a><h3>XCMG XGH1900X</h3><p>Электрическая подметальная машина, 1,9 м, до 19 000 м²/ч</p><a class="go" href="#xgh1900x">Разобрать</a></li><li><a class="shot" href="#tractor-260" aria-label="Разобрать: Тяжёлый трактор 4×4"><img src="img/m-tr.webp" alt="Тяжёлый трактор 4×4" width="1010" height="795"></a><h3>Тяжёлый трактор 4×4</h3><p>Колёсный трактор, класс 240–260 л.с., масса около 8 т</p><a class="go" href="#tractor-260">Разобрать</a></li><li><a class="shot" href="#tractor-loader" aria-label="Разобрать: Трактор с погрузчиком"><img src="img/m-av.webp" alt="Трактор с погрузчиком" width="1590" height="1208"></a><h3>Трактор с погрузчиком</h3><p>Трактор 4×4 с челюстным ковшом, ковш 4 в 1, кабина</p><a class="go" href="#tractor-loader">Разобрать</a></li></ul></section>
+
+<style>
+.take{height:460svh}.take .pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
+.take canvas{position:absolute;inset:0;width:100%;height:100%}
+.take .txt{position:absolute;left:var(--g);top:50%;transform:translateY(-50%);width:min(400px,34vw);transition:opacity .4s,visibility .4s}
+.take h2{font-size:clamp(30px,3.5vw,58px)}.take .kind{font-weight:600;color:var(--teal);margin-top:12px}.take .nt{margin-top:12px}
+.take dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:22px 0;border-top:3px solid var(--ink);padding-top:16px}.take dt{font-size:14px;color:var(--mute)}.take dd{margin:0;font-weight:600;font-size:18px;line-height:1.25}
+.src{display:block;font-size:13px;color:var(--mute);margin-top:14px}
+.take .cnt{position:absolute;left:var(--g);bottom:24px;font-weight:600;opacity:0;transition:opacity .4s}
+.take:not([data-s=shut]) .txt{opacity:0;visibility:hidden}.take[data-s=open] .cnt{opacity:1}
+.labels{list-style:none;margin:0;padding:0;font-weight:600;font-size:14px;line-height:1.15}.labels li{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff}
+@media(max-width:860px),(max-aspect-ratio:1/1){.take .txt{top:0;bottom:0;transform:none;width:auto;right:var(--g);display:flex;flex-direction:column;padding:26px 0 20px;pointer-events:none}.take .txt>*{pointer-events:auto}.take .nt{display:none}.take h2{font-size:clamp(26px,7.4vw,44px)}.take .kind{margin-top:6px}.take dl{margin:auto 0 14px;gap:8px 18px;padding-top:12px}.take dd{font-size:16px}.take .src{margin-top:10px}.labels{font-size:13px}}
+</style>
+<section class="take" id="xd20ev" data-k="ev" data-s="shut"><div class="pin up">
+  <canvas role="img" aria-label="Rhinoceros XD20EV: фотография разбирается на 22 узла и собирается обратно при прокрутке"></canvas><ul class="labels"></ul>
+  <div class="txt"><h2>Rhinoceros XD20EV</h2><p class="kind">Электрический мини-экскаватор</p><p class="nt">Работает без выхлопа и почти без шума, поэтому подходит для дворов, подвалов и теплиц. Гусеницы сдвигаются до 99 см.</p>
+  <dl><div><dt>Рабочая масса</dt><dd>2 000 кг</dd></div><div><dt>Глубина копания</dt><dd>2,15 м</dd></div><div><dt>Высота копания</dt><dd>3,28 м</dd></div><div><dt>Электромотор</dt><dd>5 кВт</dd></div><div><dt>Ковш</dt><dd>0,045 м³</dd></div><div><dt>Ширина</dt><dd>0,99–1,24 м</dd></div></dl>
+  <button class="btn" type="button" data-ask="Rhinoceros XD20EV">Запросить цену</button><a class="src" href="https://quadtrac.pro/electro-ekskavator-rhinoceros-xn20ev">Данные близкой модели XN20EV, quadtrac.pro</a></div>
+  <p class="cnt">22 узла. Листайте дальше, и машина соберётся</p>
+</div></section>
+<section class="take" id="sl60w" data-k="sl" data-s="shut"><div class="pin up">
+  <canvas role="img" aria-label="Shantui SL60W: фотография разбирается на 16 узлов и собирается обратно при прокрутке"></canvas><ul class="labels"></ul>
+  <div class="txt"><h2>Shantui SL60W</h2><p class="kind">Фронтальный погрузчик 6 т</p><p class="nt">Для карьеров, складов сыпучих материалов и погрузки самосвалов. Полный цикл занимает 11,8 секунды.</p>
+  <dl><div><dt>Грузоподъёмность</dt><dd>6 т</dd></div><div><dt>Ковш</dt><dd>3,5 м³</dd></div><div><dt>Масса</dt><dd>19,5–21 т</dd></div><div><dt>Двигатель</dt><dd>175 кВт</dd></div><div><dt>Высота выгрузки</dt><dd>3,32 м</dd></div><div><dt>Габариты</dt><dd>8,69 × 3,08 × 3,55 м</dd></div></dl>
+  <button class="btn" type="button" data-ask="Shantui SL60W">Запросить цену</button><a class="src" href="https://www.excavatorhunter.com/new/wheelloader/shantui-sl60w.php">Данные SL60W-2, excavatorhunter.com</a></div>
+  <p class="cnt">16 узлов. Листайте дальше, и машина соберётся</p>
+</div></section>
+<section class="take" id="xgh1900x" data-k="sw" data-s="shut"><div class="pin up">
+  <canvas role="img" aria-label="XCMG XGH1900X: фотография разбирается на 16 узлов и собирается обратно при прокрутке"></canvas><ul class="labels"></ul>
+  <div class="txt"><h2>XCMG XGH1900X</h2><p class="kind">Электрическая подметальная машина</p><p class="nt">Склады, парковки, цеха, набережные. Четыре боковые щётки по 500 мм и главный валик 800 мм, вода прибивает пыль.</p>
+  <dl><div><dt>Ширина уборки</dt><dd>1,9 м</dd></div><div><dt>Производительность</dt><dd>до 19 000 м²/ч</dd></div><div><dt>Бункер</dt><dd>160 л</dd></div><div><dt>Бак для воды</dt><dd>230 л</dd></div><div><dt>Время работы</dt><dd>6,5 ч</dd></div><div><dt>Масса</dt><dd>906 кг</dd></div></dl>
+  <button class="btn" type="button" data-ask="XCMG XGH1900X">Запросить цену</button><a class="src" href="https://www.xcmg-ru.ru/tehnika/kommunalnaya-tekhnika/elektricheskaya-podmetalno-uborochnaya-mashina-xgh1900xs/">Данные исполнения XGH1900XS, xcmg-ru.ru</a></div>
+  <p class="cnt">16 узлов. Листайте дальше, и машина соберётся</p>
+</div></section>
+<section class="take" id="tractor-260" data-k="tr" data-s="shut"><div class="pin up">
+  <canvas role="img" aria-label="Тяжёлый трактор 4×4: фотография разбирается на 16 узлов и собирается обратно при прокрутке"></canvas><ul class="labels"></ul>
+  <div class="txt"><h2>Тяжёлый трактор 4×4</h2><p class="kind">Колёсный трактор, класс 240–260 л.с.</p><p class="nt">Пахота, прицепы, тяжёлые орудия. Передний балласт держит нос под нагрузкой.</p>
+  <dl><div><dt>Мощность</dt><dd>240–260 л.с.</dd></div><div><dt>Масса</dt><dd>≈ 8,1 т</dd></div><div><dt>Коробка</dt><dd>16 вперёд, 16 назад</dd></div><div><dt>Скорость</dt><dd>до 34,5 км/ч</dd></div><div><dt>База</dt><dd>2,85 м</dd></div><div><dt>Габариты</dt><dd>5,56 × 2,56 × 3,22 м</dd></div></dl>
+  <button class="btn" type="button" data-ask="Тяжёлый трактор 4×4">Запросить цену</button><a class="src" href="https://telaketractor.en.made-in-china.com/product/SZPTOMbKSBUR/China-China-Farm-Machine-Agriculture-Tractors-2604-2804-Hot-Sale.html">Марка на снимке не читается. Ориентир класса: модель TK2604, made-in-china.com</a></div>
+  <p class="cnt">16 узлов. Листайте дальше, и машина соберётся</p>
+</div></section>
+<section class="take" id="tractor-loader" data-k="av" data-s="shut"><div class="pin up">
+  <canvas role="img" aria-label="Трактор с погрузчиком: фотография разбирается на 18 узлов и собирается обратно при прокрутке"></canvas><ul class="labels"></ul>
+  <div class="txt"><h2>Трактор с погрузчиком</h2><p class="kind">Трактор 4×4 с челюстным ковшом</p><p class="nt">Один ковш грузит, планирует, захватывает и отвалом сдвигает грунт. Погрузчик снимается, и трактор работает с другими орудиями.</p>
+  <dl><div><dt>Привод</dt><dd>4×4</dd></div><div><dt>Ковш</dt><dd>4 в 1, челюстной</dd></div><div><dt>Объём ковша</dt><dd>0,18–0,6 м³</dd></div><div><dt>Подъём</dt><dd>360–1 080 кг</dd></div><div><dt>Масса погрузчика</dt><dd>470–930 кг</dd></div><div><dt>Кабина</dt><dd>Закрытая</dd></div></dl>
+  <button class="btn" type="button" data-ask="Трактор с погрузчиком">Запросить цену</button><a class="src" href="https://cngooler.en.made-in-china.com/product/dvCmBMNJQVcS/China-4in1-Front-End-Loader-Tractor-with-4in1-Bucket-Loader-Front-End-Loader-with-Standard-Bucket.html">Марка на снимке не читается. Диапазон для навесных погрузчиков 4 в 1, made-in-china.com</a></div>
+  <p class="cnt">18 узлов. Листайте дальше, и машина соберётся</p>
+</div></section>
+
+<style>
+#check{background:#fff}
+#check .in{padding:0 var(--g)}
+#check .intro{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding-top:12svh;gap:22px;max-width:760px}
+#check .intro p{font-size:19px;max-width:30em}
+#check article{min-height:92svh;display:flex;flex-direction:column;justify-content:center;gap:14px;width:min(400px,100%)}
+#check h3{font-size:clamp(26px,2.8vw,42px)}
+#check .find{border-top:3px solid var(--teal);padding-top:12px;margin-top:6px;font-weight:600}
+@media(max-width:760px){#check article{justify-content:flex-end;padding-bottom:5svh;width:100%}#check article>div{background:#fff;margin:0 calc(-1*var(--g));padding:18px var(--g) 8px;display:grid;gap:10px}#check .intro{padding-top:9svh}}
+@media(min-width:761px){#check article>div{display:grid;gap:14px}}
+</style>
+<section id="check">
+  <div class="in up">
+    <div class="intro"><h2>Краска скрывает многое. Смотрим под&nbsp;неё</h2><p>Свежий слой краски не говорит о состоянии машины. До оплаты остатка инженер на месте проверяет пять узлов и присылает видео с замерами.</p></div>
+    <article data-k="under"><div><h3>Ходовая</h3><p>Меряем вытяжку гусеничной цепи, высоту грунтозацепов, люфт катков и ленивца. Ремонт ходовой часто самая дорогая статья после покупки.</p><p class="find">Выдаёт износ: острые зубья звёздочки</p></div></article>
+    <article data-k="engine"><div><h3>Двигатель</h3><p>Холодный пуск на видео, давление масла, дымность под нагрузкой, картерные газы. Сверяем номер блока с документами.</p><p class="find">Выдаёт износ: сизый дым и давление под крышкой маслозаливной горловины</p></div></article>
+    <article data-k="hydro"><div><h3>Гидравлика</h3><p>Меряем рабочее давление насоса и скорость цикла. Поднимаем ковш с грузом и смотрим, насколько он просядет за десять минут.</p><p class="find">Выдаёт износ: стрела опускается сама</p></div></article>
+    <article data-k="boom"><div><h3>Стрела и рукоять</h3><p>Толщиномером ищем шпаклёвку и повторную окраску, осматриваем сварные швы у проушин и на изгибе.</p><p class="find">Выдаёт ремонт: шов другой ширины под слоем краски</p></div></article>
+    <article data-k="bucket"><div><h3>Ковш и пальцы</h3><p>Проверяем люфт пальцев и втулок, толщину днища, зубья и адаптеры. Это видно за пять минут и хорошо показывает, как машину берегли.</p><p class="find">Выдаёт износ: ковш болтается вбок</p></div></article>
+    <div style="height:45svh"></div>
+  </div>
+</section>
+
+<style>
+#route{height:360svh}
+#route .pin{background:linear-gradient(#fff 0,rgba(255,255,255,.9) 20%,transparent 32%,transparent 66%,rgba(255,255,255,.85) 74%,#fff 88%);position:sticky;top:0;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(56px,9svh,100px) 0 clamp(18px,4svh,40px)}
+#route h2{padding:0 var(--g);max-width:24em;font-size:clamp(28px,4vw,64px)}
+.rail{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 var(--g);gap:0}.rail::-webkit-scrollbar{display:none}
+.rail li{flex:0 0 clamp(250px,31vw,440px);list-style:none;padding:24px 28px 0 0;border-top:4px solid var(--ink);position:relative}
+.rail li::before{content:"";position:absolute;left:0;top:-11px;width:18px;height:18px;background:var(--teal)}
+.rail li:last-child{flex-basis:max(300px,60vw);border-top-color:transparent}.rail p{max-width:24em;margin-top:8px;font-size:16px}
+</style>
+<section id="route">
+  <div class="pin up"><h2>От&nbsp;завода до&nbsp;площадки по&nbsp;железной дороге</h2>
+  <ol class="rail up" id="rail" tabindex="0" aria-label="Этапы доставки" style="margin:0">
+    <li><h3>Сюйчжоу</h3><p>Один из центров китайского машиностроения. Забираем машину с завода или площадки, инженер подписывает акт проверки.</p></li>
+    <li><h3>Погрузка</h3><p>Стрелу складываем, ковш опускаем на упор, гусеницы крепим растяжками и башмаками. Фотографируем каждое крепление.</p></li>
+    <li><h3>Маньчжурия — Забайкальск</h3><p>Крупнейший сухопутный переход между странами. Здесь машину переставляют на другую платформу: колея в России шире на 85 мм.</p></li>
+    <li><h3>Таможня</h3><p>Декларация, пошлина, НДС и утилизационный сбор. Оформляем электронный паспорт, чтобы машину можно было поставить на учёт.</p></li>
+    <li><h3>Ваша площадка</h3><p>От станции везём тралом. Запускаем, проверяем все движения и передаём ключи вместе с документами.</p></li>
+  </ol></div>
+</section>
+
+<style>
+#price{padding:clamp(64px,11svh,140px) var(--g);position:relative;z-index:2}
+#price .head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:clamp(30px,6svh,70px)}
+#price .head p{font-size:18px;font-weight:500}
+#price ul{list-style:none;margin:0;padding:0;border-bottom:3px solid var(--ink)}
+#price li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.3fr) minmax(0,.7fr);gap:8px 40px;border-top:3px solid var(--ink);padding:20px 0;align-items:baseline}
+#price li span{font-weight:600}
+@media(max-width:760px){#price .head,#price li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="price">
+  <div class="head"><h2>Семь строк, из&nbsp;которых складывается цена</h2><p>Курс, пошлины и сборы меняются, поэтому считаем на дату заявки и показываем каждую строку отдельно.</p></div>
+  <ul>
+    <li><h3>Машина</h3><p>Цена продавца в юанях, без наших надбавок внутри строки.</p><span>Аванс, остаток после проверки</span></li>
+    <li><h3>Проверка в Китае</h3><p>Выезд инженера, замеры, видео, отчёт. Если машина не прошла, ищем другую.</p><span>До выезда</span></li>
+    <li><h3>Перевозка до границы</h3><p>Платформа или трал, крепление, страховка груза.</p><span>Перед погрузкой</span></li>
+    <li><h3>Пошлина и НДС</h3><p>Зависят от кода ТН ВЭД: 8429&nbsp;52 для полноповоротных экскаваторов, 8429&nbsp;51 для фронтальных погрузчиков, 8701 для тракторов.</p><span>На таможне</span></li>
+    <li><h3>Утилизационный сбор</h3><p>Считается по типу, массе или мощности и возрасту. Для подержанной техники он заметно выше.</p><span>На таможне</span></li>
+    <li><h3>Паспорт машины</h3><p>Электронный паспорт самоходной машины для экскаватора, погрузчика и трактора. Нужен для постановки на учёт.</p><span>После ввоза</span></li>
+    <li><h3>Доставка к вам</h3><p>Трал от станции до площадки, разгрузка и запуск.</p><span>По факту прибытия</span></li>
+  </ul>
+</section>
+
+<style>
+#order{min-height:100svh;padding:clamp(56px,10svh,120px) var(--g) 0;display:flex;flex-direction:column}
+#order h2{max-width:17em;font-size:clamp(30px,4.2vw,66px)}
+#order .sky{height:clamp(330px,56svh,620px)}
+#order form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;align-items:end}
+#order label{font-weight:600;font-size:15px;display:grid;gap:8px}
+#order input,#order select{width:100%;height:56px;border:0;border-bottom:3px solid var(--ink);border-radius:0;background:#eef2f2;color:var(--ink);font:500 17px "Golos Text",sans-serif;padding:0 14px}
+#order ::placeholder{color:#5c676a}
+
+#out{grid-column:1/-1;display:none;gap:14px 24px;background:#eef2f2;padding:20px 22px;grid-template-columns:minmax(0,1fr) auto;align-items:center}#out.on{display:grid}#out pre{margin:0;white-space:pre-wrap;font:500 16px/1.5 "Golos Text",sans-serif;overflow-wrap:anywhere}
+footer{margin-top:clamp(40px,8svh,90px);padding:22px 0 30px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 40px;font-size:15px;justify-content:space-between}footer nav{position:static;padding:0;gap:8px 22px;flex-wrap:wrap}
+@media(max-width:860px){#order form{grid-template-columns:minmax(0,1fr)}#order .sky{height:46svh}#out{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="order">
+  <h2 class="up">Большой Ковш указывает на&nbsp;север. Туда и&nbsp;везём</h2>
+  <div class="sky" id="sky"></div>
+  <form id="form" class="up" novalidate>
+    <label for="f-machine">Техника<select id="f-machine" name="machine"></select></label>
+    <label for="f-city">Куда доставить<input id="f-city" name="city" placeholder="Город или станция" autocomplete="address-level2"></label>
+    <label for="f-contact">Телефон или Telegram<input id="f-contact" name="contact" placeholder="+7 или @имя"></label>
+    <label for="f-task" style="grid-column:span 2" class="wide">Задача<input id="f-task" name="task" placeholder="Например: котлован, мёрзлый грунт, две смены"></label>
+    <button class="btn" type="submit">Собрать заявку</button>
+    <div id="out" role="status"><pre id="msg"></pre><button type="button" class="btn" id="copy">Скопировать</button></div>
+  </form>
+  <footer class="up"><span>Большой Ковш. Демонстрационный сайт: название, этапы и условия примерные. Характеристики взяты из открытых каталогов, точные фиксируются в договоре. Марки принадлежат их владельцам.</span><nav aria-label="Разделы"><a href="#park">Техника</a><a href="#check">Проверка</a><a href="#route">Маршрут</a><a href="#price">Цена</a></nav></footer>
+</section>
+<style>@media(max-width:860px){#order .wide{grid-column:auto!important}}</style>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+<script type="module" src="ui.js"></script>
+<script type="module" src="rig.js"></script>
+<script type="module" src="scene.js"></script>
+
+</body>
+</html>
