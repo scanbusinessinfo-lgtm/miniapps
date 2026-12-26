@@ -22,6 +22,10 @@ a{color:inherit}a,button,input,select{-webkit-tap-highlight-color:transparent}
 section{background:#fff}section:not(#hero){border-top:3px solid var(--ink)}
 #gl{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s}#gl.on{opacity:1}
 .up{position:relative;z-index:2}
+/* если 3D недоступно, показываем фотографию */
+.no3d #hero{background:url(img/m-ev.webp) right 6vw bottom 4svh/auto 56svh no-repeat}.no3d #hint,.no3d #order .sky{display:none}.no3d #order h2{margin-bottom:48px}
+.no3d #check .intro,.no3d #check article{min-height:0;padding-block:5svh}.no3d #route{height:auto}.no3d #route .pin{position:relative;height:auto;min-height:0;gap:40px}
+@media(max-width:760px){.no3d #hero{background:url(img/m-ev.webp) center 46%/auto 36svh no-repeat}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -204,7 +208,7 @@ footer{margin-top:clamp(40px,8svh,90px);padding:22px 0 30px;border-top:1px solid
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
 <script type="module" src="ui.js"></script>
 <script type="module" src="rig.js"></script>
-<script type="module" src="scene.js"></script>
+<script type="module">import('./scene.js').catch(() => document.documentElement.classList.add('no3d'));</script>
 
 </body>
 </html>
