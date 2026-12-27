@@ -2,244 +2,87 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Большой Ковш</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Каток, фасадные и стеновые панели, мозаика, фанера, профиль и двери из Китая с доставкой в Россию.">
+<meta name="robots" content="noindex"><meta name="description" content="Каток, фасадные и стеновые панели, мозаика, фанера, профиль и двери из Китая с доставкой в Россию.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="shop.js"><link rel="modulepreload" href="market.js"><link rel="modulepreload" href="config.js">
+<link rel="stylesheet" href="style.css">
 <style>
-:root{color-scheme:light;--teal:#0b7c74;--ink:#16191a;--mute:#566063;--line:#d5dbdc;--g:max(5vw,18px)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;background:#fff}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.04;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,5vw,76px)}h3{font-size:clamp(22px,2.2vw,32px);line-height:1.12}p{margin:0;text-wrap:pretty}
-a{color:inherit}a,button,input,select{-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;background:var(--ink);color:#fff;font:600 17px "Golos Text",sans-serif;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);transition:background .2s,color .2s}
-.btn:hover{background:var(--teal)}
-section{background:#fff}section:not(#hero){border-top:3px solid var(--ink)}
-#gl{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s}#gl.on{opacity:1}
-.up{position:relative;z-index:2}
-
-img{max-width:100%}[hidden]{display:none!important}
-/* если 3D недоступно, показываем фотографии */
-.alt{display:none}.no3d #hero{background:url(img/m-kt.webp) right 6vw bottom 5svh/auto 54svh no-repeat}.no3d #hint,.no3d .asm .labels,.no3d .asm .cnt{display:none}
-.no3d .asm{height:auto}.no3d .asm .pin{position:relative;height:auto;min-height:0;padding:9svh 0}.no3d .asm .txt{position:relative;top:0;transform:none;margin-left:var(--g);opacity:1;visibility:visible}.no3d .asm .alt{display:block;position:absolute;right:var(--g);top:9svh;bottom:9svh;height:calc(100% - 18svh);width:46vw;object-fit:cover}.no3d .asm .fin{position:relative;opacity:1;visibility:visible;margin-top:40px}
-.no3d .asm .pick{display:none}.no3d #route{height:auto}.no3d #route .pin{position:relative;height:auto;min-height:0;gap:40px}
-@media(max-width:860px){.no3d #hero{background:url(img/m-kt.webp) center 48%/auto 34svh no-repeat}.no3d .asm .alt{position:static;width:calc(100% - 2*var(--g));height:50svh;margin:0 var(--g) 20px}.no3d .asm .txt{padding:0;margin-right:var(--g)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* первый экран: меню групп, главный блок «Китай — Россия», два предложения */
+.show{display:grid;grid-template-columns:238px minmax(0,1fr) 290px;gap:var(--gap);margin-top:var(--gap)}
+.side{border:1px solid var(--line);border-radius:var(--r);padding:18px 10px 14px}.side h2{font-size:19px;padding:0 12px 8px}.side a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;min-height:52px;padding:4px 12px;border-radius:12px;text-decoration:none;font-weight:500;line-height:1.25;font-size:15px}.side a:hover{background:var(--warm);color:var(--red2)}.side img{width:40px;height:40px;border-radius:10px;object-fit:cover;background:var(--soft)}.side img.fit{object-fit:contain}
+#hero{border-radius:var(--r);background:linear-gradient(100deg,#fde4de 0,#fff6f3 36%,#f4f8fe 62%,#dce9fa 100%);display:grid;grid-template-rows:auto minmax(280px,1fr);overflow:hidden;height:clamp(520px,calc(100svh - 170px),640px)}
+.ht{padding:clamp(20px,2.4vw,34px) clamp(18px,2.6vw,38px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 30px;align-items:end}.ht h1{font:400 clamp(25px,2.75vw,44px)/1.1 "Dela Gothic One",sans-serif;letter-spacing:-.01em}.ht p{grid-column:1/-1;font-size:17px;max-width:44em}
+#hero3d{touch-action:pan-y;position:relative}
+.promo{display:grid;gap:var(--gap)}.pm{border-radius:var(--r);padding:20px 22px 0;text-decoration:none;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;background:var(--ice)}.pm+.pm{background:var(--warm)}.pm b{font-size:21px;line-height:1.2}.pm span{color:var(--mute);margin-top:4px}.pm:hover b{color:var(--red2)}.pm img{width:100%;height:100%;min-height:120px;object-fit:contain;padding:10px 0 16px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.pm:hover img{transform:scale(1.04)}.pm .tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 0 0}.pm .tr img{object-fit:cover;padding:0;border-radius:12px 12px 0 0;min-height:110px}
+/* группы */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}.ct{border-radius:var(--r);background:var(--ice);padding:20px;text-decoration:none;display:grid;gap:16px;overflow:hidden}.ct:nth-child(4n+2){background:var(--warm)}.ct:nth-child(4n+3){background:var(--soft)}.ct:nth-child(4n){background:#fdf5e6}.ct b{font-size:18px;line-height:1.25;display:block}.ct small{font-size:15px;color:var(--mute)}.ct img{width:100%;height:clamp(110px,11vw,170px);object-fit:cover;border-radius:12px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.ct img.fit{object-fit:contain}.ct:hover img{transform:scale(1.035)}.ct:hover b{color:var(--red2)}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:var(--gap);padding:3px}.tabs button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:#fff;font-weight:500}.tabs button:hover{border-color:var(--ink)}.tabs [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* сборка по слоям: слева карточка с текстом, справа блок со сценой, они не пересекаются */
+#gl{position:fixed;left:0;top:calc(var(--hd) + 1px);width:100%;height:calc(100% - var(--hd) - var(--bb) - 1px);z-index:1;pointer-events:none;opacity:0;transition:opacity .6s}#gl.on{opacity:1}
+.stage{height:300svh}.stage.asm{height:400svh}.pin{position:sticky;top:var(--hd);height:calc(100svh - var(--hd) - var(--bb));min-height:470px;padding:var(--gap) 0;z-index:2}.st{height:100%;display:grid;grid-template-columns:minmax(310px,390px) minmax(0,1fr);gap:var(--gap)}
+.tx{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:clamp(20px,2vw,30px);display:flex;flex-direction:column;overflow-y:auto}.tx h2{font-size:clamp(23px,2vw,30px)}.kind{font-weight:600;color:var(--red2);margin-top:8px}.nt{margin-top:12px}.tx dl{margin-top:18px;border-top:1px solid var(--line)}.tx dl div{display:grid;grid-template-columns:1fr 1.35fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}dt{color:var(--mute)}dd{font-weight:600}
+.steps{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px;margin:auto 0 12px}.tx dl+.steps,.pick+.steps{margin-top:auto}.steps button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;font-weight:500;font-size:15px;padding:0 6px}[data-s=a] [data-w=a],[data-s=b] [data-w=b],[data-s=c] [data-w=c]{background:#fff;font-weight:600;box-shadow:0 1px 4px #17181c2b}.tx .btn{flex:none}
+.pick{margin:16px 0}.pick p{font-weight:600;font-size:15px;margin-bottom:8px}#swatch{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}#swatch button{aspect-ratio:.8;border:0;border-radius:7px;background-size:cover;padding:0}#swatch [aria-pressed=true]{outline:3px solid var(--red);outline-offset:2px}
+.view{position:relative;border-radius:var(--r);overflow:hidden}.asm .view,#route .view{border-radius:0}.take .view{background:var(--soft)}.view::after{content:"";position:absolute;inset:0;border-radius:var(--r);box-shadow:0 0 0 40px #fff;pointer-events:none}.view canvas{position:absolute;inset:0;width:100%;height:100%}
+.labels{font-weight:600;font-size:14px;line-height:1.15}.labels li{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;text-shadow:0 0 4px #f5f6f8,0 0 4px #f5f6f8,0 0 4px #f5f6f8}.asm .labels{font-size:16px}.asm .labels li{width:0;height:0}.asm .labels li::before{content:"";position:absolute;background:var(--ink)}.asm .labels span{position:absolute}
+.asm [data-d=t]::before{left:0;bottom:2px;width:2px;height:var(--n)}.asm [data-d=t] span{bottom:calc(var(--n) + 8px);transform:translateX(-50%)}.asm [data-d=b]::before{left:0;top:2px;width:2px;height:var(--n)}.asm [data-d=b] span{top:calc(var(--n) + 8px);transform:translateX(-50%)}.asm [data-d=r]::before{left:4px;top:0;height:2px;width:var(--n)}.asm [data-d=r] span{left:calc(var(--n) + 12px);transform:translateY(-50%)}
+/* доставка */
+#route{height:300svh}.rt{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap)}#rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}#rail li{border-top:4px solid var(--line);padding-top:12px;color:var(--mute);transition:border-color .3s,color .3s}#rail h3{font-size:18px;margin-bottom:4px}#rail p{font-size:15px;line-height:1.4}#rail .on{border-color:var(--red);color:var(--ink)}
+/* цена и заявка */
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}.five li{border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px}.five h3{font-size:18px}.five p{color:var(--mute);font-size:15px}.five span{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px}.lead{max-width:44em;margin:-6px 0 var(--gap);color:var(--mute)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);border-radius:var(--r);background:linear-gradient(110deg,#fde4de,#fff5f2 45%,#e4eefb);padding:clamp(20px,3.4vw,52px);gap:clamp(24px,4vw,64px)}.ask ol{margin-top:22px;display:grid;gap:14px;counter-reset:n}.ask li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px}.ask li::before{content:counter(n);width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;color:var(--red2)}
+#form{background:#fff;border-radius:16px;padding:clamp(18px,2.2vw,32px);grid-template-columns:1fr 1fr}#form .w{grid-column:1/-1}
+.alt{display:none}.no3d #hero3d{background:url(img/m-kt.webp) center/auto 86% no-repeat}.no3d .asm .alt{display:block;width:100%;height:100%;object-fit:cover}.no3d .asm .labels,.no3d .asm .steps,.no3d #route .view{display:none}.no3d .asm,.no3d #route{height:auto}.no3d .asm .pin,.no3d #route .pin{position:static;height:auto;min-height:0}.no3d .asm .view{min-height:420px}
+@media(max-height:760px) and (min-width:861px){.nt{display:none}.tx{padding:18px 22px}.tx dl div{padding:7px 0}}
+@media(max-width:1180px){.show{grid-template-columns:minmax(0,1fr) 260px}.side{display:none}.five{grid-template-columns:repeat(3,minmax(0,1fr))}.st{grid-template-columns:320px minmax(0,1fr)}}
+@media(max-width:860px){.show{grid-template-columns:minmax(0,1fr)}#hero{height:auto;grid-template-rows:auto 218px}.ht{grid-template-columns:minmax(0,1fr);gap:12px}.ht .btn{justify-self:start}.ht p{font-size:16px}.promo{grid-template-columns:1fr 1fr}.pm{padding:16px 14px 0;min-height:230px}.pm b{font-size:17px}.pm span{font-size:14px}.pm .tr{grid-template-columns:1fr 1fr}.pm .tr img:last-child{display:none}
+.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.ct{padding:14px;gap:12px}.ct b{font-size:16px}.ct img{height:26vw}
+.st{display:flex;flex-direction:column;gap:10px}.tx{display:contents}.tx .nt{display:none}.view{order:1;flex:1;min-height:200px}.tt{order:0}.kind{margin-top:4px;font-size:15px}.steps{order:2;margin:0!important;flex:none}.pick{order:3;margin:0}.pick p{margin-bottom:6px}#swatch{display:flex;overflow-x:auto;padding:4px;scrollbar-width:none}#swatch button{flex:0 0 38px;height:46px;aspect-ratio:auto}.tx dl{order:3;margin:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}.tx dl div{display:block;padding:0;border:0;line-height:1.3}.tx dt{font-size:13px}.tx dl div:nth-child(n+5){display:none}#steny .tx dl{display:none}.tx .btn{order:4;min-height:46px}.labels{font-size:12px}.asm .labels{font-size:13px}
+.asm [data-d=r]::before{width:0}.asm [data-d=r] span{left:0;transform:translate(-50%,-50%);background:#fff;padding:3px 8px;border-radius:6px}
+#route .view{order:0}#rail{display:flex;overflow-x:auto;scrollbar-width:none}#rail li{flex:0 0 74%}.five{grid-template-columns:minmax(0,1fr)}.five li{padding:16px 18px}.ask{grid-template-columns:minmax(0,1fr)}#form{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
-
-<style>
-#hero{height:100svh;min-height:600px;touch-action:pan-y;overflow:clip;position:relative}
-nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:20px var(--g);font-weight:500}
-nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav a:hover:not(.logo){text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.logo{font:400 19px/1 "Dela Gothic One",sans-serif;gap:12px;margin-right:auto}.logo svg{width:52px;height:30px;overflow:visible}
-#hero h1{position:relative;z-index:2;pointer-events:none;padding:clamp(88px,12svh,122px) var(--g) 0;font-size:clamp(34px,6.9vw,126px);letter-spacing:-.015em;line-height:.98}
-#hero .foot{position:absolute;z-index:2;left:var(--g);bottom:clamp(20px,4svh,40px);width:min(430px,calc(100% - 2*var(--g)))}
-#hero .foot p{font-size:17px;margin-bottom:18px;font-weight:500}
-#hint{position:absolute;z-index:2;right:var(--g);bottom:16px;font-size:15px;font-weight:500;text-align:right}
-@media(max-width:900px){#hint{display:none}}
-@media(max-width:760px){nav .l:not(:last-child){display:none}#hero .foot p{font-size:16px;margin-bottom:14px}#hero h1{font-size:clamp(30px,9.6vw,72px);padding-top:86px}}
-</style>
-<section id="hero">
-  <nav>
-    <a class="logo" href="#hero"><svg viewBox="0 0 52 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5 12 3 21 9 31 12 33 26 48 27 50 13 31 12"/><g fill="currentColor" stroke="none"><circle cx="2" cy="5" r="3"/><circle cx="12" cy="3" r="3"/><circle cx="21" cy="9" r="3"/><circle cx="31" cy="12" r="3"/><circle cx="33" cy="26" r="3"/><circle cx="48" cy="27" r="3"/><circle cx="50" cy="13" r="3"/></g></svg>Большой Ковш</a>
-    <a class="l" href="katalog/index.html">Каталог</a><a class="l" href="#katok">Техника</a><a class="l" href="#fasad">Стройматериалы</a><a class="l" href="#route">Доставка</a><a class="l" href="#price">Цена</a><a class="l" href="katalog/index.html#cart">Корзина</a>
-  </nav>
-  <h1>Техника и&nbsp;строй&shy;материалы из&nbsp;Китая</h1>
-  <div class="foot"><p>Каток, панели, фанера, профиль и двери. С завода до вашего объекта в России.</p><a class="btn" href="katalog/index.html">Открыть каталог</a></div>
-  <p id="hint">Ведите курсором: каток укладывает панели</p>
-</section>
-
-<style>
-#catalog{padding:clamp(56px,9svh,110px) var(--g);position:relative;z-index:2}
-#catalog h2{margin-bottom:clamp(28px,6svh,64px)}
-#catalog .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,5vw,90px)}
-#catalog h3{padding-bottom:16px;border-bottom:3px solid var(--ink)}
-.mach{display:flex;flex-direction:column;text-decoration:none}.mach img{width:100%;height:clamp(240px,50svh,520px);object-fit:contain;margin:26px 0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.mach:hover img{transform:translateX(18px)}
-.mach b{font:400 clamp(20px,1.9vw,28px)/1.1 "Dela Gothic One",sans-serif}.mach span{color:var(--mute);margin-top:6px}
-.idx{list-style:none;margin:0;padding:0}.idx a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
-.idx img{width:104px;height:66px;object-fit:cover;transition:width .45s cubic-bezier(.2,.8,.2,1)}.idx a{transition:grid-template-columns .45s cubic-bezier(.2,.8,.2,1)}
-.idx b{display:block;font:400 clamp(18px,1.7vw,25px)/1.15 "Dela Gothic One",sans-serif}.idx i{font-style:normal;color:var(--mute);font-size:16px}.idx a:hover b{color:var(--teal)}
-@media(hover:hover) and (min-width:1000px){.idx a:hover{grid-template-columns:190px minmax(0,1fr)}.idx a:hover img{width:190px}}
-@media(max-width:860px){#catalog .two{grid-template-columns:minmax(0,1fr)}.mach img{height:58vw;margin:18px 0}.idx a{grid-template-columns:84px minmax(0,1fr);gap:16px}.idx img{width:84px;height:62px}}
-</style>
-<section id="catalog"><h2>Что везём</h2><div class="two">
-  <div><h3>Техника</h3><a class="mach" href="#katok"><img src="img/m-kt.webp" alt="Дорожный каток с гладким вальцом" width="1600" height="1250"><b>Дорожный каток<span data-price="katok" style="color:inherit;margin:0">, 2&nbsp;700&nbsp;000&nbsp;₽</span></b><span>Двигатель Kubota, класс 5 тонн. Листайте, и он разберётся на узлы</span></a><ul class="idx" id="i-tech"></ul><a class="btn" style="margin-top:28px" href="katalog/index.html">Все товары</a></div>
-  <div><h3>Стройматериалы</h3><ul class="idx" id="i-mat"><li><a href="katalog/index.html?g=fasad"><img src="img/f-wall.webp" alt="" loading="lazy"><span><b>Фасадные панели</b><i>Уже с утеплителем, крепятся прямо к стене</i></span></a></li><li><a href="katalog/index.html?g=steny"><img src="img/t-geo.webp" alt="" loading="lazy"><span><b>Стеновые панели</b><i>Бамбук, UV, ПВХ и PET</i></span></a></li><li><a href="katalog/index.html?g=profili"><img src="img/p-macro.webp" alt="" loading="lazy"><span><b>Профили к панелям</b><i>Стыки, углы, торцы, световые линии</i></span></a></li><li><a href="katalog/index.html?g=mozaika"><img src="img/z-ray.webp" alt="" loading="lazy"><span><b>Панели-мозаика</b><i>Соты, рейки, объёмное плетение</i></span></a></li><li><a href="katalog/index.html?g=fanera"><img src="img/w-green.webp" alt="" loading="lazy"><span><b>Фанера</b><i>Для опалубки с плёнкой и без плёнки</i></span></a></li><li><a href="katalog/index.html?g=metall"><img src="img/m-stack.webp" alt="" loading="lazy"><span><b>Металлический профиль</b><i>Для перегородок и потолков</i></span></a></li><li><a href="katalog/index.html?g=dveri"><img src="img/d-copper.webp" alt="" loading="lazy"><span><b>Двери и лестницы</b><i>Входные двери, винтовая лестница</i></span></a></li></ul></div>
-</div></section>
-
-<style>
-.stage{height:460svh}.asm{height:560svh}.stage .pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage .txt{position:absolute;left:var(--g);top:50%;transform:translateY(-50%);width:min(420px,34vw);transition:opacity .4s,visibility .4s}
-.stage h2{font-size:clamp(28px,3.3vw,56px)}.stage .kind{font-weight:600;color:var(--teal);margin-top:12px}.stage .nt{margin-top:12px}
-.stage dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:22px 0;border-top:3px solid var(--ink);padding-top:16px}.stage dt{font-size:14px;color:var(--mute)}.stage dd{margin:0;font-weight:600;font-size:18px;line-height:1.25}
-.src{font-size:14px;color:var(--mute);margin-top:14px}
-.stage .cnt{position:absolute;left:var(--g);bottom:24px;font-weight:600;opacity:0;transition:opacity .4s}
-.stage:not([data-s=shut]) .txt{opacity:0;visibility:hidden}.stage[data-s=open] .cnt{opacity:1}
-.labels{list-style:none;margin:0;padding:0;font-weight:600;font-size:14px;line-height:1.15}.labels li{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff}
-.asm .labels{font-size:17px}.asm .labels li{width:0;height:0}.asm .labels li::before{content:"";position:absolute;background:var(--ink)}.asm .labels span{position:absolute}
-.asm [data-d=t]::before{left:0;bottom:2px;width:2px;height:var(--n)}.asm [data-d=t] span{bottom:calc(var(--n) + 8px);transform:translateX(-50%)}
-.asm [data-d=b]::before{left:0;top:2px;width:2px;height:var(--n)}.asm [data-d=b] span{top:calc(var(--n) + 8px);transform:translateX(-50%)}
-.asm [data-d=r]::before{left:4px;top:0;height:2px;width:var(--n)}.asm [data-d=r] span{left:calc(var(--n) + 14px);transform:translateY(-50%)}
-.fin{position:absolute;left:var(--g);right:var(--g);bottom:26px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}[data-s=done] .fin{opacity:1;visibility:visible}
-.fin.say{max-width:30em;font-size:19px;font-weight:600;right:auto;background:#fff;padding:14px 18px 0 0}
-@media(max-width:860px),(max-aspect-ratio:1/1){.stage .txt{top:0;bottom:0;transform:none;width:auto;right:var(--g);display:flex;flex-direction:column;padding:26px 0 20px;pointer-events:none}.stage .txt>*{pointer-events:auto}.stage .nt{display:none}.stage h2{font-size:clamp(25px,7.2vw,44px)}.stage .kind{margin-top:6px}.stage dl{margin:auto 0 14px;gap:8px 18px;padding-top:12px}.stage dd{font-size:16px}.src{margin-top:10px}.labels{font-size:13px}.asm .labels{font-size:14px}.stage .cnt{right:var(--g);font-size:15px}.fin.say{font-size:16px;right:var(--g)}
-.asm [data-d=r]::before{left:0;top:-2px;height:2px;width:0}.asm [data-d=r] span{left:0;transform:translate(-50%,-50%);background:#fff;padding:3px 8px}}
-.strip{position:relative;z-index:2;border-top:0!important;padding:0 var(--g) clamp(56px,10svh,120px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,40px)}
-figure{margin:0}figure img{display:block;width:100%;height:clamp(260px,34vw,560px);object-fit:cover}figcaption{margin-top:12px;font-weight:600}
-@media(max-width:760px){.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:var(--g)}.strip figure{flex:0 0 76vw;scroll-snap-align:center}.strip figure img{height:96vw}}
-</style>
-<section class="stage take" id="katok" data-k="kt" data-s="shut"><div class="pin up">
-  <canvas role="img" aria-label="Дорожный каток: фотография разбирается на 18 узлов и собирается обратно при прокрутке"></canvas><ul class="labels"></ul>
-  <div class="txt"><h2>Дорожный каток</h2><p class="kind">Одновальцовый, с&nbsp;двигателем Kubota</p><p class="nt">Спереди гладкий стальной валец, сзади два ведущих колеса с&nbsp;глубоким протектором. Место оператора открытое, под навесом.</p>
-  <dl><div><dt>Цена</dt><dd><span data-price2="katok">2 700 000 ₽</span></dd></div><div><dt>Класс</dt><dd>5 тонн</dd></div><div><dt>Двигатель</dt><dd>Kubota</dd></div><div><dt>Валец</dt><dd>Гладкий, стальной</dd></div></dl>
-  <a class="btn" href="katalog/index.html?p=katok">Смотреть в каталоге</a><p class="src">Модель, рабочую массу и год выпуска сверяем с&nbsp;заводом перед договором.</p></div>
-  <p class="cnt">18 узлов. Листайте дальше, и каток соберётся</p>
-</div></section>
-
-<section class="stage asm" id="fasad"  data-s="shut"><div class="pin up">
-  <ul class="labels"><li data-d="t" style="--n:34px"><span>Лицевая кассета</span></li><li data-d="b" style="--n:34px"><span>Профиль с замком</span></li><li data-d="t" style="--n:34px"><span>Утеплитель</span></li><li data-d="b" style="--n:34px"><span>Внутренняя облицовка</span></li></ul><img class="alt" src="img/f-wall.webp" alt="Стена из фасадных панелей" loading="lazy">
-  <div class="txt"><h2>Фасад, который приезжает уже с&nbsp;утеплителем</h2><p class="kind">Фасадные сэндвич-панели</p><p class="nt">Похоже на металлокассету, только утеплитель уже внутри. Панель крепится прямо к&nbsp;стене, отдельный вентилируемый фасад не&nbsp;нужен.</p>
-  <dl><div><dt>Наполнитель</dt><dd>Базальтовая вата, пенополиуретан или PIR</dd></div><div><dt>Монтаж</dt><dd>Сразу к&nbsp;стене</dd></div></dl>
-  <a class="btn" href="katalog/index.html?g=fasad">Смотреть в каталоге</a></div>
-  <p class="cnt">Схема по образцам с&nbsp;завода. Листайте дальше, и панели встанут на стену</p><p class="fin say">Меньше слоёв и&nbsp;работ на&nbsp;фасаде: облицовка и&nbsp;утепление встают за один раз.</p>
-</div></section>
-
-<section class="strip" aria-label="Фотографии фасадных панелей"><figure><img src="img/f-cut.webp" alt="Срез образца: металл и утеплитель" loading="lazy"><figcaption>Срез образца: металл и утеплитель</figcaption></figure><figure><img src="img/f-pair.webp" alt="Стык двух панелей" loading="lazy"><figcaption>Стык двух панелей</figcaption></figure><figure><img src="img/f-wall.webp" alt="Готовая стена" loading="lazy"><figcaption>Готовая стена</figcaption></figure></section>
-<style>
-#swatch{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#swatch button{width:clamp(44px,4.6vw,72px);height:clamp(60px,6.4vw,100px);border:0;padding:0;background-size:cover;cursor:pointer;transition:transform .25s}#swatch button:hover{transform:translateY(-6px)}#swatch button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
-.pick{display:grid;gap:14px}.pick p{text-align:center;font-weight:600}
-@media(max-width:860px){#swatch{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:6px var(--g);margin:0 calc(-1*var(--g));scrollbar-width:none}#swatch button{flex:0 0 54px;height:74px}}
-</style>
-<section class="stage asm" id="steny"  data-s="shut"><div class="pin up">
-  <ul class="labels"><li data-d="t" style="--n:30px"><span>Глянцевый слой</span></li><li data-d="b" style="--n:30px"><span>Рисунок</span></li><li data-d="t" style="--n:58px"><span>Бамбуковая основа, 8 мм</span></li><li data-d="b" style="--n:30px"><span>Профиль для стыков</span></li></ul><img class="alt" src="img/t-onyx.webp" alt="Стеновая панель под светлый оникс" loading="lazy">
-  <div class="txt"><h2>Стены под мрамор, камень и&nbsp;золото</h2><p class="kind">Бамбуковые, UV, ПВХ и&nbsp;PET панели</p><p class="nt">Один лист закрывает стену от&nbsp;пола до&nbsp;потолка. Стыки, углы и&nbsp;торцы прячутся в&nbsp;профиль.</p>
-  <dl><div><dt>Лист</dt><dd>2800 × 1220 мм</dd></div><div><dt>Бамбуковая панель</dt><dd>8 мм</dd></div><div><dt>UV-панель</dt><dd>от 2 до 3 мм</dd></div><div><dt>Рисунки</dt><dd>Мрамор, камень, геометрия, золото</dd></div></dl>
-  <a class="btn" href="katalog/index.html?g=steny">Смотреть в каталоге</a></div>
-  <p class="cnt">Схема бамбуковой панели. Листайте дальше, и соберём стену</p><div class="fin pick"><p>Рисунок: <span id="dname">Светлый оникс</span></p><div id="swatch" role="group" aria-label="Рисунок панели"><button type="button" data-t="onyx" aria-label="Светлый оникс" aria-pressed="true" style="background-image:url(img/t-onyx.webp)"></button><button type="button" data-t="ivory" aria-label="Белый мрамор" aria-pressed="false" style="background-image:url(img/t-ivory.webp)"></button><button type="button" data-t="ink" aria-label="Мрамор с тушью" aria-pressed="false" style="background-image:url(img/t-ink.webp)"></button><button type="button" data-t="amber" aria-label="Янтарный оникс" aria-pressed="false" style="background-image:url(img/t-amber.webp)"></button><button type="button" data-t="river" aria-label="Серая река" aria-pressed="false" style="background-image:url(img/t-river.webp)"></button><button type="button" data-t="geo" aria-label="Грани с золотом" aria-pressed="false" style="background-image:url(img/t-geo.webp)"></button><button type="button" data-t="kintsugi" aria-label="Серый с золотом" aria-pressed="false" style="background-image:url(img/t-kintsugi.webp)"></button><button type="button" data-t="black" aria-label="Чёрный с золотом" aria-pressed="false" style="background-image:url(img/t-black.webp)"></button><button type="button" data-t="mesh" aria-label="Золотая сетка" aria-pressed="false" style="background-image:url(img/t-mesh.webp)"></button><button type="button" data-t="wave" aria-label="Чёрная волна" aria-pressed="false" style="background-image:url(img/t-wave.webp)"></button><button type="button" data-t="mocha" aria-label="Мокко" aria-pressed="false" style="background-image:url(img/t-mocha.webp)"></button><button type="button" data-t="smoke" aria-label="Дым" aria-pressed="false" style="background-image:url(img/t-smoke.webp)"></button><button type="button" data-t="emerald" aria-label="Изумруд" aria-pressed="false" style="background-image:url(img/t-emerald.webp)"></button><button type="button" data-t="blue" aria-label="Синий камень" aria-pressed="false" style="background-image:url(img/t-blue.webp)"></button><button type="button" data-t="olive" aria-label="Оливковый камень" aria-pressed="false" style="background-image:url(img/t-olive.webp)"></button></div></div>
-</div></section>
-
-<style>
-#profili{padding:clamp(56px,10svh,120px) var(--g);position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,80px);align-items:center}
-#profili p{margin:20px 0 26px;max-width:28em}#profili img{width:100%;height:clamp(300px,74svh,700px);object-fit:cover;display:block}
-@media(max-width:860px){#profili{grid-template-columns:minmax(0,1fr)}#profili img{height:88vw}}
-</style>
-<section id="profili"><div><h2>Профили к&nbsp;панелям</h2><p>Для бамбуковых, ПВХ и&nbsp;UV панелей. Стыковочные, угловые, торцевые, с&nbsp;местом под светодиодную ленту. Чёрные, золотые, бронзовые, серебристые.</p><a class="btn" href="katalog/index.html?g=profili">Смотреть в каталоге</a></div><img src="img/p-macro.webp" alt="Образцы угловых и стыковочных профилей" loading="lazy"></section>
-<section class="stage take" id="mozaika" data-k="hx" data-s="shut"><div class="pin up">
-  <canvas role="img" aria-label="Панель из сот под дерево: плитки разлетаются и собираются обратно при прокрутке"></canvas><ul class="labels"></ul>
-  <div class="txt"><h2>Панели-мозаика</h2><p class="kind">Плитка под дерево на чёрной подложке</p><p class="nt">Готовый рисунок для акцентной стены: соты, рейки, лучи и&nbsp;объёмное плетение. Есть под дерево, лён и&nbsp;зеркальное золото.</p>
-  <dl><div><dt>Формы</dt><dd>Соты, рейки, квадраты, лучи</dd></div><div><dt>Отделка</dt><dd>Дерево, лён, золото</dd></div></dl>
-  <a class="btn" href="katalog/index.html?g=mozaika">Смотреть в каталоге</a></div>
-  <p class="cnt">Листайте дальше, и соты встанут на место</p>
-</div></section>
-
-<style>#moz{grid-template-columns:repeat(4,minmax(0,1fr))}#moz img{height:auto;aspect-ratio:1}@media(max-width:760px){#moz figure img{height:76vw}}</style>
-<section class="strip" id="moz" aria-label="Рисунки мозаики"><figure><img src="img/z-weave.webp" alt="Объёмное плетение" loading="lazy"><figcaption>Объёмное плетение</figcaption></figure><figure><img src="img/z-slat.webp" alt="Рейки" loading="lazy"><figcaption>Рейки</figcaption></figure><figure><img src="img/z-ray.webp" alt="Лучи" loading="lazy"><figcaption>Лучи</figcaption></figure><figure><img src="img/z-linen.webp" alt="Под лён" loading="lazy"><figcaption>Под лён</figcaption></figure></section>
-<section class="stage asm" id="fanera"  data-s="shut"><div class="pin up">
-  <ul class="labels"><li data-d="r" style="--n:46px"><span>Плёнка PP с разметкой</span></li><li data-d="r" style="--n:46px"><span>13 слоёв шпона</span></li><li data-d="r" style="--n:46px"><span>Клей WBP между слоями</span></li><li data-d="r" style="--n:46px"><span>Нижняя плёнка</span></li></ul><img class="alt" src="img/w-green.webp" alt="Пачка фанеры с зелёной плёнкой" loading="lazy">
-  <div class="txt"><h2>Фанера для&nbsp;опалубки</h2><p class="kind">18 мм, 13 слоёв лиственной древесины</p><p class="nt">Слои шпона уложены крест-накрест. Сверху зелёная плёнка с&nbsp;разметкой, по&nbsp;ней удобно резать.</p>
-  <dl><div><dt>Лист</dt><dd>1220 × 2440 мм</dd></div><div><dt>Толщина</dt><dd>18 мм</dd></div><div><dt>Вес листа</dt><dd>32 кг</dd></div><div><dt>Клей</dt><dd>WBP</dd></div><div><dt>Покрытие</dt><dd>Зелёная плёнка PP</dd></div><div><dt>Слои</dt><dd>13</dd></div></dl>
-  <a class="btn" href="katalog/index.html?g=fanera">Смотреть в каталоге</a></div>
-  <p class="cnt">Схема листа. Листайте дальше, и листы сложатся в пачку</p><p class="fin say">Торцы закрашены, чтобы лист меньше тянул воду.</p>
-</div></section>
-
-<section class="strip" aria-label="Виды фанеры"><figure><img src="img/w-green.webp" alt="С зелёной плёнкой" loading="lazy"><figcaption>С зелёной плёнкой</figcaption></figure><figure><img src="img/w-black.webp" alt="С тёмной плёнкой" loading="lazy"><figcaption>С тёмной плёнкой</figcaption></figure><figure><img src="img/w-raw.webp" alt="Без плёнки" loading="lazy"><figcaption>Без плёнки</figcaption></figure></section>
-
-<style>
-#metall{padding:clamp(56px,10svh,120px) var(--g);position:relative;z-index:2}
-#metall .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 60px;align-items:end}
-.chan{list-style:none;margin:clamp(30px,6svh,64px) 0;padding:26px 0;border-block:3px solid var(--ink);display:flex;flex-wrap:wrap;gap:34px clamp(26px,3.6vw,64px);align-items:flex-end}.chan li{display:grid;gap:8px}.chan svg{margin-bottom:6px;color:#6c7477}.chan b{font:400 clamp(18px,1.6vw,24px)/1 "Dela Gothic One",sans-serif}.chan span{color:var(--mute);font-size:15px}
-#metall .strip{padding:0}
-#dveri{padding:clamp(56px,10svh,120px) var(--g);position:relative;z-index:2}#dveri .top{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;align-items:end;margin-bottom:clamp(28px,5svh,56px)}
-#dveri .strip{padding:0;grid-template-columns:1fr 1fr .8fr 1.3fr}#dveri .strip img{height:clamp(300px,42vw,680px)}
-@media(max-width:860px){#metall .top{grid-template-columns:minmax(0,1fr)}.chan li{flex:0 0 40%}}
-@media(max-width:760px){#metall .strip,#dveri .strip{margin-inline:calc(-1*var(--g));padding-inline:var(--g)}#dveri .strip img{height:112vw}}
-</style>
-<section id="metall"><div class="top"><h2>Профиль для&nbsp;перегородок и&nbsp;потолков</h2><div><p>Оцинкованный профиль под гипсокартон. Сечения ниже нарисованы в&nbsp;одном масштабе.</p><a class="btn" style="margin-top:18px" href="katalog/index.html?g=metall">Смотреть в каталоге</a></div></div>
-<ul class="chan"><li><svg width="110" height="54" viewBox="-4 -4 110 54" aria-hidden="true"><path d="M9 0H0V46H102V0H93" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>60 × 27</b><span>мм</span></li><li><svg width="56" height="54" viewBox="-4 -4 56 54" aria-hidden="true"><path d="M0 0H0V46H48V0H48" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>28 × 27</b><span>мм</span></li><li><svg width="136" height="93" viewBox="-4 -4 136 93" aria-hidden="true"><path d="M9 0H0V85H128V0H118" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>75 × 50</b><span>мм</span></li><li><svg width="178" height="93" viewBox="-4 -4 178 93" aria-hidden="true"><path d="M0 0H0V85H170V0H170" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>100 × 50</b><span>мм</span></li><li><svg width="136" height="68" viewBox="-4 -4 136 68" aria-hidden="true"><path d="M0 0H0V60H128V0H128" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>75 × 35</b><span>мм</span></li><li><svg width="93" height="40" viewBox="-4 -4 93 40" aria-hidden="true"><path d="M9 0H0V32H85V0H76" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>50 × 19</b><span>мм, длина 2,9 м</span></li><li><svg width="124" height="68" viewBox="-4 -4 124 68" aria-hidden="true"><path d="M9 0H0V60H116V0H107" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>68 × 35 × 22</b><span>мм, длина 2,9 м</span></li></ul><div class="strip"><figure><img src="img/m-stack.webp" alt="Стоечный профиль в пачке" loading="lazy"><figcaption>Стоечный профиль в пачке</figcaption></figure><figure><img src="img/m-6027.webp" alt="60 × 27 и 28 × 27" loading="lazy"><figcaption>60 × 27 и 28 × 27</figcaption></figure><figure><img src="img/m-one.webp" alt="Направляющие и стойки" loading="lazy"><figcaption>Направляющие и стойки</figcaption></figure></div></section>
-
-<section id="dveri"><div class="top"><h2>Двери и&nbsp;лестницы</h2><a class="btn" href="katalog/index.html?g=dveri">Смотреть в каталоге</a></div><div class="strip"><figure><img src="img/d-line.webp" alt="Входная дверь с рельефом" loading="lazy"><figcaption>Входная дверь с рельефом</figcaption></figure><figure><img src="img/d-black.webp" alt="Двустворчатая дверь" loading="lazy"><figcaption>Двустворчатая дверь</figcaption></figure><figure><img src="img/d-copper.webp" alt="Под чеканную медь" loading="lazy"><figcaption>Под чеканную медь</figcaption></figure><figure><img src="img/s-stair.webp" alt="Винтовая лестница, ступени под дерево" loading="lazy"><figcaption>Винтовая лестница, ступени под дерево</figcaption></figure></div></section>
-<style>
-#route{height:360svh}
-#route .pin{background:linear-gradient(#fff 0,rgba(255,255,255,.9) 20%,transparent 32%,transparent 66%,rgba(255,255,255,.85) 74%,#fff 88%);position:sticky;top:0;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(56px,9svh,100px) 0 clamp(18px,4svh,40px)}
-#route h2{padding:0 var(--g);max-width:24em;font-size:clamp(28px,4vw,64px)}
-.rail{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 var(--g);gap:0}.rail::-webkit-scrollbar{display:none}
-.rail li{flex:0 0 clamp(250px,31vw,440px);list-style:none;padding:24px 28px 0 0;border-top:4px solid var(--ink);position:relative}
-.rail li::before{content:"";position:absolute;left:0;top:-11px;width:18px;height:18px;background:var(--teal)}
-.rail li:last-child{flex-basis:max(300px,60vw);border-top-color:transparent}.rail p{max-width:24em;margin-top:8px;font-size:16px}
-</style>
-<section id="route">
-  <div class="pin up"><h2>С&nbsp;завода в&nbsp;Китае до&nbsp;вашего объекта</h2>
-  <ol class="rail up" id="rail" tabindex="0" aria-label="Этапы доставки" style="margin:0">
-    <li><h3>Заказ на&nbsp;заводе</h3><p>Согласуем модель, рисунок, размер и количество. Перед отправкой просим фото и видео вашей партии.</p></li>
-    <li><h3>Погрузка</h3><p>Каток крепим растяжками, листы и панели ставим на паллеты и закрываем от влаги.</p></li>
-    <li><h3>Граница</h3><p>Маньчжурия и Забайкальск. Груз переходит на российскую колею, она шире на 85 мм.</p></li>
-    <li><h3>Таможня</h3><p>Декларация, пошлина и НДС. Для катка ещё утилизационный сбор и электронный паспорт.</p></li>
-    <li><h3>Ваш объект</h3><p>Везём от станции до площадки или склада и передаём вместе с документами.</p></li>
-  </ol></div>
-</section>
-
-<style>
-#price{padding:clamp(64px,11svh,140px) var(--g);position:relative;z-index:2}
-#price .head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:clamp(30px,6svh,70px)}
-#price .head p{font-size:18px;font-weight:500}
-#price ul{list-style:none;margin:0;padding:0;border-bottom:3px solid var(--ink)}
-#price li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.3fr) minmax(0,.7fr);gap:8px 40px;border-top:3px solid var(--ink);padding:20px 0;align-items:baseline}
-#price li span{font-weight:600}
-@media(max-width:760px){#price .head,#price li{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="price">
-  <div class="head"><h2>Из&nbsp;чего складывается цена</h2><p>Курс, пошлины и сборы меняются, поэтому считаем на дату заявки и показываем каждую строку отдельно.</p></div>
-  <ul>
-    <li><h3>Товар</h3><p>Цена завода за машину, лист, погонный или квадратный метр.</p><span>Всегда</span></li>
-    <li><h3>Перевозка</h3><p>С завода до границы и дальше по России. Мелкие партии можно собрать в один контейнер.</p><span>Всегда</span></li>
-    <li><h3>Пошлина и НДС</h3><p>Зависят от кода товара: дорожные катки относятся к 8429&nbsp;40, фанера к 4412.</p><span>Всегда</span></li>
-    <li><h3>Утилизационный сбор</h3><p>Считается по типу, массе или мощности и возрасту машины.</p><span>Только техника</span></li>
-    <li><h3>Документы</h3><p>Электронный паспорт для машины. Для материалов подтверждение соответствия, если оно обязательно.</p><span>По виду товара</span></li>
-  </ul>
-</section>
-
-<style>
-#order{padding:clamp(56px,10svh,120px) var(--g) 0;position:relative;z-index:2}
-#order h2{max-width:17em;font-size:clamp(30px,4.2vw,66px)}#order .lead{margin-top:16px;font-size:18px;font-weight:500}
-#dipper{position:relative;height:clamp(300px,50svh,520px);margin:clamp(20px,4svh,40px) 0 clamp(40px,8svh,80px)}#dipper svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#dipper button{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font:600 17px/1.15 "Golos Text",sans-serif}
-#dipper button::before{content:"";position:absolute;inset:17px;border-radius:50%;background:var(--ink);transition:inset .25s,background .25s}#dipper button:hover::before,#dipper button[aria-pressed=true]::before{inset:6px;background:var(--teal)}
-#dipper span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}#dipper .t span{bottom:52px}#dipper .b span{top:52px}#dipper [aria-pressed=true]{color:var(--teal)}
-#order form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;align-items:end}
-#order label{font-weight:600;font-size:15px;display:grid;gap:8px}
-#order input,#order select{width:100%;height:56px;border:0;border-bottom:3px solid var(--ink);border-radius:0;background:#eef2f2;color:var(--ink);font:500 17px "Golos Text",sans-serif;padding:0 14px}
-#order ::placeholder{color:#5c676a}
-#out{grid-column:1/-1;display:none;gap:14px 24px;background:#eef2f2;padding:20px 22px;grid-template-columns:minmax(0,1fr) auto;align-items:center}#out.on{display:grid}#out p{font-weight:600}#order .ck{grid-column:1/-1;display:flex;gap:12px;font-weight:400;align-items:flex-start}#order .ck input{width:24px;height:24px;flex:none;accent-color:var(--teal);margin:0}
-footer{margin-top:clamp(40px,8svh,90px);padding:22px 0 30px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 40px;font-size:15px;justify-content:space-between}footer span{max-width:46em}footer nav{position:static;padding:0;gap:8px 22px;flex-wrap:wrap}
-@media(max-width:860px){#order form{grid-template-columns:minmax(0,1fr)}#out{grid-template-columns:minmax(0,1fr)}#dipper button{font-size:12.5px}#dipper span{white-space:normal;width:86px;text-align:center}#dipper .t span{bottom:46px}#dipper .b span{top:46px}}
-</style>
-<section id="order">
-  <h2>Семь звёзд Большого Ковша. Выберите свою</h2><p class="lead">Нажмите на звезду или выберите товар в списке.</p>
-  <div id="dipper" role="group" aria-label="Разделы каталога"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="6,62 20,40 33,50 46,58 52,86 80,84 83,48 46,58" fill="none" stroke="#16191a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><button type="button" class="b" data-g="katok" style="left:6%;top:62%"><span>Дорожный каток</span></button><button type="button" class="t" data-g="fasad" style="left:20%;top:40%"><span>Фасадные панели</span></button><button type="button" class="b" data-g="steny" style="left:33%;top:50%"><span>Стеновые панели</span></button><button type="button" class="t" data-g="mozaika" style="left:46%;top:58%"><span>Панели-мозаика</span></button><button type="button" class="b" data-g="fanera" style="left:52%;top:86%"><span>Фанера</span></button><button type="button" class="b" data-g="metall" style="left:80%;top:84%"><span>Металлический профиль</span></button><button type="button" class="t" data-g="dveri" style="left:83%;top:48%"><span>Двери и лестницы</span></button></div>
-  <form id="form" novalidate>
-    <label for="f-goods">Группа товаров<select id="f-goods" name="goods"></select></label>
-    <label for="f-qty">Сколько нужно<input id="f-qty" name="qty" placeholder="Например: 120 листов"></label>
-    <label for="f-city">Куда доставить<input id="f-city" name="city" placeholder="Город или станция" autocomplete="address-level2"></label>
-    <label for="f-contact">Телефон или Telegram<input id="f-contact" name="contact" placeholder="+7 или @имя"></label>
-    <label for="f-task">Задача<input id="f-task" name="task" placeholder="Что строите, какой рисунок"></label>
-    <button class="btn" type="submit" id="send">Отправить заявку</button>
-    <label class="ck"><input type="checkbox" id="f-ok"><span>Согласен на обработку моих данных, чтобы со мной связались по заявке</span></label>
-    <div id="out" role="status"><p id="msg"></p></div>
-  </form>
-  <footer><span>Большой Ковш. Предварительная версия: название, этапы и условия примерные. Точные размеры, состав и цена фиксируются в договоре.</span><nav aria-label="Разделы"><a href="katalog/index.html">Каталог</a><a href="#route">Доставка</a><a href="#price">Цена</a></nav></footer>
-</section>
-
+<header class="hd"><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 52 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5 12 3 21 9 31 12 33 26 48 27 50 13 31 12"/><g fill="currentColor" stroke="none"><circle cx="2" cy="5" r="3"/><circle cx="12" cy="3" r="3"/><circle cx="21" cy="9" r="3"/><circle cx="31" cy="12" r="3"/><circle cx="33" cy="26" r="3"/><circle cx="48" cy="27" r="3"/><circle cx="50" cy="13" r="3"/></g></svg><span>Большой<br> Ковш</span></a><a class="btn" href="katalog/index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Каталог</a><form class="srch" role="search" action="katalog/index.html"><input id="q" name="q" type="search" placeholder="Найти товар" aria-label="Найти товар" autocomplete="off"><button>Найти</button></form>
+<a class="ic" href="katalog/index.html?fav=1" data-go><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>Избранное<b data-fn></b></a><button class="ic" type="button" data-cart><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg>Корзина<b data-cn></b></button></div></header>
+<nav class="tabbar" aria-label="Быстрый переход"><a class="ic" href="index.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a><a class="ic" href="katalog/index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Каталог</a><a class="ic" href="katalog/index.html?fav=1" data-go><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>Избранное<b data-fn></b></a><button class="ic" type="button" data-cart><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg>Корзина<b data-cn></b></button></nav><nav class="sub" aria-label="О покупке"><div class="wrap"><a href="#katok">Каток по узлам</a><a href="#fasad">Как собираются панели</a><a href="#route">Доставка</a><a href="#price">Из чего складывается цена</a><a href="#order">Оставить заявку</a></div></nav>
+<main>
+<div class="wrap show">
+ <nav class="side" aria-label="Группы товаров"><h2>Каталог</h2><ul id="side"><li><a href="katalog/index.html?g=katok"><img class=fit src="img/m-kt.webp" alt="">Дорожная техника</a></li><li><a href="katalog/index.html?g=fasad"><img src="img/f-wall.webp" alt="">Фасадные панели</a></li><li><a href="katalog/index.html?g=steny"><img src="img/t-geo.webp" alt="">Стеновые панели</a></li><li><a href="katalog/index.html?g=profili"><img src="img/p-macro.webp" alt="">Профили к панелям</a></li><li><a href="katalog/index.html?g=mozaika"><img src="img/z-ray.webp" alt="">Панели-мозаика</a></li><li><a href="katalog/index.html?g=fanera"><img src="img/w-green.webp" alt="">Фанера</a></li><li><a href="katalog/index.html?g=metall"><img src="img/m-stack.webp" alt="">Металлический профиль</a></li><li><a href="katalog/index.html?g=dveri"><img src="img/d-copper.webp" alt="">Двери и лестницы</a></li></ul></nav>
+ <section id="hero"><div class="ht"><h1>Техника и&nbsp;стройматериалы из&nbsp;Китая в&nbsp;Россию</h1><a class="btn" href="katalog/index.html">Смотреть товары</a><p>Заказываем на&nbsp;заводе, оформляем на&nbsp;таможне и&nbsp;привозим на&nbsp;ваш объект.</p></div><div id="hero3d" role="img" aria-label="Каток укладывает дорогу из стеновых панелей от китайских ворот к русскому терему"></div></section>
+ <div class="promo"><a class="pm" id="pm1" href="katalog/index.html?p=katok"><b>Дорожный каток</b><span data-price="katok">2 700 000 ₽</span><img src="img/m-kt.webp" alt=""></a><a class="pm" id="pm2" href="katalog/index.html?g=steny"><b>Стеновые панели</b><span id="wn">15 рисунков</span><div class="tr"><img src="img/t-geo.webp" alt=""><img src="img/t-river.webp" alt=""><img src="img/t-black.webp" alt=""></div></a></div>
+</div>
+<section class="wrap zone"><div class="zh"><h2>Группы товаров</h2><a href="katalog/index.html">Весь каталог</a></div><div class="cats" id="cats"><a class="ct" href="katalog/index.html?g=katok"><span><b>Дорожная техника</b><small>&nbsp;</small></span><img class=fit src="img/m-kt.webp" alt=""></a><a class="ct" href="katalog/index.html?g=fasad"><span><b>Фасадные панели</b><small>&nbsp;</small></span><img src="img/f-wall.webp" alt=""></a><a class="ct" href="katalog/index.html?g=steny"><span><b>Стеновые панели</b><small>&nbsp;</small></span><img src="img/t-geo.webp" alt=""></a><a class="ct" href="katalog/index.html?g=profili"><span><b>Профили к панелям</b><small>&nbsp;</small></span><img src="img/p-macro.webp" alt=""></a><a class="ct" href="katalog/index.html?g=mozaika"><span><b>Панели-мозаика</b><small>&nbsp;</small></span><img src="img/z-ray.webp" alt=""></a><a class="ct" href="katalog/index.html?g=fanera"><span><b>Фанера</b><small>&nbsp;</small></span><img src="img/w-green.webp" alt=""></a><a class="ct" href="katalog/index.html?g=metall"><span><b>Металлический профиль</b><small>&nbsp;</small></span><img src="img/m-stack.webp" alt=""></a><a class="ct" href="katalog/index.html?g=dveri"><span><b>Двери и лестницы</b><small>&nbsp;</small></span><img src="img/d-copper.webp" alt=""></a></div></section>
+<section class="wrap zone" id="shelf"><div class="zh"><h2>Товары</h2><a id="more" href="katalog/index.html">Смотреть все</a></div><div class="tabs" id="tabs" role="group" aria-label="Группа"></div><div class="pg" id="goods"></div></section>
+<div class="wrap zone" id="look"><h2>Посмотрите товар изнутри</h2><p class="lead" style="margin:8px 0 0">Листайте страницу или нажимайте на кнопки: каток разберётся на узлы, панели и фанера на слои.</p></div>
+<section class="stage take" id="katok" data-k="kt" data-s="a"><div class="pin"><div class="wrap st">
+<div class="tx"><div class="tt"><h2>Дорожный каток</h2><p class="kind">Одновальцовый, с&nbsp;двигателем Kubota</p></div><p class="nt">Спереди гладкий стальной валец, сзади два ведущих колеса с&nbsp;глубоким протектором. Место оператора открытое, под навесом.</p><dl><div><dt>Цена</dt><dd><span data-price="katok">2 700 000 ₽</span></dd></div><div><dt>Класс</dt><dd>5 тонн</dd></div><div><dt>Двигатель</dt><dd>Kubota</dd></div><div><dt>Валец</dt><dd>Гладкий, стальной</dd></div></dl><div class="steps" role="group" aria-label="Что показать"><button type="button" data-to="0.02" data-w="a">Целиком</button><button type="button" data-to="0.5" data-w="b">По узлам</button></div><a class="btn" href="katalog/index.html?p=katok">Смотреть в каталоге</a></div>
+<div class="view"><canvas role="img" aria-label="Дорожный каток: фотография разбирается на 18 узлов и собирается обратно при прокрутке"></canvas><ul class="labels"></ul></div></div></div></section>
+<section class="stage asm" id="fasad"  data-s="a"><div class="pin"><div class="wrap st">
+<div class="tx"><div class="tt"><h2>Фасадная панель с&nbsp;утеплителем</h2><p class="kind">Облицовка и&nbsp;утепление за один раз</p></div><p class="nt">Похожа на металлокассету, только утеплитель уже внутри. Крепится прямо к&nbsp;стене, отдельный вентилируемый фасад не&nbsp;нужен.</p><dl><div><dt>Наполнитель</dt><dd>Базальтовая вата, пенополиуретан или PIR</dd></div><div><dt>Монтаж</dt><dd>Сразу к&nbsp;стене</dd></div><div><dt>Схема</dt><dd>По образцам с&nbsp;завода</dd></div></dl><div class="steps" role="group" aria-label="Что показать"><button type="button" data-to="0.02" data-w="a">Целиком</button><button type="button" data-to="0.36" data-w="b">По слоям</button><button type="button" data-to="1" data-w="c">На стене</button></div><a class="btn" href="katalog/index.html?g=fasad">Смотреть в каталоге</a></div>
+<div class="view"><img class="alt" src="img/f-wall.webp" alt="Стена из фасадных панелей" loading="lazy"><ul class="labels"><li data-d="t" style="--n:28px"><span>Лицевая кассета</span></li><li data-d="b" style="--n:28px"><span>Профиль с замком</span></li><li data-d="t" style="--n:28px"><span>Утеплитель</span></li><li data-d="b" style="--n:28px"><span>Внутренняя облицовка</span></li></ul></div></div></div></section>
+<section class="stage asm" id="steny"  data-s="a"><div class="pin"><div class="wrap st">
+<div class="tx"><div class="tt"><h2>Стены под мрамор, камень и&nbsp;золото</h2><p class="kind">Бамбуковые, UV, ПВХ и&nbsp;PET панели</p></div><p class="nt">Один лист закрывает стену от&nbsp;пола до&nbsp;потолка, стыки прячутся в&nbsp;профиль.</p><dl><div><dt>Бамбуковая</dt><dd>2800 × 1220 мм, 8 мм</dd></div><div><dt>UV-панель</dt><dd>от 2 до 3 мм</dd></div></dl><div class="pick"><p>Рисунок: <span id="dname">Светлый оникс</span></p><div id="swatch" role="group" aria-label="Рисунок панели"><button type="button" data-t="onyx" aria-label="Светлый оникс" aria-pressed="true" style="background-image:url(img/t-onyx.webp)"></button><button type="button" data-t="ivory" aria-label="Белый мрамор" aria-pressed="false" style="background-image:url(img/t-ivory.webp)"></button><button type="button" data-t="ink" aria-label="Мрамор с тушью" aria-pressed="false" style="background-image:url(img/t-ink.webp)"></button><button type="button" data-t="amber" aria-label="Янтарный оникс" aria-pressed="false" style="background-image:url(img/t-amber.webp)"></button><button type="button" data-t="river" aria-label="Серая река" aria-pressed="false" style="background-image:url(img/t-river.webp)"></button><button type="button" data-t="geo" aria-label="Грани с золотом" aria-pressed="false" style="background-image:url(img/t-geo.webp)"></button><button type="button" data-t="kintsugi" aria-label="Серый с золотом" aria-pressed="false" style="background-image:url(img/t-kintsugi.webp)"></button><button type="button" data-t="black" aria-label="Чёрный с золотом" aria-pressed="false" style="background-image:url(img/t-black.webp)"></button><button type="button" data-t="mesh" aria-label="Золотая сетка" aria-pressed="false" style="background-image:url(img/t-mesh.webp)"></button><button type="button" data-t="wave" aria-label="Чёрная волна" aria-pressed="false" style="background-image:url(img/t-wave.webp)"></button><button type="button" data-t="mocha" aria-label="Мокко" aria-pressed="false" style="background-image:url(img/t-mocha.webp)"></button><button type="button" data-t="smoke" aria-label="Дым" aria-pressed="false" style="background-image:url(img/t-smoke.webp)"></button><button type="button" data-t="emerald" aria-label="Изумруд" aria-pressed="false" style="background-image:url(img/t-emerald.webp)"></button><button type="button" data-t="blue" aria-label="Синий камень" aria-pressed="false" style="background-image:url(img/t-blue.webp)"></button><button type="button" data-t="olive" aria-label="Оливковый камень" aria-pressed="false" style="background-image:url(img/t-olive.webp)"></button></div></div><div class="steps" role="group" aria-label="Что показать"><button type="button" data-to="0.02" data-w="a">Целиком</button><button type="button" data-to="0.36" data-w="b">По слоям</button><button type="button" data-to="1" data-w="c">На стене</button></div><a class="btn" href="katalog/index.html?g=steny">Смотреть в каталоге</a></div>
+<div class="view"><img class="alt" src="img/t-onyx.webp" alt="Стеновая панель под светлый оникс" loading="lazy"><ul class="labels"><li data-d="t" style="--n:26px"><span>Глянцевый слой</span></li><li data-d="b" style="--n:26px"><span>Рисунок</span></li><li data-d="t" style="--n:52px"><span>Бамбуковая основа, 8 мм</span></li><li data-d="b" style="--n:26px"><span>Профиль для стыков</span></li></ul></div></div></div></section>
+<section class="stage take" id="mozaika" data-k="hx" data-s="a"><div class="pin"><div class="wrap st">
+<div class="tx"><div class="tt"><h2>Панели-мозаика</h2><p class="kind">Плитка под дерево на чёрной подложке</p></div><p class="nt">Готовый рисунок для акцентной стены: соты, рейки, лучи и&nbsp;объёмное плетение.</p><dl><div><dt>Формы</dt><dd>Соты, рейки, квадраты, лучи</dd></div><div><dt>Отделка</dt><dd>Дерево, лён, золото</dd></div></dl><div class="steps" role="group" aria-label="Что показать"><button type="button" data-to="0.02" data-w="a">Целиком</button><button type="button" data-to="0.5" data-w="b">По плиткам</button></div><a class="btn" href="katalog/index.html?g=mozaika">Смотреть в каталоге</a></div>
+<div class="view"><canvas role="img" aria-label="Панель из сот под дерево: плитки разлетаются и собираются обратно при прокрутке"></canvas><ul class="labels"></ul></div></div></div></section>
+<section class="stage asm" id="fanera"  data-s="a"><div class="pin"><div class="wrap st">
+<div class="tx"><div class="tt"><h2>Фанера для&nbsp;опалубки</h2><p class="kind">18 мм, 13 слоёв лиственной древесины</p></div><p class="nt">Слои шпона уложены крест-накрест. Сверху зелёная плёнка с&nbsp;разметкой, по&nbsp;ней удобно резать.</p><dl><div><dt>Лист</dt><dd>1220 × 2440 мм</dd></div><div><dt>Толщина</dt><dd>18 мм</dd></div><div><dt>Вес листа</dt><dd>32 кг</dd></div><div><dt>Покрытие</dt><dd>Плёнка PP</dd></div></dl><div class="steps" role="group" aria-label="Что показать"><button type="button" data-to="0.02" data-w="a">Целиком</button><button type="button" data-to="0.36" data-w="b">По слоям</button><button type="button" data-to="1" data-w="c">В пачке</button></div><a class="btn" href="katalog/index.html?g=fanera">Смотреть в каталоге</a></div>
+<div class="view"><img class="alt" src="img/w-green.webp" alt="Пачка фанеры с зелёной плёнкой" loading="lazy"><ul class="labels"><li data-d="r" style="--n:30px"><span>Плёнка PP с разметкой</span></li><li data-d="r" style="--n:30px"><span>13 слоёв шпона</span></li><li data-d="r" style="--n:30px"><span>Клей WBP между слоями</span></li><li data-d="r" style="--n:30px"><span>Нижняя плёнка</span></li></ul></div></div></div></section>
+<section class="zone" id="route"><div class="pin"><div class="wrap rt"><h2>Как товар едет к&nbsp;вам</h2><div class="view"></div><ol id="rail" tabindex="0" aria-label="Этапы доставки"><li class="on"><h3>Заказ на&nbsp;заводе</h3><p>Согласуем модель, размер и количество. Перед отправкой просим фото вашей партии.</p></li><li><h3>Погрузка</h3><p>Каток крепим растяжками, листы ставим на паллеты и закрываем от влаги.</p></li><li><h3>Граница</h3><p>Маньчжурия и Забайкальск. Российская колея шире на 85 мм, груз переставляют.</p></li><li><h3>Таможня</h3><p>Декларация, пошлина и НДС. Для катка ещё сбор и электронный паспорт.</p></li><li><h3>Ваш объект</h3><p>Везём от станции до площадки и передаём с документами.</p></li></ol></div></div></section>
+<section class="wrap zone" id="price"><div class="zh"><h2>Из&nbsp;чего складывается цена</h2></div><p class="lead">Курс, пошлины и сборы меняются, поэтому считаем на дату заявки и показываем каждую строку отдельно.</p><ul class="five"><li><h3>Товар</h3><p>Цена завода за машину, лист, погонный или квадратный метр.</p><span>Всегда</span></li><li><h3>Перевозка</h3><p>С завода до границы и дальше по России. Мелкие партии можно собрать в один контейнер.</p><span>Всегда</span></li><li><h3>Пошлина и НДС</h3><p>Зависят от кода товара: дорожные катки относятся к 8429&nbsp;40, фанера к 4412.</p><span>Всегда</span></li><li><h3>Утилизационный сбор</h3><p>Считается по типу, массе или мощности и возрасту машины.</p><span>Только техника</span></li><li><h3>Документы</h3><p>Электронный паспорт для машины. Для материалов подтверждение соответствия, если оно обязательно.</p><span>По виду товара</span></li></ul></section>
+<section class="wrap zone" id="order"><div class="ask"><div><h2>Не нашли нужное? Привезём под&nbsp;заказ</h2><ol><li><span>Напишите, какая техника или материал нужны и сколько.</span></li><li><span>Найдём завод и посчитаем цену с&nbsp;доставкой.</span></li><li><span>Пришлём расчёт туда, куда вам удобно.</span></li></ol></div>
+<form id="form" class="fm" novalidate><label for="f-goods">Группа товаров<select id="f-goods"></select></label><label for="f-qty">Сколько нужно<input id="f-qty" placeholder="Например: 120 листов"></label><label for="f-city">Куда доставить<input id="f-city" placeholder="Город или станция" autocomplete="address-level2"></label><label for="f-contact">Телефон или Telegram<input id="f-contact" placeholder="+7 или @имя" autocomplete="tel"></label><label class="w" for="f-task">Что ищете<textarea id="f-task" rows="2" placeholder="Модель, размер, рисунок, для какого объекта"></textarea></label><label class="ck w"><input type="checkbox" id="f-ok"><span>Согласен на обработку моих данных, чтобы со мной связались по заявке</span></label><p class="msg w" id="msg" role="status" hidden></p><button class="btn w" type="submit" id="send">Отправить заявку</button></form></div></section>
+</main>
+<footer class="ft"><div class="wrap"><p>Большой Ковш. Предварительная версия: название, этапы и условия примерные. Точные размеры, состав и цена фиксируются в договоре.</p><nav aria-label="Разделы"><a href="katalog/index.html">Каталог</a><a href="index.html#route">Доставка</a><a href="index.html#price">Цена</a><a href="index.html#order">Заявка</a></nav></div></footer>
+<script>/* сервер иногда задерживает файл: если страница не ожила, перезагружаем, не больше трёх раз */function kovshRe(){try{var n=+sessionStorage.kovshRe||0;if(!window.kovshOk&&n<3){sessionStorage.kovshRe=n+1;location.reload()}}catch(e){}}setTimeout(kovshRe,8000)</script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
-<script type="module" src="ui.js"></script>
+<script type="module" src="ui.js" onerror="kovshRe()"></script>
 <script type="module" src="rig.js"></script>
 <script type="module">import('./scene.js').catch(e => { console.warn(e); document.documentElement.classList.add('no3d'); });</script>
 </body>

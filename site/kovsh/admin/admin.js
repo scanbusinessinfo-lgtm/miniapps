@@ -1,6 +1,7 @@
+import { quick } from './quick.js';
 import { rpc as call, upload, img, media, price, rub, esc } from '../shop.js';
 self.kovshOk = 1; try { sessionStorage.removeItem('kovshRe'); } catch { }
-const $ = i => document.getElementById(i), LS = 'kovsh_key'; let KEY = location.hash.slice(1), D = { groups: [], products: [], orders: [] }, tab = 'p', FG = '', FQ = '', IM = [], ED = null, base = '', busy = 0;
+const $ = i => document.getElementById(i), LS = 'kovsh_key'; let KEY = location.hash.slice(1), D = { groups: [], products: [], orders: [] }, tab = matchMedia('(max-width:760px)').matches ? 'q' : 'p', FG = '', FQ = '', IM = [], ED = null, base = '', busy = 0;
 try { if (KEY) { localStorage.setItem(LS, KEY); history.replaceState(null, '', location.pathname); } else KEY = localStorage.getItem(LS) || ''; } catch { }
 const rpc = (f, a = {}) => call(f, { p_token: KEY, ...a });
 const toast = (m, e) => { const t = $('t'); t.textContent = m; t.className = e ? 'e' : ''; try { t.hidePopover(); } catch { } t.showPopover(); clearTimeout(t.h); t.h = setTimeout(() => t.hidePopover(), e ? 6000 : 2800); };
@@ -12,8 +13,8 @@ const mv = (a, id, i, n) => bt(a + '-', id, '↑', 's', `aria-label="Выше" $
 const row = (im, h, s, off, b) => `<div class="row${off ? ' off' : ''}"><img src="${esc(img(im))}" alt="" loading="lazy"><div><h3>${esc(h)}</h3><p>${esc(s)}</p></div><div class="acts">${b}</div></div>`;
 function draw() {
   const bin = D.groups.filter(g => !live(g)).length + D.products.filter(p => !live(p)).length, fresh = D.orders.filter(o => o.status === 'new').length;
-  $('tabs').innerHTML = [['p', 'Товары'], ['g', 'Группы'], ['o', 'Заявки' + (fresh ? `<i>${fresh}</i>` : '')], ['b', `Удалённые ${bin}`], ['m', 'Копия данных']].map(([k, n]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${k === tab}">${n}</button>`).join('');
-  $('m').innerHTML = { p: products, g: groups, o: orders, b: trash, m: move }[tab](); if (tab === 'p') rows();
+  $('tabs').innerHTML = [['q', 'Быстрая загрузка'], ['p', 'Товары'], ['g', 'Группы'], ['o', 'Заявки' + (fresh ? `<i>${fresh}</i>` : '')], ['b', `Удалённые ${bin}`], ['m', 'Копия данных']].map(([k, n]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${k === tab}">${n}</button>`).join('');
+  if (tab === 'q') { if (!$('m').querySelector('.qk')) QK.mount($('m')); return; } QK.leave(); $('m').innerHTML = { p: products, g: groups, o: orders, b: trash, m: move }[tab](); if (tab === 'p') rows();
 }
 const products = () => `<div class="top"><input id="fq" type="search" placeholder="Найти товар" aria-label="Найти товар" value="${esc(FQ)}"><select id="fg" aria-label="Группа"><option value="">Все группы</option>${GS().map(g => `<option value="${esc(g.id)}" ${g.id === FG ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select><button type="button" class="b p" data-a="padd">Добавить товар</button></div><div id="rows"></div>`;
 function rows() {
@@ -48,7 +49,7 @@ document.querySelectorAll('dialog').forEach(d => { d.oncancel = e => { if (e.tar
 /* вопрос перед удалением */
 function ask(title, body, yes, f) { $('at').textContent = title; $('ab').innerHTML = body; $('ay').textContent = yes; $('af').onsubmit = e => { e.preventDefault(); saving($('ay'), async () => { await f($('af').elements); $('ask').close(); draw(); }); }; $('ask').showModal(); }
 /* фото */
-const shrink = f => new Promise((ok, no) => { const u = URL.createObjectURL(f), i = new Image; i.onload = () => { const k = Math.min(1, 1800 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => b?.type === 'image/webp' ? ok(b) : c.toBlob(b => b ? ok(b) : no(Error('Не удалось обработать фото')), 'image/png'), 'image/webp', .86); }; i.onerror = () => no(Error('Не удалось открыть ' + f.name + '. Подойдут JPG, PNG или WebP')); i.src = u; });
+const shrink = f => new Promise((ok, no) => { const u = URL.createObjectURL(f), i = new Image; i.onload = () => { const k = Math.min(1, 1800 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); const png = /png|webp|gif/.test(f.type); c.toBlob(b => b?.type === 'image/webp' ? ok(b) : c.toBlob(b => b ? ok(b) : no(Error('Не удалось обработать фото')), png ? 'image/png' : 'image/jpeg', .86), 'image/webp', .86); /* Safari не умеет webp */ }; i.onerror = () => no(Error('Не удалось открыть ' + f.name + '. Подойдут JPG, PNG или WebP')); i.src = u; });
 async function files(L) { const own = ED, dlg = $('gd').open ? $('gd') : $('pd'), one = dlg === $('gd'); L = [...L]; if (one) L = L.slice(0, 1); busy++; let n = 0; for (const f of L) { toast(`Загружаем фото ${++n} из ${L.length}`); try { const p = await upload(await shrink(f), KEY); if (dlg.open && own === ED) { one ? IM = [p] : IM.push(p); pics(); } } catch (e) { toast(e.message, 1); } } busy--; if (!busy && dlg.open) toast('Фото загружены. Нажмите «Сохранить»'); }
 $('file').onchange = () => { const L = [...$('file').files]; $('file').value = ''; files(L); };
 for (const i of ['ims', 'gi']) $(i).onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('pick' in b.dataset) return $('file').click(); if (b.dataset.rm) IM.splice(+b.dataset.rm, 1); else IM.unshift(IM.splice(+b.dataset.first, 1)[0]); pics(); };
@@ -67,6 +68,11 @@ const ACT = {
 $('m').onclick = async e => { const b = e.target.closest('[data-a]'); if (!b) return; b.disabled = true; try { await ACT[b.dataset.a](b.dataset.id); if (/^([pg][-+]|gopen|[pg]back)$/.test(b.dataset.a)) draw(); } catch (x) { toast(x.message, 1); } b.disabled = false; };
 $('m').oninput = e => { if (e.target.id === 'fq') { FQ = e.target.value; rows(); } if (e.target.id === 'fg') { FG = e.target.value; rows(); } };
 $('m').onchange = async e => { const id = e.target.dataset.os || e.target.dataset.on; if (!id) return; const o = D.orders.find(x => x.id == id), n = { ...o }; if (e.target.dataset.os) n.status = e.target.value; else n.note = e.target.value; try { await rpc('kovsh_order_status', { p_id: +id, p_status: n.status, p_note: n.note }); Object.assign(o, n); if (e.target.dataset.os) draw(); toast('Сохранено'); } catch (x) { toast(x.message, 1); } };
-$('tabs').onclick = async e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t; draw(); scrollTo(0, 0); if (tab === 'o') { try { await get(); draw(); } catch { } } };
-const get = async () => { D = await rpc('kovsh_admin_data'); };
-if (!KEY) $('m').innerHTML = '<p class="none">Откройте админку по полной ссылке с ключом.</p>'; else get().then(draw).catch(e => { $('m').innerHTML = `<p class="none">${esc(e.message)}</p>`; });
+$('tabs').onclick = async e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t; draw(); scrollTo(0, 0); if (b.dataset.t === 'o') { try { await get(); draw(); } catch { } } };
+const GK = 'kovsh_groups', get = async () => { D = await rpc('kovsh_admin_data'); try { localStorage.setItem(GK, JSON.stringify(D.groups)); } catch { } };
+const QK = quick({ rpc, upload: b => upload(b, KEY), shrink, esc, img, toast, groups: GS, refresh: async () => { await get(); draw(); }, edit: p => pform(p), find: P });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+const boot = () => get().then(draw).catch(e => { let g = []; try { g = JSON.parse(localStorage.getItem(GK)) || []; } catch { } if (/Нет связи/.test(e.message) && g.length) { D.groups = g; tab = 'q'; draw(); toast('Связи нет. Быстрая загрузка работает, товары уйдут позже', 1); } else if (/Ключ/.test(e.message)) login(e.message); else $('m').innerHTML = `<p class="none">${esc(e.message)}</p>`; });
+// вход по ссылке или ключу: нужен, если ярлык на экране телефона открылся без сохранённого входа
+const login = m => { $('m').innerHTML = `<form class="lg" id="lg"><h2>Вход для владельца</h2><p>${esc(m || 'Вставьте ссылку для входа целиком, и телефон её запомнит.')}</p><label>Ссылка или ключ<input name="k" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="b p big">Войти</button></form>`; $('lg').onsubmit = e => { e.preventDefault(); KEY = $('lg').k.value.trim().split('#').pop(); try { localStorage.setItem(LS, KEY); } catch { } boot(); }; };
+KEY ? boot() : login();

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { makeRoller, makeFlatcar, std, V, box } from './models.js';
+import { makeRoller, makeFlatcar, makeGate, makeTerem, makeBirch, std, V, box } from './models.js';
 
 const $ = i => document.getElementById(i), { lerp, clamp } = THREE.MathUtils, sat = x => clamp(x, 0, 1), ss = (a, b, x) => { x = sat((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt));
@@ -21,6 +21,7 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI 
 // мягкая контактная тень под машиной
 const blob = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 8, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,.75)'); g.addColorStop(.55, 'rgba(0,0,0,.4)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, opacity: .5 })); m.position.y = .012; S.add(m); return m; })();
 
+await Promise.race([Promise.all([document.fonts.load('60px "Dela Gothic One"', 'Россия'), document.fonts.load('60px "Dela Gothic One"', '中国')]), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
 const roller = makeRoller(), car = makeFlatcar(); S.add(roller.root, car.root);
 
 /* ---------- панели заказчика: выпрямленные снимки как текстуры ---------- */
@@ -37,8 +38,12 @@ const group = par => { const g = new THREE.Group(); (par || S).add(g); return g;
 
 /* ---------- первый экран: каток укладывает панели ---------- */
 const heroG = group(), LAY = ['onyx', 'mocha', 'geo', 'river', 'emerald', 'amber', 'smoke', 'ivory', 'black', 'blue', 'wave', 'ink', 'mesh', 'olive', 'kintsugi'];
-const edgeM = std('#cdb58c', .8, 0), slabG = new THREE.BoxGeometry(1.2, .036, 2.8).translate(0, .018, 1.4);
-const slabs = LAY.map((n, i) => { const m = new THREE.Mesh(slabG, [edgeM, edgeM, gloss(T(n), i % 2), edgeM, edgeM, edgeM]); m.material[2].envMap = S.environment; m.material[2].envMapIntensity = .4; m.castShadow = m.receiveShadow = true; m.position.set(-8.75 + i * 1.24, 0, -1.4); heroG.add(m); return m; });
+const edgeM = std('#cdb58c', .8, 0), slabG = new THREE.BoxGeometry(1.2, .036, 2.4).translate(0, .018, -1.2);
+const slabs = LAY.map((n, i) => { const m = new THREE.Mesh(slabG, [edgeM, edgeM, gloss(T(n), i % 2), edgeM, edgeM, edgeM]); m.material[2].envMap = S.environment; m.material[2].envMapIntensity = .4; m.castShadow = m.receiveShadow = true; m.position.set(-8.75 + i * 1.24, 0, 1.2); heroG.add(m); return m; });
+// слева Китай, справа Россия, между ними дорога
+const gate = makeGate(), terem = makeTerem(); gate.root.position.set(-5.1, 0, -3.1); gate.root.rotation.y = .16; terem.root.position.set(4.9, 0, -3.1); terem.root.rotation.y = -.16; heroG.add(gate.root, terem.root);
+for (const [x, z, h] of [[1.55, -3.6, 3.3], [8.1, -3.5, 3.7], [.7, -5, 2.7], [8.9, -5.2, 3.1]]) { const b = makeBirch(h); b.position.set(x, 0, z); heroG.add(b); }
+const snowP = (() => { const g = new THREE.BufferGeometry(), n = 150; g.setAttribute('position', new THREE.Float32BufferAttribute(Array.from({ length: n }, () => [1.5 + Math.random() * 8.5, Math.random() * 6, -4 + Math.random() * 6]).flat(), 3)); const p = new THREE.Points(g, new THREE.PointsMaterial({ color: '#9db8d8', size: .07, transparent: true, opacity: .8, depthWrite: false })); heroG.add(p); return p; })();
 const fall = x => { x = sat(x); return x < .72 ? (x / .72) ** 2.2 : 1 - Math.sin((x - .72) / .28 * Math.PI) * .045; };
 
 /* ---------- фасадная панель ---------- */
@@ -116,14 +121,14 @@ const WORLD = [roller.root, car.root, heroG, facG, walG, plyG, rt], only = (...g
 const base = o => { o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.setScalar(1); };
 let ptx = null, ptOn = 0, px = 0, mx = 0, my = 0, mxs = 0, mys = 0;
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } }, { passive: true });
-const hero = $('hero'), setPtr = e => { ptx = e.clientX; ptOn = 2.5; }; hero.addEventListener('pointermove', e => e.pointerType === 'mouse' && setPtr(e)); hero.addEventListener('pointerdown', setPtr);
-let rx = -3.1, roll = 0; const ray = new THREE.Raycaster(), pl = new THREE.Plane(V(0, 1, 0), -.6), hit = V(0, 0), v2 = new THREE.Vector2();
+const hero = $('hero3d'), setPtr = e => { ptx = e.clientX; ptOn = 2.5; }; hero.addEventListener('pointermove', e => e.pointerType === 'mouse' && setPtr(e)); hero.addEventListener('pointerdown', setPtr);
+let rx = -5, roll = 0; const ray = new THREE.Raycaster(), pl = new THREE.Plane(V(0, 1, 0), -.6), hit = V(0, 0), v2 = new THREE.Vector2();
 
 /* ---------- разделы со сборкой: общий ход прокрутки и подписи ---------- */
-const v3 = V(0, 0), asm = (id, setup, pose) => { const el = $(id), st = { el, li: [...el.querySelectorAll('.labels li')], p: -1 };
-  return { el, draw(q, t, dt, w, h) {
-    st.p = st.p < 0 || calm ? q : damp(st.p, q, 9, dt); const p = st.p, e = ss(.09, .27, p) * (1 - ss(.47, .6, p)), f = ss(.6, .84, p), s = p < .09 ? 'shut' : p > .8 ? 'done' : p > .25 && p < .49 ? 'open' : 'move';
-    if (el.dataset.s !== s) el.dataset.s = s;
+const v3 = V(0, 0), asm = (id, setup, pose) => { const sec = $(id), st = { li: [...sec.querySelectorAll('.labels li')], p: -1 };
+  return { el: sec.querySelector('.view'), sec, draw(q, t, dt, w, h) {
+    st.p = st.p < 0 || calm ? q : damp(st.p, q, 9, dt); const p = st.p, e = ss(.09, .27, p) * (1 - ss(.47, .6, p)), f = ss(.6, .84, p), s = p < .15 ? 'a' : p < .56 ? 'b' : 'c';
+    if (sec.dataset.s !== s) sec.dataset.s = s;
     mxs = damp(mxs, calm ? 0 : mx, 4, dt); mys = damp(mys, calm ? 0 : my, 4, dt);
     setup(); const port = w / h < .95, L = pose({ e, f, t, p, w, h, port }); cam.updateMatrixWorld();
     st.li.forEach((n, i) => { const a = L[i], o = ss(.75, 1, e); n.style.opacity = o; if (!a || o < .01) return; v3.copy(a).project(cam); const X = (v3.x + 1) / 2 * w, sp = n.firstElementChild; if (n.dataset.d !== 'r') { const hw = (n.hw ||= sp.offsetWidth) / 2 + 8; sp.style.marginLeft = clamp(X, hw, w - hw) - X + 'px'; } n.style.transform = `translate(${X.toFixed(1)}px,${((1 - v3.y) / 2 * h).toFixed(1)}px)`; });
@@ -131,55 +136,58 @@ const v3 = V(0, 0), asm = (id, setup, pose) => { const el = $(id), st = { el, li
 const mixF = (a, b, k) => { const o = {}; for (const n of ['az', 'el', 'w', 'wp', 'h', 'use']) o[n] = lerp(a[n], b[n], k); o.t = a.t.clone().lerp(b.t, k); for (const n of ['o', 'op']) o[n] = [lerp(a[n][0], b[n][0], k), lerp(a[n][1], b[n][1], k)]; return o; };
 const camera = (A, B, C, e, f, w, h) => { const c = f > 0 ? mixF(A, C, f) : mixF(A, B, e); c.az += mxs * .22; c.el += mys * -.1; frame(c, w, h); };
 
-const acts = [
-  { el: hero, draw(p, t, dt, w, h) {
-    only(roller.root, heroG); base(roller.root); light(-4, 13, -9, 2.7, .62, .2, '#000', .9); blob.material.opacity = 0;
-    const port = w / h < .95; frame({ t: V(.2, .9), az: -.3, el: .3, w: 12.4, wp: 7.4, h: 6.6, use: .98, o: [.0, .155], op: [.0, .06] }, w, h);
-    let goal; ptOn -= dt; if (ptOn > 0) { ray.setFromCamera(v2.set(ptx / w * 2 - 1, -.35), cam); goal = ray.ray.intersectPlane(pl, hit) ? clamp(hit.x - .6, port ? -2.2 : -3.2, port ? 1.6 : 3.2) : rx; } else goal = calm ? -.6 : (port ? 1.7 : 3.1) * -Math.cos(t * .24);
-    const nx = damp(rx, goal, ptOn > 0 ? 2.4 : 2, dt); roll += (nx - rx) / .64; rx = nx; roller.roll(roll); roller.root.position.set(rx, .036 + (calm ? 0 : Math.sin(t * 40) * .002), 0);
-    const c = rx + 1.36; slabs.forEach((m, i) => { const k = fall(1 - (m.position.x - c - .75) / 2.6); m.rotation.x = -1.42 * (1 - k); m.material[2].color.setScalar(lerp(1, .6, k)); m.material[2].clearcoat = lerp(1, .35, k); m.position.y = (1 - k) * .02 + i % 2 * .0004; });
+const v3b = V(0, 0), acts = [
+  { el: $('hero3d'), bg: 0, draw(p, t, dt, w, h, rc) {
+    only(roller.root, heroG); base(roller.root); floor.visible = true; floor.position.y = 0; light(-5, 12, 9, 2.7, .66, .2, '#000', .5); blob.material.opacity = 0;
+    const port = w / h < 1.5; frame({ t: V(-.1, port ? 2.4 : 2.55), az: Math.PI + (calm ? 0 : mxs * .1), el: .15, w: 15.4, h: 5.6, use: .99, wp: 15.4 }, w, h); mxs = damp(mxs, calm ? 0 : mx, 3, dt);
+    { v3b.set(0, 0, 1.25).project(cam); const lift = (v3b.y + 1) / 2 * h - 18; cam.setViewOffset(w, h, 0, -lift, w, h); cam.updateProjectionMatrix(); }
+    let goal; ptOn -= dt; if (ptOn > 0) { ray.setFromCamera(v2.set((ptx - rc.left) / w * 2 - 1, -.5), cam); goal = ray.ray.intersectPlane(pl, hit) ? clamp(hit.x - .4, -5, 3.6) : rx; } else goal = calm ? -.8 : 4.3 * -Math.cos(t * .22) - .7;
+    const nx = damp(rx, goal, ptOn > 0 ? 2.4 : 2, dt); roll += (nx - rx) / .64; rx = nx; roller.roll(roll); roller.root.position.set(rx, .036, 0);
+    const c = rx + 1.36; slabs.forEach((m, i) => { const k = fall(1 - (m.position.x - c - .75) / 2.6); m.rotation.x = 1.36 * (1 - k); m.material[2].color.setScalar(lerp(1, .74, k)); m.material[2].clearcoat = lerp(1, .35, k); m.position.y = (1 - k) * .02 + i % 2 * .0004; });
+    gate.sway(calm ? 0 : t); if (!calm) { const q = snowP.geometry.attributes.position; for (let i = 0; i < q.count; i++) { let y = q.getY(i) - dt * (.5 + i % 5 * .09); if (y < 0) y += 6; q.setY(i, y); } q.needsUpdate = true; }
   } },
   asm('fasad', () => { only(facG); light(-3, 6, -8, 2.7, .7, .12, '#000', .8); blob.material.opacity = 0; floor.visible = false; }, ({ e, f, w, h, port }) => {
     fc.forEach((o, i) => { o.position.z = lerp(FZ0[i], FZ1[i], e); }); one.rotation.set(0, 0, 0);
     fwall.visible = fglass.visible = f > .001; fwall.position.set(FW + .012, 0, lerp(3.2, .15, ss(0, .45, f))); fglass.position.set(2 * (FW + .012), (FH + .018) * .5, lerp(3.4, .02, ss(0, .45, f)));
     fcells.forEach(m => { const u = m.userData, k = ss(.18 + u.d * .45, .5 + u.d * .5, f); m.visible = k > .001; m.position.set(u.x, u.y + (1 - k) * .25, -(1 - k) * 2.1); m.rotation.set((1 - k) * .4, (1 - k) * -.6, 0); });
-    camera({ t: V(0, 0), az: .72, el: .2, w: 2.0, wp: 1.7, h: 1.05, use: .6, o: [.2, 0], op: [0, .02] }, { t: V(0, 0, 0), az: 1.02, el: .16, w: 2.7, wp: 2.35, h: 1.5, use: .86, o: [0, 0], op: [0, 0] }, { t: V(FW + .012, 0), az: .42, el: .04, w: 5.6, wp: 3.9, h: 3.7, use: .84, o: [.0, .0], op: [0, -.02] }, e, f, w, h);
+    camera({ t: V(0, 0), az: .72, el: .2, w: 2.0, wp: 1.7, h: 1.05, use: .72, o: [0, 0], op: [0, 0] }, { t: V(0, 0, 0), az: 1.02, el: .16, w: 2.7, wp: 2.35, h: 1.5, use: .86, o: [0, 0], op: [0, 0] }, { t: V(FW + .012, 0), az: .42, el: .04, w: 5.6, wp: 3.9, h: 3.7, use: .84, o: [0, 0], op: [0, 0] }, e, f, w, h);
     const z = FZ1.map((v, i) => lerp(FZ0[i], v, e)), y = FH / 2; return [V(0, y, z[0]), V(0, -y, z[1]), V(0, y, z[2]), V(0, -y, z[3])];
   }),
   asm('steny', () => { only(walG); light(-4, 7, -9, 2.5, .62, .14, '#000', .7); blob.material.opacity = 0; floor.visible = true; floor.position.y = -1.42; }, ({ e, f, w, h, port }) => {
     wp.forEach((o, i) => { o.position.z = lerp(WZ0[i], WZ1[i], e); }); wp[0].visible = e > .01; wpr[0].position.x = -PW / 2 - .01 - e * .12; wpr[1].position.x = PW / 2 + .01 + e * .12;
     wwall.visible = f > .001; wwall.position.set(.6, .12, lerp(4, .13, ss(0, .4, f)));
     wcells.forEach(({ m, q, i, x }, n) => { const d = Math.abs(i) * .13, k = ss(.12 + d, .5 + d, f), k2 = ss(.3 + d, .62 + d, f); m.visible = k > .001; m.position.set(x, 0, -(1 - k) * 4.5); m.rotation.y = (1 - k) * -.9; q.visible = k2 > .001; q.position.set(x + Math.sign(i) * (PW / 2 + .01), (1 - k2) * 3.4, 0); });
-    camera({ t: V(0, 0), az: .62, el: .1, w: 2.4, wp: 2.6, h: 3.3, use: .6, o: [.21, 0], op: [0, .0] }, { t: V(0, 0, -.2), az: .98, el: .1, w: 3.7, wp: 3.7, h: 3.9, use: .86, o: [0, 0], op: [0, 0] }, { t: V(.6, .05), az: .26, el: .05, w: 7.9, wp: 4.0, h: 3.5, use: .96, o: [0, -.05], op: [0, -.05] }, e, f, w, h);
+    camera({ t: V(0, 0), az: .62, el: .1, w: 2.4, wp: 2.6, h: 3.3, use: .72, o: [0, 0], op: [0, 0] }, { t: V(0, 0, -.2), az: .98, el: .1, w: 3.7, wp: 3.7, h: 3.9, use: .86, o: [0, 0], op: [0, 0] }, { t: V(.6, .05), az: .26, el: .05, w: 7.9, wp: 4.0, h: 3.5, use: .96, o: [0, 0], op: [0, 0] }, e, f, w, h);
     const z = WZ1.map((v, i) => lerp(WZ0[i], v, e)), y = PH / 2; return [V(0, y, z[0]), V(0, -y, z[1]), V(0, y, z[2]), V(PW / 2 + .1, -y, z[3])];
   }),
   asm('fanera', () => { only(plyG); light(-4, 11, -7, 2.7, .66, .16, '#000', .8); blob.material.opacity = 0; floor.visible = true; floor.position.y = 0; }, ({ e, f, t, w, h, port }) => {
     let y = .02; const top = f > 0 ? f * 14 * .172 : 0; plies.forEach((m, i) => { const k = ss(i / 30, .5 + i / 30, e); const c0 = .02 + i * PT; m.position.set(0, top + (f > 0 ? ss(0, .3, f) * .5 * (1 - ss(.55, 1, f)) : 0) + lerp(c0, .06 + i * .128, k), 0); m.rotation.y = 0; });
     pack.forEach((m, i) => { const d = i / 14 * .5, k = ss(d, d + .4, f); m.visible = k > .001; m.position.set((1 - k) * -5.5, .09 + i * .172, ((i * 7) % 5 - 2) * .006 * k); m.rotation.y = (1 - k) * .3; });
-    camera({ t: V(0, .1), az: .55, el: .42, w: 3.4, wp: 3.1, h: 1.9, use: .6, o: [.2, .02], op: [0, .0] }, { t: V(0, .98), az: .66, el: .24, w: 3.6, wp: 3.3, h: 2.9, use: .74, o: [-.06, 0], op: [0, -.03] }, { t: V(0, 1.2), az: .62, el: .26, w: 4.4, wp: 3.4, h: 3.5, use: .8, o: [.12, 0], op: [0, .02] }, e, f, w, h);
+    camera({ t: V(0, .1), az: .55, el: .42, w: 3.4, wp: 3.1, h: 1.9, use: .72, o: [0, 0], op: [0, 0] }, { t: V(0, .98), az: .66, el: .24, w: 3.6, wp: 3.3, h: 2.9, use: .74, o: [-.06, 0], op: [0, -.03] }, { t: V(0, 1.2), az: .62, el: .26, w: 4.4, wp: 3.6, h: 3.7, use: .8, o: [0, 0], op: [0, 0] }, e, f, w, h);
     const Y = i => plies[i].position.y; return port ? [V(-.4, Y(14), -PD / 2), V(0, Y(9), -PD / 2), V(0, Y(4), -PD / 2), V(.4, Y(0), -PD / 2)] : [14, 10, 5, 0].map(i => V(-PL / 2, Y(i), -PD / 2));
   }),
-  { el: $('route'), draw(p, t, dt, w, h) {
+  { el: $('route').querySelector('.view'), sec: $('route'), draw(p, t, dt, w, h) {
     only(roller.root, car.root, rt); floor.position.y = 0; base(roller.root); const x = lerp(0, TOTAL, p), sway = calm ? 0 : Math.sin(x * .9) * .008;
     land.position.x = -x; sl.position.x = -(x % .6); car.roll(x / .475); car.root.rotation.x = cargo.rotation.x = sway; roller.root.position.set(-3.4, 1.3, 0); roller.root.rotation.x = sway; roller.roll(0);
-    light(7, 15, -11, 2.8, .7, 0, '#000', .8); blob.material.opacity = 0; S.fog = new THREE.Fog('#ffffff', 34, 120);
+    light(7, 15, -11, 2.8, .7, 0, '#000', .8); blob.material.opacity = 0; S.fog = new THREE.Fog('#f5f6f8', 34, 120);
     flakes.material.opacity = ss(.5, .75, p) * .95; if (!calm) { const a = flakes.geometry.attributes.position; for (let i = 0; i < a.count; i++) { let y = a.getY(i) - dt * (1 + i % 5 * .2), q = a.getX(i) - dt * .6; if (y < -.5) y += 14; if (q < -15) q += 30; a.setXY(i, q, y); } a.needsUpdate = true; }
-    frame({ t: V(0, 2.3), az: lerp(-.42, .4, p), el: lerp(.1, .06, p), w: 15.5, wp: 11, h: 8.6, use: .8, o: [0, .085], op: [0, .03] }, w, h);
+    frame({ t: V(0, 2.3), az: lerp(-.42, .4, p), el: lerp(.1, .06, p), w: 15.5, wp: 15.2, h: 8.6, use: .8, o: [0, 0], op: [0, 0] }, w, h);
   }, after() { S.fog = null; } },
 ];
-{ const od = acts[0].draw; acts[0].draw = (...a) => { floor.visible = true; floor.position.y = 0; od(...a); }; const rd = acts[4].draw; acts[4].draw = (...a) => { floor.visible = true; rd(...a); }; }
+{ const rd = acts[4].draw; acts[4].draw = (...a) => { floor.visible = true; rd(...a); }; }
 
+const prog = sec => { const r = sec.getBoundingClientRect(), pin = sec.querySelector('.pin'); return sat((parseFloat(getComputedStyle(pin).top) - r.top) / Math.max(1, r.height - pin.offsetHeight)); };
 let W = 0, H = 0; const size = () => { const w = cv.clientWidth, h = cv.clientHeight; if (w !== W || h !== H) { R.setSize(W = w, H = h, false); } };
 let last = 0, clock = 0;
 const tick = now => {
-  const dt = clamp((now - last) / 1000 || .016, 0, .05); last = now; clock += dt; size();
+  const dt = clamp((now - last) / 1000 || .016, 0, .05); last = now; clock += dt; size(); const T0 = cv.getBoundingClientRect().top;
   R.setScissorTest(false); R.clear(); R.setScissorTest(true);
   for (const a of acts) {
-    const r = a.el.getBoundingClientRect(), top = Math.max(0, r.top), bot = Math.min(H, r.bottom); if (bot - top < 2 || a.skip?.()) continue;
-    const p = sat(-r.top / Math.max(1, r.height - innerHeight));
-    R.setScissor(a.box ? r.left : 0, H - bot, a.box ? r.width : W, bot - top);
-    if (a.box) R.setViewport(r.left, H - r.bottom, r.width, r.height); else R.setViewport(0, 0, W, H);
-    a.draw(p, clock, dt, a.box ? r.width : W, a.box ? r.height : H, r); R.clearDepth(); R.render(S, cam); a.after?.();
+    const q = a.el.getBoundingClientRect(), r = { left: q.left, width: q.width, height: q.height, top: q.top - T0, bottom: q.bottom - T0 }, top = Math.max(0, r.top), bot = Math.min(H, r.bottom); if (bot - top < 2 || a.skip?.()) continue;
+    const p = a.sec ? prog(a.sec) : 0;
+    R.setScissor(r.left, H - bot, r.width, bot - top);
+    R.setViewport(r.left, H - r.bottom, r.width, r.height);
+    if (a.bg !== 0) { R.setClearColor('#f5f6f8', 1); R.clear(); R.setClearColor(0, 0); } a.draw(p, clock, dt, r.width, r.height, r); R.clearDepth(); R.render(S, cam); a.after?.();
   }
   if (!cv.classList.contains('on')) cv.classList.add('on');
 };

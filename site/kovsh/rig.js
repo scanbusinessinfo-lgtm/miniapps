@@ -38,6 +38,8 @@ const RIGS = {
 const ATLAS = {"kt": {"post": [0, 0], "wheel": [163, 0], "drum": [614, 0], "frame": [1071, 0], "hood": [0, 652], "cw": [834, 652], "back": [1173, 652], "console": [1297, 652], "side": [1499, 652], "floor": [0, 1034], "mirror": [252, 1034], "post2": [340, 1034], "rim": [524, 1034], "step": [742, 1034], "seat": [957, 1034], "roof": [1160, 1034], "deck": [0, 1326], "beacon": [397, 1326]}, "hx": {"back": [0, 0], "h0": [1390, 0], "h1": [0, 1136], "h2": [556, 1136], "h3": [1092, 1136], "h4": [1604, 1136], "h5": [0, 1573], "h6": [461, 1573], "h7": [909, 1573], "h8": [1352, 1573]}};
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * x * (x * (6 * x - 15) + 10); }, lerp = (a, b, t) => a + (b - a) * t;
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches, load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+// доля прокрутки раздела: блок закреплён под шапкой
+const prog = sec => { const r = sec.getBoundingClientRect(), pin = sec.querySelector('.pin'); return clamp((parseFloat(getComputedStyle(pin).top) - r.top) / Math.max(1, r.height - pin.offsetHeight)); };
 let tx = 0, ty = 0, mx = 0, my = 0;
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; } }, { passive: true });
 // мягкая тень: сильно уменьшенный силуэт при растягивании сам размывается
@@ -50,18 +52,18 @@ const takes = [...document.querySelectorAll('.take')].map(sec => {
   new IntersectionObserver(e => e[0].isIntersecting && T.get(), { rootMargin: '150% 0px' }).observe(sec);
   return T;
 });
+const MAIN = ['roof', 'hood', 'drum', 'rim', 'cw', 'step']; // на узком экране подписываем только крупные узлы
 const paint = (T, p, t) => {
   const { c, cv, parts, full, open } = T, w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio, 2);
   if (w !== T.W || h !== T.H) { T.W = w; T.H = h; cv.width = w * d; cv.height = h * d; T.lw = T.els.map(e => e.offsetWidth); }
-  const port = w <= 860 || w < h, e0 = ss(.12, .36, p) * (1 - ss(.7, .92, p));
-  // камера: собранная машина справа от текста, разложенная — во весь экран; на телефоне плывёт вдоль узлов
-  const box = port ? [w * .04, h * .15, w * .92, h * .42] : [w * .43, h * .1, w * .53, h * .78], s0 = Math.min(box[2] / full[2], box[3] / full[3]);
-  const s1 = port ? Math.min(h * .72 / open[3], w * 1.9 / open[2]) : Math.min((w - 150) / open[2], (h - 104) / open[3]), s = Math.exp(lerp(Math.log(s0), Math.log(s1), e0));
+  const port = w < 620, e0 = ss(.12, .36, p) * (1 - ss(.7, .92, p));
+  // вся схема остаётся внутри своего блока; на узком экране разложенная плывёт вдоль узлов
+  const top = port ? 26 : 34, s0 = Math.min(w * .84 / full[2], h * .84 / full[3]), s1 = port ? Math.min((h - 60) / open[3], w * 1.9 / open[2]) : Math.min((w - 190) / open[2], (h - 76) / open[3]), s = Math.exp(lerp(Math.log(s0), Math.log(s1), e0));
   const ow = open[2] * s1, slack = Math.max(0, ow + 40 - w) / 2, pan = lerp(slack, -slack, clamp((p - .32) / .38));
-  const bx = lerp(box[0] + box[2] / 2, w / 2 + (port ? pan : 0), e0), by = lerp(box[1] + box[3] / 2, h / 2 + (port ? -h * .01 : 0), e0);
+  const bx = w / 2 + (port ? pan * e0 : 0), by = h / 2 + (top - 30) * e0;
   const cx = lerp(full[0] + full[2] / 2, open[0] + open[2] / 2, e0), cy = lerp(full[1] + full[3] / 2, open[1] + open[3] / 2, e0), X = x => (x - cx) * s + bx, Y = y => (y - cy) * s + by;
   c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); c.imageSmoothingQuality = 'high';
-  const st = p < .13 || p > .9 ? 'shut' : p > .34 && p < .72 ? 'open' : 'move'; if (T.sec.dataset.s !== st) T.sec.dataset.s = st;
+  const st = p < .2 || p > .84 ? 'a' : 'b'; if (T.sec.dataset.s !== st) T.sec.dataset.s = st;
   if (!T.whole) return;
   // тень на полу под собранной машиной
   const gr = 1 - Math.min(1, e0 * 4); if (gr > 0) { c.save(); c.translate(X(full[0] + full[2] / 2), Y(full[1] + full[3] * .985)); c.scale(full[2] * s * .52, full[3] * s * .055); const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(20,32,34,${.34 * gr})`); g.addColorStop(1, 'rgba(20,32,34,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore(); }
@@ -74,16 +76,16 @@ const paint = (T, p, t) => {
       if (e > .01) { const [k, kw, kh] = T.sh[i], u = bw / kw, v = bh / kh; c.globalAlpha = .26 * e; c.drawImage(k, x - 2 * u + 9 * e, y - 2 * v + 22 * e, k.width * u, k.height * v); c.globalAlpha = 1; }
       c.drawImage(I, x, y, bw, bh);
     }
-    const a = ss(.75, 1, e); el.style.opacity = a;
-    if (a > .01) { const lw = T.lw[i] || 0; let lx = side === 'l' ? x - lw - 8 : side === 'r' ? x + bw + 8 : x + (bw - lw) / 2, ly = side === 't' ? y - 22 : side === 'b' ? y + bh + 6 : y + bh / 2 - 8; if (!port) lx = clamp(lx, 8, w - lw - 8); if (side === 'm' && 1) el.style.color = '#fff', el.style.textShadow = 'none', ly = y + bh * .74; el.style.transform = `translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px)`; }
+    const a = port && T.k === 'kt' && !MAIN.includes(parts[i][0]) ? 0 : ss(.75, 1, e); el.style.opacity = a;
+    if (a > .01) { const lw = T.lw[i] || 0; let lx = side === 'l' ? x - lw - 8 : side === 'r' ? x + bw + 8 : x + (bw - lw) / 2, ly = side === 't' ? y - 22 : side === 'b' ? y + bh + 6 : y + bh / 2 - 8; lx = clamp(lx, 8, Math.max(8, w - lw - 8)); if (side === 'm' && 1) el.style.color = '#fff', el.style.textShadow = 'none', ly = y + bh * .74; el.style.transform = `translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px)`; }
   });
 };
 const tick = t => {
   requestAnimationFrame(tick); mx += (tx - mx) * .06; my += (ty - my) * .06;
   for (const T of takes) {
-    const r = T.sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) { if (T.W) { T.cv.width = T.cv.height = 0; T.W = T.H = 0; } T.p = -1; continue; }
-    const q = clamp(-r.top / (r.height - innerHeight)); T.p = T.p < 0 || still ? q : T.p + (q - T.p) * .14; if (Math.abs(q - T.p) < 1e-4) T.p = q; paint(T, T.p, t);
+    const r = T.cv.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) { if (T.W) { T.cv.width = T.cv.height = 0; T.W = T.H = 0; } T.p = -1; continue; }
+    const q = prog(T.sec); T.p = T.p < 0 || still ? q : T.p + (q - T.p) * .14; if (Math.abs(q - T.p) < 1e-4) T.p = q; paint(T, T.p, t);
   }
 };
 requestAnimationFrame(tick);
-self.__rig = async () => { for (const T of takes) { const r = T.sec.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { await T.get(); while (!T.ready) await new Promise(r => setTimeout(r, 50)); T.p = clamp(-r.top / (r.height - innerHeight)); paint(T, T.p, 0); } } };
+self.__rig = async () => { for (const T of takes) { const r = T.cv.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { await T.get(); while (!T.ready) await new Promise(r => setTimeout(r, 50)); T.p = prog(T.sec); paint(T, T.p, 0); } } };
