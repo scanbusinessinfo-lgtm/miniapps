@@ -84,6 +84,6 @@
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
 <script type="module" src="ui.js" onerror="kovshRe()"></script>
 <script type="module" src="rig.js"></script>
-<script type="module">import('./scene.js').catch(e => { console.warn(e); document.documentElement.classList.add('no3d'); });</script>
+<script type="module">const R = document.documentElement.classList, t = setTimeout(() => R.add('no3d'), 12000); import('./scene.js').then(() => { clearTimeout(t); R.remove('no3d'); }, e => { console.warn(e); R.add('no3d'); });</script>
 </body>
 </html>
