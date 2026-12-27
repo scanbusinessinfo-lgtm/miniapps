@@ -5,6 +5,7 @@ create table if not exists kovsh_groups(
  name text not null check(length(name) between 1 and 80), note text not null default '', image text not null default '',
  section text not null default '', -- якорь 3D-раздела на главной, если он есть
  sort int not null default 0, active boolean not null default true, deleted_at timestamptz, created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+alter table kovsh_groups add column if not exists pair text not null default ''; -- id группы, с которой эта продаётся вместе (связь взаимная)
 create table if not exists kovsh_products(
  id text primary key default 'p'||substr(md5(random()::text||clock_timestamp()::text),1,12),
  group_id text not null references kovsh_groups(id),
@@ -38,7 +39,7 @@ begin perform kovsh_guard(p_token);
 end $$;
 
 create or replace function kovsh_group_save(p_token text,p_row jsonb) returns jsonb language plpgsql security definer set search_path=public as $$
-declare r jsonb; v text:=nullif(p_row->>'id','');
+declare r jsonb; v text:=nullif(p_row->>'id',''); w text;
 begin perform kovsh_guard(p_token);
  if trim(coalesce(p_row->>'name',''))='' then raise exception 'Напишите название группы'; end if;
  if v is null then
@@ -46,6 +47,13 @@ begin perform kovsh_guard(p_token);
  else
   update kovsh_groups set kind=coalesce(p_row->>'kind',kind),name=trim(p_row->>'name'),note=coalesce(p_row->>'note',note),image=coalesce(p_row->>'image',image),active=coalesce((p_row->>'active')::boolean,active),updated_at=now() where id=v returning to_jsonb(kovsh_groups.*) into r;
   if r is null then raise exception 'Группа не найдена'; end if;
+ end if;
+ if p_row ? 'pair' then -- связь взаимная: у второй группы ставим то же самое, прежние связи обеих снимаем
+  v:=r->>'id'; w:=coalesce(p_row->>'pair','');
+  if w<>'' and (w=v or not exists(select 1 from kovsh_groups where id=w and deleted_at is null)) then raise exception 'Выберите другую группу для пары'; end if;
+  update kovsh_groups set pair='' where pair<>'' and id not in(v,w) and pair in(v,w); if w='' then update kovsh_groups set pair='' where pair=v; end if;
+  update kovsh_groups set pair=w,updated_at=now() where id=v; if w<>'' then update kovsh_groups set pair=v,updated_at=now() where id=w; end if;
+  select to_jsonb(g) into r from kovsh_groups g where id=v;
  end if; return r; end $$;
 
 create or replace function kovsh_product_save(p_token text,p_row jsonb) returns jsonb language plpgsql security definer set search_path=public as $$

@@ -6,9 +6,12 @@ insert into kovsh_groups(id,kind,name,note,image,section,sort) values
 ('profili','mat','Профили к панелям','Стыки, углы, торцы, световые линии','img/p-macro.webp','profili',40),
 ('mozaika','mat','Панели-мозаика','Соты, рейки, объёмное плетение','img/z-ray.webp','mozaika',50),
 ('fanera','mat','Фанера','Для опалубки с плёнкой и без плёнки','img/w-green.webp','fanera',60),
-('metall','mat','Металлический профиль','Для перегородок и потолков','img/m-stack.webp','metall',70),
-('dveri','mat','Двери и лестницы','Входные двери, винтовая лестница','img/d-copper.webp','dveri',80)
+('opalubka','mat','Опалубка','Рама с фанерой внутри, для бетонных стен и колонн','img/o-red.webp','opalubka',70),
+('metall','mat','Металлический профиль','Для перегородок и потолков','img/m-stack.webp','metall',80),
+('dveri','mat','Двери и лестницы','Входные двери, винтовая лестница','img/d-copper.webp','dveri',90)
 on conflict(id) do nothing;
+update kovsh_groups set pair='opalubka' where id='fanera' and pair='';
+update kovsh_groups set pair='fanera' where id='opalubka' and pair='';
 insert into kovsh_products(id,group_id,title,sku,price,unit,excerpt,description,specs,images,wall,sort) values
 ('katok','katok','Дорожный каток с двигателем Kubota','',2700000,'за машину','Одновальцовый каток с гладким стальным вальцом и местом оператора под навесом.','Спереди гладкий стальной валец, сзади два ведущих колеса с глубоким протектором.
 Модель, рабочую массу и год выпуска сверяем с заводом перед договором.','Класс: 5 тонн
@@ -48,17 +51,29 @@ insert into kovsh_products(id,group_id,title,sku,price,unit,excerpt,description,
 Вес листа: 32 кг',array['img/w-green.webp'],false,240),
 ('fanera-dark','fanera','Фанера с тёмной плёнкой','',null,'','Для опалубки.','','',array['img/w-black.webp'],false,250),
 ('fanera-raw','fanera','Фанера без плёнки','',null,'','Листы в пачках.','','',array['img/w-raw.webp'],false,260),
-('metall-60x27','metall','Профиль 60 × 27 мм','',null,'','Оцинкованный, под гипсокартон.','','Сечение: 60 × 27 мм',array['img/s-60x27.svg','img/m-6027.webp'],false,270),
-('metall-28x27','metall','Профиль 28 × 27 мм','',null,'','Оцинкованный, под гипсокартон.','','Сечение: 28 × 27 мм',array['img/s-28x27.svg','img/m-6027.webp'],false,280),
-('metall-75x50','metall','Профиль 75 × 50 мм','',null,'','Оцинкованный, под гипсокартон.','','Сечение: 75 × 50 мм',array['img/s-75x50.svg'],false,290),
-('metall-100x50','metall','Профиль 100 × 50 мм','',null,'','Оцинкованный, под гипсокартон.','','Сечение: 100 × 50 мм',array['img/s-100x50.svg'],false,300),
-('metall-75x35','metall','Профиль 75 × 35 мм','',null,'','Оцинкованный, под гипсокартон.','','Сечение: 75 × 35 мм',array['img/s-75x35.svg'],false,310),
+('opalubka-red','opalubka','Опалубка для стен, красная рама','',null,'','Высокие щиты ставят в ряд и стягивают замками.','','Рама: металлическая, красная
+Внутри рамы: фанера с тёмной плёнкой
+Крепёж: замки между щитами, гайки на стяжках',array['img/o-red.webp'],false,270),
+('opalubka-grey','opalubka','Опалубка для стен, светлая рама','',null,'','Высокие щиты с частыми поперечинами и усиленными углами.','','Рама: металлическая, светлая
+Внутри рамы: фанера с тёмной плёнкой
+Крепёж: замки между щитами, гайки на стяжках',array['img/o-grey.webp'],false,280),
+('opalubka-kolonna','opalubka','Опалубка для колонн','',null,'','Щиты собирают вокруг колонны со всех сторон.','','Рама: металлическая, красная
+Внутри рамы: фанера с тёмной плёнкой
+Крепёж: гайки на стяжках',array['img/o-col.webp'],false,290),
+('opalubka-nizkiy','opalubka','Низкий щит опалубки с замками','',null,'','Невысокий щит, соседние соединяются раздвижными замками.','','Рама: металлическая, красная
+Внутри рамы: фанера с тёмной плёнкой
+Крепёж: раздвижные замки',array['img/o-lock.webp'],false,300),
+('metall-60x27','metall','Профиль 60 × 27 мм','',null,'','Оцинкованный, под гипсокартон.','','Сечение: 60 × 27 мм',array['img/s-60x27.svg','img/m-6027.webp'],false,310),
+('metall-28x27','metall','Профиль 28 × 27 мм','',null,'','Оцинкованный, под гипсокартон.','','Сечение: 28 × 27 мм',array['img/s-28x27.svg','img/m-6027.webp'],false,320),
+('metall-75x50','metall','Профиль 75 × 50 мм','',null,'','Оцинкованный, под гипсокартон.','','Сечение: 75 × 50 мм',array['img/s-75x50.svg'],false,330),
+('metall-100x50','metall','Профиль 100 × 50 мм','',null,'','Оцинкованный, под гипсокартон.','','Сечение: 100 × 50 мм',array['img/s-100x50.svg'],false,340),
+('metall-75x35','metall','Профиль 75 × 35 мм','',null,'','Оцинкованный, под гипсокартон.','','Сечение: 75 × 35 мм',array['img/s-75x35.svg'],false,350),
 ('metall-50x19','metall','Профиль 50 × 19 × 2900 мм','',null,'','Оцинкованный, под гипсокартон.','','Сечение: 50 × 19 мм
-Длина: 2900 мм',array['img/s-50x19.svg'],false,320),
+Длина: 2900 мм',array['img/s-50x19.svg'],false,360),
 ('metall-68x35','metall','Профиль 68 × 35 × 22 × 2900 мм','',null,'','Оцинкованный, под гипсокартон.','','Сечение: 68 × 35 мм
-Длина: 2900 мм',array['img/s-68x35.svg'],false,330),
-('dveri-relief','dveri','Входная дверь с рельефом','',null,'','','','',array['img/d-line.webp'],false,340),
-('dveri-black','dveri','Двустворчатая входная дверь','',null,'','','','',array['img/d-black.webp'],false,350),
-('dveri-copper','dveri','Входная дверь под чеканную медь','',null,'','','','',array['img/d-copper.webp'],false,360),
-('dveri-stair','dveri','Винтовая лестница','',null,'','','','',array['img/s-stair.webp'],false,370)
+Длина: 2900 мм',array['img/s-68x35.svg'],false,370),
+('dveri-relief','dveri','Входная дверь с рельефом','',null,'','','','',array['img/d-line.webp'],false,380),
+('dveri-black','dveri','Двустворчатая входная дверь','',null,'','','','',array['img/d-black.webp'],false,390),
+('dveri-copper','dveri','Входная дверь под чеканную медь','',null,'','','','',array['img/d-copper.webp'],false,400),
+('dveri-stair','dveri','Винтовая лестница','',null,'','','','',array['img/s-stair.webp'],false,410)
 on conflict(id) do nothing;

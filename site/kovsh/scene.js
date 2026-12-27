@@ -106,6 +106,20 @@ for (let i = 0; i < 6; i++) { const b = bar([[-.022, .0135], [-.03, .0135], [-.0
 for (const y of [0, FH2]) { const q = group(metG), t = bar([[-.016, .03], [-.016, 0], [.016, 0], [.016, .03]], .003, FW2, zn, znD, q); t.children[0].rotation.set(0, PI / 2, 0); if (y) t.rotation.z = PI; q.position.y = y; tracks.push(q); }
 for (let i = 0; i < 1; i++) { const b = mesh(new THREE.BoxGeometry(1.17, FH2 - .02, .0125), gkl, metG); b.userData.x = 1.5 - .6 - i * 1.18; const s = new THREE.Mesh(new THREE.SphereGeometry(.011, 8, 6), znD), l = new THREE.InstancedMesh(s.geometry, std('#7d8588', .4, .6), 27); let n = 0; for (const x of [-.56, .0, .56]) for (let k = 0; k < 9; k++) { o3.position.set(x, -1.25 + k * .3125, -.007); o3.rotation.set(0, 0, 0); o3.scale.set(1, 1, .4); o3.updateMatrix(); l.setMatrixAt(n++, o3.matrix); } b.add(l); boards.push(b); }
 
+/* ---------- опалубка: рама, в ней фанера с тёмной плёнкой; щиты стянуты замками, между рядами бетон ---------- */
+const opaG = group(), OW = 1.2, OH = 2.4, OD = .1, redM = new THREE.MeshPhysicalMaterial({ color: '#d5231a', roughness: .4, clearcoat: .5, clearcoatRoughness: .25, envMap: S.environment, envMapIntensity: .7 }), holeM = std('#4a0b07', .9, 0), nutM = new THREE.MeshStandardMaterial({ color: '#c6cdd0', roughness: .36, metalness: .62, envMap: S.environment, envMapIntensity: 1.3 });
+const bx = (w, h, d, x, y, z, rz = 0) => { const g = new THREE.BoxGeometry(w, h, d); if (rz) g.rotateZ(rz); return g.translate(x, y, z); }, RIB = [.3, .72, 1.14, 1.56, 1.98].map(y => y + .06);
+const opFrame = (() => { const g = [], b = .055, z = -OD / 2, o = []; for (const s of [-1, 1]) { g.push(bx(b, OH, OD, s * (OW - b) / 2, OH / 2, z), bx(.01, OH, .034, s * (OW - .01) / 2, OH / 2, .017)); } for (const y of [b / 2, OH - b / 2]) g.push(bx(OW - b * 2, b, OD, 0, y, z)); for (const y of [.005, OH - .005]) g.push(bx(OW - .02, .01, .034, 0, y, .017));
+  for (const y of RIB) { g.push(bx(OW - b * 2, .05, OD - .012, 0, y, z)); for (let i = -4; i <= 4; i++) o.push(new THREE.CylinderGeometry(.011, .011, .003, 10).rotateX(PI / 2).translate(i * .11, y, -OD + .011), new THREE.CylinderGeometry(.011, .011, .003, 10).translate(i * .11, y + .0255, -OD * .5)); }
+  for (const [y, h] of [[(.055 + .335) / 2, .28], [(2.065 + 2.345) / 2, .28]]) for (const x of [-.2, .2]) g.push(bx(.05, h, OD - .012, x, y, z)); for (const s of [-1, 1]) for (const y of [RIB[1], RIB[3]]) for (const q of [-1, 1]) g.push(bx(.17, .014, .06, s * .497, y + q * .072, z, -s * q * PI / 4));
+  return [mergeGeometries(g), mergeGeometries(o)]; })();
+const plyT = draw2(64, 256, (x, w, h) => { for (let i = 0; i < 13; i++) { x.fillStyle = i % 2 ? '#c08d5c' : '#e8c596'; x.fillRect(Math.round(i * w / 13), 0, Math.ceil(w / 13), h); } }); plyT.colorSpace = THREE.SRGBColorSpace; const plyT2 = plyT.clone(); plyT2.needsUpdate = true; plyT2.center.set(.5, .5); plyT2.rotation = PI / 2;
+const darkF = new THREE.MeshPhysicalMaterial({ color: '#2b1f1d', roughness: .34, clearcoat: .7, clearcoatRoughness: .2, envMap: S.environment, envMapIntensity: .55 }), eX = new THREE.MeshStandardMaterial({ map: plyT, roughness: .9 }), eY = new THREE.MeshStandardMaterial({ map: plyT2, roughness: .9 }), plyGeo = new THREE.BoxGeometry(OW - .022, OH - .022, .032);
+const nutGeo = (() => { const g = [new THREE.CylinderGeometry(.062, .066, .016, 24).rotateX(PI / 2), new THREE.CylinderGeometry(.022, .026, .05, 6).rotateX(PI / 2).translate(0, 0, -.03)]; for (let i = 0; i < 3; i++) g.push(bx(.12, .012, .026, 0, 0, -.018, i * PI / 3)); g.push(new THREE.CylinderGeometry(.0085, .0085, .2, 10).rotateX(PI / 2).translate(0, 0, -.1)); for (let i = 0; i < 8; i++) g.push(new THREE.TorusGeometry(.0092, .0028, 5, 10).translate(0, 0, -.07 - i * .017)); return mergeGeometries(g.map(q => q.index ? q.toNonIndexed() : q)); })();
+const lockGeo = (() => { const g = [bx(.36, .055, .04, 0, 0, -.022), bx(.12, .085, .055, 0, 0, -.03), bx(.034, .27, .03, .0, .02, -.068), bx(.05, .02, .042, 0, .155, -.068), bx(.03, .075, .1, .15, 0, .02), bx(.03, .075, .1, -.15, 0, .02)]; for (let i = 0; i < 5; i++) for (const s of [-1, 1]) g.push(bx(.009, .046, .01, s * (.08 + i * .021), 0, -.045)); return mergeGeometries(g); })();
+const shieldO = (nuts = 1) => { const g = group(opaG), fr = group(g), pl = mesh(plyGeo, [eX, eX, eY, eY, darkF, darkF], g, 0, OH / 2, .017), nu = group(g); mesh(opFrame[0], redM, fr); mesh(opFrame[1], holeM, fr); if (nuts) for (const y of [RIB[0], RIB[2], RIB[4]]) mesh(nutGeo, nutM, nu, .28, y, -OD - .008); return { g, fr, pl, nu }; };
+const opF = [0, 1, 2].map(() => shieldO()), opB = [0, 1, 2].map(() => shieldO()), opX = i => (1 - i) * OW, opT = .034 * 2 + .24, locks = [0, 1].map(k => { const g = group(opaG); for (const y of [.5, 1.26, 2.02]) mesh(lockGeo, nutM, g, 0, y, -OD - .002); return g; }), beton = mesh(new THREE.BoxGeometry(OW * 3 - .02, 1, .24), std('#a9aba7', .95, 0), opaG); beton.geometry.translate(0, .5, 0);
+
 /* ---------- двустворчатая дверь: чёрный металл, золотые накладки ---------- */
 const dorG = group(), blk = new THREE.MeshPhysicalMaterial({ color: '#2b2f35', roughness: .42, metalness: .45, envMap: S.environment, envMapIntensity: 1.1, clearcoat: .25, clearcoatRoughness: .5 }), blk2 = blk.clone(); blk2.color.set('#383d45');
 const LW = .8, DH = 2.3, dFrame = group(dorG), brass = new THREE.MeshStandardMaterial({ color: '#c99a45', roughness: .42, metalness: .65, envMap: S.environment, envMapIntensity: 1.3 });
@@ -160,7 +174,7 @@ const frame = (c, w, h) => {
   const [ox, oy] = port ? c.op || [0, 0] : c.o || [0, 0]; cam.setViewOffset(w, h, -ox * w, -oy * h, w, h); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
 };
 const light = (x, y, z, i, env, sh, col = '#fff', rimI = 1) => { sun.position.set(x, y, z); sun.target.position.set(0, 1, 0); sun.intensity = i; S.environmentIntensity = env; floor.material.opacity = sh; floor.material.color.set(col); rim.intensity = rimI; };
-const WORLD = [roller.root, car.root, facG, walG, plyG, proG, metG, dorG, staG, rt], only = (...g) => { for (const o of WORLD) o.visible = g.includes(o); };
+const WORLD = [roller.root, car.root, facG, walG, plyG, opaG, proG, metG, dorG, staG, rt], only = (...g) => { for (const o of WORLD) o.visible = g.includes(o); };
 const base = o => { o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.setScalar(1); };
 let mx = 0, my = 0, mxs = 0, mys = 0;
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } }, { passive: true });
@@ -197,6 +211,17 @@ const acts = [
     pack.forEach((m, i) => { const d = i / 14 * .5, k = ss(d, d + .4, f); m.visible = k > .001; m.position.set((1 - k) * -5.5, .09 + i * .172, ((i * 7) % 5 - 2) * .006 * k); m.rotation.y = (1 - k) * .3; });
     camera({ t: V(0, .1), az: .55, el: .42, w: 3.4, wp: 3.1, h: 1.9, use: .72, o: [0, 0], op: [0, 0] }, { t: V(0, .98), az: .66, el: .24, w: 3.6, wp: 3.3, h: 2.9, use: .74, o: [-.06, 0], op: [0, -.03] }, { t: V(0, 1.2), az: .62, el: .26, w: 4.4, wp: 3.6, h: 3.7, use: .8, o: [0, 0], op: [0, 0] }, e, f, w, h);
     const Y = i => plies[i].position.y; return port ? [V(-.4, Y(14), -PD / 2), V(0, Y(9), -PD / 2), V(0, Y(4), -PD / 2), V(.4, Y(0), -PD / 2)] : [14, 10, 5, 0].map(i => V(-PL / 2, Y(i), -PD / 2));
+  }),
+  asm('opalubka', () => { only(opaG); light(-3.5, 8, -9, 3.2, .8, .18, '#000', .9); blob.material.opacity = 0; floor.visible = true; floor.position.y = 0; }, ({ e, f, w, h }) => {
+    // крупно два щита: первый разбирается на раму, фанеру и крепёж
+    const { g, fr, pl, nu } = opF[1]; fr.position.z = -e * .5; pl.position.z = .017 + e * .75; nu.position.z = -e * 1.0; g.position.set(0, 0, 0); opF[2].g.position.set(-OW - e * .75, 0, 0);
+    const on = f > .001, a = ss(0, .28, f), c = ss(.12, .42, f), b = ss(.38, .66, f), o = ss(.7, .98, f);
+    opF[0].g.visible = on && a > .001; opF[0].g.position.set(OW + (1 - a) * 4 + o * .25, 0, -o * 1.15); opF[0].g.rotation.y = o * .32;
+    opB.forEach((s, i) => { const k = ss(.1 + i * .05, .34 + i * .05, f); s.g.visible = on && k > .001; s.g.rotation.y = PI; s.g.position.set(opX(i), 0, opT + (1 - k) * 4); });
+    locks[0].position.set(-OW / 2 - e * .2, 0, -e * .95); locks[1].visible = on && c > .001 && o < .05; locks[1].position.set(OW / 2, 0, -(1 - c) * 2);
+    beton.visible = b > .001; beton.scale.y = Math.max(.001, b * 2.3); beton.position.set(0, 0, .034 + .12);
+    camera({ t: V(-.6, 1.2), az: .5, el: .12, w: 2.9, wp: 2.8, h: 2.8, use: .78, o: [0, 0], op: [0, 0] }, { t: V(-.55, 1.2, 0), az: .82, el: .16, w: 4.2, wp: 3.9, h: 3.35, use: .86, o: [0, 0], op: [0, 0] }, { t: V(.25, 1.02, -.1), az: .72, el: .34, w: 5, wp: 4.7, h: 4.1, use: .9, o: [0, 0], op: [0, 0] }, e, f, w, h);
+    return [V(.1, OH, -.05 - e * .5), V(.1, OH, .017 + e * .75), V(.28, RIB[0], -OD - e), V(-OW / 2 - e * .2, .48, -OD - e * .95), V(OW, 2.3, .1)];
   }),
   asm('profili', () => { only(proG); light(-5, 9, -8, 2.6, .8, .16, '#000', .9); blob.material.opacity = 0; floor.visible = true; floor.position.y = -LN / 2 - .02; }, ({ e, f, w, h }) => {
     const g = ss(0, .42, f), off = f > .001, out = e * .62; prA.visible = prB.visible = prC.visible = g < .99;
