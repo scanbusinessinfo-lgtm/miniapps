@@ -1,14 +1,13 @@
-// Одна сцена, четыре мира. Каждый раздел страницы — окно в свой мир: камера, свет и поза задаются перед отрисовкой окна.
+// Одна сцена, пять миров: первый экран, фасадная панель, стеновая панель, фанера, маршрут. Каждый раздел страницы — окно в свой мир.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { makeExcavator, makeFlatcar, std, V, box } from './models.js';
+import { makeRoller, makeFlatcar, std, V, box } from './models.js';
 
 const $ = i => document.getElementById(i), { lerp, clamp } = THREE.MathUtils, sat = x => clamp(x, 0, 1), ss = (a, b, x) => { x = sat((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt));
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, small = Math.min(innerWidth, innerHeight) < 700;
 
-await Promise.race([document.fonts.load('92px "Dela Gothic One"', 'БОЛЬШОЙ КОВШ'), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
 
 const cv = $('gl'), R = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance' });
 R.setPixelRatio(Math.min(devicePixelRatio, small ? 1.75 : 2)); R.autoClear = false; R.setClearColor(0, 0);
@@ -22,19 +21,61 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI 
 // мягкая контактная тень под машиной
 const blob = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 8, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,.75)'); g.addColorStop(.55, 'rgba(0,0,0,.4)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, opacity: .5 })); m.position.y = .012; S.add(m); return m; })();
 
-const ex = makeExcavator(), car = makeFlatcar();
-S.add(ex.root, car.root);
-const setPaint = (o, c) => { for (const k in o.P) o.P[k].color.set(c); };
-const YEL = new THREE.Color('#2fb3a6'), RED = new THREE.Color('#d9dcda'), tmp = new THREE.Color();
+const roller = makeRoller(), car = makeFlatcar(); S.add(roller.root, car.root);
 
-/* ---------- карьер на первом экране ---------- */
-const heroG = new THREE.Group(); S.add(heroG);
-const clay = std('#b9b2a6', 1, 0);
-{ const g = new THREE.PlaneGeometry(13, 11, 110, 90).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.hypot(x / 4.6, z / 4.2), n = Math.sin(x * 2.1 + z) * .12 + Math.sin(z * 3.3 - x * 1.7) * .09 + Math.sin(x * 6.1 + z * 5.3) * .035; p.setY(i, 2.1 * Math.max(0, 1 - d) ** 1.25 + (d < 1 ? n * (1 - d) * 1.8 : 0) - .03); } { const ix = [...g.index.array], ok = []; for (let i = 0; i < ix.length; i += 3) if ([0, 1, 2].some(k => p.getY(ix[i + k]) > 0)) ok.push(ix[i], ix[i + 1], ix[i + 2]); g.setIndex(ok); } g.computeVertexNormals(); const m = new THREE.Mesh(g, clay); m.position.set(9, 0, 1.4); m.scale.set(.74, .9, .74); m.castShadow = m.receiveShadow = true; heroG.add(m); }
-const NC = 70, clods = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.09, 0), clay, NC); clods.castShadow = true; clods.frustumCulled = false; heroG.add(clods);
-const cl = Array.from({ length: NC }, (_, i) => ({ p: V(9 + Math.sin(i * 7) * 4, .04, Math.cos(i * 5) * 3.6), v: V(0, 0), s: .5 + (i * 37 % 10) / 8, live: 0 })); let ci = 0; const o3 = new THREE.Object3D();
-const stepClods = dt => { cl.forEach((c, i) => { if (c.live) { c.v.y -= 9.8 * dt; c.p.addScaledVector(c.v, dt); if (c.p.y < .05) { c.p.y = .05; c.live = 0; } } o3.position.copy(c.p); o3.scale.setScalar(c.s); o3.rotation.set(c.p.y * 3 + i, i, c.p.x * 2); o3.updateMatrix(); clods.setMatrixAt(i, o3.matrix); }); clods.instanceMatrix.needsUpdate = true; };
+/* ---------- панели заказчика: выпрямленные снимки как текстуры ---------- */
+const TL = new THREE.TextureLoader(), an = R.capabilities.getMaxAnisotropy();
+const tex = n => { const t = TL.load(`img/t-${n}.webp`, () => { t.ok = 1; t.kids.forEach(k => k.needsUpdate = true); }); t.kids = []; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = an; t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; return t; };
+const TX = {}; const T = n => TX[n] ||= tex(n);
+// копия ждёт, пока загрузится снимок
+const copy = t => { const m = t.clone(); if (!t.ok) { m.version = 0; t.kids.push(m); } return m; };
+const gloss = (map, flip) => { const m = copy(map); m.repeat.set(.63, 1); m.offset.set(flip ? .185 + .63 : .185, 0); if (flip) m.repeat.x = -.63; return new THREE.MeshPhysicalMaterial({ map: m, roughness: .34, metalness: 0, clearcoat: 1, clearcoatRoughness: .06 }); };
+const draw2 = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.anisotropy = an; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+const grit = (n, a) => draw2(256, 256, (x) => { x.fillStyle = '#808080'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < n; i++) { const v = Math.random() * 255 | 0; x.fillStyle = `rgba(${v},${v},${v},${a})`; const s = 1 + Math.random() * 4; x.fillRect(Math.random() * 256, Math.random() * 256, s, s); } });
+const mesh = (g, m, par, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; par.add(o); return o; };
+const group = par => { const g = new THREE.Group(); (par || S).add(g); return g; };
 
+/* ---------- первый экран: каток укладывает панели ---------- */
+const heroG = group(), LAY = ['onyx', 'mocha', 'geo', 'river', 'emerald', 'amber', 'smoke', 'ivory', 'black', 'blue', 'wave', 'ink', 'mesh', 'olive', 'kintsugi'];
+const edgeM = std('#cdb58c', .8, 0), slabG = new THREE.BoxGeometry(1.2, .036, 2.8).translate(0, .018, 1.4);
+const slabs = LAY.map((n, i) => { const m = new THREE.Mesh(slabG, [edgeM, edgeM, gloss(T(n), i % 2), edgeM, edgeM, edgeM]); m.material[2].envMap = S.environment; m.material[2].envMapIntensity = .4; m.castShadow = m.receiveShadow = true; m.position.set(-8.75 + i * 1.24, 0, -1.4); heroG.add(m); return m; });
+const fall = x => { x = sat(x); return x < .72 ? (x / .72) ** 2.2 : 1 - Math.sin((x - .72) / .28 * Math.PI) * .045; };
+
+/* ---------- фасадная панель ---------- */
+const facG = group(), ribs = draw2(8, 128, (x) => { for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? '#6d6d6d' : '#8d8d8d'; x.fillRect(0, i * 8, 8, 8); } });
+const metal = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: .42, metalness: .35, bumpMap: ribs, bumpScale: .35, clearcoat: .25, clearcoatRoughness: .4 });
+const mA = metal('#c3c6c9'), mB = metal('#8f959b'), foamM = new THREE.MeshStandardMaterial({ color: '#eadfb8', roughness: 1, bumpMap: grit(5000, .5), bumpScale: 1.6 }), backM = new THREE.MeshStandardMaterial({ color: '#f4f5f4', roughness: .55, bumpMap: grit(900, .4), bumpScale: .6 }), lockM = std('#6f757a', .4, .5), gapM = std('#1b1d1f', .9, 0);
+const FW = 1.1, FH = .62, FD = .1;
+const cassette = m => { const g = []; const p = (w, h, d, x, y, z) => { const q = new THREE.BoxGeometry(w, h, d); q.translate(x, y, z); g.push(q); }; p(FW, FH, .012, 0, 0, 0); p(FW, .01, .075, 0, FH / 2 - .005, .04); p(FW, .01, .075, 0, -FH / 2 + .005, .04); p(.01, FH, .075, FW / 2 - .005, 0, .04); p(.01, FH, .075, -FW / 2 + .005, 0, .04); return mergeGeometries(g); };
+const casG = cassette(), one = group(facG);
+const fc = [mesh(casG, mA, one), group(one), mesh(new THREE.BoxGeometry(FW - .05, FH - .05, FD), foamM, one), mesh(new THREE.BoxGeometry(FW - .03, FH - .03, .008), backM, one)];
+for (const s of [-1, 1]) { mesh(new THREE.BoxGeometry(FW - .02, .012, .1), lockM, fc[1], 0, s * (FH / 2 - .02), 0); mesh(new THREE.BoxGeometry(FW - .02, .035, .008), lockM, fc[1], 0, s * (FH / 2 - .035), .05); mesh(new THREE.BoxGeometry(.012, FH - .04, .1), lockM, fc[1], s * (FW / 2 - .02), 0, 0); }
+const FZ0 = [-.056, -.01, .0, .055], FZ1 = [-.86, -.3, .3, .86], fcells = [];
+{ const full = new THREE.BoxGeometry(FW - .008, FH - .014, FD); for (let c = 0; c < 5; c++) for (let r = 0; r < 5; r++) { if (c === 1 && r === 2) continue; if (c === 3 && (r === 2 || r === 3)) continue; const m = mesh(full, c % 2 ? mA : mB, facG); { const g = new THREE.Mesh(new THREE.BoxGeometry(FW + .03, FH + .036, .02), gapM); g.position.z = .045; m.add(g); } m.userData = { x: (c - 1) * (FW + .012), y: (r - 2) * (FH + .018), d: ((c * 3 + r * 5) % 11) / 11 }; fcells.push(m); } }
+const fwall = mesh(new THREE.BoxGeometry(5.7, 3.3, .16), new THREE.MeshStandardMaterial({ color: '#b9b4ab', roughness: 1, bumpMap: grit(7000, .5), bumpScale: 2 }), facG), fglass = group(facG);
+mesh(new THREE.BoxGeometry(FW - .02, 2 * FH, .05), new THREE.MeshPhysicalMaterial({ color: '#2b3a44', roughness: .06, metalness: .2, clearcoat: 1 }), fglass); for (const x of [-FW / 2, 0, FW / 2]) mesh(new THREE.BoxGeometry(.05, 2 * FH + .04, .09), gapM, fglass, x); for (const y of [-FH, FH]) mesh(new THREE.BoxGeometry(FW + .04, .05, .09), gapM, fglass, 0, y);
+
+/* ---------- стеновая панель ---------- */
+const walG = group(), PW = 1.22, PH = 2.8, bamb = new THREE.MeshStandardMaterial({ color: '#d9bd8a', roughness: .9, map: null }), gold = new THREE.MeshStandardMaterial({ color: '#e9bd62', roughness: .32, metalness: .7, envMap: S.environment, envMapIntensity: 1.5 });
+const decor = [0, 1].map(f => gloss(T('onyx'), f)), white = std('#f2f1ee', .9, 0);
+{ const t = draw2(256, 256, x => { x.fillStyle = '#d8bb86'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 1500; i++) { x.strokeStyle = `rgba(${i % 2 ? '110,78,34' : '250,232,190'},${Math.random() * .28})`; const a = Math.random() * 256, b = Math.random() * 256; x.beginPath(); x.moveTo(a, b); x.lineTo(a + Math.random() * 8 - 4, b + 10 + Math.random() * 40); x.stroke(); } }); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(3, 6); bamb.map = t; bamb.color.set('#fff'); }
+const faceG = new THREE.BoxGeometry(PW, PH, .01), ff = m => [edgeM, edgeM, edgeM, edgeM, edgeM, m];
+const wp = [mesh(faceG, new THREE.MeshPhysicalMaterial({ color: '#fff', transparent: true, opacity: .16, roughness: .03, clearcoat: 1 }), walG), mesh(faceG, ff(decor[0]), walG), mesh(new THREE.BoxGeometry(PW, PH, .05), bamb, walG), group(walG)];
+wp[0].castShadow = false;
+const prof = par => { const g = group(par); mesh(new THREE.BoxGeometry(.05, PH, .012), gold, g, 0, 0, -.05); mesh(new THREE.BoxGeometry(.012, PH, .1), gold, g); mesh(new THREE.BoxGeometry(.07, PH, .012), gold, g, 0, 0, .05); return g; };
+const wpr = [prof(wp[3]), prof(wp[3])]; wpr[0].position.x = -PW / 2 - .01; wpr[1].position.x = PW / 2 + .01;
+const WZ0 = [-.036, -.03, 0, 0], WZ1 = [-1.5, -.75, .15, 1.05], wcells = [-2, -1, 1, 2, 3].map(i => { const m = mesh(new THREE.BoxGeometry(PW, PH, .06), ff(decor[Math.abs(i) % 2]), walG), q = prof(walG); m.userData = { x: i * (PW + .02) }; return { m, q, i, x: i * (PW + .02) }; });
+const wwall = mesh(new THREE.BoxGeometry(8.2, 3.2, .1), white, walG);
+self.addEventListener('decor', e => decor.forEach((m, f) => { const o = T(e.detail), set = () => o.ok ? m.map = gloss(o, f).map : setTimeout(set, 40); set(); }));
+
+/* ---------- фанера: 13 слоёв и две плёнки ---------- */
+const plyG = group(), film = draw2(1024, 512, (x, w, h) => { x.fillStyle = '#0f5a37'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(235,245,238,.75)'; x.lineWidth = 1.6; for (let i = 0; i <= 32; i++) { x.setLineDash(i % 2 ? [5, 5] : []); x.beginPath(); x.moveTo(i * 32, 0); x.lineTo(i * 32, h); x.stroke(); x.beginPath(); x.moveTo(0, i * 32); x.lineTo(w, i * 32); x.stroke(); } }); film.colorSpace = THREE.SRGBColorSpace;
+const filmM = new THREE.MeshPhysicalMaterial({ map: film, roughness: .3, clearcoat: 1, clearcoatRoughness: .08 }), greenM = std('#17744a', .55, 0), side = std('#d9b48c', .95, 0), side2 = std('#c99d74', .95, 0);
+const ven = [0, 1].map(k => { const t = copy(T('veneer')); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (k) { t.rotation = Math.PI / 2; t.repeat.set(1, 1); } else t.repeat.set(2, 1); return new THREE.MeshStandardMaterial({ map: t, roughness: .85, color: k ? '#f0d6b6' : '#ffe9cf' }); });
+const PL = 2.44, PD = 1.22, PT = .0125, plies = Array.from({ length: 15 }, (_, i) => { const f = i === 0 || i === 14, m = f ? [greenM, greenM, filmM, filmM, greenM, greenM] : [(i % 2 ? side : side2), (i % 2 ? side : side2), ven[i % 2], ven[i % 2], (i % 2 ? side2 : side), (i % 2 ? side2 : side)]; return mesh(new THREE.BoxGeometry(PL, f ? .005 : PT, PD), m, plyG); });
+const sheetM = [greenM, greenM, filmM, greenM, greenM, greenM], pack = Array.from({ length: 14 }, (_, i) => mesh(new THREE.BoxGeometry(PL, .165, PD), sheetM, plyG));
+
+const o3 = new THREE.Object3D();
 /* ---------- маршрут ---------- */
 const rt = new THREE.Group(), land = new THREE.Group(); S.add(rt); rt.add(land);
 const seaM = std('#cfd6d6', .95, 0), seaD = std('#9aa7a8', .95, 0), seaL = std('#e4e9e9', .95, 0), snow = std('#ffffff', .95, 0);
@@ -60,11 +101,8 @@ const sl = inst(new THREE.BoxGeometry(.24, .16, 2.6), std('#6f7a7b', .9, 0), Arr
 const pts = (n, f, size, color) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Array.from({ length: n }, (_, i) => f(i)).flat(), 3)); return new THREE.Points(g, new THREE.PointsMaterial({ color, size, transparent: true, depthWrite: false, fog: false })); };
 const flakes = pts(420, () => [rnd() * 30 - 15, rnd() * 14, rnd() * 24 - 9], .075, '#a9b8bb'); rt.add(flakes);
 
-/* ---------- ночь ---------- */
-const nt = new THREE.Group(); S.add(nt);
-const starTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, '#fff'); g.addColorStop(.2, '#fff'); g.addColorStop(.23, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
-const dots = Array.from({ length: 7 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, color: '#16191a', depthTest: false, transparent: true, fog: false })); s.renderOrder = 9; nt.add(s); return s; });
-const lines = Array.from({ length: 7 }, () => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, 1, 8).translate(0, .5, 0), new THREE.MeshBasicMaterial({ color: '#16191a', depthTest: false, transparent: true, fog: false })); m.renderOrder = 8; nt.add(m); return m; });
+// груз на платформе: каток и пачки листов
+const cargo = group(rt); { const wood = std('#d8b98c', .9, 0), strap = std('#16191a', .6, 0); [[2.0, 'g'], [4.75, 'p']].forEach(([x, k]) => { mesh(new THREE.BoxGeometry(2.5, 1.25, 2.3), k === 'g' ? [greenM, greenM, filmM, greenM, greenM, greenM] : wood, cargo, x, 2.03); for (const d of [-.7, 0, .7]) mesh(new THREE.BoxGeometry(.07, 1.27, 2.33), strap, cargo, x + d, 2.03); mesh(new THREE.BoxGeometry(2.5, .1, 2.2), wood, cargo, x, 1.36); }); const top = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1).rotateY(Math.PI), gloss(T('geo'), 0)); top.position.set(4.75, 2.03, -1.17); cargo.add(top); }
 
 /* ---------- камера: направление, ширина и высота кадра в метрах, сдвиг кадра ---------- */
 const frame = (c, w, h) => {
@@ -74,57 +112,62 @@ const frame = (c, w, h) => {
   const [ox, oy] = port ? c.op || [0, 0] : c.o || [0, 0]; cam.setViewOffset(w, h, -ox * w, -oy * h, w, h); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
 };
 const light = (x, y, z, i, env, sh, col = '#fff', rimI = 1) => { sun.position.set(x, y, z); sun.target.position.set(0, 1, 0); sun.intensity = i; S.environmentIntensity = env; floor.material.opacity = sh; floor.material.color.set(col); rim.intensity = rimI; };
-const only = (...g) => { for (const o of [ex.root, car.root, heroG, rt, nt]) o.visible = g.includes(o); };
+const WORLD = [roller.root, car.root, heroG, facG, walG, plyG, rt], only = (...g) => { for (const o of WORLD) o.visible = g.includes(o); };
 const base = o => { o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.setScalar(1); };
+let ptx = null, ptOn = 0, px = 0, mx = 0, my = 0, mxs = 0, mys = 0;
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } }, { passive: true });
+const hero = $('hero'), setPtr = e => { ptx = e.clientX; ptOn = 2.5; }; hero.addEventListener('pointermove', e => e.pointerType === 'mouse' && setPtr(e)); hero.addEventListener('pointerdown', setPtr);
+let rx = -3.1, roll = 0; const ray = new THREE.Raycaster(), pl = new THREE.Plane(V(0, 1, 0), -.6), hit = V(0, 0), v2 = new THREE.Vector2();
 
-/* ---------- первый экран: цикл копания или управление указателем ---------- */
-const KEY = [[0, 7.0, 3.3, -62, 0, 0], [1.3, 7.3, 2.1, -72, 0, 0], [3.0, 5.6, 1.75, -112, 0, .5], [4.2, 4.8, 2.5, -178, 0, 1], [5.6, 5.4, 4.3, -188, 0, 1], [7.2, 6.0, 4.5, -186, .62, 1], [8.3, 6.5, 4.3, -78, .66, 0], [9.2, 6.5, 4.3, -72, .6, 0], [10.6, 7.0, 3.3, -62, 0, 0]];
-const cyc = t => { t %= 10.6; let i = 0; while (KEY[i + 1][0] < t) i++; const a = KEY[i], b = KEY[i + 1], k = ss(a[0], b[0], t); return a.map((v, j) => lerp(v, b[j], k)); };
-const cur = { x: 7, y: 3.3, k: -62, swing: 0, load: 0 }, ptr = { on: 0, x: 0, y: 0 }, ray = new THREE.Raycaster(), pl = new THREE.Plane(V(0, 0, 1), 0), hit = V(0, 0), v2 = new THREE.Vector2();
-const hero = $('hero'), setPtr = e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = 3.2; };
-hero.addEventListener('pointermove', e => e.pointerType === 'mouse' && setPtr(e)); hero.addEventListener('pointerdown', setPtr);
-
-const focus = { under: { t: V(0, .7), az: .5, el: .12, w: 8.2, h: 4.6 }, engine: { t: V(-1.3, 2.5), az: -1.02, el: .4, w: 6.2, h: 4.4 }, hydro: { t: V(3.2, 4.6), az: .2, el: .06, w: 9, h: 6 }, boom: { t: V(4.6, 4.7), az: .42, el: -.02, w: 9.5, h: 6 }, bucket: { t: V(8.3, 2.1), az: .95, el: .16, w: 5.5, h: 4 } };
-const wide = { t: V(2.4, 2.9), az: .42, el: .13, w: 14, h: 7.5 }, arts = [...document.querySelectorAll('#check article')], F = { ...wide, t: wide.t.clone() }, lit = {}, dp = {};
+/* ---------- разделы со сборкой: общий ход прокрутки и подписи ---------- */
+const v3 = V(0, 0), asm = (id, setup, pose) => { const el = $(id), st = { el, li: [...el.querySelectorAll('.labels li')], p: -1 };
+  return { el, draw(q, t, dt, w, h) {
+    st.p = st.p < 0 || calm ? q : damp(st.p, q, 9, dt); const p = st.p, e = ss(.09, .27, p) * (1 - ss(.47, .6, p)), f = ss(.6, .84, p), s = p < .09 ? 'shut' : p > .8 ? 'done' : p > .25 && p < .49 ? 'open' : 'move';
+    if (el.dataset.s !== s) el.dataset.s = s;
+    mxs = damp(mxs, calm ? 0 : mx, 4, dt); mys = damp(mys, calm ? 0 : my, 4, dt);
+    setup(); const port = w / h < .95, L = pose({ e, f, t, p, w, h, port }); cam.updateMatrixWorld();
+    st.li.forEach((n, i) => { const a = L[i], o = ss(.75, 1, e); n.style.opacity = o; if (!a || o < .01) return; v3.copy(a).project(cam); const X = (v3.x + 1) / 2 * w, sp = n.firstElementChild; if (n.dataset.d !== 'r') { const hw = (n.hw ||= sp.offsetWidth) / 2 + 8; sp.style.marginLeft = clamp(X, hw, w - hw) - X + 'px'; } n.style.transform = `translate(${X.toFixed(1)}px,${((1 - v3.y) / 2 * h).toFixed(1)}px)`; });
+  } }; };
+const mixF = (a, b, k) => { const o = {}; for (const n of ['az', 'el', 'w', 'wp', 'h', 'use']) o[n] = lerp(a[n], b[n], k); o.t = a.t.clone().lerp(b.t, k); for (const n of ['o', 'op']) o[n] = [lerp(a[n][0], b[n][0], k), lerp(a[n][1], b[n][1], k)]; return o; };
+const camera = (A, B, C, e, f, w, h) => { const c = f > 0 ? mixF(A, C, f) : mixF(A, B, e); c.az += mxs * .22; c.el += mys * -.1; frame(c, w, h); };
 
 const acts = [
   { el: hero, draw(p, t, dt, w, h) {
-    only(ex.root, heroG); base(ex.root); setPaint(ex, YEL); light(5, 15, -9, 2.9, .65, .2, '#000', 1.2); blob.material.opacity = .4; blob.scale.set(6.4, 1, 5); blob.position.set(0, .012, 0);
-    frame({ t: V(3.7, 2.7), az: .34, el: .075, w: 14.6, wp: 13, h: 7.3, use: .8, o: [.09, .15], op: [.0, .07] }, w, h);
-    let q; if (ptr.on > 0) { ptr.on -= dt; ray.setFromCamera(v2.set(ptr.x / w * 2 - 1, 1 - ptr.y / h * 2), cam); if (ray.ray.intersectPlane(pl, hit)) { const lo = clamp((7.5 - hit.x) / 4, 0, 1); q = [0, clamp(hit.x + .2, 3.8, 8), clamp(hit.y + .7, 1.75, 7.4), lerp(-72, -165, lo), 0, 0]; } }
-    q ||= cyc(calm ? 5.6 : t); const k = ptr.on > 0 ? 5 : 7;
-    cur.x = damp(cur.x, q[1], k, dt); cur.y = damp(cur.y, q[2], k, dt); cur.k = damp(cur.k, q[3], k, dt); cur.swing = damp(cur.swing, q[4], k, dt);
-    if (q[5] < cur.load - .1 && cur.load > .15 && !calm) for (let i = 0; i < 2; i++) { const c = cl[ci++ % NC]; c.p.copy(ex.tip()); c.p.x += rnd() * .6 - .3; c.p.z += rnd() * .9 - .4; c.v.set(rnd() * .6 - .3, -.5, rnd() * .6 - .3); c.live = 1; }
-    cur.load = damp(cur.load, q[5], 5, dt); ex.soil.material.color.set('#b9b2a6');
-    ex.pose({ ...cur, k: cur.k * Math.PI / 180 }); stepClods(dt);
+    only(roller.root, heroG); base(roller.root); light(-4, 13, -9, 2.7, .62, .2, '#000', .9); blob.material.opacity = 0;
+    const port = w / h < .95; frame({ t: V(.2, .9), az: -.3, el: .3, w: 12.4, wp: 7.4, h: 6.6, use: .98, o: [.0, .155], op: [.0, .06] }, w, h);
+    let goal; ptOn -= dt; if (ptOn > 0) { ray.setFromCamera(v2.set(ptx / w * 2 - 1, -.35), cam); goal = ray.ray.intersectPlane(pl, hit) ? clamp(hit.x - .6, port ? -2.2 : -3.2, port ? 1.6 : 3.2) : rx; } else goal = calm ? -.6 : (port ? 1.7 : 3.1) * -Math.cos(t * .24);
+    const nx = damp(rx, goal, ptOn > 0 ? 2.4 : 2, dt); roll += (nx - rx) / .64; rx = nx; roller.roll(roll); roller.root.position.set(rx, .036 + (calm ? 0 : Math.sin(t * 40) * .002), 0);
+    const c = rx + 1.36; slabs.forEach((m, i) => { const k = fall(1 - (m.position.x - c - .75) / 2.6); m.rotation.x = -1.42 * (1 - k); m.material[2].color.setScalar(lerp(1, .6, k)); m.material[2].clearcoat = lerp(1, .35, k); m.position.y = (1 - k) * .02 + i % 2 * .0004; });
   } },
-  { el: $('check'), draw(p, t, dt, w, h) {
-    only(ex.root); base(ex.root); light(6, 14, -10, 2.7, .65, .15, '#000', 1.6); blob.material.opacity = .38; blob.scale.set(6.4, 1, 5); blob.position.set(0, .012, 0);
-    let best = null, bd = .62; for (const a of arts) { const r = a.getBoundingClientRect(), d = Math.abs((r.top + r.height / 2) / h - .5); if (d < bd) { bd = d; best = a.dataset.k; } }
-    const f = best ? focus[best] : wide, k = calm ? 99 : 3.2; F.t.lerp(f.t, 1 - Math.exp(-k * dt)); for (const n of ['az', 'el', 'w', 'h']) F[n] = damp(F[n], f[n], k, dt);
-    const e = ss(.05, .2, p) * (1 - ss(.9, 1, p)), bare = ss(.0, .13, p);
-    for (const n in ex.P) { const on = best && (n === best || (best === 'boom' && n === 'stick')); lit[n] = damp(lit[n] || 0, on ? 1 : 0, 5, dt); ex.P[n].color.copy(YEL).lerp(tmp.copy(RED), bare).lerp(YEL, lit[n]); }
-    for (const n of ['under', 'engine', 'hydro', 'bucket']) dp[n] = damp(dp[n] || 0, best === n ? e : 0, calm ? 99 : 3.4, dt);
-    ex.pose({ x: 6.6, y: 3.0, k: -1.75, swing: 0, e: e * .85, u: dp });
-    frame({ ...F, az: F.az + (calm ? 0 : Math.sin(t * .25) * .06), use: .54, o: best ? [.19, .0] : [.1, .17], op: best ? [0, -.17] : [0, .16] }, w, h);
-  } },
+  asm('fasad', () => { only(facG); light(-3, 6, -8, 2.7, .7, .12, '#000', .8); blob.material.opacity = 0; floor.visible = false; }, ({ e, f, w, h, port }) => {
+    fc.forEach((o, i) => { o.position.z = lerp(FZ0[i], FZ1[i], e); }); one.rotation.set(0, 0, 0);
+    fwall.visible = fglass.visible = f > .001; fwall.position.set(FW + .012, 0, lerp(3.2, .15, ss(0, .45, f))); fglass.position.set(2 * (FW + .012), (FH + .018) * .5, lerp(3.4, .02, ss(0, .45, f)));
+    fcells.forEach(m => { const u = m.userData, k = ss(.18 + u.d * .45, .5 + u.d * .5, f); m.visible = k > .001; m.position.set(u.x, u.y + (1 - k) * .25, -(1 - k) * 2.1); m.rotation.set((1 - k) * .4, (1 - k) * -.6, 0); });
+    camera({ t: V(0, 0), az: .72, el: .2, w: 2.0, wp: 1.7, h: 1.05, use: .6, o: [.2, 0], op: [0, .02] }, { t: V(0, 0, 0), az: 1.02, el: .16, w: 2.7, wp: 2.35, h: 1.5, use: .86, o: [0, 0], op: [0, 0] }, { t: V(FW + .012, 0), az: .42, el: .04, w: 5.6, wp: 3.9, h: 3.7, use: .84, o: [.0, .0], op: [0, -.02] }, e, f, w, h);
+    const z = FZ1.map((v, i) => lerp(FZ0[i], v, e)), y = FH / 2; return [V(0, y, z[0]), V(0, -y, z[1]), V(0, y, z[2]), V(0, -y, z[3])];
+  }),
+  asm('steny', () => { only(walG); light(-4, 7, -9, 2.5, .62, .14, '#000', .7); blob.material.opacity = 0; floor.visible = true; floor.position.y = -1.42; }, ({ e, f, w, h, port }) => {
+    wp.forEach((o, i) => { o.position.z = lerp(WZ0[i], WZ1[i], e); }); wp[0].visible = e > .01; wpr[0].position.x = -PW / 2 - .01 - e * .12; wpr[1].position.x = PW / 2 + .01 + e * .12;
+    wwall.visible = f > .001; wwall.position.set(.6, .12, lerp(4, .13, ss(0, .4, f)));
+    wcells.forEach(({ m, q, i, x }, n) => { const d = Math.abs(i) * .13, k = ss(.12 + d, .5 + d, f), k2 = ss(.3 + d, .62 + d, f); m.visible = k > .001; m.position.set(x, 0, -(1 - k) * 4.5); m.rotation.y = (1 - k) * -.9; q.visible = k2 > .001; q.position.set(x + Math.sign(i) * (PW / 2 + .01), (1 - k2) * 3.4, 0); });
+    camera({ t: V(0, 0), az: .62, el: .1, w: 2.4, wp: 2.6, h: 3.3, use: .6, o: [.21, 0], op: [0, .0] }, { t: V(0, 0, -.2), az: .98, el: .1, w: 3.7, wp: 3.7, h: 3.9, use: .86, o: [0, 0], op: [0, 0] }, { t: V(.6, .05), az: .26, el: .05, w: 7.9, wp: 4.0, h: 3.5, use: .96, o: [0, -.05], op: [0, -.05] }, e, f, w, h);
+    const z = WZ1.map((v, i) => lerp(WZ0[i], v, e)), y = PH / 2; return [V(0, y, z[0]), V(0, -y, z[1]), V(0, y, z[2]), V(PW / 2 + .1, -y, z[3])];
+  }),
+  asm('fanera', () => { only(plyG); light(-4, 11, -7, 2.7, .66, .16, '#000', .8); blob.material.opacity = 0; floor.visible = true; floor.position.y = 0; }, ({ e, f, t, w, h, port }) => {
+    let y = .02; const top = f > 0 ? f * 14 * .172 : 0; plies.forEach((m, i) => { const k = ss(i / 30, .5 + i / 30, e); const c0 = .02 + i * PT; m.position.set(0, top + (f > 0 ? ss(0, .3, f) * .5 * (1 - ss(.55, 1, f)) : 0) + lerp(c0, .06 + i * .128, k), 0); m.rotation.y = 0; });
+    pack.forEach((m, i) => { const d = i / 14 * .5, k = ss(d, d + .4, f); m.visible = k > .001; m.position.set((1 - k) * -5.5, .09 + i * .172, ((i * 7) % 5 - 2) * .006 * k); m.rotation.y = (1 - k) * .3; });
+    camera({ t: V(0, .1), az: .55, el: .42, w: 3.4, wp: 3.1, h: 1.9, use: .6, o: [.2, .02], op: [0, .0] }, { t: V(0, .98), az: .66, el: .24, w: 3.6, wp: 3.3, h: 2.9, use: .74, o: [-.06, 0], op: [0, -.03] }, { t: V(0, 1.2), az: .62, el: .26, w: 4.4, wp: 3.4, h: 3.5, use: .8, o: [.12, 0], op: [0, .02] }, e, f, w, h);
+    const Y = i => plies[i].position.y; return port ? [V(-.4, Y(14), -PD / 2), V(0, Y(9), -PD / 2), V(0, Y(4), -PD / 2), V(.4, Y(0), -PD / 2)] : [14, 10, 5, 0].map(i => V(-PL / 2, Y(i), -PD / 2));
+  }),
   { el: $('route'), draw(p, t, dt, w, h) {
-    only(ex.root, car.root, rt); base(ex.root); setPaint(ex, YEL); const x = lerp(0, TOTAL, p), sway = calm ? 0 : Math.sin(x * .9) * .008;
-    land.position.x = -x; sl.position.x = -(x % .6); car.roll(x / .475); car.root.rotation.x = sway; ex.root.position.set(-1.2, 1.3, 0); ex.root.rotation.x = sway; ex.pose({ x: 6.1, y: 1.7, k: -3.25 });
+    only(roller.root, car.root, rt); floor.position.y = 0; base(roller.root); const x = lerp(0, TOTAL, p), sway = calm ? 0 : Math.sin(x * .9) * .008;
+    land.position.x = -x; sl.position.x = -(x % .6); car.roll(x / .475); car.root.rotation.x = cargo.rotation.x = sway; roller.root.position.set(-3.4, 1.3, 0); roller.root.rotation.x = sway; roller.roll(0);
     light(7, 15, -11, 2.8, .7, 0, '#000', .8); blob.material.opacity = 0; S.fog = new THREE.Fog('#ffffff', 34, 120);
     flakes.material.opacity = ss(.5, .75, p) * .95; if (!calm) { const a = flakes.geometry.attributes.position; for (let i = 0; i < a.count; i++) { let y = a.getY(i) - dt * (1 + i % 5 * .2), q = a.getX(i) - dt * .6; if (y < -.5) y += 14; if (q < -15) q += 30; a.setXY(i, q, y); } a.needsUpdate = true; }
-    frame({ t: V(.4, 2.3), az: lerp(-.42, .4, p), el: lerp(.1, .06, p), w: 16.5, wp: 11, h: 9, use: .8, o: [0, .085], op: [0, .03] }, w, h);
+    frame({ t: V(0, 2.3), az: lerp(-.42, .4, p), el: lerp(.1, .06, p), w: 15.5, wp: 11, h: 8.6, use: .8, o: [0, .085], op: [0, .03] }, w, h);
   }, after() { S.fog = null; } },
-  { el: $('order'), draw(p, t, dt, w, h, r) {
-    only(ex.root, nt); base(ex.root); setPaint(ex, YEL); light(5, 15, -9, 2.8, .65, .22, '#000', 1); blob.material.opacity = .35; blob.scale.set(6.4, 1, 5); blob.position.set(0, .012, 0);
-    ex.pose({ x: 6.9, y: 3.9, k: -2.95 });
-    // машина держится за «небо» между заголовком и формой
-    const s = $('sky').getBoundingClientRect(), cy = (s.top + s.height / 2) / h - .5; frame({ t: V(3.0, 2.75), az: .16, el: .02, w: 12.6, wp: 12.2, h: 6.4 * h / s.height * .84, use: .9, o: [0, cy], op: [0, cy] }, w, h);
-    const d = ex.dipper(), g = calm ? 1 : ss(.95, .35, s.top / h + .1), px = cam.position.distanceTo(cam.position.clone().setZ(0)) * .5;
-    dots.forEach((q, i) => { const a = ss(i / 8, i / 8 + .2, g), tw = calm ? 1 : 1 + Math.sin(t * 2 + i * 1.9) * .1; q.position.copy(d[i]); q.scale.setScalar(Math.max(.01, (.95 + (i === 6 ? .35 : 0)) * a * tw)); });
-    [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]].forEach(([a, b], i) => { const m = lines[i], q = ss(i / 8 + .08, i / 8 + .24, g), v = d[b].clone().sub(d[a]); m.visible = q > .01; m.position.copy(d[a]); m.quaternion.setFromUnitVectors(V(0, 1, 0), v.clone().normalize()); m.scale.set(1, v.length() * q, 1); });
-  } },
 ];
+{ const od = acts[0].draw; acts[0].draw = (...a) => { floor.visible = true; floor.position.y = 0; od(...a); }; const rd = acts[4].draw; acts[4].draw = (...a) => { floor.visible = true; rd(...a); }; }
 
 let W = 0, H = 0; const size = () => { const w = cv.clientWidth, h = cv.clientHeight; if (w !== W || h !== H) { R.setSize(W = w, H = h, false); } };
 let last = 0, clock = 0;

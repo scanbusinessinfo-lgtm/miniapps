@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Большой Ковш</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Экскаваторы, погрузчики, тракторы и уборочные машины из Китая: проверка на месте, оформление и доставка.">
+<meta name="description" content="Каток, фасадные и стеновые панели, мозаика, фанера, профиль и двери из Китая с доставкой в Россию.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -22,10 +22,13 @@ a{color:inherit}a,button,input,select{-webkit-tap-highlight-color:transparent}
 section{background:#fff}section:not(#hero){border-top:3px solid var(--ink)}
 #gl{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s}#gl.on{opacity:1}
 .up{position:relative;z-index:2}
-/* если 3D недоступно, показываем фотографию */
-.no3d #hero{background:url(img/m-ev.webp) right 6vw bottom 4svh/auto 56svh no-repeat}.no3d #hint,.no3d #order .sky{display:none}.no3d #order h2{margin-bottom:48px}
-.no3d #check .intro,.no3d #check article{min-height:0;padding-block:5svh}.no3d #route{height:auto}.no3d #route .pin{position:relative;height:auto;min-height:0;gap:40px}
-@media(max-width:760px){.no3d #hero{background:url(img/m-ev.webp) center 46%/auto 36svh no-repeat}}
+
+img{max-width:100%}
+/* если 3D недоступно, показываем фотографии */
+.alt{display:none}.no3d #hero{background:url(img/m-kt.webp) right 6vw bottom 5svh/auto 54svh no-repeat}.no3d #hint,.no3d .asm .labels,.no3d .asm .cnt{display:none}
+.no3d .asm{height:auto}.no3d .asm .pin{position:relative;height:auto;min-height:0;padding:9svh 0}.no3d .asm .txt{position:relative;top:0;transform:none;margin-left:var(--g);opacity:1;visibility:visible}.no3d .asm .alt{display:block;position:absolute;right:var(--g);top:9svh;bottom:9svh;height:calc(100% - 18svh);width:46vw;object-fit:cover}.no3d .asm .fin{position:relative;opacity:1;visibility:visible;margin-top:40px}
+.no3d #route{height:auto}.no3d #route .pin{position:relative;height:auto;min-height:0;gap:40px}
+@media(max-width:860px){.no3d #hero{background:url(img/m-kt.webp) center 48%/auto 34svh no-repeat}.no3d .asm .alt{position:static;width:calc(100% - 2*var(--g));height:50svh;margin:0 var(--g) 20px}.no3d .asm .txt{padding:0;margin-right:var(--g)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -33,108 +36,137 @@ section{background:#fff}section:not(#hero){border-top:3px solid var(--ink)}
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <style>
-#hero{height:100svh;min-height:600px;touch-action:pan-y;overflow:clip}
+#hero{height:100svh;min-height:600px;touch-action:pan-y;overflow:clip;position:relative}
 nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:20px var(--g);font-weight:500}
 nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav a:hover:not(.logo){text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .logo{font:400 19px/1 "Dela Gothic One",sans-serif;gap:12px;margin-right:auto}.logo svg{width:52px;height:30px;overflow:visible}
-#hero h1{position:relative;z-index:2;pointer-events:none;padding:clamp(92px,13svh,132px) var(--g) 0;font-size:clamp(38px,8.3vw,150px);letter-spacing:-.015em;line-height:.98}
-#hero .foot{position:absolute;z-index:2;left:var(--g);bottom:clamp(22px,5svh,52px);width:min(370px,calc(100% - 2*var(--g)))}
-#hero .foot p{font-size:18px;margin-bottom:20px;font-weight:500}
+#hero h1{position:relative;z-index:2;pointer-events:none;padding:clamp(88px,12svh,122px) var(--g) 0;font-size:clamp(34px,6.9vw,126px);letter-spacing:-.015em;line-height:.98}
+#hero .foot{position:absolute;z-index:2;left:var(--g);bottom:clamp(20px,4svh,40px);width:min(430px,calc(100% - 2*var(--g)))}
+#hero .foot p{font-size:17px;margin-bottom:18px;font-weight:500}
 #hint{position:absolute;z-index:2;right:var(--g);bottom:16px;font-size:15px;font-weight:500;text-align:right}
-@media(max-width:760px){nav .l:not(:last-child){display:none}#hero .foot p{font-size:16px;margin-bottom:14px}#hint{display:none}#hero h1{font-size:clamp(35px,11.2vw,84px);padding-top:86px}}
+@media(max-width:900px){#hint{display:none}}
+@media(max-width:760px){nav .l:not(:last-child){display:none}#hero .foot p{font-size:16px;margin-bottom:14px}#hero h1{font-size:clamp(30px,9.6vw,72px);padding-top:86px}}
 </style>
 <section id="hero">
   <nav>
     <a class="logo" href="#hero"><svg viewBox="0 0 52 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5 12 3 21 9 31 12 33 26 48 27 50 13 31 12"/><g fill="currentColor" stroke="none"><circle cx="2" cy="5" r="3"/><circle cx="12" cy="3" r="3"/><circle cx="21" cy="9" r="3"/><circle cx="31" cy="12" r="3"/><circle cx="33" cy="26" r="3"/><circle cx="48" cy="27" r="3"/><circle cx="50" cy="13" r="3"/></g></svg>Большой Ковш</a>
-    <a class="l" href="#park">Техника</a><a class="l" href="#check">Проверка</a><a class="l" href="#route">Маршрут</a><a class="l" href="#price">Цена</a><a class="l" href="#order">Заявка</a>
+    <a class="l" href="#katok">Техника</a><a class="l" href="#fasad">Стройматериалы</a><a class="l" href="#route">Доставка</a><a class="l" href="#price">Цена</a><a class="l" href="#order">Заявка</a>
   </nav>
-  <h1>Тяжёлая техника из&nbsp;Китая</h1>
-  <div class="foot"><p>Экскаваторы, погрузчики, тракторы и уборочные машины. Проверяем на месте, оформляем и привозим к вам на площадку.</p><a class="btn" href="#park">Посмотреть технику</a></div>
-  <p id="hint">Ведите курсором: ковш идёт следом</p>
+  <h1>Техника и&nbsp;строй&shy;материалы из&nbsp;Китая</h1>
+  <div class="foot"><p>Каток, панели, фанера, профиль и двери. С завода до вашего объекта в России.</p><a class="btn" href="#catalog">Открыть каталог</a></div>
+  <p id="hint">Ведите курсором: каток укладывает панели</p>
 </section>
 
 <style>
-#park{padding:clamp(56px,9svh,110px) var(--g) clamp(48px,8svh,90px);position:relative;z-index:2}
-#park ul{list-style:none;margin:clamp(28px,5svh,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(36px,5vw,72px) clamp(24px,3.5vw,56px)}
-#park li{grid-column:span 2;display:flex;flex-direction:column}#park li:nth-child(-n+2){grid-column:span 3}
-.shot{display:flex;align-items:flex-end;justify-content:center;height:clamp(200px,24vw,340px);margin-bottom:22px}#park li:nth-child(-n+2) .shot{height:clamp(230px,34vw,500px)}
-.shot img{max-width:100%;max-height:100%;width:auto;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.shot:hover img{transform:scale(1.035)}
-#park p{color:var(--mute);margin:8px 0 6px}.go{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--teal);text-underline-offset:5px;text-decoration-thickness:2px}
-@media(max-width:860px){#park ul{grid-template-columns:minmax(0,1fr)}#park li,#park li:nth-child(-n+2){grid-column:auto}.shot,#park li:nth-child(-n+2) .shot{height:min(74vw,420px)}}
+#catalog{padding:clamp(56px,9svh,110px) var(--g);position:relative;z-index:2}
+#catalog h2{margin-bottom:clamp(28px,6svh,64px)}
+#catalog .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,5vw,90px)}
+#catalog h3{padding-bottom:16px;border-bottom:3px solid var(--ink)}
+.mach{display:flex;flex-direction:column;text-decoration:none}.mach img{width:100%;height:clamp(240px,50svh,520px);object-fit:contain;margin:26px 0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.mach:hover img{transform:translateX(18px)}
+.mach b{font:400 clamp(20px,1.9vw,28px)/1.1 "Dela Gothic One",sans-serif}.mach span{color:var(--mute);margin-top:6px}
+.idx{list-style:none;margin:0;padding:0}.idx a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.idx img{width:104px;height:66px;object-fit:cover;transition:width .45s cubic-bezier(.2,.8,.2,1)}.idx a{transition:grid-template-columns .45s cubic-bezier(.2,.8,.2,1)}
+.idx b{display:block;font:400 clamp(18px,1.7vw,25px)/1.15 "Dela Gothic One",sans-serif}.idx i{font-style:normal;color:var(--mute);font-size:16px}.idx a:hover b{color:var(--teal)}
+@media(hover:hover) and (min-width:1000px){.idx a:hover{grid-template-columns:190px minmax(0,1fr)}.idx a:hover img{width:190px}}
+@media(max-width:860px){#catalog .two{grid-template-columns:minmax(0,1fr)}.mach img{height:58vw;margin:18px 0}.idx a{grid-template-columns:84px minmax(0,1fr);gap:16px}.idx img{width:84px;height:62px}}
 </style>
-<section id="park"><h2>Пять машин. Каждую можно разобрать</h2><ul><li><a class="shot" href="#xd20ev" aria-label="Разобрать: Rhinoceros XD20EV"><img src="img/m-ev.webp" alt="Rhinoceros XD20EV" width="1485" height="1407"></a><h3>Rhinoceros XD20EV</h3><p>Электрический мини-экскаватор, 2 т, глубина 2,15 м</p><a class="go" href="#xd20ev">Разобрать</a></li><li><a class="shot" href="#sl60w" aria-label="Разобрать: Shantui SL60W"><img src="img/m-sl.webp" alt="Shantui SL60W" width="1571" height="834"></a><h3>Shantui SL60W</h3><p>Фронтальный погрузчик 6 т, ковш 3,5 м³</p><a class="go" href="#sl60w">Разобрать</a></li><li><a class="shot" href="#xgh1900x" aria-label="Разобрать: XCMG XGH1900X"><img src="img/m-sw.webp" alt="XCMG XGH1900X" width="1575" height="1540"></a><h3>XCMG XGH1900X</h3><p>Электрическая подметальная машина, 1,9 м, до 19 000 м²/ч</p><a class="go" href="#xgh1900x">Разобрать</a></li><li><a class="shot" href="#tractor-260" aria-label="Разобрать: Тяжёлый трактор 4×4"><img src="img/m-tr.webp" alt="Тяжёлый трактор 4×4" width="1010" height="795"></a><h3>Тяжёлый трактор 4×4</h3><p>Колёсный трактор, класс 240–260 л.с., масса около 8 т</p><a class="go" href="#tractor-260">Разобрать</a></li><li><a class="shot" href="#tractor-loader" aria-label="Разобрать: Трактор с погрузчиком"><img src="img/m-av.webp" alt="Трактор с погрузчиком" width="1590" height="1208"></a><h3>Трактор с погрузчиком</h3><p>Трактор 4×4 с челюстным ковшом, ковш 4 в 1, кабина</p><a class="go" href="#tractor-loader">Разобрать</a></li></ul></section>
+<section id="catalog"><h2>Что везём</h2><div class="two">
+  <div><h3>Техника</h3><a class="mach" href="#katok"><img src="img/m-kt.webp" alt="Дорожный каток с гладким вальцом" width="1600" height="1250"><b>Дорожный каток, 2&nbsp;700&nbsp;000&nbsp;₽</b><span>Двигатель Kubota, класс 5 тонн. Листайте, и он разберётся на узлы</span></a></div>
+  <div><h3>Стройматериалы</h3><ul class="idx"><li><a href="#fasad"><img src="img/f-wall.webp" alt="" loading="lazy"><span><b>Фасадные панели</b><i>Уже с утеплителем, крепятся прямо к стене</i></span></a></li><li><a href="#steny"><img src="img/t-geo.webp" alt="" loading="lazy"><span><b>Стеновые панели</b><i>Бамбук, UV, ПВХ и PET, лист 2800 × 1220 мм</i></span></a></li><li><a href="#profili"><img src="img/p-macro.webp" alt="" loading="lazy"><span><b>Профили к панелям</b><i>Стыки, углы, торцы, световые линии</i></span></a></li><li><a href="#mozaika"><img src="img/z-ray.webp" alt="" loading="lazy"><span><b>Панели-мозаика</b><i>Соты, рейки, объёмное плетение</i></span></a></li><li><a href="#fanera"><img src="img/w-green.webp" alt="" loading="lazy"><span><b>Фанера</b><i>Для опалубки с плёнкой и без плёнки</i></span></a></li><li><a href="#metall"><img src="img/m-stack.webp" alt="" loading="lazy"><span><b>Металлический профиль</b><i>Для перегородок и потолков</i></span></a></li><li><a href="#dveri"><img src="img/d-copper.webp" alt="" loading="lazy"><span><b>Двери и лестницы</b><i>Входные двери, винтовая лестница</i></span></a></li></ul></div>
+</div></section>
 
 <style>
-.take{height:460svh}.take .pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
-.take canvas{position:absolute;inset:0;width:100%;height:100%}
-.take .txt{position:absolute;left:var(--g);top:50%;transform:translateY(-50%);width:min(400px,34vw);transition:opacity .4s,visibility .4s}
-.take h2{font-size:clamp(30px,3.5vw,58px)}.take .kind{font-weight:600;color:var(--teal);margin-top:12px}.take .nt{margin-top:12px}
-.take dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:22px 0;border-top:3px solid var(--ink);padding-top:16px}.take dt{font-size:14px;color:var(--mute)}.take dd{margin:0;font-weight:600;font-size:18px;line-height:1.25}
-.src{display:block;font-size:13px;color:var(--mute);margin-top:14px}
-.take .cnt{position:absolute;left:var(--g);bottom:24px;font-weight:600;opacity:0;transition:opacity .4s}
-.take:not([data-s=shut]) .txt{opacity:0;visibility:hidden}.take[data-s=open] .cnt{opacity:1}
+.stage{height:460svh}.asm{height:560svh}.stage .pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage .txt{position:absolute;left:var(--g);top:50%;transform:translateY(-50%);width:min(420px,34vw);transition:opacity .4s,visibility .4s}
+.stage h2{font-size:clamp(28px,3.3vw,56px)}.stage .kind{font-weight:600;color:var(--teal);margin-top:12px}.stage .nt{margin-top:12px}
+.stage dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:22px 0;border-top:3px solid var(--ink);padding-top:16px}.stage dt{font-size:14px;color:var(--mute)}.stage dd{margin:0;font-weight:600;font-size:18px;line-height:1.25}
+.src{font-size:14px;color:var(--mute);margin-top:14px}
+.stage .cnt{position:absolute;left:var(--g);bottom:24px;font-weight:600;opacity:0;transition:opacity .4s}
+.stage:not([data-s=shut]) .txt{opacity:0;visibility:hidden}.stage[data-s=open] .cnt{opacity:1}
 .labels{list-style:none;margin:0;padding:0;font-weight:600;font-size:14px;line-height:1.15}.labels li{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff}
-@media(max-width:860px),(max-aspect-ratio:1/1){.take .txt{top:0;bottom:0;transform:none;width:auto;right:var(--g);display:flex;flex-direction:column;padding:26px 0 20px;pointer-events:none}.take .txt>*{pointer-events:auto}.take .nt{display:none}.take h2{font-size:clamp(26px,7.4vw,44px)}.take .kind{margin-top:6px}.take dl{margin:auto 0 14px;gap:8px 18px;padding-top:12px}.take dd{font-size:16px}.take .src{margin-top:10px}.labels{font-size:13px}}
+.asm .labels{font-size:17px}.asm .labels li{width:0;height:0}.asm .labels li::before{content:"";position:absolute;background:var(--ink)}.asm .labels span{position:absolute}
+.asm [data-d=t]::before{left:0;bottom:2px;width:2px;height:var(--n)}.asm [data-d=t] span{bottom:calc(var(--n) + 8px);transform:translateX(-50%)}
+.asm [data-d=b]::before{left:0;top:2px;width:2px;height:var(--n)}.asm [data-d=b] span{top:calc(var(--n) + 8px);transform:translateX(-50%)}
+.asm [data-d=r]::before{left:4px;top:0;height:2px;width:var(--n)}.asm [data-d=r] span{left:calc(var(--n) + 14px);transform:translateY(-50%)}
+.fin{position:absolute;left:var(--g);right:var(--g);bottom:26px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}[data-s=done] .fin{opacity:1;visibility:visible}
+.fin.say{max-width:30em;font-size:19px;font-weight:600;right:auto;background:#fff;padding:14px 18px 0 0}
+@media(max-width:860px),(max-aspect-ratio:1/1){.stage .txt{top:0;bottom:0;transform:none;width:auto;right:var(--g);display:flex;flex-direction:column;padding:26px 0 20px;pointer-events:none}.stage .txt>*{pointer-events:auto}.stage .nt{display:none}.stage h2{font-size:clamp(25px,7.2vw,44px)}.stage .kind{margin-top:6px}.stage dl{margin:auto 0 14px;gap:8px 18px;padding-top:12px}.stage dd{font-size:16px}.src{margin-top:10px}.labels{font-size:13px}.asm .labels{font-size:14px}.stage .cnt{right:var(--g);font-size:15px}.fin.say{font-size:16px;right:var(--g)}
+.asm [data-d=r]::before{left:0;top:-2px;height:2px;width:0}.asm [data-d=r] span{left:0;transform:translate(-50%,-50%);background:#fff;padding:3px 8px}}
+.strip{position:relative;z-index:2;border-top:0!important;padding:0 var(--g) clamp(56px,10svh,120px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,40px)}
+figure{margin:0}figure img{display:block;width:100%;height:clamp(260px,34vw,560px);object-fit:cover}figcaption{margin-top:12px;font-weight:600}
+@media(max-width:760px){.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:var(--g)}.strip figure{flex:0 0 76vw;scroll-snap-align:center}.strip figure img{height:96vw}}
 </style>
-<section class="take" id="xd20ev" data-k="ev" data-s="shut"><div class="pin up">
-  <canvas role="img" aria-label="Rhinoceros XD20EV: фотография разбирается на 22 узла и собирается обратно при прокрутке"></canvas><ul class="labels"></ul>
-  <div class="txt"><h2>Rhinoceros XD20EV</h2><p class="kind">Электрический мини-экскаватор</p><p class="nt">Работает без выхлопа и почти без шума, поэтому подходит для дворов, подвалов и теплиц. Гусеницы сдвигаются до 99 см.</p>
-  <dl><div><dt>Рабочая масса</dt><dd>2 000 кг</dd></div><div><dt>Глубина копания</dt><dd>2,15 м</dd></div><div><dt>Высота копания</dt><dd>3,28 м</dd></div><div><dt>Электромотор</dt><dd>5 кВт</dd></div><div><dt>Ковш</dt><dd>0,045 м³</dd></div><div><dt>Ширина</dt><dd>0,99–1,24 м</dd></div></dl>
-  <button class="btn" type="button" data-ask="Rhinoceros XD20EV">Запросить цену</button><a class="src" href="https://quadtrac.pro/electro-ekskavator-rhinoceros-xn20ev">Данные близкой модели XN20EV, quadtrac.pro</a></div>
-  <p class="cnt">22 узла. Листайте дальше, и машина соберётся</p>
+<section class="stage take" id="katok" data-k="kt" data-s="shut"><div class="pin up">
+  <canvas role="img" aria-label="Дорожный каток: фотография разбирается на 18 узлов и собирается обратно при прокрутке"></canvas><ul class="labels"></ul>
+  <div class="txt"><h2>Дорожный каток</h2><p class="kind">Одновальцовый, с&nbsp;двигателем Kubota</p><p class="nt">Спереди гладкий стальной валец, сзади два ведущих колеса с&nbsp;глубоким протектором. Место оператора открытое, под навесом.</p>
+  <dl><div><dt>Цена</dt><dd>2 700 000 ₽</dd></div><div><dt>Класс</dt><dd>5 тонн</dd></div><div><dt>Двигатель</dt><dd>Kubota</dd></div><div><dt>Валец</dt><dd>Гладкий, стальной</dd></div></dl>
+  <button class="btn" type="button" data-ask="Дорожный каток">Оставить заявку</button><p class="src">Модель, рабочую массу и год выпуска сверяем с&nbsp;заводом перед договором.</p></div>
+  <p class="cnt">18 узлов. Листайте дальше, и каток соберётся</p>
 </div></section>
-<section class="take" id="sl60w" data-k="sl" data-s="shut"><div class="pin up">
-  <canvas role="img" aria-label="Shantui SL60W: фотография разбирается на 16 узлов и собирается обратно при прокрутке"></canvas><ul class="labels"></ul>
-  <div class="txt"><h2>Shantui SL60W</h2><p class="kind">Фронтальный погрузчик 6 т</p><p class="nt">Для карьеров, складов сыпучих материалов и погрузки самосвалов. Полный цикл занимает 11,8 секунды.</p>
-  <dl><div><dt>Грузоподъёмность</dt><dd>6 т</dd></div><div><dt>Ковш</dt><dd>3,5 м³</dd></div><div><dt>Масса</dt><dd>19,5–21 т</dd></div><div><dt>Двигатель</dt><dd>175 кВт</dd></div><div><dt>Высота выгрузки</dt><dd>3,32 м</dd></div><div><dt>Габариты</dt><dd>8,69 × 3,08 × 3,55 м</dd></div></dl>
-  <button class="btn" type="button" data-ask="Shantui SL60W">Запросить цену</button><a class="src" href="https://www.excavatorhunter.com/new/wheelloader/shantui-sl60w.php">Данные SL60W-2, excavatorhunter.com</a></div>
-  <p class="cnt">16 узлов. Листайте дальше, и машина соберётся</p>
+
+<section class="stage asm" id="fasad"  data-s="shut"><div class="pin up">
+  <ul class="labels"><li data-d="t" style="--n:34px"><span>Лицевая кассета</span></li><li data-d="b" style="--n:34px"><span>Профиль с замком</span></li><li data-d="t" style="--n:34px"><span>Утеплитель</span></li><li data-d="b" style="--n:34px"><span>Внутренняя облицовка</span></li></ul><img class="alt" src="img/f-wall.webp" alt="Стена из фасадных панелей" loading="lazy">
+  <div class="txt"><h2>Фасад, который приезжает уже с&nbsp;утеплителем</h2><p class="kind">Фасадные сэндвич-панели</p><p class="nt">Похоже на металлокассету, только утеплитель уже внутри. Панель крепится прямо к&nbsp;стене, отдельный вентилируемый фасад не&nbsp;нужен.</p>
+  <dl><div><dt>Наполнитель</dt><dd>Базальтовая вата, пенополиуретан или PIR</dd></div><div><dt>Монтаж</dt><dd>Сразу к&nbsp;стене</dd></div></dl>
+  <button class="btn" type="button" data-ask="Фасадные панели">Запросить цену</button></div>
+  <p class="cnt">Схема по образцам с&nbsp;завода. Листайте дальше, и панели встанут на стену</p><p class="fin say">Меньше слоёв и&nbsp;работ на&nbsp;фасаде: облицовка и&nbsp;утепление встают за один раз.</p>
 </div></section>
-<section class="take" id="xgh1900x" data-k="sw" data-s="shut"><div class="pin up">
-  <canvas role="img" aria-label="XCMG XGH1900X: фотография разбирается на 16 узлов и собирается обратно при прокрутке"></canvas><ul class="labels"></ul>
-  <div class="txt"><h2>XCMG XGH1900X</h2><p class="kind">Электрическая подметальная машина</p><p class="nt">Склады, парковки, цеха, набережные. Четыре боковые щётки по 500 мм и главный валик 800 мм, вода прибивает пыль.</p>
-  <dl><div><dt>Ширина уборки</dt><dd>1,9 м</dd></div><div><dt>Производительность</dt><dd>до 19 000 м²/ч</dd></div><div><dt>Бункер</dt><dd>160 л</dd></div><div><dt>Бак для воды</dt><dd>230 л</dd></div><div><dt>Время работы</dt><dd>6,5 ч</dd></div><div><dt>Масса</dt><dd>906 кг</dd></div></dl>
-  <button class="btn" type="button" data-ask="XCMG XGH1900X">Запросить цену</button><a class="src" href="https://www.xcmg-ru.ru/tehnika/kommunalnaya-tekhnika/elektricheskaya-podmetalno-uborochnaya-mashina-xgh1900xs/">Данные исполнения XGH1900XS, xcmg-ru.ru</a></div>
-  <p class="cnt">16 узлов. Листайте дальше, и машина соберётся</p>
-</div></section>
-<section class="take" id="tractor-260" data-k="tr" data-s="shut"><div class="pin up">
-  <canvas role="img" aria-label="Тяжёлый трактор 4×4: фотография разбирается на 16 узлов и собирается обратно при прокрутке"></canvas><ul class="labels"></ul>
-  <div class="txt"><h2>Тяжёлый трактор 4×4</h2><p class="kind">Колёсный трактор, класс 240–260 л.с.</p><p class="nt">Пахота, прицепы, тяжёлые орудия. Передний балласт держит нос под нагрузкой.</p>
-  <dl><div><dt>Мощность</dt><dd>240–260 л.с.</dd></div><div><dt>Масса</dt><dd>≈ 8,1 т</dd></div><div><dt>Коробка</dt><dd>16 вперёд, 16 назад</dd></div><div><dt>Скорость</dt><dd>до 34,5 км/ч</dd></div><div><dt>База</dt><dd>2,85 м</dd></div><div><dt>Габариты</dt><dd>5,56 × 2,56 × 3,22 м</dd></div></dl>
-  <button class="btn" type="button" data-ask="Тяжёлый трактор 4×4">Запросить цену</button><a class="src" href="https://telaketractor.en.made-in-china.com/product/SZPTOMbKSBUR/China-China-Farm-Machine-Agriculture-Tractors-2604-2804-Hot-Sale.html">Марка на снимке не читается. Ориентир класса: модель TK2604, made-in-china.com</a></div>
-  <p class="cnt">16 узлов. Листайте дальше, и машина соберётся</p>
-</div></section>
-<section class="take" id="tractor-loader" data-k="av" data-s="shut"><div class="pin up">
-  <canvas role="img" aria-label="Трактор с погрузчиком: фотография разбирается на 18 узлов и собирается обратно при прокрутке"></canvas><ul class="labels"></ul>
-  <div class="txt"><h2>Трактор с погрузчиком</h2><p class="kind">Трактор 4×4 с челюстным ковшом</p><p class="nt">Один ковш грузит, планирует, захватывает и отвалом сдвигает грунт. Погрузчик снимается, и трактор работает с другими орудиями.</p>
-  <dl><div><dt>Привод</dt><dd>4×4</dd></div><div><dt>Ковш</dt><dd>4 в 1, челюстной</dd></div><div><dt>Объём ковша</dt><dd>0,18–0,6 м³</dd></div><div><dt>Подъём</dt><dd>360–1 080 кг</dd></div><div><dt>Масса погрузчика</dt><dd>470–930 кг</dd></div><div><dt>Кабина</dt><dd>Закрытая</dd></div></dl>
-  <button class="btn" type="button" data-ask="Трактор с погрузчиком">Запросить цену</button><a class="src" href="https://cngooler.en.made-in-china.com/product/dvCmBMNJQVcS/China-4in1-Front-End-Loader-Tractor-with-4in1-Bucket-Loader-Front-End-Loader-with-Standard-Bucket.html">Марка на снимке не читается. Диапазон для навесных погрузчиков 4 в 1, made-in-china.com</a></div>
-  <p class="cnt">18 узлов. Листайте дальше, и машина соберётся</p>
+
+<section class="strip" aria-label="Фотографии фасадных панелей"><figure><img src="img/f-cut.webp" alt="Срез образца: металл и утеплитель" loading="lazy"><figcaption>Срез образца: металл и утеплитель</figcaption></figure><figure><img src="img/f-pair.webp" alt="Стык двух панелей" loading="lazy"><figcaption>Стык двух панелей</figcaption></figure><figure><img src="img/f-wall.webp" alt="Готовая стена" loading="lazy"><figcaption>Готовая стена</figcaption></figure></section>
+<style>
+#swatch{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#swatch button{width:clamp(44px,4.6vw,72px);height:clamp(60px,6.4vw,100px);border:0;padding:0;background-size:cover;cursor:pointer;transition:transform .25s}#swatch button:hover{transform:translateY(-6px)}#swatch button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+.pick{display:grid;gap:14px}.pick p{text-align:center;font-weight:600}
+@media(max-width:860px){#swatch{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:6px var(--g);margin:0 calc(-1*var(--g));scrollbar-width:none}#swatch button{flex:0 0 54px;height:74px}}
+</style>
+<section class="stage asm" id="steny"  data-s="shut"><div class="pin up">
+  <ul class="labels"><li data-d="t" style="--n:30px"><span>Глянцевый слой</span></li><li data-d="b" style="--n:30px"><span>Рисунок</span></li><li data-d="t" style="--n:58px"><span>Бамбуковая основа, 8 мм</span></li><li data-d="b" style="--n:30px"><span>Профиль для стыков</span></li></ul><img class="alt" src="img/t-onyx.webp" alt="Стеновая панель под светлый оникс" loading="lazy">
+  <div class="txt"><h2>Стены под мрамор, камень и&nbsp;золото</h2><p class="kind">Бамбуковые, UV, ПВХ и&nbsp;PET панели</p><p class="nt">Один лист закрывает стену от&nbsp;пола до&nbsp;потолка. Стыки, углы и&nbsp;торцы прячутся в&nbsp;профиль.</p>
+  <dl><div><dt>Лист</dt><dd>2800 × 1220 мм</dd></div><div><dt>Бамбуковая панель</dt><dd>8 мм</dd></div><div><dt>UV-панель</dt><dd>от 2 до 3 мм</dd></div><div><dt>Рисунки</dt><dd>Мрамор, камень, геометрия, золото</dd></div></dl>
+  <button class="btn" type="button" data-ask="Стеновые панели">Запросить цену</button></div>
+  <p class="cnt">Схема бамбуковой панели. Листайте дальше, и соберём стену</p><div class="fin pick"><p>Рисунок: <span id="dname">Светлый оникс</span></p><div id="swatch" role="group" aria-label="Рисунок панели"><button type="button" data-t="onyx" aria-label="Светлый оникс" aria-pressed="true" style="background-image:url(img/t-onyx.webp)"></button><button type="button" data-t="ivory" aria-label="Белый мрамор" aria-pressed="false" style="background-image:url(img/t-ivory.webp)"></button><button type="button" data-t="ink" aria-label="Мрамор с тушью" aria-pressed="false" style="background-image:url(img/t-ink.webp)"></button><button type="button" data-t="amber" aria-label="Янтарный оникс" aria-pressed="false" style="background-image:url(img/t-amber.webp)"></button><button type="button" data-t="river" aria-label="Серая река" aria-pressed="false" style="background-image:url(img/t-river.webp)"></button><button type="button" data-t="geo" aria-label="Грани с золотом" aria-pressed="false" style="background-image:url(img/t-geo.webp)"></button><button type="button" data-t="kintsugi" aria-label="Серый с золотом" aria-pressed="false" style="background-image:url(img/t-kintsugi.webp)"></button><button type="button" data-t="black" aria-label="Чёрный с золотом" aria-pressed="false" style="background-image:url(img/t-black.webp)"></button><button type="button" data-t="mesh" aria-label="Золотая сетка" aria-pressed="false" style="background-image:url(img/t-mesh.webp)"></button><button type="button" data-t="wave" aria-label="Чёрная волна" aria-pressed="false" style="background-image:url(img/t-wave.webp)"></button><button type="button" data-t="mocha" aria-label="Мокко" aria-pressed="false" style="background-image:url(img/t-mocha.webp)"></button><button type="button" data-t="smoke" aria-label="Дым" aria-pressed="false" style="background-image:url(img/t-smoke.webp)"></button><button type="button" data-t="emerald" aria-label="Изумруд" aria-pressed="false" style="background-image:url(img/t-emerald.webp)"></button><button type="button" data-t="blue" aria-label="Синий камень" aria-pressed="false" style="background-image:url(img/t-blue.webp)"></button><button type="button" data-t="olive" aria-label="Оливковый камень" aria-pressed="false" style="background-image:url(img/t-olive.webp)"></button></div></div>
 </div></section>
 
 <style>
-#check{background:#fff}
-#check .in{padding:0 var(--g)}
-#check .intro{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding-top:12svh;gap:22px;max-width:760px}
-#check .intro p{font-size:19px;max-width:30em}
-#check article{min-height:92svh;display:flex;flex-direction:column;justify-content:center;gap:14px;width:min(400px,100%)}
-#check h3{font-size:clamp(26px,2.8vw,42px)}
-#check .find{border-top:3px solid var(--teal);padding-top:12px;margin-top:6px;font-weight:600}
-@media(max-width:760px){#check article{justify-content:flex-end;padding-bottom:5svh;width:100%}#check article>div{background:#fff;margin:0 calc(-1*var(--g));padding:18px var(--g) 8px;display:grid;gap:10px}#check .intro{padding-top:9svh}}
-@media(min-width:761px){#check article>div{display:grid;gap:14px}}
+#profili{padding:clamp(56px,10svh,120px) var(--g);position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,80px);align-items:center}
+#profili p{margin:20px 0 26px;max-width:28em}#profili img{width:100%;height:clamp(300px,74svh,700px);object-fit:cover;display:block}
+@media(max-width:860px){#profili{grid-template-columns:minmax(0,1fr)}#profili img{height:88vw}}
 </style>
-<section id="check">
-  <div class="in up">
-    <div class="intro"><h2>Краска скрывает многое. Смотрим под&nbsp;неё</h2><p>Свежий слой краски не говорит о состоянии машины. До оплаты остатка инженер на месте проверяет пять узлов и присылает видео с замерами.</p></div>
-    <article data-k="under"><div><h3>Ходовая</h3><p>Меряем вытяжку гусеничной цепи, высоту грунтозацепов, люфт катков и ленивца. Ремонт ходовой часто самая дорогая статья после покупки.</p><p class="find">Выдаёт износ: острые зубья звёздочки</p></div></article>
-    <article data-k="engine"><div><h3>Двигатель</h3><p>Холодный пуск на видео, давление масла, дымность под нагрузкой, картерные газы. Сверяем номер блока с документами.</p><p class="find">Выдаёт износ: сизый дым и давление под крышкой маслозаливной горловины</p></div></article>
-    <article data-k="hydro"><div><h3>Гидравлика</h3><p>Меряем рабочее давление насоса и скорость цикла. Поднимаем ковш с грузом и смотрим, насколько он просядет за десять минут.</p><p class="find">Выдаёт износ: стрела опускается сама</p></div></article>
-    <article data-k="boom"><div><h3>Стрела и рукоять</h3><p>Толщиномером ищем шпаклёвку и повторную окраску, осматриваем сварные швы у проушин и на изгибе.</p><p class="find">Выдаёт ремонт: шов другой ширины под слоем краски</p></div></article>
-    <article data-k="bucket"><div><h3>Ковш и пальцы</h3><p>Проверяем люфт пальцев и втулок, толщину днища, зубья и адаптеры. Это видно за пять минут и хорошо показывает, как машину берегли.</p><p class="find">Выдаёт износ: ковш болтается вбок</p></div></article>
-    <div style="height:45svh"></div>
-  </div>
-</section>
+<section id="profili"><div><h2>Профили к&nbsp;панелям</h2><p>Для бамбуковых, ПВХ и&nbsp;UV панелей. Стыковочные, угловые, торцевые, с&nbsp;местом под светодиодную ленту. Чёрные, золотые, бронзовые, серебристые.</p><button class="btn" type="button" data-ask="Профили к панелям">Запросить цену</button></div><img src="img/p-macro.webp" alt="Образцы угловых и стыковочных профилей" loading="lazy"></section>
+<section class="stage take" id="mozaika" data-k="hx" data-s="shut"><div class="pin up">
+  <canvas role="img" aria-label="Панель из сот под дерево: плитки разлетаются и собираются обратно при прокрутке"></canvas><ul class="labels"></ul>
+  <div class="txt"><h2>Панели-мозаика</h2><p class="kind">Плитка под дерево на чёрной подложке</p><p class="nt">Готовый рисунок для акцентной стены: соты, рейки, лучи и&nbsp;объёмное плетение. Есть под дерево, лён и&nbsp;зеркальное золото.</p>
+  <dl><div><dt>Формы</dt><dd>Соты, рейки, квадраты, лучи</dd></div><div><dt>Отделка</dt><dd>Дерево, лён, золото</dd></div></dl>
+  <button class="btn" type="button" data-ask="Панели-мозаика">Запросить цену</button></div>
+  <p class="cnt">Листайте дальше, и соты встанут на место</p>
+</div></section>
 
+<style>#moz{grid-template-columns:repeat(4,minmax(0,1fr))}#moz img{height:auto;aspect-ratio:1}@media(max-width:760px){#moz figure img{height:76vw}}</style>
+<section class="strip" id="moz" aria-label="Рисунки мозаики"><figure><img src="img/z-weave.webp" alt="Объёмное плетение" loading="lazy"><figcaption>Объёмное плетение</figcaption></figure><figure><img src="img/z-slat.webp" alt="Рейки" loading="lazy"><figcaption>Рейки</figcaption></figure><figure><img src="img/z-ray.webp" alt="Лучи" loading="lazy"><figcaption>Лучи</figcaption></figure><figure><img src="img/z-linen.webp" alt="Под лён" loading="lazy"><figcaption>Под лён</figcaption></figure></section>
+<section class="stage asm" id="fanera"  data-s="shut"><div class="pin up">
+  <ul class="labels"><li data-d="r" style="--n:46px"><span>Плёнка PP с разметкой</span></li><li data-d="r" style="--n:46px"><span>13 слоёв шпона</span></li><li data-d="r" style="--n:46px"><span>Клей WBP между слоями</span></li><li data-d="r" style="--n:46px"><span>Нижняя плёнка</span></li></ul><img class="alt" src="img/w-green.webp" alt="Пачка фанеры с зелёной плёнкой" loading="lazy">
+  <div class="txt"><h2>Фанера для&nbsp;опалубки</h2><p class="kind">18 мм, 13 слоёв лиственной древесины</p><p class="nt">Слои шпона уложены крест-накрест. Сверху зелёная плёнка с&nbsp;разметкой, по&nbsp;ней удобно резать.</p>
+  <dl><div><dt>Лист</dt><dd>1220 × 2440 мм</dd></div><div><dt>Толщина</dt><dd>18 мм</dd></div><div><dt>Вес листа</dt><dd>32 кг</dd></div><div><dt>Клей</dt><dd>WBP</dd></div><div><dt>Покрытие</dt><dd>Зелёная плёнка PP</dd></div><div><dt>Слои</dt><dd>13</dd></div></dl>
+  <button class="btn" type="button" data-ask="Фанера">Запросить цену</button></div>
+  <p class="cnt">Схема листа. Листайте дальше, и листы сложатся в пачку</p><p class="fin say">Торцы закрашены, чтобы лист меньше тянул воду.</p>
+</div></section>
+
+<section class="strip" aria-label="Виды фанеры"><figure><img src="img/w-green.webp" alt="С зелёной плёнкой" loading="lazy"><figcaption>С зелёной плёнкой</figcaption></figure><figure><img src="img/w-black.webp" alt="С тёмной плёнкой" loading="lazy"><figcaption>С тёмной плёнкой</figcaption></figure><figure><img src="img/w-raw.webp" alt="Без плёнки" loading="lazy"><figcaption>Без плёнки</figcaption></figure></section>
+
+<style>
+#metall{padding:clamp(56px,10svh,120px) var(--g);position:relative;z-index:2}
+#metall .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 60px;align-items:end}
+.chan{list-style:none;margin:clamp(30px,6svh,64px) 0;padding:26px 0;border-block:3px solid var(--ink);display:flex;flex-wrap:wrap;gap:34px clamp(26px,3.6vw,64px);align-items:flex-end}.chan li{display:grid;gap:8px}.chan svg{margin-bottom:6px;color:#6c7477}.chan b{font:400 clamp(18px,1.6vw,24px)/1 "Dela Gothic One",sans-serif}.chan span{color:var(--mute);font-size:15px}
+#metall .strip{padding:0}
+#dveri{padding:clamp(56px,10svh,120px) var(--g);position:relative;z-index:2}#dveri .top{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;align-items:end;margin-bottom:clamp(28px,5svh,56px)}
+#dveri .strip{padding:0;grid-template-columns:1fr 1fr .8fr 1.3fr}#dveri .strip img{height:clamp(300px,42vw,680px)}
+@media(max-width:860px){#metall .top{grid-template-columns:minmax(0,1fr)}.chan li{flex:0 0 40%}}
+@media(max-width:760px){#metall .strip,#dveri .strip{margin-inline:calc(-1*var(--g));padding-inline:var(--g)}#dveri .strip img{height:112vw}}
+</style>
+<section id="metall"><div class="top"><h2>Профиль для&nbsp;перегородок и&nbsp;потолков</h2><div><p>Оцинкованный профиль под гипсокартон. Сечения ниже нарисованы в&nbsp;одном масштабе.</p><button class="btn" style="margin-top:18px" type="button" data-ask="Металлический профиль">Запросить цену</button></div></div>
+<ul class="chan"><li><svg width="110" height="54" viewBox="-4 -4 110 54" aria-hidden="true"><path d="M9 0H0V46H102V0H93" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>60 × 27</b><span>мм</span></li><li><svg width="56" height="54" viewBox="-4 -4 56 54" aria-hidden="true"><path d="M0 0H0V46H48V0H48" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>28 × 27</b><span>мм</span></li><li><svg width="136" height="93" viewBox="-4 -4 136 93" aria-hidden="true"><path d="M9 0H0V85H128V0H118" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>75 × 50</b><span>мм</span></li><li><svg width="178" height="93" viewBox="-4 -4 178 93" aria-hidden="true"><path d="M0 0H0V85H170V0H170" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>100 × 50</b><span>мм</span></li><li><svg width="136" height="68" viewBox="-4 -4 136 68" aria-hidden="true"><path d="M0 0H0V60H128V0H128" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>75 × 35</b><span>мм</span></li><li><svg width="93" height="40" viewBox="-4 -4 93 40" aria-hidden="true"><path d="M9 0H0V32H85V0H76" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>50 × 19</b><span>мм, длина 2,9 м</span></li><li><svg width="124" height="68" viewBox="-4 -4 124 68" aria-hidden="true"><path d="M9 0H0V60H116V0H107" fill="none" stroke="currentColor" stroke-width="5"/></svg><b>68 × 35 × 22</b><span>мм, длина 2,9 м</span></li></ul><div class="strip"><figure><img src="img/m-stack.webp" alt="Стоечный профиль в пачке" loading="lazy"><figcaption>Стоечный профиль в пачке</figcaption></figure><figure><img src="img/m-6027.webp" alt="60 × 27 и 28 × 27" loading="lazy"><figcaption>60 × 27 и 28 × 27</figcaption></figure><figure><img src="img/m-one.webp" alt="Направляющие и стойки" loading="lazy"><figcaption>Направляющие и стойки</figcaption></figure></div></section>
+
+<section id="dveri"><div class="top"><h2>Двери и&nbsp;лестницы</h2><button class="btn" type="button" data-ask="Двери">Запросить цену</button></div><div class="strip"><figure><img src="img/d-line.webp" alt="Входная дверь с рельефом" loading="lazy"><figcaption>Входная дверь с рельефом</figcaption></figure><figure><img src="img/d-black.webp" alt="Двустворчатая дверь" loading="lazy"><figcaption>Двустворчатая дверь</figcaption></figure><figure><img src="img/d-copper.webp" alt="Под чеканную медь" loading="lazy"><figcaption>Под чеканную медь</figcaption></figure><figure><img src="img/s-stair.webp" alt="Винтовая лестница, ступени под дерево" loading="lazy"><figcaption>Винтовая лестница, ступени под дерево</figcaption></figure></div></section>
 <style>
 #route{height:360svh}
 #route .pin{background:linear-gradient(#fff 0,rgba(255,255,255,.9) 20%,transparent 32%,transparent 66%,rgba(255,255,255,.85) 74%,#fff 88%);position:sticky;top:0;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(56px,9svh,100px) 0 clamp(18px,4svh,40px)}
@@ -145,13 +177,13 @@ nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:cente
 .rail li:last-child{flex-basis:max(300px,60vw);border-top-color:transparent}.rail p{max-width:24em;margin-top:8px;font-size:16px}
 </style>
 <section id="route">
-  <div class="pin up"><h2>От&nbsp;завода до&nbsp;площадки по&nbsp;железной дороге</h2>
+  <div class="pin up"><h2>С&nbsp;завода в&nbsp;Китае до&nbsp;вашего объекта</h2>
   <ol class="rail up" id="rail" tabindex="0" aria-label="Этапы доставки" style="margin:0">
-    <li><h3>Сюйчжоу</h3><p>Один из центров китайского машиностроения. Забираем машину с завода или площадки, инженер подписывает акт проверки.</p></li>
-    <li><h3>Погрузка</h3><p>Стрелу складываем, ковш опускаем на упор, гусеницы крепим растяжками и башмаками. Фотографируем каждое крепление.</p></li>
-    <li><h3>Маньчжурия — Забайкальск</h3><p>Крупнейший сухопутный переход между странами. Здесь машину переставляют на другую платформу: колея в России шире на 85 мм.</p></li>
-    <li><h3>Таможня</h3><p>Декларация, пошлина, НДС и утилизационный сбор. Оформляем электронный паспорт, чтобы машину можно было поставить на учёт.</p></li>
-    <li><h3>Ваша площадка</h3><p>От станции везём тралом. Запускаем, проверяем все движения и передаём ключи вместе с документами.</p></li>
+    <li><h3>Заказ на&nbsp;заводе</h3><p>Согласуем модель, рисунок, размер и количество. Перед отправкой просим фото и видео вашей партии.</p></li>
+    <li><h3>Погрузка</h3><p>Каток крепим растяжками, листы и панели ставим на паллеты и закрываем от влаги.</p></li>
+    <li><h3>Граница</h3><p>Маньчжурия и Забайкальск. Груз переходит на российскую колею, она шире на 85 мм.</p></li>
+    <li><h3>Таможня</h3><p>Декларация, пошлина и НДС. Для катка ещё утилизационный сбор и электронный паспорт.</p></li>
+    <li><h3>Ваш объект</h3><p>Везём от станции до площадки или склада и передаём вместе с документами.</p></li>
   </ol></div>
 </section>
 
@@ -165,50 +197,49 @@ nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:cente
 @media(max-width:760px){#price .head,#price li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="price">
-  <div class="head"><h2>Семь строк, из&nbsp;которых складывается цена</h2><p>Курс, пошлины и сборы меняются, поэтому считаем на дату заявки и показываем каждую строку отдельно.</p></div>
+  <div class="head"><h2>Из&nbsp;чего складывается цена</h2><p>Курс, пошлины и сборы меняются, поэтому считаем на дату заявки и показываем каждую строку отдельно.</p></div>
   <ul>
-    <li><h3>Машина</h3><p>Цена продавца в юанях, без наших надбавок внутри строки.</p><span>Аванс, остаток после проверки</span></li>
-    <li><h3>Проверка в Китае</h3><p>Выезд инженера, замеры, видео, отчёт. Если машина не прошла, ищем другую.</p><span>До выезда</span></li>
-    <li><h3>Перевозка до границы</h3><p>Платформа или трал, крепление, страховка груза.</p><span>Перед погрузкой</span></li>
-    <li><h3>Пошлина и НДС</h3><p>Зависят от кода ТН ВЭД: 8429&nbsp;52 для полноповоротных экскаваторов, 8429&nbsp;51 для фронтальных погрузчиков, 8701 для тракторов.</p><span>На таможне</span></li>
-    <li><h3>Утилизационный сбор</h3><p>Считается по типу, массе или мощности и возрасту. Для подержанной техники он заметно выше.</p><span>На таможне</span></li>
-    <li><h3>Паспорт машины</h3><p>Электронный паспорт самоходной машины для экскаватора, погрузчика и трактора. Нужен для постановки на учёт.</p><span>После ввоза</span></li>
-    <li><h3>Доставка к вам</h3><p>Трал от станции до площадки, разгрузка и запуск.</p><span>По факту прибытия</span></li>
+    <li><h3>Товар</h3><p>Цена завода за машину, лист, погонный или квадратный метр.</p><span>Всегда</span></li>
+    <li><h3>Перевозка</h3><p>С завода до границы и дальше по России. Мелкие партии можно собрать в один контейнер.</p><span>Всегда</span></li>
+    <li><h3>Пошлина и НДС</h3><p>Зависят от кода товара: дорожные катки относятся к 8429&nbsp;40, фанера к 4412.</p><span>Всегда</span></li>
+    <li><h3>Утилизационный сбор</h3><p>Считается по типу, массе или мощности и возрасту машины.</p><span>Только техника</span></li>
+    <li><h3>Документы</h3><p>Электронный паспорт для машины. Для материалов подтверждение соответствия, если оно обязательно.</p><span>По виду товара</span></li>
   </ul>
 </section>
 
 <style>
-#order{min-height:100svh;padding:clamp(56px,10svh,120px) var(--g) 0;display:flex;flex-direction:column}
-#order h2{max-width:17em;font-size:clamp(30px,4.2vw,66px)}
-#order .sky{height:clamp(330px,56svh,620px)}
+#order{padding:clamp(56px,10svh,120px) var(--g) 0;position:relative;z-index:2}
+#order h2{max-width:17em;font-size:clamp(30px,4.2vw,66px)}#order .lead{margin-top:16px;font-size:18px;font-weight:500}
+#dipper{position:relative;height:clamp(300px,50svh,520px);margin:clamp(20px,4svh,40px) 0 clamp(40px,8svh,80px)}#dipper svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#dipper button{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font:600 17px/1.15 "Golos Text",sans-serif}
+#dipper button::before{content:"";position:absolute;inset:17px;border-radius:50%;background:var(--ink);transition:inset .25s,background .25s}#dipper button:hover::before,#dipper button[aria-pressed=true]::before{inset:6px;background:var(--teal)}
+#dipper span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}#dipper .t span{bottom:52px}#dipper .b span{top:52px}#dipper [aria-pressed=true]{color:var(--teal)}
 #order form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;align-items:end}
 #order label{font-weight:600;font-size:15px;display:grid;gap:8px}
 #order input,#order select{width:100%;height:56px;border:0;border-bottom:3px solid var(--ink);border-radius:0;background:#eef2f2;color:var(--ink);font:500 17px "Golos Text",sans-serif;padding:0 14px}
 #order ::placeholder{color:#5c676a}
-
 #out{grid-column:1/-1;display:none;gap:14px 24px;background:#eef2f2;padding:20px 22px;grid-template-columns:minmax(0,1fr) auto;align-items:center}#out.on{display:grid}#out pre{margin:0;white-space:pre-wrap;font:500 16px/1.5 "Golos Text",sans-serif;overflow-wrap:anywhere}
-footer{margin-top:clamp(40px,8svh,90px);padding:22px 0 30px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 40px;font-size:15px;justify-content:space-between}footer nav{position:static;padding:0;gap:8px 22px;flex-wrap:wrap}
-@media(max-width:860px){#order form{grid-template-columns:minmax(0,1fr)}#order .sky{height:46svh}#out{grid-template-columns:minmax(0,1fr)}}
+footer{margin-top:clamp(40px,8svh,90px);padding:22px 0 30px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 40px;font-size:15px;justify-content:space-between}footer span{max-width:46em}footer nav{position:static;padding:0;gap:8px 22px;flex-wrap:wrap}
+@media(max-width:860px){#order form{grid-template-columns:minmax(0,1fr)}#out{grid-template-columns:minmax(0,1fr)}#dipper button{font-size:12.5px}#dipper span{white-space:normal;width:86px;text-align:center}#dipper .t span{bottom:46px}#dipper .b span{top:46px}}
 </style>
 <section id="order">
-  <h2 class="up">Большой Ковш указывает на&nbsp;север. Туда и&nbsp;везём</h2>
-  <div class="sky" id="sky"></div>
-  <form id="form" class="up" novalidate>
-    <label for="f-machine">Техника<select id="f-machine" name="machine"></select></label>
+  <h2>Семь звёзд Большого Ковша. Выберите свою</h2><p class="lead">Нажмите на звезду или выберите товар в списке.</p>
+  <div id="dipper" role="group" aria-label="Разделы каталога"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="6,62 20,40 33,50 46,58 52,86 80,84 83,48 46,58" fill="none" stroke="#16191a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><button type="button" class="b" data-g="Дорожный каток" style="left:6%;top:62%"><span>Дорожный каток</span></button><button type="button" class="t" data-g="Фасадные панели" style="left:20%;top:40%"><span>Фасадные панели</span></button><button type="button" class="b" data-g="Стеновые панели" style="left:33%;top:50%"><span>Стеновые панели</span></button><button type="button" class="t" data-g="Панели-мозаика" style="left:46%;top:58%"><span>Панели-мозаика</span></button><button type="button" class="b" data-g="Фанера" style="left:52%;top:86%"><span>Фанера</span></button><button type="button" class="b" data-g="Металлический профиль" style="left:80%;top:84%"><span>Металлический профиль</span></button><button type="button" class="t" data-g="Двери" style="left:83%;top:48%"><span>Двери</span></button></div>
+  <form id="form" novalidate>
+    <label for="f-goods">Товар<select id="f-goods" name="goods"></select></label>
+    <label for="f-qty">Сколько нужно<input id="f-qty" name="qty" placeholder="Например: 120 листов"></label>
     <label for="f-city">Куда доставить<input id="f-city" name="city" placeholder="Город или станция" autocomplete="address-level2"></label>
     <label for="f-contact">Телефон или Telegram<input id="f-contact" name="contact" placeholder="+7 или @имя"></label>
-    <label for="f-task" style="grid-column:span 2" class="wide">Задача<input id="f-task" name="task" placeholder="Например: котлован, мёрзлый грунт, две смены"></label>
+    <label for="f-task">Задача<input id="f-task" name="task" placeholder="Что строите, какой рисунок"></label>
     <button class="btn" type="submit">Собрать заявку</button>
     <div id="out" role="status"><pre id="msg"></pre><button type="button" class="btn" id="copy">Скопировать</button></div>
   </form>
-  <footer class="up"><span>Большой Ковш. Демонстрационный сайт: название, этапы и условия примерные. Характеристики взяты из открытых каталогов, точные фиксируются в договоре. Марки принадлежат их владельцам.</span><nav aria-label="Разделы"><a href="#park">Техника</a><a href="#check">Проверка</a><a href="#route">Маршрут</a><a href="#price">Цена</a></nav></footer>
+  <footer><span>Большой Ковш. Предварительная версия: название, этапы и условия примерные. Точные размеры, состав и цена фиксируются в договоре.</span><nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#route">Доставка</a><a href="#price">Цена</a></nav></footer>
 </section>
-<style>@media(max-width:860px){#order .wide{grid-column:auto!important}}</style>
 
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
 <script type="module" src="ui.js"></script>
 <script type="module" src="rig.js"></script>
-<script type="module">import('./scene.js').catch(() => document.documentElement.classList.add('no3d'));</script>
-
+<script type="module">import('./scene.js').catch(e => { console.warn(e); document.documentElement.classList.add('no3d'); });</script>
 </body>
 </html>
