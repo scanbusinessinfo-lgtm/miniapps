@@ -207,6 +207,15 @@ input,textarea{font:inherit;font-size:16px}
 .ngal button.on{outline:3px solid #1F6F86;outline-offset:2px}
 .nclose{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(16,24,40,.7);color:#fff;font-size:22px;cursor:pointer;z-index:2}
 @media(max-width:600px){.nmod{padding:0}.nmin{border-radius:0;min-height:100%}}
+</style><style id="partnerscss">
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.pcard{display:flex;flex-direction:column;gap:10px;padding:26px 28px 28px;border-radius:24px;background:#fff;border:1px solid #E3E7EE;text-decoration:none;color:inherit;font-family:Inter,system-ui,sans-serif;transition:transform .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(16,24,40,.10)}
+.plogo{height:110px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;border-radius:16px;background:#F6F7F9}
+.plogo img{max-height:78px;max-width:78%;width:auto;height:auto;display:block;object-fit:contain}
+.pname{font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1.1;color:#101828}
+.pdesc{font-size:15px;line-height:1.5;color:#4B5565;flex:1}
+.plink{font-size:14px;font-weight:600;color:#D9452B}
 </style></head>
 <body>
 <div style="font-family: var(--bf,Manrope), system-ui, sans-serif; color: #1F2937; background: #F3F5F8; overflow-x: clip">
@@ -444,6 +453,19 @@ input,textarea{font:inherit;font-size:16px}
 <div style="padding: 24px 26px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E3E7EE"><div style="font-weight: 700; font-size: 17px; color: #101828">Вне политики</div><div style="margin-top: 6px; font-size: 15px; line-height: 1.55; color: #4B5565">Фонд не тратит средства и имущество на поддержку политических партий, движений, групп и кампаний.</div></div>
 <div style="padding: 24px 26px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E3E7EE"><div style="font-weight: 700; font-size: 17px; color: #101828">Открытые документы</div><div style="margin-top: 6px; font-size: 15px; line-height: 1.55; color: #4B5565">Устав и отчёты фонда опубликованы на сайте.<br><a href="#contacts" style="color: #D9452B">Смотреть документы →</a></div></div>
 </div>
+</div>
+</section>
+
+<!-- PARTNERS -->
+<section id="partners" class="sec" style="max-width: 1280px; margin: 0 auto; padding: 120px max(5vw, 16px) 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; color: #101828">Партнёры фонда</h2>
+<p style="margin: 0; max-width: 440px; font-size: 16px; line-height: 1.55; color: #5B6474">Камчатские компании, которые поддерживают проекты фонда</p>
+</div>
+<div class="pgrid">
+<a class="pcard" href="https://ustoym.ru/" target="_blank" rel="noopener"><span class="plogo"><img loading="lazy" src="../img/partners/ustoym.png" alt="Логотип «Устой-М»" width="600" height="243"></span><span class="pname">«Устой-М»</span><span class="pdesc">Дорожно-строительная компания, учредитель фонда</span><span class="plink">ustoym.ru →</span></a>
+<a class="pcard" href="https://magistral41.ru/" target="_blank" rel="noopener"><span class="plogo"><img loading="lazy" src="../img/partners/magistral.webp" alt="Логотип «Магистраль»" width="420" height="238"></span><span class="pname">«Магистраль»</span><span class="pdesc">Щебень, ПГС и отсев с доставкой по Камчатке</span><span class="plink">magistral41.ru →</span></a>
+<a class="pcard" href="https://xn--90aihqiaaun.xn--p1ai/" target="_blank" rel="noopener"><span class="plogo"><img loading="lazy" src="../img/partners/timber.svg" alt="Логотип «Тимбер»" width="220" height="60"></span><span class="pname">«Тимбер»</span><span class="pdesc">ПГС, щебень и ЩПС с карьера в Раздольном</span><span class="plink">ооотимбер.рф →</span></a>
 </div>
 </section>
 
