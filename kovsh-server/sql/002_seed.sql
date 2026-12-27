@@ -10,6 +10,8 @@ insert into kovsh_groups(id,kind,name,note,image,section,sort) values
 ('metall','mat','Металлический профиль','Для перегородок и потолков','img/m-stack.webp','metall',80),
 ('dveri','mat','Двери и лестницы','Входные двери, винтовая лестница','img/d-copper.webp','dveri',90)
 on conflict(id) do nothing;
+update kovsh_groups set pair='profili' where id='steny' and pair='';
+update kovsh_groups set pair='steny' where id='profili' and pair='';
 update kovsh_groups set pair='opalubka' where id='fanera' and pair='';
 update kovsh_groups set pair='fanera' where id='opalubka' and pair='';
 insert into kovsh_products(id,group_id,title,sku,price,unit,excerpt,description,specs,images,wall,sort) values
