@@ -6,6 +6,9 @@
 <title>Зевс-Тревел — экскурсии по Камчатке</title>
 <meta name="claude:search" content="Сайт туристической компании «Зевс-Тревел» из Петропавловска-Камчатского: многодневные туры и однодневные экскурсии к вулканам, горячим источникам и океану. Светлый природный дизайн с большим фото Камчатки, 3D-карусель маршрутов на тёмном фоне, карточки туров с ценами и программой, календарь заездов, аренда вахтовки и контакты. Похоже на лендинг турагентства.">
 <meta name="description" content="Откройте Камчатку с «Зевс-Тревел» — вулканы, горячие источники, каньоны, высокогорные озёра. Однодневные и многодневные экскурсии из Петропавловска-Камчатского.">
+<meta name="robots" content="noindex,nofollow">
+<style id="gateCss">body>*:not(#gate){display:none!important}</style>
+<script>try{if(localStorage.getItem('zevs_ok')==='7364ab726c4a5f930cf895e6928bc1019b0f1614144039c4f78c7c5ec240a876')document.getElementById('gateCss').remove()}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -29,6 +32,22 @@ h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}h2{font-size:clamp(26px,3.4
 </style>
 </head>
 <body>
+<div id="gate" style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#f7f6f1;padding:20px;font-family:Montserrat,system-ui,sans-serif">
+<form id="gateF" style="width:min(380px,100%);background:#fff;border-radius:24px;padding:32px 28px;box-shadow:0 24px 60px -24px rgba(15,61,46,.35);text-align:center">
+<img src="img/logo.png" alt="" style="width:70px;margin:0 auto 12px">
+<h1 style="font-size:22px;margin:0 0 6px;color:#14231c">Зевс-Тревел</h1>
+<p style="margin:0 0 20px;color:#5d6b63;font-size:14px">Сайт в разработке. Введите пароль для просмотра.</p>
+<input id="gateP" type="password" autocomplete="current-password" placeholder="Пароль" style="width:100%;min-height:48px;border:1.5px solid #e6e4da;border-radius:14px;padding:0 16px;font:16px Montserrat,sans-serif;margin-bottom:10px">
+<p id="gateE" style="display:none;color:#c0392b;font-size:13px;margin:0 0 10px">Неверный пароль</p>
+<button style="width:100%;min-height:48px;border:0;border-radius:999px;background:#0f3d2e;color:#fff;font:600 15px Montserrat,sans-serif;cursor:pointer">Войти</button>
+</form></div>
+<script>{const H='7364ab726c4a5f930cf895e6928bc1019b0f1614144039c4f78c7c5ec240a876',g=document.getElementById('gate');
+if(!document.getElementById('gateCss'))g.remove();
+else document.getElementById('gateF').addEventListener('submit',async e=>{e.preventDefault();
+const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('gateP').value));
+const x=[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
+if(x===H){try{localStorage.setItem('zevs_ok',H)}catch(e){}document.getElementById('gateCss').remove();g.remove();dispatchEvent(new Event('resize'))}
+else document.getElementById('gateE').style.display='block'});}</script>
 
 <style>
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
