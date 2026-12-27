@@ -27,5 +27,5 @@ dr.onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('x
 dr.onchange = e => { if (e.target.dataset.id) { cart.set(e.target.dataset.id, Math.max(1, parseInt(e.target.value) || 1)); draw(); } };
 cd.onclick = e => { if (e.target === cd) cd.close(); };
 addEventListener('cart', () => { count(); refresh(); });
-document.addEventListener('click', e => { const a = e.target.closest('[data-add]'), f = e.target.closest('[data-fav]'); if (a) cart.all()[a.dataset.add] ? drawer() : cart.set(a.dataset.add, 1); if (f) { fav.flip(f.dataset.fav); refresh(); } if (e.target.closest('[data-cart]')) drawer(); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-add]'), f = e.target.closest('[data-fav]'); if (a) { if (cart.all()[a.dataset.add]) drawer(); else { cart.set(a.dataset.add, 1); a.classList.add('pop'); } } if (f) { fav.flip(f.dataset.fav); refresh(); } if (e.target.closest('[data-cart]')) drawer(); });
 export const start = d => { D = d; count(); if (location.hash === '#cart') drawer(); };
