@@ -57,6 +57,6 @@ label,.lb{display:block;font-weight:600;font-size:15px}label small,.lb small{dis
 </div><div class="ft"><button class="b" type="button" data-close>Отмена</button><button class="b p" id="gs">Сохранить</button></div></form></dialog>
 <dialog id="ask" aria-labelledby="at"><form id="af"><h2 id="at"></h2><div class="f" id="ab"></div><div class="ft"><button class="b" type="button" data-close>Отмена</button><button class="b p" id="ay"></button></div></form></dialog>
 <div id="t" role="status" popover="manual"></div><input type="file" id="file" accept="image/*" multiple hidden>
-<script>/* сервер иногда задерживает файл: если страница не ожила за 9 секунд, один раз перезагружаем */setTimeout(function(){try{if(!window.kovshOk&&!sessionStorage.kovshRe){sessionStorage.kovshRe=1;location.reload()}}catch(e){}},9000)</script>
-<script type="module" src="admin.js"></script>
+<script>/* сервер иногда задерживает файл: если страница не ожила, перезагружаем, не больше трёх раз */function kovshRe(){try{var n=+sessionStorage.kovshRe||0;if(!window.kovshOk&&n<3){sessionStorage.kovshRe=n+1;location.reload()}}catch(e){}}setTimeout(kovshRe,8000)</script>
+<script type="module" src="admin.js" onerror="kovshRe()"></script>
 </body></html>
