@@ -14,11 +14,12 @@ const fill = d => {
   const mix = () => { const o = []; for (let i = 0; i < 3 && o.length < 10; i++) for (const g of groups) { const p = products.filter(p => p.group_id === g.id)[i]; if (p && o.length < 10) o.push(p); } return o; };
   const show = g => { $('goods').innerHTML = (g ? products.filter(p => p.group_id === g).slice(0, 10) : mix()).map(card).join(''); $('more').href = page({ g }); $('tabs').innerHTML = [['', 'Разные'], ...groups.filter(x => n(x.id)).map(x => [x.id, x.name])].map(([i, t]) => `<button type="button" data-g="${esc(i)}" aria-pressed="${i === g}">${esc(t)}</button>`).join(''); };
   show(''); $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const x = $('tabs').scrollLeft; show(b.dataset.g); $('tabs').scrollLeft = x; $('tabs').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); };
-  for (const s of ['katok', 'fasad', 'steny', 'mozaika', 'fanera']) $(s).hidden = !groups.some(g => g.section === s); $('look').hidden = all('.stage').every(s => s.hidden);
+  for (const s of ['katok', 'fasad', 'steny', 'profili', 'mozaika', 'fanera', 'metall', 'dveri', 'lestnica']) { $(s).hidden = !groups.some(g => g.section === (s === 'lestnica' ? 'dveri' : s)); document.querySelector(`.jump [href="#${s}"]`).hidden = $(s).hidden; } $('look').hidden = all('.stage').every(s => s.hidden);
   const k = products.find(p => p.id === 'katok'); all('[data-price=katok]').forEach(e => e.textContent = k?.price ? rub(k.price) : 'Цена по запросу'); $('pm1').hidden = !k; $('pm2').hidden = !groups.some(g => g.id === 'steny'); $('wn').textContent = goods(n('steny'));
   sel.innerHTML = groups.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('') + '<option value="">Другое</option>';
 };
-load().then(fill).catch(() => { });
+// пришли по ссылке на раздел: после загрузки товаров высота страницы меняется, поэтому встаём на место ещё раз
+load().then(d => { fill(d); const h = location.hash.slice(1), e = h && $(h); if (e) requestAnimationFrame(() => e.scrollIntoView({ behavior: 'instant' })); }).catch(() => { });
 $('form').addEventListener('submit', async e => {
   e.preventDefault(); const v = i => $(i).value.trim(), say = (m, bad) => { $('msg').textContent = m; $('msg').hidden = false; $('msg').className = 'msg w' + (bad ? ' e' : ''); };
   if (v('f-contact').length < 4) { say('Напишите телефон или Telegram, чтобы мы ответили', 1); return $('f-contact').focus(); } if (!$('f-ok').checked) return say('Отметьте согласие на обработку данных', 1);

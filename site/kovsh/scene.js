@@ -1,4 +1,4 @@
-// Одна сцена, четыре мира: фасадная панель, стеновая панель, фанера, маршрут. Каждый раздел страницы — окно в свой мир.
+// Одна сцена, свой мир у каждого вида товара: панели, профили, фанера, каркас, двери, лестница, маршрут. Каждый раздел страницы — окно в свой мир.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -74,6 +74,56 @@ const PL = 2.44, PD = 1.22, PT = .0125, plies = Array.from({ length: 15 }, (_, i
 const sheetM = [greenM, greenM, filmM, greenM, greenM, greenM], pack = Array.from({ length: 14 }, (_, i) => mesh(new THREE.BoxGeometry(PL, .165, PD), sheetM, plyG));
 
 const o3 = new THREE.Object3D();
+
+/* ---------- профили: фигура из отрезков, вытянутая в длину; торец светлый, как на срезе ---------- */
+const bar = (pts, th, len, m, cut, par) => { const g = [], c = []; for (let i = 1; i < pts.length; i++) { if (!pts[i] || !pts[i - 1]) continue; const [a, b] = pts[i - 1], [x, y] = pts[i], L = Math.hypot(x - a, y - b), q = (d, z, o) => { const k = new THREE.BoxGeometry(L + th * .9, th, d); k.rotateZ(Math.atan2(y - b, x - a)); k.translate((a + x) / 2, (b + y) / 2, z); o.push(k); }; q(len, 0, g); q(.004, len / 2 + .002, c); q(.004, -len / 2 - .002, c); }
+  const o = group(par), z = new THREE.Group(); o.add(z); z.rotation.x = Math.PI / 2; for (const [k, t] of [[g, m], [c, cut]]) { const e = new THREE.Mesh(mergeGeometries(k), t); e.castShadow = e.receiveShadow = true; z.add(e); } return o; }; // сечение лежит в плоскости x–z, длина по y
+const arc = (cx, cy, r, a, b, n = 9) => Array.from({ length: n + 1 }, (_, i) => { const t = lerp(a, b, i / n); return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; });
+const alu = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: .34, metalness: .62, envMap: S.environment, envMapIntensity: 1.25, clearcoat: .3 }), cutM = new THREE.MeshStandardMaterial({ color: '#f1efea', roughness: .5, metalness: .2 });
+const bronze = alu('#a8714a'), blackA = alu('#33363b'), goldA = alu('#dcab4d'), silver = alu('#c3c8cd'), PI = Math.PI;
+
+/* ---------- профили к панелям ---------- */
+const proG = group(), prA = group(proG), prB = group(proG), LN = 2.3;
+{ const f = (n, w) => { const m = gloss(T(n), 0); m.map.repeat.set(.34, .42); m.map.offset.set(w, .2); return m; }, e = new THREE.MeshStandardMaterial({ color: '#d9bd8a', roughness: .9 });
+  mesh(new THREE.BoxGeometry(1.7, LN, .16), [e, e, e, e, e, f('river', .1)], prA, 1.13, 0, .08); mesh(new THREE.BoxGeometry(.16, LN, 1.7), [e, f('river', .46), e, e, e, e], prB, .08, 0, 1.13); }
+const CORN = [[.4, -.025], ...arc(.27, .27, .295, -PI / 2, -PI, 10), [-.025, .4], null, [.065, .065], [.2, .2], null, [.2, .2], [.95, .2], null, [.2, .2], [.2, .95]];
+const prC = bar(CORN, .035, LN + .05, bronze, cutM, proG);
+const KIND = [
+  bar([...[[.42, -.18], ...arc(.1, .1, .28, -PI / 2, -PI, 9), [-.18, .42]], null, [-.1, -.1], [.04, .04], null, [.04, .5], [.04, .04], [.5, .04]], .035, LN, bronze, cutM, proG),
+  bar([[.42, -.18], [-.18, -.18], [-.18, .42], null, [-.18, .04], [.5, .04], null, [.04, -.18], [.04, .5]], .035, LN, blackA, cutM, proG),
+  bar([[-.42, -.12], [.42, -.12], null, [-.42, .14], [.42, .14], null, [0, -.12], [0, .14]], .035, LN, goldA, cutM, proG),
+  bar([[.42, -.12], [-.16, -.12], [-.16, .16], [.42, .16]], .035, LN, silver, cutM, proG),
+  bar([[-.42, .2], [-.18, .2], [-.18, -.14], null, [.18, -.14], [.18, .2], [.42, .2], null, [-.18, .2], [.18, .2]], .035, LN, blackA, cutM, proG)];
+const glow = new THREE.MeshStandardMaterial({ color: '#fff6e0', emissive: '#ffdf9e', emissiveIntensity: 1.1, roughness: .6 }); mesh(new THREE.BoxGeometry(.31, LN - .02, .05), glow, KIND[4], 0, 0, -.12);
+
+/* ---------- металлический профиль: стойка 60 × 27 в направляющей 28 × 27, затем каркас ---------- */
+const metG = group(), metOne = group(metG), zincT = draw2(256, 256, x => { x.fillStyle = '#c4cace'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 420; i++) { const v = 176 + Math.random() * 60 | 0; x.fillStyle = `rgba(${v},${v + 5},${v + 9},.5)`; const a = Math.random() * 256, b = Math.random() * 256, q = 6 + Math.random() * 18; x.beginPath(); for (let k = 0; k < 5; k++) x.lineTo(a + Math.cos(k * 1.26) * q * (.6 + Math.random() * .5), b + Math.sin(k * 1.26) * q * (.6 + Math.random() * .5)); x.fill(); } }), zn = new THREE.MeshStandardMaterial({ map: (zincT.colorSpace = THREE.SRGBColorSpace, zincT), roughness: .33, metalness: .72, envMap: S.environment, envMapIntensity: 1.3 }), znD = new THREE.MeshStandardMaterial({ color: '#e9edef', roughness: .4, metalness: .4 });
+const rib = (a, b, z, d) => { const w = b - a, o = []; for (const k of [.24, .5, .76]) o.push([a + w * k - .035, z], [a + w * k - .018, z + d], [a + w * k + .018, z + d], [a + w * k + .035, z]); return o; };
+const stud = bar([[-.23, .135], [-.3, .135], [-.3, -.135], ...rib(-.3, .3, -.135, .022), [.3, -.135], [.3, .135], [.23, .135]], .016, 2.1, zn, znD, metOne);
+const track = new THREE.Group(); { const t = bar([[-.15, .27], [-.15, 0], [.15, 0], [.15, .27]], .016, 2.3, zn, znD, track); t.children[0].rotation.set(0, PI / 2, 0); metOne.add(track); }
+const FW2 = 3, FH2 = 2.7, studs = [], tracks = [], gkl = std('#dfe3de', .95, 0), boards = [];
+for (let i = 0; i < 6; i++) { const b = bar([[-.022, .0135], [-.03, .0135], [-.03, -.0135], [.03, -.0135], [.03, .0135], [.022, .0135]], .003, FH2 - .01, zn, znD, metG); b.position.set((i - 2.5) * .588, FH2 / 2, 0); b.userData.x = b.position.x; studs.push(b); }
+for (const y of [0, FH2]) { const q = group(metG), t = bar([[-.016, .03], [-.016, 0], [.016, 0], [.016, .03]], .003, FW2, zn, znD, q); t.children[0].rotation.set(0, PI / 2, 0); if (y) t.rotation.z = PI; q.position.y = y; tracks.push(q); }
+for (let i = 0; i < 1; i++) { const b = mesh(new THREE.BoxGeometry(1.17, FH2 - .02, .0125), gkl, metG); b.userData.x = 1.5 - .6 - i * 1.18; const s = new THREE.Mesh(new THREE.SphereGeometry(.011, 8, 6), znD), l = new THREE.InstancedMesh(s.geometry, std('#7d8588', .4, .6), 27); let n = 0; for (const x of [-.56, .0, .56]) for (let k = 0; k < 9; k++) { o3.position.set(x, -1.25 + k * .3125, -.007); o3.rotation.set(0, 0, 0); o3.scale.set(1, 1, .4); o3.updateMatrix(); l.setMatrixAt(n++, o3.matrix); } b.add(l); boards.push(b); }
+
+/* ---------- двустворчатая дверь: чёрный металл, золотые накладки ---------- */
+const dorG = group(), blk = new THREE.MeshPhysicalMaterial({ color: '#2b2f35', roughness: .42, metalness: .45, envMap: S.environment, envMapIntensity: 1.1, clearcoat: .25, clearcoatRoughness: .5 }), blk2 = blk.clone(); blk2.color.set('#383d45');
+const LW = .8, DH = 2.3, dFrame = group(dorG), brass = new THREE.MeshStandardMaterial({ color: '#c99a45', roughness: .42, metalness: .65, envMap: S.environment, envMapIntensity: 1.3 });
+for (const s of [-1, 1]) { mesh(new THREE.BoxGeometry(.13, DH + .13, .05), blk, dFrame, s * (LW + .075), DH / 2 + .065, -.05); mesh(new THREE.BoxGeometry(.05, DH + .05, .2), blk, dFrame, s * (LW + .035), DH / 2 + .025, .05); }
+mesh(new THREE.BoxGeometry(LW * 2 + .28, .13, .05), blk, dFrame, 0, DH + .075, -.05); mesh(new THREE.BoxGeometry(LW * 2 + .1, .05, .2), blk, dFrame, 0, DH + .035, .05); mesh(new THREE.BoxGeometry(LW * 2, .02, .16), silver, dFrame, 0, .01, .05);
+const leaves = [1, -1].map(s => { const piv = group(dorG), b = group(piv); b.position.x = -s * LW / 2; const at = (x, y, w, h, z, d, m) => mesh(new THREE.BoxGeometry(w, h, d), m, b, s * x, y, z);
+  at(0, DH / 2, LW - .008, DH - .02, 0, .05, blk); at(.17, 1.79, .44, .99, -.034, .02, blk2); at(-.2, 1.79, .25, .99, -.046, .045, blk); at(.17, .47, .44, .9, -.034, .02, blk); at(-.2, .47, .25, .9, -.046, .045, blk2); at(-.02, 1.1, .71, .3, -.032, .016, blk);
+  const pl = group(b); mesh(new THREE.BoxGeometry(.24, .38, .03), brass, pl); pl.position.set(-s * .2, 1.12, -.09); const hg = []; for (const y of [.35, 1.2, 2]) hg.push(mesh(new THREE.CylinderGeometry(.013, .013, .13, 10), silver, piv, 0, y, -.035)); return { piv, b, pl, s }; });
+const dLock = group(leaves[0].b); mesh(new THREE.BoxGeometry(.055, .2, .03), std('#0c0d0f', .25, .3), dLock); mesh(new THREE.CylinderGeometry(.014, .014, .012, 18).rotateX(PI / 2), glow, dLock, 0, .05, -.018); mesh(new THREE.CylinderGeometry(.011, .011, .14, 12).rotateZ(PI / 2), silver, dLock, .05, -.05, -.045);
+const dWall = group(dorG); { const w = std('#eceae5', .95, 0), W2 = 3.2, x = LW + .1 + W2 / 2; for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(W2, 4, .16), w, dWall, s * x, 2, .06); mesh(new THREE.BoxGeometry(2 * LW + .2, 4 - DH - .06, .16), w, dWall, 0, (4 + DH + .06) / 2, .06); const r = std('#f6e7cb', .95, 0); r.emissive.set('#ffd79a'); r.emissiveIntensity = .32; mesh(new THREE.BoxGeometry(4.4, 3, .05), r, dWall, 0, 1.5, 2.3); mesh(new THREE.BoxGeometry(4.6, .02, 2.4), std('#b98a57', .7, 0), dWall, 0, .002, 1.2); }
+
+/* ---------- винтовая лестница: две белые ленты и дубовые ступени ---------- */
+const staG = group(), N = 17, SH = 3, A0 = -.6, A1 = 4.6, whiteM = new THREE.MeshPhysicalMaterial({ color: '#f3f3f1', roughness: .36, clearcoat: .35, side: THREE.DoubleSide }), oak = std('#d59a4b', .6, 0);
+const ribbon = (r, th, lo, hi) => { const n = 120, P = [], I = [], C = [[r - th / 2, lo], [r + th / 2, lo], [r + th / 2, hi], [r - th / 2, hi]]; for (let f = 0; f < 4; f++) { const a = C[f], b = C[(f + 1) % 4], base = P.length / 3; for (let i = 0; i <= n; i++) { const u = i / n, t = lerp(A0, A1, u), y = u * SH; for (const [R0, dy] of [a, b]) P.push(R0 * Math.cos(t), Math.max(.0, y + dy), R0 * Math.sin(t)); if (i < n) { const k = base + i * 2; I.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); const o = mesh(g, whiteM, staG); o.receiveShadow = false; return o; };
+const rOut = ribbon(1.18, .035, -.2, .92), rIn = ribbon(.3, .03, -.2, .92);
+const stepsG = Array.from({ length: N }, (_, i) => { const g = group(staG), da = (A1 - A0) / N, a = A0 + i * da, sh = new THREE.Shape(); const q = da * 1.12; sh.moveTo(.31 * Math.cos(0), .31 * Math.sin(0)); sh.absarc(0, 0, 1.16, 0, q, false); sh.absarc(0, 0, .31, q, 0, true);
+  const tr = mesh(new THREE.ExtrudeGeometry(sh, { depth: .045, bevelEnabled: false, curveSegments: 8 }).rotateX(PI / 2), oak, g); tr.position.y = 0; const w = mesh(new THREE.BoxGeometry(.85, SH / N, .018), whiteM, g, .735, -SH / N / 2 - .03, .012); g.userData = { y: (i + 1) * SH / N, a }; g.rotation.y = -a; return g; });
 /* ---------- маршрут ---------- */
 const rt = new THREE.Group(), land = new THREE.Group(); S.add(rt); rt.add(land);
 const seaM = std('#cfd6d6', .95, 0), seaD = std('#9aa7a8', .95, 0), seaL = std('#e4e9e9', .95, 0), snow = std('#ffffff', .95, 0);
@@ -110,7 +160,7 @@ const frame = (c, w, h) => {
   const [ox, oy] = port ? c.op || [0, 0] : c.o || [0, 0]; cam.setViewOffset(w, h, -ox * w, -oy * h, w, h); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
 };
 const light = (x, y, z, i, env, sh, col = '#fff', rimI = 1) => { sun.position.set(x, y, z); sun.target.position.set(0, 1, 0); sun.intensity = i; S.environmentIntensity = env; floor.material.opacity = sh; floor.material.color.set(col); rim.intensity = rimI; };
-const WORLD = [roller.root, car.root, facG, walG, plyG, rt], only = (...g) => { for (const o of WORLD) o.visible = g.includes(o); };
+const WORLD = [roller.root, car.root, facG, walG, plyG, proG, metG, dorG, staG, rt], only = (...g) => { for (const o of WORLD) o.visible = g.includes(o); };
 const base = o => { o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.setScalar(1); };
 let mx = 0, my = 0, mxs = 0, mys = 0;
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } }, { passive: true });
@@ -122,7 +172,7 @@ const v3 = V(0, 0), asm = (id, setup, pose) => { const sec = $(id), st = { li: [
     if (sec.dataset.s !== s) sec.dataset.s = s;
     mxs = damp(mxs, calm ? 0 : mx, 4, dt); mys = damp(mys, calm ? 0 : my, 4, dt);
     setup(); const port = w / h < .95, L = pose({ e, f, t, p, w, h, port }); cam.updateMatrixWorld();
-    st.li.forEach((n, i) => { const a = L[i], o = ss(.75, 1, e); n.style.opacity = o; if (!a || o < .01) return; v3.copy(a).project(cam); const X = (v3.x + 1) / 2 * w, sp = n.firstElementChild; if (n.dataset.d !== 'r') { const hw = (n.hw ||= sp.offsetWidth) / 2 + 8; sp.style.marginLeft = clamp(X, hw, w - hw) - X + 'px'; } n.style.transform = `translate(${X.toFixed(1)}px,${((1 - v3.y) / 2 * h).toFixed(1)}px)`; });
+    st.li.forEach((n, i) => { const a = L[i], o = n.dataset.f ? ss(.85, 1, f) : ss(.75, 1, e); n.style.opacity = o; if (!a || o < .01) return; v3.copy(a).project(cam); const X = (v3.x + 1) / 2 * w, sp = n.firstElementChild; if (n.dataset.d !== 'r') { const hw = (n.hw ||= sp.offsetWidth) / 2 + 8; sp.style.marginLeft = clamp(X, hw, w - hw) - X + 'px'; } n.style.transform = `translate(${X.toFixed(1)}px,${((1 - v3.y) / 2 * h).toFixed(1)}px)`; });
   } }; };
 const mixF = (a, b, k) => { const o = {}; for (const n of ['az', 'el', 'w', 'wp', 'h', 'use']) o[n] = lerp(a[n], b[n], k); o.t = a.t.clone().lerp(b.t, k); for (const n of ['o', 'op']) o[n] = [lerp(a[n][0], b[n][0], k), lerp(a[n][1], b[n][1], k)]; return o; };
 const camera = (A, B, C, e, f, w, h) => { const c = f > 0 ? mixF(A, C, f) : mixF(A, B, e); c.az += mxs * .22; c.el += mys * -.1; frame(c, w, h); };
@@ -148,6 +198,34 @@ const acts = [
     camera({ t: V(0, .1), az: .55, el: .42, w: 3.4, wp: 3.1, h: 1.9, use: .72, o: [0, 0], op: [0, 0] }, { t: V(0, .98), az: .66, el: .24, w: 3.6, wp: 3.3, h: 2.9, use: .74, o: [-.06, 0], op: [0, -.03] }, { t: V(0, 1.2), az: .62, el: .26, w: 4.4, wp: 3.6, h: 3.7, use: .8, o: [0, 0], op: [0, 0] }, e, f, w, h);
     const Y = i => plies[i].position.y; return port ? [V(-.4, Y(14), -PD / 2), V(0, Y(9), -PD / 2), V(0, Y(4), -PD / 2), V(.4, Y(0), -PD / 2)] : [14, 10, 5, 0].map(i => V(-PL / 2, Y(i), -PD / 2));
   }),
+  asm('profili', () => { only(proG); light(-5, 9, -8, 2.6, .8, .16, '#000', .9); blob.material.opacity = 0; floor.visible = true; floor.position.y = -LN / 2 - .02; }, ({ e, f, w, h }) => {
+    const g = ss(0, .42, f), off = f > .001, out = e * .62; prA.visible = prB.visible = prC.visible = g < .99;
+    prA.position.set(out + g * 6, 0, 0); prB.position.set(0, 0, out + g * 6); prC.position.set(-e * .42, e * .3 - g * 5, -e * .42);
+    KIND.forEach((o, i) => { const k = ss(.3 + i * .09, .62 + i * .09, f); o.visible = off && k > .001; o.position.set((2 - i) * 1.25, 0, (1 - k) * 5); o.rotation.y = .5 - (1 - k) * 2.6; });
+    camera({ t: V(.35, 0, .35), az: -.74, el: .5, w: 3.4, wp: 3.2, h: 2.7, use: .72, o: [0, 0], op: [0, 0] }, { t: V(.55, .05, .55), az: -.74, el: .56, w: 4.4, wp: 4.1, h: 3.3, use: .78, o: [0, 0], op: [0, 0] }, { t: V(0, -.05, 0), az: 0, el: .5, w: 6.4, wp: 6.2, h: 3.3, use: .86, o: [0, 0], op: [0, 0] }, e, f, w, h);
+    return [V(1.4 + out, LN / 2, .08), V(-e * .42 + .1, LN / 2 + e * .3, -e * .42 + .1), V(.08, LN / 2, 1.4 + out), ...KIND.map((_, i) => V((2 - i) * 1.25, -LN / 2, -.2))];
+  }),
+  asm('metall', () => { only(metG); light(-5, 9, -8, 2.6, .85, .2, '#000', .9); blob.material.opacity = 0; floor.visible = true; floor.position.y = 0; }, ({ e, f, w, h }) => {
+    const g = ss(0, .3, f), big = f > .02; metOne.visible = g < .995; const k0 = lerp(1, .1, g); metOne.scale.setScalar(k0); metOne.position.set(studs[2].userData.x * g, 0, 0);
+    stud.position.set(0, 1.07 + e * .75, 0); track.position.set(0, .01, 0);
+    tracks.forEach((o, i) => { const k = ss(.18 + i * .06, .42 + i * .06, f); o.visible = big && k > .001; o.position.x = (1 - k) * (i ? -5 : 5); });
+    studs.forEach((o, i) => { const d = Math.abs(i - 2) * .05, k = ss(.24 + d, .5 + d, f); o.visible = big && k > .001; o.position.y = FH2 / 2 + (1 - k) * 3.4; });
+    boards.forEach((o, i) => { const k = ss(.62 + i * .12, .86 + i * .12, f); o.visible = k > .001; o.position.set(o.userData.x, FH2 / 2, -.024 - (1 - k) * 2.6); o.rotation.y = (1 - k) * .5; });
+    camera({ t: V(0, 1.05, 0), az: .62, el: .3, w: 2.9, wp: 2.8, h: 2.5, use: .72, o: [0, 0], op: [0, 0] }, { t: V(0, 1.42, 0), az: .5, el: .34, w: 3.3, wp: 3.1, h: 3.3, use: .74, o: [0, 0], op: [0, 0] }, { t: V(0, 1.3, 0), az: .5, el: .16, w: 4.2, wp: 3.9, h: 3.1, use: .8, o: [0, 0], op: [0, 0] }, e, f, w, h);
+    return [V(-.3, 1.9 + e * .3, -.135), V(-.75, 0, -.15), V(-studs[1].userData.x * -1, 0, 0)];
+  }),
+  asm('dveri', () => { only(dorG); light(-4, 7, -8, 2.6, .8, .2, '#000', .9); blob.material.opacity = 0; floor.visible = true; floor.position.y = 0; }, ({ e, f, w, h }) => {
+    dFrame.position.z = e * .95; const op = ss(.42, 1, f); leaves.forEach(({ piv, b, pl, s }) => { piv.position.set(s * (LW + e * .16), 0, 0); piv.rotation.y = s * op * 1.32; pl.position.z = -.09 - e * .62; }); dLock.position.set(-.345, 1.18, -.075 - e * .62);
+    const k = ss(0, .4, f); dWall.visible = k > .001; dWall.position.z = (1 - k) * 5;
+    camera({ t: V(0, 1.2), az: .4, el: .06, w: 2.6, wp: 2.6, h: 2.6, use: .7, o: [0, 0], op: [0, 0] }, { t: V(0, 1.2, .1), az: .78, el: .1, w: 3.7, wp: 3.4, h: 2.9, use: .84, o: [0, 0], op: [0, 0] }, { t: V(0, 1.3), az: .26, el: .06, w: 3.2, wp: 2.9, h: 2.45, use: .86, o: [0, 0], op: [0, 0] }, e, f, w, h);
+    return [V(.3, DH + .13, .95 * e), V(LW + .16 * e - .4, .02, -.03), V(-.33 - .16 * e, 1.12, -.09 - .62 * e), V(.03 + .16 * e, 1.08, -.075 - .62 * e)];
+  }),
+  asm('lestnica', () => { only(staG); light(-6, 11, -6, 2.6, .78, .2, '#000', .9); blob.material.opacity = 0; floor.visible = true; floor.position.y = 0; }, ({ e, f, t, w, h }) => {
+    rOut.position.set(-e * 2.5, 0, 0); rIn.position.set(e * 1.75, 0, 0); stepsG.forEach((g, i) => { const { y } = g.userData, k = f > 0 ? Math.sin(sat((f - .1 - i / N * .55) / .3) * PI) : 0; g.position.y = y + k * .22; });
+    staG.rotation.y = 0; const o = -.375 * e;
+    camera({ t: V(0, 1.85), az: .5, el: .12, w: 3, wp: 3, h: 4.2, use: .72, o: [0, 0], op: [0, 0] }, { t: V(o, 1.85, 0), az: .22, el: .16, w: 6.4, wp: 6.2, h: 4.3, use: .9, o: [0, 0], op: [0, 0] }, { t: V(0, 1.9), az: 2.5, el: .72, w: 3.3, wp: 3.2, h: 4.2, use: .8, o: [0, 0], op: [0, 0] }, e, f, w, h);
+    return [V(1.75 * e, 0, -.3), V(0, 0, -1.1), V(-2.5 * e, 0, -1.1)];
+  }),
   { el: $('route').querySelector('.view'), sec: $('route'), draw(p, t, dt, w, h) {
     only(roller.root, car.root, rt); floor.position.y = 0; base(roller.root); const x = lerp(0, TOTAL, p), sway = calm ? 0 : Math.sin(x * .9) * .008;
     land.position.x = -x; sl.position.x = -(x % .6); car.roll(x / .475); car.root.rotation.x = cargo.rotation.x = sway; roller.root.position.set(-3.4, 1.3, 0); roller.root.rotation.x = sway; roller.roll(0);
@@ -156,7 +234,7 @@ const acts = [
     frame({ t: V(0, 2.3), az: lerp(-.42, .4, p), el: lerp(.1, .06, p), w: 15.5, wp: 15.2, h: 8.6, use: .8, o: [0, 0], op: [0, 0] }, w, h);
   }, after() { S.fog = null; } },
 ];
-{ const rd = acts[3].draw; acts[3].draw = (...a) => { floor.visible = true; rd(...a); }; }
+{ const rd = acts.at(-1).draw; acts.at(-1).draw = (...a) => { floor.visible = true; rd(...a); }; }
 
 const prog = sec => { const r = sec.getBoundingClientRect(), pin = sec.querySelector('.pin'); return sat((parseFloat(getComputedStyle(pin).top) - r.top) / Math.max(1, r.height - pin.offsetHeight)); };
 let W = 0, H = 0; const size = () => { const w = cv.clientWidth, h = cv.clientHeight; if (w !== W || h !== H) { R.setSize(W = w, H = h, false); } };
