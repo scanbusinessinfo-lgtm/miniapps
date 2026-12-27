@@ -1,5 +1,5 @@
 import { load, img, esc, specs, cart, rub } from '../shop.js';
-import { pair, mates as withs, card, start, drawer, P, G, page, fit, fav, cost, refresh, I } from '../market.js';
+import { pair, mates as withs, same, askMates, card, start, drawer, P, G, page, fit, fav, cost, refresh, I } from '../market.js';
 self.kovshOk = 1; try { sessionStorage.removeItem('kovshRe'); } catch { }
 const $ = i => document.getElementById(i), $q = $('q'); let D = { groups: [], products: [] };
 const S0 = () => ({ g: [], q: '', s: '', min: '', max: '', priced: false, wall: false, fav: false }); let S = S0();
@@ -20,7 +20,7 @@ function shell() {
 // пока порядок «Как в каталоге», каждая группа идёт под своим заголовком; при сортировке список общий
 // связка «фанера + опалубка»: ссылка на вторую группу или просто плашка между ними
 const duo = (a, b, to) => { const t = `<span class="im"><img src="${esc(img(a.image))}" alt=""><i class="plus">+</i><img src="${esc(img(b.image))}" alt=""></span><span><b>${esc(a.name)} и ${esc(b.name.toLowerCase())} идут вместе</b><small>${to ? `Посмотреть группу «${esc(b.name)}»` : 'Их берут одним комплектом'}</small></span>`; return to ? `<a class="duo" href="${esc(page({ g: b.id }))}" data-go>${t}</a>` : `<div class="duo">${t}</div>`; };
-const mates = (g, not) => { const q = pair(g); return q ? `<section class="zone mt"><div class="zh"><h2>Идёт вместе: ${esc(q.name.toLowerCase())}</h2><a href="${esc(page({ g: q.id }))}" data-go>Смотреть все</a></div><div class="pg">${D.products.filter(x => x.group_id === q.id).slice(0, 5).map(card).join('')}</div></section>` : ''; };
+const mates = g => { const A = D.products.filter(p => p.group_id === g.id), q = pair(g), own = [...new Set(A.filter(p => p.mates?.length).flatMap(withs))], M = own.length ? own : q ? D.products.filter(x => x.group_id === q.id) : [], s = same(M); return M.length ? `<section class="zone mt"><div class="zh"><h2>${s ? `Идёт вместе: ${esc(s.name.toLowerCase())}` : 'С этими товарами берут'}</h2>${s ? `<a href="${esc(page({ g: s.id }))}" data-go>Смотреть все</a>` : ''}</div><div class="pg">${M.slice(0, own.length ? 10 : 5).map(card).join('')}</div></section>` : A.length === 1 ? nomate(A[0]) : ''; };
 const byGroup = L => { const A = D.groups.map(g => [g, L.filter(p => p.group_id === g.id)]).filter(x => x[1].length); if (S.s || A.length < 2) { const g = A.length === 1 && S.g.length === 1 && !S.q && !S.fav && A[0][0]; return `<div class="pg">${L.map(card).join('')}</div>${g ? mates(g) : ''}`; } return A.map(([g, M], i) => `<section class="gs"><div class="gh"><h2>${esc(g.name)}</h2><span>${goods(M.length)}</span></div><div class="pg">${M.map(card).join('')}</div></section>${A[i + 1] && pair(g) === A[i + 1][0] ? duo(g, A[i + 1][0]) : ''}`).join(''); };
 const upd = () => { history.replaceState(null, '', link()); rows(); };
 function rows() {
@@ -36,8 +36,9 @@ function rows() {
 function inside(g, p) { const k = p?.id === 'dveri-stair' ? 'lestnica' : g?.section; return ['katok', 'fasad', 'steny', 'profili', 'mozaika', 'fanera', 'opalubka', 'metall', 'dveri', 'lestnica'].includes(k) ? `<a class="in3" href="../index.html#${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Посмотреть по деталям</a>` : ''; }
 /* товар: фото, цена и заказ, характеристики, стена, похожие — каждый в своём блоке */
 // «Возьмите вместе»: сам товар и сопутствующие с галочками, всё уходит в корзину одной кнопкой
-const kit = p => { const M = withs(p), q = pair(G(p.group_id)); if (!M.length) return ''; const row = (x, a) => `<label class="kr"><input type="checkbox" value="${esc(x.id)}" ${a}><img src="${esc(img(x.images[0]))}" alt=""><span><b>${esc(x.title)}</b>${x.price ? esc(rub(x.price)) : 'Цена по запросу'}</span></label>`;
-  return `<section class="zone kit" id="kit"><div class="zh"><h2>Возьмите вместе</h2><a href="${esc(page({ g: q.id }))}" data-go>${esc(q.name)}${M.length > 1 ? `, все ${M.length}` : ''}</a></div><div class="kb"><div>${row(p, 'checked disabled')}</div><i class="plus">+</i><div class="ks">${M.slice(0, 4).map(x => row(x, M.length === 1 || cart.all()[x.id] ? 'checked' : '')).join('')}</div><button class="btn" type="button" id="kbtn"></button></div></section>`; };
+const nomate = p => `<section class="zone"><div class="nm"><div><b>Нужны сопутствующие товары?</b><span>Добавим просьбу в заявку: вам подберут подходящие и посчитают вместе с этим товаром.</span></div><button type="button" class="btn" data-ask="${esc(p.id)}">Подобрать</button></div></section>`;
+const kit = p => { const M = withs(p), q = same(M); if (!M.length) return nomate(p); const row = (x, a) => `<label class="kr"><input type="checkbox" value="${esc(x.id)}" ${a}><img src="${esc(img(x.images[0]))}" alt=""><span><b>${esc(x.title)}</b>${x.price ? esc(rub(x.price)) : 'Цена по запросу'}</span></label>`;
+  return `<section class="zone kit" id="kit"><div class="zh"><h2>Возьмите вместе</h2>${q ? `<a href="${esc(page({ g: q.id }))}" data-go>${esc(q.name)}</a>` : ''}</div><div class="kb"><div>${row(p, 'checked disabled')}</div><i class="plus">+</i><div class="ks">${(q && !p.mates?.length ? M.slice(0, 4) : M).map(x => row(x, M.length === 1 || cart.all()[x.id] ? 'checked' : '')).join('')}</div><button class="btn" type="button" id="kbtn"></button></div></section>`; };
 function item(p) {
   const g = G(p.group_id), im = p.images.length ? p.images : [''], sp = specs(p.specs), more = D.products.filter(x => x.group_id === p.group_id && x.id !== p.id).slice(0, 5); document.title = p.title + '. Большой Ковш';
   $('view').innerHTML = `<main><nav class="crumb" aria-label="Где вы"><a href="${esc(page({}))}" data-go>Каталог</a><a href="${esc(page({ g: p.group_id }))}" data-go>${esc(g?.name || '')}</a></nav><div class="item">
@@ -58,3 +59,5 @@ addEventListener('popstate', () => D.groups.length && route(true)); addEventList
 $q.form.onsubmit = e => { e.preventDefault(); S = { ...S0(), q: $q.value.trim() }; history.pushState(null, '', link()); go(shell); };
 $q.oninput = () => { if (!$('list') || !D.groups.length) return; S.q = $q.value.trim(); upd(); };
 try { D = await load(); start(D); route(); } catch { $('view').innerHTML = '<main><p class="none">Каталог не загрузился. Обновите страницу.</p></main>'; }
+
+document.addEventListener('click', e => { const b = e.target.closest('[data-ask]'); if (b) askMates(P(b.dataset.ask)); });

@@ -14,6 +14,7 @@ create table if not exists kovsh_products(
  excerpt text not null default '', description text not null default '', specs text not null default '',
  images text[] not null default '{}', wall boolean not null default false, -- wall: показать рисунок на стене
  sort int not null default 0, active boolean not null default true, deleted_at timestamptz, created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+alter table kovsh_products add column if not exists mates text[] not null default '{}'; -- id сопутствующих товаров; пусто: берём группу-пару
 create index if not exists kovsh_products_group on kovsh_products(group_id,sort);
 create table if not exists kovsh_orders(
  id bigint generated always as identity primary key, name text not null default '', contact text not null, city text not null default '', comment text not null default '',
@@ -57,15 +58,15 @@ begin perform kovsh_guard(p_token);
  end if; return r; end $$;
 
 create or replace function kovsh_product_save(p_token text,p_row jsonb) returns jsonb language plpgsql security definer set search_path=public as $$
-declare r jsonb; v text:=nullif(p_row->>'id',''); im text[]:=array(select jsonb_array_elements_text(coalesce(p_row->'images','[]')));
+declare r jsonb; v text:=nullif(p_row->>'id',''); im text[]:=array(select jsonb_array_elements_text(coalesce(p_row->'images','[]'))); mt text[]:=array(select x from jsonb_array_elements_text(coalesce(p_row->'mates','[]')) x where x<>coalesce(p_row->>'id','') limit 30);
 begin perform kovsh_guard(p_token);
  if trim(coalesce(p_row->>'title',''))='' then raise exception 'Напишите название товара'; end if;
  if not exists(select 1 from kovsh_groups where id=p_row->>'group_id' and deleted_at is null) then raise exception 'Выберите группу'; end if;
  if v is null then
-  insert into kovsh_products(group_id,title,sku,price,unit,excerpt,description,specs,images,wall,active,sort)
-  values(p_row->>'group_id',trim(p_row->>'title'),coalesce(p_row->>'sku',''),nullif(p_row->>'price','')::numeric,coalesce(p_row->>'unit',''),coalesce(p_row->>'excerpt',''),coalesce(p_row->>'description',''),coalesce(p_row->>'specs',''),im,coalesce((p_row->>'wall')::boolean,false),coalesce((p_row->>'active')::boolean,true),(select coalesce(max(sort),0)+10 from kovsh_products)) returning to_jsonb(kovsh_products.*) into r;
+  insert into kovsh_products(group_id,title,sku,price,unit,excerpt,description,specs,images,mates,wall,active,sort)
+  values(p_row->>'group_id',trim(p_row->>'title'),coalesce(p_row->>'sku',''),nullif(p_row->>'price','')::numeric,coalesce(p_row->>'unit',''),coalesce(p_row->>'excerpt',''),coalesce(p_row->>'description',''),coalesce(p_row->>'specs',''),im,mt,coalesce((p_row->>'wall')::boolean,false),coalesce((p_row->>'active')::boolean,true),(select coalesce(max(sort),0)+10 from kovsh_products)) returning to_jsonb(kovsh_products.*) into r;
  else
-  update kovsh_products set group_id=p_row->>'group_id',title=trim(p_row->>'title'),sku=coalesce(p_row->>'sku',''),price=nullif(p_row->>'price','')::numeric,unit=coalesce(p_row->>'unit',''),excerpt=coalesce(p_row->>'excerpt',''),description=coalesce(p_row->>'description',''),specs=coalesce(p_row->>'specs',''),images=im,wall=coalesce((p_row->>'wall')::boolean,false),active=coalesce((p_row->>'active')::boolean,true),updated_at=now() where id=v returning to_jsonb(kovsh_products.*) into r;
+  update kovsh_products set group_id=p_row->>'group_id',title=trim(p_row->>'title'),sku=coalesce(p_row->>'sku',''),price=nullif(p_row->>'price','')::numeric,unit=coalesce(p_row->>'unit',''),excerpt=coalesce(p_row->>'excerpt',''),description=coalesce(p_row->>'description',''),specs=coalesce(p_row->>'specs',''),images=im,mates=case when p_row ? 'mates' then mt else mates end,wall=coalesce((p_row->>'wall')::boolean,false),active=coalesce((p_row->>'active')::boolean,true),updated_at=now() where id=v returning to_jsonb(kovsh_products.*) into r;
   if r is null then raise exception 'Товар не найден'; end if;
  end if; return r; end $$;
 
