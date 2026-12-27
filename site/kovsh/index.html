@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Большой Ковш</title>
+<script>/* сервер иногда задерживает файл: если страница не ожила, перезагружаем, не больше трёх раз */function kovshRe(){try{var n=+sessionStorage.kovshRe||0;if(!window.kovshOk&&n<3){sessionStorage.kovshRe=n+1;location.reload()}}catch(e){}}setTimeout(kovshRe,6000)</script>
 <meta name="robots" content="noindex"><meta name="description" content="Каток, фасадные и стеновые панели, мозаика, фанера, профиль и двери из Китая с доставкой в Россию.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -80,7 +81,6 @@
 <form id="form" class="fm" novalidate><label for="f-goods">Группа товаров<select id="f-goods"></select></label><label for="f-qty">Сколько нужно<input id="f-qty" placeholder="Например: 120 листов"></label><label for="f-city">Куда доставить<input id="f-city" placeholder="Город или станция" autocomplete="address-level2"></label><label for="f-contact">Телефон или Telegram<input id="f-contact" placeholder="+7 или @имя" autocomplete="tel"></label><label class="w" for="f-task">Что ищете<textarea id="f-task" rows="2" placeholder="Модель, размер, рисунок, для какого объекта"></textarea></label><label class="ck w"><input type="checkbox" id="f-ok"><span>Согласен на обработку моих данных, чтобы со мной связались по заявке</span></label><p class="msg w" id="msg" role="status" hidden></p><button class="btn w" type="submit" id="send">Отправить заявку</button></form></div></section>
 </main>
 <footer class="ft"><div class="wrap"><p>Большой Ковш. Предварительная версия: название, этапы и условия примерные. Точные размеры, состав и цена фиксируются в договоре.</p><nav aria-label="Разделы"><a href="katalog/index.html">Каталог</a><a href="index.html#route">Доставка</a><a href="index.html#price">Цена</a><a href="index.html#order">Заявка</a></nav></div></footer>
-<script>/* сервер иногда задерживает файл: если страница не ожила, перезагружаем, не больше трёх раз */function kovshRe(){try{var n=+sessionStorage.kovshRe||0;if(!window.kovshOk&&n<3){sessionStorage.kovshRe=n+1;location.reload()}}catch(e){}}setTimeout(kovshRe,8000)</script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
 <script type="module" src="ui.js" onerror="kovshRe()"></script>
 <script type="module" src="rig.js"></script>

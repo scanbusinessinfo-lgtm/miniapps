@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Каталог. Большой Ковш</title>
+<script>/* сервер иногда задерживает файл: если страница не ожила, перезагружаем, не больше трёх раз */function kovshRe(){try{var n=+sessionStorage.kovshRe||0;if(!window.kovshOk&&n<3){sessionStorage.kovshRe=n+1;location.reload()}}catch(e){}}setTimeout(kovshRe,6000)</script>
 <meta name="robots" content="noindex"><meta name="description" content="Каток, фасадные и стеновые панели, мозаика, фанера, профиль и двери из Китая с доставкой в Россию.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,7 +32,6 @@
 <nav class="tabbar" aria-label="Быстрый переход"><a class="ic" href="../index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a><a class="ic" href="../katalog/index.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Каталог</a><a class="ic" href="../katalog/index.html?fav=1" data-go><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>Избранное<b data-fn></b></a><button class="ic" type="button" data-cart><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg>Корзина<b data-cn></b></button></nav><nav class="sub" aria-label="О покупке"><div class="wrap"><a href="../index.html#katok">Каток по узлам</a><a href="../index.html#fasad">Как собираются панели</a><a href="../index.html#route">Доставка</a><a href="../index.html#price">Из чего складывается цена</a><a href="../index.html#order">Оставить заявку</a></div></nav>
 <div class="wrap" id="view"><main><h1 style="margin:24px 0 16px">Каталог</h1><p class="none">Загружаем товары…</p></main></div>
 <footer class="ft"><div class="wrap"><p>Большой Ковш. Предварительная версия: название, этапы и условия примерные. Точные размеры, состав и цена фиксируются в договоре.</p><nav aria-label="Разделы"><a href="../katalog/index.html">Каталог</a><a href="../index.html#route">Доставка</a><a href="../index.html#price">Цена</a><a href="../index.html#order">Заявка</a></nav></div></footer>
-<script>/* сервер иногда задерживает файл: если страница не ожила, перезагружаем, не больше трёх раз */function kovshRe(){try{var n=+sessionStorage.kovshRe||0;if(!window.kovshOk&&n<3){sessionStorage.kovshRe=n+1;location.reload()}}catch(e){}}setTimeout(kovshRe,8000)</script>
 <script type="module" src="katalog.js" onerror="kovshRe()"></script>
 </body>
 </html>
