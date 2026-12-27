@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Админка. Большой Ковш</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--teal:#0b7c74;--ink:#16191a;--mute:#566063;--line:#d5dbdc;--soft:#eef2f2;--red:#a3211b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.45 "Golos Text",system-ui,sans-serif}h1,h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;line-height:1.1;margin:0}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.b{min-height:44px;padding:0 16px;border:1px solid #aab4b6;background:#fff;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}.b:hover{border-color:var(--ink)}.b.p{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}.b.p:hover{background:var(--teal);border-color:var(--teal)}.b.d{color:var(--red)}.b.s{width:44px;padding:0}.b:disabled{opacity:.35;cursor:default}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;max-width:1180px;margin:auto;padding:20px 18px 14px}h1{font-size:25px;margin-right:auto}
+.tabs{border-block:3px solid var(--ink);position:sticky;top:0;background:#fff;z-index:4}.tabs div{max-width:1180px;margin:auto;padding:0 18px;display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none;border:0;background:none;padding:0;min-height:54px;font-weight:600;color:var(--mute)}.tabs [aria-selected=true]{color:var(--ink);box-shadow:inset 0 -6px var(--teal)}.tabs button:focus-visible{outline-offset:-4px}.tabs i{font-style:normal;background:var(--teal);color:#fff;padding:1px 7px;margin-left:6px;font-size:14px}
+main{max-width:1180px;margin:auto;padding:22px 18px 110px}.top{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px}.top input,.top select{height:48px;border:1px solid #aab4b6;padding:0 12px;border-radius:0;background:#fff;font-size:16px}.top input{flex:1 1 220px}.top .p{height:48px}
+h2.g{font-size:20px;margin:30px 0 4px}.hint{color:var(--mute);font-size:15px;font-weight:400}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.row img{width:72px;height:72px;object-fit:cover;background:var(--soft)}.row h3{margin:0;font-size:17px;font-weight:600;line-height:1.25}.row p{color:var(--mute);font-size:15px;margin-top:3px}.row.off img,.row.off h3{opacity:.45}.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.none{padding:46px 0;font-size:18px;color:var(--mute)}
+.ord{border-top:3px solid var(--ink);padding:18px 0 26px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px 40px}.ord h3{margin:0 0 6px;font-size:19px}.ord ul{margin:10px 0;padding:0;list-style:none}.ord li{padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}.ord li span:last-child{white-space:nowrap;color:var(--mute)}.ord aside{display:grid;gap:10px;align-content:start}
+dialog{border:0;padding:0;width:min(780px,100%);max-width:none;max-height:min(100dvh,1100px);background:#fff;color:var(--ink)}dialog::backdrop{background:#16191ab0}form{padding:24px 26px 0}form h2{font-size:27px;margin-bottom:20px}.f{display:grid;grid-template-columns:1fr 1fr;gap:18px}.f>*{grid-column:span 2}.f>.h{grid-column:span 1}
+label,.lb{display:block;font-weight:600;font-size:15px}label small,.lb small{display:block;font-weight:400;color:var(--mute);font-size:14px}form input:not([type=checkbox]),form select,form textarea,.ord select,.ord textarea{display:block;width:100%;margin-top:6px;min-height:48px;border:1px solid #aab4b6;border-radius:0;background:#fff;padding:10px 12px;font-size:16px;font-weight:400}textarea{resize:vertical;line-height:1.45}
+.ck{display:flex;gap:11px;align-items:flex-start;font-weight:500;font-size:16px}.ck input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--teal)}
+.ims{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.im{width:152px}.im img{width:152px;height:118px;object-fit:cover;background:var(--soft);display:block}.im div{display:flex;gap:4px;margin-top:4px}.im button{flex:1;min-height:40px;border:1px solid #aab4b6;background:#fff;font-size:14px;padding:0}.add{width:118px;height:118px;border:2px dashed #87949a;background:none;font-weight:500}.drop .add{border-color:var(--teal);background:var(--soft)}
+.ft{position:sticky;bottom:0;background:#fff;border-top:3px solid var(--ink);display:flex;gap:10px;justify-content:flex-end;padding:14px 26px;margin:24px -26px 0}
+#t{position:fixed;left:50%;top:14px;bottom:auto;translate:-50% 0;background:var(--ink);color:#fff;padding:14px 22px;max-width:92vw;width:max-content;border:0;margin:0;inset-inline-end:auto;font-weight:500}#t.e{background:var(--red)}
+.mv{max-width:46em;display:grid;gap:18px;justify-items:start}
+@media(max-width:760px){.row{grid-template-columns:60px minmax(0,1fr);gap:12px}.row img{width:60px;height:60px}.acts{grid-column:span 2;justify-content:stretch}.acts .b:not(.s){flex:1}.f>.h{grid-column:span 2}form{padding:18px 16px 0}.ft{margin-inline:-16px;padding-inline:16px}.ft .b{flex:1}.ord{grid-template-columns:minmax(0,1fr)}header .b{flex:1}h1{flex:1 0 100%}.top .p{flex:1 0 100%}.acts .b{padding:0 8px}dialog{min-height:100dvh;margin:0}#ask{min-height:0;margin:auto}}
+</style>
+</head>
+<body>
+<header><h1>Большой Ковш: товары</h1><a class="b" href="../index.html" target="_blank" rel="noopener">Открыть сайт</a><a class="b" href="../katalog/index.html" target="_blank" rel="noopener">Открыть каталог</a></header>
+<div class="tabs"><div role="tablist" id="tabs"></div></div>
+<main id="m"><p class="none">Загружаем…</p></main>
+<dialog id="pd" aria-labelledby="pt"><form id="pf" novalidate><h2 id="pt"></h2><div class="f">
+<label>Название<input name="title" maxlength="160" autocomplete="off"></label>
+<label>Группа<select name="group_id"></select></label>
+<label class="h" id="ng" hidden>Название новой группы<input name="newgroup" maxlength="80" autocomplete="off"></label>
+<label class="h" id="nk" hidden>Где показывать группу<select name="newkind"><option value="mat">Стройматериалы</option><option value="tech">Техника</option></select></label>
+<label class="h">Цена, ₽<small>Оставьте пустой, и на сайте будет «Цена по запросу»</small><input name="price" inputmode="decimal" autocomplete="off" placeholder="2700000"></label>
+<label class="h">За что цена<small>Покажем рядом с ценой</small><input name="unit" maxlength="40" list="un" placeholder="за лист"><datalist id="un"><option>за штуку<option>за лист<option>за м²<option>за метр<option>за машину<option>за комплект</datalist></label>
+<label>Артикул<input name="sku" maxlength="60" autocomplete="off"></label>
+<div><span class="lb">Фото<small>Первое фото станет обложкой. Можно перетащить файлы сюда.</small></span><div class="ims" id="ims"></div></div>
+<label>Коротко о товаре<small>Одно или два предложения рядом с ценой</small><textarea name="excerpt" rows="2"></textarea></label>
+<label>Характеристики<small>Каждая с новой строки, название и значение через двоеточие. Например «Толщина: 8 мм»</small><textarea name="specs" rows="5"></textarea></label>
+<label>Описание<textarea name="description" rows="6"></textarea></label>
+<label class="ck"><input type="checkbox" name="wall"><span>Показать рисунок на стене<small>Для панелей: сайт соберёт стену из первого фото. Подходит ровный снимок рисунка без фона</small></span></label>
+<label class="ck"><input type="checkbox" name="active"><span>Показывать на сайте</span></label>
+</div><div class="ft"><button class="b" type="button" data-close>Отмена</button><button class="b p" id="ps">Сохранить</button></div></form></dialog>
+<dialog id="gd" aria-labelledby="gt"><form id="gf" novalidate><h2 id="gt"></h2><div class="f">
+<label>Название группы<input name="name" maxlength="80" autocomplete="off"></label>
+<label>Где показывать<select name="kind"><option value="mat">Стройматериалы</option><option value="tech">Техника</option></select></label>
+<label>Подпись<small>Короткая строка под названием</small><input name="note" maxlength="140" autocomplete="off"></label>
+<div><span class="lb">Фото группы</span><div class="ims" id="gi"></div></div>
+<label class="ck"><input type="checkbox" name="active"><span>Показывать на сайте<small>Скрытая группа прячет и свои товары</small></span></label>
+</div><div class="ft"><button class="b" type="button" data-close>Отмена</button><button class="b p" id="gs">Сохранить</button></div></form></dialog>
+<dialog id="ask" aria-labelledby="at"><form id="af"><h2 id="at"></h2><div class="f" id="ab"></div><div class="ft"><button class="b" type="button" data-close>Отмена</button><button class="b p" id="ay"></button></div></form></dialog>
+<div id="t" role="status" popover="manual"></div><input type="file" id="file" accept="image/*" multiple hidden>
+<script type="module" src="admin.js"></script>
+</body></html>
