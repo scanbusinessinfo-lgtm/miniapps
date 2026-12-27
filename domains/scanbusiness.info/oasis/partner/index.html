@@ -811,5 +811,14 @@ function reveal(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('
 if(TOKEN)load();else{showLogin('');if(location.hash!=='#login')showForm('rform')}
 }
 </script>
+<style id="partner-fix">
+#cab .bar{background:rgba(14,12,11,.92)!important;border-bottom:1px solid #2b2520!important}
+#cab .bar,#cab .bar b,#cab .bar span{color:#f2ebe1}
+#cab .bar b{color:#f0913a}
+#cab .bar .muted,#cab .bar small{color:#a89c8e}
+.vadd input{flex:1;min-width:0}
+.vadd .btn,form .btn{flex-shrink:0;white-space:nowrap;justify-content:center}
+@media(max-width:480px){.vadd{flex-wrap:wrap}.vadd input{flex:1 1 100%}.vadd .btn{width:100%}}
+</style>
 </body>
 </html>
