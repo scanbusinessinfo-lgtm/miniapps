@@ -17,6 +17,8 @@ function shell() {
   $('tags').onclick = e => { const b = e.target.closest('button'); if (!b) return; const [k, v] = b.dataset.t.split('|'); if (k === 'all') S = S0(); else if (k === 'g') S.g = S.g.filter(x => x !== v); else S[k] = typeof S[k] === 'boolean' ? false : ''; $q.value = S.q; history.replaceState(null, '', link()); shell(); };
   rows();
 }
+// пока порядок «Как в каталоге», каждая группа идёт под своим заголовком; при сортировке список общий
+const byGroup = L => { const A = D.groups.map(g => [g, L.filter(p => p.group_id === g.id)]).filter(x => x[1].length); return S.s || A.length < 2 ? `<div class="pg">${L.map(card).join('')}</div>` : A.map(([g, M]) => `<section class="gs"><div class="gh"><h2>${esc(g.name)}</h2><span>${goods(M.length)}</span></div><div class="pg">${M.map(card).join('')}</div></section>`).join(''); };
 const upd = () => { history.replaceState(null, '', link()); rows(); };
 function rows() {
   const L = sorted(D.products.filter(p => pass(p))), one = S.g.length === 1 && G(S.g[0]), t = S.fav ? 'Избранное' : S.q ? `Поиск: ${S.q}` : one ? one.name : 'Каталог';
@@ -24,7 +26,7 @@ function rows() {
   D.groups.forEach(g => { $('ff').querySelector(`[data-n="${CSS.escape(g.id)}"]`).textContent = D.products.filter(p => p.group_id === g.id && pass(p, 'g')).length; });
   const T = [...S.g.map(g => ['g|' + g, G(g).name]), S.q && ['q', `«${S.q}»`], S.min && ['min', 'от ' + rub(S.min)], S.max && ['max', 'до ' + rub(S.max)], S.priced && ['priced', 'С ценой'], S.wall && ['wall', 'На стене'], S.fav && ['fav', 'Избранное']].filter(Boolean);
   $('tags').innerHTML = T.map(([k, n]) => `<button type="button" data-t="${esc(k)}" aria-label="Убрать фильтр: ${esc(n)}">${esc(n)}<span aria-hidden="true">×</span></button>`).join('') + (T.length ? '<button type="button" class="clr" data-t="all">Сбросить всё</button>' : '');
-  $('list').innerHTML = L.length ? `<div class="pg">${L.map(card).join('')}</div>` : `<p class="none">${S.fav && !fav.all().length ? 'В избранном пока пусто. Нажмите на сердечко у товара, и он появится здесь.' : 'По этим условиям товаров нет. Уберите часть фильтров.'}</p>`;
+  $('list').innerHTML = L.length ? byGroup(L) : `<p class="none">${S.fav && !fav.all().length ? 'В избранном пока пусто. Нажмите на сердечко у товара, и он появится здесь.' : 'По этим условиям товаров нет. Уберите часть фильтров.'}</p>`;
 }
 /* товар: фото, цена и заказ, характеристики, стена, похожие — каждый в своём блоке */
 function item(p) {
