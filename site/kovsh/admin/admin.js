@@ -1,4 +1,5 @@
 import { rpc as call, upload, img, media, price, rub, esc } from '../shop.js';
+self.kovshOk = 1; try { sessionStorage.removeItem('kovshRe'); } catch { }
 const $ = i => document.getElementById(i), LS = 'kovsh_key'; let KEY = location.hash.slice(1), D = { groups: [], products: [], orders: [] }, tab = 'p', FG = '', FQ = '', IM = [], ED = null, base = '', busy = 0;
 try { if (KEY) { localStorage.setItem(LS, KEY); history.replaceState(null, '', location.pathname); } else KEY = localStorage.getItem(LS) || ''; } catch { }
 const rpc = (f, a = {}) => call(f, { p_token: KEY, ...a });

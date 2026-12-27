@@ -1,4 +1,5 @@
 import { load, img, price, rub, esc, specs, cart, rpc } from '../shop.js';
+self.kovshOk = 1; try { sessionStorage.removeItem('kovshRe'); } catch { }
 const $ = i => document.getElementById(i); let D = { groups: [], products: [] }, S = { g: '', q: '', s: '' }, seen;
 const P = id => D.products.find(p => p.id === id), G = id => D.groups.find(g => g.id === id);
 const fit = u => /m-kt|m-hx|\.svg$/.test(u || ''); // вырезанные снимки показываем целиком

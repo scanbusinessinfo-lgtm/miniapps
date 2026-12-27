@@ -5,6 +5,7 @@
 <title>Каталог. Большой Ковш</title><meta name="description" content="Техника и стройматериалы из Китая: каток, панели, фанера, профиль, двери.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="../shop.js"><link rel="modulepreload" href="../config.js">
 <style>
 :root{color-scheme:light;--teal:#0b7c74;--ink:#16191a;--mute:#566063;--line:#d5dbdc;--soft:#eef2f2;--g:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{background:#fff;scrollbar-gutter:stable}
@@ -55,5 +56,6 @@ footer{border-top:1px solid var(--line);padding:22px var(--g) 34px;font-size:15p
 <div id="view"><div id="top"><h1>Каталог</h1></div><main><p class="none">Загружаем товары…</p></main></div>
 <footer>Большой Ковш. Предварительная версия. Точные размеры, состав и цена фиксируются в договоре.</footer>
 <dialog id="cart" aria-labelledby="ch"><div class="dr" id="dr"></div></dialog>
+<script>/* сервер иногда задерживает файл: если страница не ожила за 9 секунд, один раз перезагружаем */setTimeout(function(){try{if(!window.kovshOk&&!sessionStorage.kovshRe){sessionStorage.kovshRe=1;location.reload()}}catch(e){}},9000)</script>
 <script type="module" src="katalog.js"></script>
 </body></html>
