@@ -7,7 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&family=Caveat:wght@600&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&family=Caveat:wght@600&family=Amatic+SC:wght@700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
   --primary: #e4572e;
@@ -780,6 +780,141 @@ html[data-skin="market"] .crow { animation: mk-up .4s var(--ease) both; }
   .mk-rv { opacity: 1; transform: none; transition: none; }
   .mk-strip-in, .mk-hero-pic, .mk-badge, .mk-badge::after, .mk-big .pr, .mk-scoot, .mk-hero-txt > *, .mk-card .im, html[data-skin="market"] .pcard, html[data-skin="market"] .pcard-img { animation: none !important; }
 }
+
+/* ================= skin: noir (ui.skin = "noir") — dark green + gold, bakery-style cards, oriental decor ================= */
+.nr { display: none; }
+html[data-skin="noir"] {
+  --primary: #d4772c; --primary-dark: #b9621f; --primary-soft: #2a2119;
+  --green: #5fb37a; --green-soft: #17261d; --red: #e05a4f;
+  --bg: #0b1411; --card: #161c19; --text: #efe6d2; --muted: #9fa99f; --line: rgba(201,165,92,.22); --chip: #18231e;
+  --nr-gold: #c9a55c; --nr-gold2: #e7cb8f; --nr-terra: #d4772c; --nr-terra2: #ec8d3e; --nr-panel: #132019;
+  --shadow: 0 18px 40px -20px rgba(0,0,0,.8); --shadow-sm: 0 8px 22px -14px rgba(0,0,0,.7);
+  --nr-serif: 'Cormorant Garamond', Georgia, serif; --font: 'Manrope', 'Inter', system-ui, sans-serif;
+  --nr-ease: cubic-bezier(.16,1,.3,1);
+  color-scheme: dark;
+}
+html[data-skin="noir"] body { background: var(--bg); font-family: var(--font); }
+html[data-skin="noir"] body::before { content: ''; position: fixed; inset: 0; background: var(--nr-orn, none) center/300px; opacity: .06; pointer-events: none; z-index: 0; }
+html[data-skin="noir"] .screen { position: relative; z-index: 1; }
+html[data-skin="noir"] #promos, html[data-skin="noir"] #dots, html[data-skin="noir"] #cat-tiles,
+html[data-skin="noir"] #screen-home > .sec-head, html[data-skin="noir"] #popular, html[data-skin="noir"] #info,
+html[data-skin="noir"] #screen-home > .addr, html[data-skin="noir"] #screen-home > .topbar, html[data-skin="noir"] #closed { display: none !important; }
+html[data-skin="noir"] .nr { display: block; }
+html[data-skin="noir"] #screen-home { padding-top: 0; }
+html[data-skin="noir"] .screen.active { animation: nr-scr .45s var(--nr-ease); }
+@keyframes nr-scr { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* chrome */
+html[data-skin="noir"] .ptitle, html[data-skin="noir"] .cat-title, html[data-skin="noir"] .sheet-name, html[data-skin="noir"] .st-title { font-family: var(--nr-serif); font-weight: 600; letter-spacing: .01em; color: var(--nr-gold2); }
+html[data-skin="noir"] .ptitle { font-size: 1.9rem; }
+html[data-skin="noir"] .cat-title { font-size: 1.75rem; }
+html[data-skin="noir"] .back, html[data-skin="noir"] .icon-btn { background: var(--nr-panel); color: var(--nr-gold2); border: 1px solid var(--line); }
+html[data-skin="noir"] .menu-head { background: rgba(11,20,17,.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+html[data-skin="noir"] .search, html[data-skin="noir"] .input { background: var(--nr-panel); border: 1px solid var(--line); color: var(--text); border-radius: 0; }
+html[data-skin="noir"] .chip { background: transparent; border: 1px solid var(--line); color: var(--text); border-radius: 0; }
+html[data-skin="noir"] .chip.on { background: var(--nr-terra); border-color: var(--nr-terra); color: #fff; }
+html[data-skin="noir"] .pcard { background: linear-gradient(180deg,#1b211e,#151a18); border: 1px solid rgba(255,255,255,.05); border-radius: 0; box-shadow: var(--shadow-sm); transition: transform .4s var(--nr-ease), background .4s; animation: nr-in .55s var(--nr-ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+html[data-skin="noir"] .pcard:active { transform: scale(.97); background: linear-gradient(180deg,#24201a,#1a1714); }
+@keyframes nr-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+html[data-skin="noir"] .pcard-img { background: #0d100f; border-radius: 0; }
+html[data-skin="noir"] .pcard-img img { transition: transform .8s var(--nr-ease); }
+html[data-skin="noir"] .pcard-name { font-family: var(--nr-serif); font-size: 1.12rem; font-weight: 600; line-height: 1.1; color: var(--text); }
+html[data-skin="noir"] .pcard-w { color: var(--muted); }
+html[data-skin="noir"] .price { color: var(--nr-gold2); font-weight: 700; }
+html[data-skin="noir"] .pcard.off .price { visibility: hidden; }
+html[data-skin="noir"] .tag-hit { background: rgba(11,20,17,.8); color: var(--nr-terra2); border: 1.5px solid var(--nr-terra2); border-radius: 50%; width: 38px; height: 38px; display: grid; place-items: center; padding: 0; font: italic 600 .78rem var(--nr-serif); text-transform: none; }
+html[data-skin="noir"] .tag-off { background: rgba(0,0,0,.6); font-size: 0; border-radius: 0; }
+html[data-skin="noir"] .tag-off::after { content: 'Скоро в меню'; font-size: .64rem; }
+html[data-skin="noir"] .plus { background: var(--nr-terra); color: #fff; border-radius: 0; width: auto; padding: 0 12px; font-size: .74rem; font-weight: 800; box-shadow: none; }
+html[data-skin="noir"] .plus::before { content: 'В заказ'; }
+html[data-skin="noir"] .plus { font-size: 0; }
+html[data-skin="noir"] .plus::before { font-size: .72rem; }
+html[data-skin="noir"] .mini-step { background: var(--nr-terra); color: #fff; border-radius: 0; box-shadow: none; }
+html[data-skin="noir"] .mini-step button { color: #fff; }
+html[data-skin="noir"] .card { background: var(--nr-panel); border: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+html[data-skin="noir"] .card-title .n { background: var(--nr-gold); color: #0b1411; }
+html[data-skin="noir"] .btn.primary, html[data-skin="noir"] .action-btn { background: var(--nr-gold); color: #0b1411; border-radius: 0; box-shadow: 0 14px 28px -14px rgba(201,165,92,.6); }
+html[data-skin="noir"] .seg { background: #0f1814; border-radius: 0; }
+html[data-skin="noir"] .seg button { border-radius: 0; }
+html[data-skin="noir"] .seg button.on { background: var(--nr-gold); color: #0b1411; }
+html[data-skin="noir"] .stepper { background: var(--chip); color: var(--nr-gold2); border-radius: 0; }
+html[data-skin="noir"] .sheet { background: #111a16; border-radius: 22px 22px 0 0; }
+html[data-skin="noir"] .sheet-img { background: #0d100f; }
+html[data-skin="noir"] .sheet-name { font-size: 2rem; }
+html[data-skin="noir"] .nav-in { background: rgba(11,20,17,.96); border: 1px solid var(--line); border-radius: 0; box-shadow: 0 -6px 30px rgba(0,0,0,.5); }
+html[data-skin="noir"] .nav-it { color: var(--muted); }
+html[data-skin="noir"] .nav-it.on { color: var(--nr-gold2); }
+html[data-skin="noir"] .nav-it.on .nav-ic { background: rgba(201,165,92,.16); color: var(--nr-gold2); border-radius: 0; }
+html[data-skin="noir"] .nav-cart .fab { background: var(--nr-gold); color: #0b1411; border-color: var(--bg); box-shadow: 0 10px 24px -8px rgba(201,165,92,.6); transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+html[data-skin="noir"] .nav-cart .fab.bump { transform: scale(1.18) rotate(-8deg); }
+html[data-skin="noir"] .nav-cart .cnt { background: var(--nr-terra); color: #fff; }
+html[data-skin="noir"] .toast { background: var(--nr-gold); color: #0b1411; }
+html[data-skin="noir"] .closed-card { background: rgba(201,165,92,.1); color: var(--nr-gold2); border: 1px solid var(--line); border-radius: 0; }
+/* home */
+.nr-rv { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--nr-ease) var(--d, 0s), transform .8s var(--nr-ease) var(--d, 0s); }
+.nr-rv.in { opacity: 1; transform: none; }
+.nr-hero { position: relative; margin: 0 -16px; min-height: 560px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 18px 26px; overflow: hidden; background: #070d0b; }
+.nr-hero > img { position: absolute; inset: 0 0 auto 0; width: 100%; height: 58%; object-fit: cover; object-position: 55% 60%; -webkit-mask: linear-gradient(180deg,#000 70%,transparent); mask: linear-gradient(180deg,#000 70%,transparent); animation: nr-zoom 18s ease-out both; }
+@keyframes nr-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }
+.nr-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 4%, rgba(7,13,11,.9) 40%, rgba(7,13,11,.25) 62%, rgba(7,13,11,.05) 80%, rgba(7,13,11,.6) 100%); }
+.nr-hero > * { position: relative; z-index: 1; }
+.nr-top { position: absolute !important; left: 18px; right: 18px; top: 14px; display: flex; align-items: center; justify-content: space-between; }
+.nr-logo { font-family: var(--nr-serif); font-size: 1.5rem; font-weight: 600; letter-spacing: .08em; color: var(--nr-gold2); line-height: 1; }
+.nr-logo small { display: block; font: 700 .5rem var(--font); letter-spacing: .3em; color: var(--nr-gold); margin-top: 4px; }
+.nr-ibs { display: flex; gap: 6px; }
+.nr-ib { width: 38px; height: 38px; display: grid; place-items: center; color: var(--nr-gold2); background: rgba(7,13,11,.55); border: 1px solid var(--line); position: relative; text-decoration: none; }
+.nr-ib svg { width: 19px; height: 19px; }
+.nr-ib .n { position: absolute; right: -6px; top: -6px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--nr-terra); color: #fff; font-size: .6rem; font-weight: 800; display: grid; place-items: center; }
+.nr-ib .n[hidden] { display: none; }
+.nr-kick { display: flex; align-items: center; gap: 10px; font-size: .62rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--nr-gold); }
+.nr-kick::before { content: ''; width: 26px; height: 1px; background: var(--nr-gold); }
+.nr-hero h1 { text-shadow: 0 4px 24px rgba(0,0,0,.7); font-family: var(--nr-serif); font-size: 3.2rem; font-weight: 600; color: var(--nr-gold2); letter-spacing: .04em; line-height: 1; margin: 10px 0 4px; }
+.nr-hero .sub { font-family: var(--nr-serif); font-size: 1.35rem; color: var(--text); }
+.nr-hero p { font-size: .82rem; color: #cfd4c9; margin: 8px 0 16px; max-width: 320px; line-height: 1.45; }
+.nr-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.nr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; font-weight: 700; font-size: .8rem; letter-spacing: .04em; border: 1.5px solid var(--nr-gold); color: var(--nr-gold2); background: transparent; transition: background .3s, color .3s, transform .25s; }
+.nr-btn:active { transform: scale(.96); }
+.nr-btn.fill { background: var(--nr-gold); color: #0b1411; }
+.nr-addr { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: .74rem; color: var(--muted); background: none; text-align: left; }
+.nr-addr svg { width: 15px; height: 15px; color: var(--nr-gold); flex: none; }
+.nr-addr b { color: var(--text); font-weight: 600; }
+.nr-band { height: 12px; margin: 0 -16px; background: var(--nr-orn, none) center/160px repeat-x; opacity: .5; border-block: 1px solid var(--line); }
+.nr-sec { margin-top: 28px; }
+.nr-sh { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.nr-sh h2 { font-family: var(--nr-serif); font-size: 1.9rem; font-weight: 600; color: var(--nr-gold2); line-height: 1; }
+.nr-sh h2.terra { color: var(--nr-terra2); text-transform: uppercase; letter-spacing: .05em; font-size: 1.6rem; }
+.nr-sh button { color: var(--nr-gold); font-size: .76rem; font-weight: 700; }
+.nr-tiles { display: grid; grid-auto-flow: column; grid-auto-columns: 40%; gap: 10px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+.nr-tiles::-webkit-scrollbar { display: none; }
+.nr-tile { position: relative; aspect-ratio: 3/4.2; overflow: hidden; border: 1px solid var(--line); background: #000; text-align: left; }
+.nr-tile img { width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: transform 1s var(--nr-ease); }
+.nr-tile:active img { transform: scale(1.06); }
+.nr-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.85), transparent 55%); }
+.nr-tile span { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1; font-family: var(--nr-serif); font-size: 1.15rem; color: var(--text); line-height: 1.05; }
+.nr-flts { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 14px; padding: 2px 16px; scrollbar-width: none; }
+.nr-flts::-webkit-scrollbar { display: none; }
+.nr-flt { flex: none; padding: 8px 14px; border: 1px solid var(--line); color: var(--text); font-size: .76rem; font-weight: 600; transition: background .3s, color .3s; }
+.nr-flt.on { background: var(--nr-terra); border-color: var(--nr-terra); color: #fff; }
+.nr-more { display: block; width: 100%; margin-top: 14px; padding: 13px; background: var(--nr-terra); color: #fff; font-weight: 800; font-size: .82rem; letter-spacing: .04em; }
+.nr-chai { position: relative; margin: 30px -16px 0; min-height: 360px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 18px 22px; overflow: hidden; }
+.nr-chai > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nr-chai::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,13,11,.98) 34%, rgba(7,13,11,.6) 62%, rgba(7,13,11,.1) 90%); }
+.nr-chai > * { position: relative; z-index: 1; }
+.nr-chai h3 { font-family: var(--nr-serif); font-size: 1.9rem; font-weight: 600; color: var(--nr-gold2); margin: 8px 0 6px; }
+.nr-chai p { font-size: .8rem; color: #d4d8cd; margin-bottom: 14px; line-height: 1.45; }
+.nr-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 24px -16px 0; border-block: 1px solid var(--line); }
+.nr-stats div { text-align: center; padding: 18px 4px; border-right: 1px solid var(--line); }
+.nr-stats div:last-child { border: 0; }
+.nr-stats b { display: block; font-family: var(--nr-serif); font-size: 2rem; font-weight: 600; color: var(--nr-gold2); line-height: 1; }
+.nr-stats span { font-size: .66rem; color: var(--muted); }
+.nr-foot { margin: 26px 0 0; padding: 18px; background: var(--nr-panel); border: 1px solid var(--line); }
+.nr-foot h3 { font-family: var(--nr-serif); font-size: 1.6rem; color: var(--nr-gold2); font-weight: 600; margin-bottom: 8px; }
+.nr-foot .r { display: flex; gap: 10px; padding: 8px 0; font-size: .8rem; border-bottom: 1px dashed var(--line); }
+.nr-foot .r:last-of-type { border: 0; }
+.nr-foot .r svg { width: 16px; height: 16px; color: var(--nr-gold); flex: none; margin-top: 2px; }
+.nr-foot .bt { display: flex; gap: 8px; margin-top: 12px; }
+.nr-foot .bt a { flex: 1; text-align: center; text-decoration: none; padding: 11px; font-weight: 700; font-size: .78rem; border: 1.5px solid var(--nr-gold); color: var(--nr-gold2); }
+.nr-foot .bt a.main { background: var(--nr-gold); color: #0b1411; }
+@media (prefers-reduced-motion: reduce) { .nr-rv { opacity: 1; transform: none; transition: none; } .nr-hero > img, html[data-skin="noir"] .pcard { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -800,6 +935,7 @@ html[data-skin="market"] .crow { animation: mk-up .4s var(--ease) both; }
   <div class="g" id="garden"></div>
   <div class="ch" id="chalk"></div>
   <div class="mk" id="market"></div>
+  <div class="nr" id="noir"></div>
   <div class="promos hide-scroll" id="promos"><div class="promo skeleton"></div></div>
   <div class="dots" id="dots"></div>
   <div class="cat-tiles hide-scroll" id="cat-tiles"></div>
@@ -998,6 +1134,7 @@ function renderChrome() {
   $('nav').style.display = onTab ? '' : 'none';
   const cnt = $('nav-cnt'); cnt.hidden = !t.count; cnt.textContent = t.count;
   try { mkCartBadge(false); } catch (e) {}
+  try { nrBasket(false); } catch (e) {}
   $('nav-sum').textContent = t.count ? money(t.sub) : 'Корзина';
   const bar = $('action'), btn = $('action-btn');
   bar.classList.remove('show'); btn.disabled = false; btn.className = 'action-btn';
@@ -1116,6 +1253,7 @@ function renderHome() {
   renderGarden();
   renderChalk();
   renderMarket();
+  renderNoir();
 }
 function gardenDeal() {
   const pool = items.filter(i => i.is_available && i.photo_url && i.is_popular);
@@ -1458,6 +1596,94 @@ function mkObserve() {
   els.forEach(e => mkIO.observe(e));
 }
 
+
+// ---------- skin: noir (ui.skin = "noir") ----------
+let nrTab = 'hits', nrOpen = false;
+const NR_IC = {
+  cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 8H6.2"/><circle cx="9.5" cy="20.5" r="1"/><circle cx="17.5" cy="20.5" r="1"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+};
+function nrBasket(pop) {
+  const n = $('nr-n'); if (!n) return;
+  const c = totals().count; n.textContent = c; n.hidden = !c;
+  const f = document.querySelector('.nav-cart .fab');
+  if (pop && c && f) { f.classList.add('bump'); setTimeout(() => f.classList.remove('bump'), 320); }
+}
+function renderNoir() {
+  const box = $('noir'); if (!box) return;
+  if (UI().skin !== 'noir') { box.innerHTML = ''; document.documentElement.style.removeProperty('--nr-orn'); return; }
+  const v = venue, ui = UI(), d = ui.decor || {};
+  if (d.ornament) document.documentElement.style.setProperty('--nr-orn', 'url("' + String(d.ornament).replace(/"/g, '') + '")');
+  const ph = v.phone ? v.phone.replace(/[^0-9+]/g, '') : '';
+  const hrs = (v.open_time && v.close_time) ? v.open_time.slice(0, 5) + '–' + v.close_time.slice(0, 5) : (v.work_hours || '');
+  const cats = categories.filter(c => items.some(i => i.category_id === c.id));
+  let h = '<section class="nr-hero">' + (ui.hero_img ? '<img src="' + esc(ui.hero_img) + '" alt="">' : '') +
+    '<div class="nr-top"><div class="nr-logo">' + esc(v.name) + '<small>' + esc(ui.logo_sub || 'RESTAURANT') + '</small></div><div class="nr-ibs">' +
+    (ph ? '<a class="nr-ib" href="tel:' + esc(ph) + '" aria-label="Позвонить">' + NR_IC.phone + '</a>' : '') +
+    '<button class="nr-ib" onclick="openSearch()" aria-label="Поиск">' + NR_IC.search + '</button>' +
+    '<button class="nr-ib" onclick="openCart()" aria-label="Корзина">' + NR_IC.cart + '<span class="n" id="nr-n" hidden>0</span></button></div></div>' +
+    '<span class="nr-kick">' + esc(ui.hero_kicker || v.city || '') + '</span><h1>' + esc(v.name) + '</h1><div class="sub">' + esc(ui.hero_title || v.tagline || '') + '</div>' +
+    '<p>' + esc(ui.hero_text || '') + '</p>' +
+    (!v.is_open || v.open_now === false ? '<div class="closed-card" style="margin:0 0 12px">' + (!v.is_open ? '⛔ Сейчас не принимаем заказы' : '🌙 Сейчас закрыто. Заказы с ' + esc((v.open_time || '').slice(0, 5)) + ' до ' + esc((v.close_time || '').slice(0, 5))) + '</div>' : '') +
+    '<div class="nr-btns"><button class="nr-btn fill" onclick="nav(\'menu\')">Смотреть меню</button><button class="nr-btn" onclick="document.getElementById(\'nr-fav\').scrollIntoView({behavior:\'smooth\'})">Хиты</button></div>' +
+    (v.delivery_enabled ? '<button class="nr-addr" onclick="nav(\'profile\')">' + NR_IC.pin + '<span>Доставка: <b>' + esc(profile.address || 'указать адрес') + '</b></span></button>' : '') + '</section>';
+  h += '<div class="nr-band"></div>';
+  // categories
+  const tiles = cats.map(c => { const it = items.find(i => i.category_id === c.id && i.photo_url); return { c, img: it && it.photo_url }; }).filter(x => x.img).slice(0, 10);
+  if (tiles.length) h += '<section class="nr-sec"><div class="nr-sh nr-rv"><h2>Наше меню</h2><button onclick="nav(\'menu\')">Всё меню →</button></div><div class="nr-tiles">' +
+    tiles.map(x => '<button class="nr-tile" onclick="openCat(\'' + x.c.id + '\')"><img src="' + esc(x.img) + '" alt="" loading="lazy"><span>' + esc(x.c.name) + '</span></button>').join('') + '</div></section>';
+  // favourites with filters
+  h += '<section class="nr-sec" id="nr-fav"><div class="nr-sh nr-rv"><h2 class="terra">Любимое гостей</h2></div><div class="nr-flts" id="nr-flts"></div><div class="grid2" id="nr-grid"></div><button class="nr-more" id="nr-more" onclick="nrMore()">Показать всё</button></section>';
+  // chaikhana banner
+  if (d.tea) h += '<section class="nr-chai nr-rv"><img src="' + esc(d.tea) + '" alt="" loading="lazy"><span class="nr-kick">Чайхана</span><h3>' + esc(ui.tea_title || 'Чай по-узбекски') + '</h3><p>' + esc(ui.tea_text || 'Чай в пиалах, сухофрукты и лепёшка из тандыра.') + '</p>' +
+    (ui.tea_cat && categories.find(c => c.name === ui.tea_cat) ? '<button class="nr-btn" onclick="openCat(\'' + categories.find(c => c.name === ui.tea_cat).id + '\')">Смотреть чай</button>' : '') + '</section>';
+  // stats
+  if (Array.isArray(ui.stats) && ui.stats.length) h += '<div class="nr-stats">' + ui.stats.slice(0, 3).map(s => '<div><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>').join('') + '</div>';
+  // contacts
+  h += '<footer class="nr-foot nr-rv"><h3>' + esc(v.name) + '</h3>' +
+    (v.address ? '<div class="r">' + NR_IC.pin + '<span>' + esc(v.address) + '</span></div>' : '') +
+    (hrs ? '<div class="r">' + NR_IC.clock + '<span>Ежедневно ' + esc(hrs) + '</span></div>' : '') +
+    (v.phone ? '<div class="r">' + NR_IC.phone + '<span>' + esc(v.phone) + '</span></div>' : '') +
+    '<div class="bt">' + (ph ? '<a class="main" href="tel:' + esc(ph) + '">Позвонить</a>' : '') + (v.map_url ? '<a href="' + esc(v.map_url) + '" target="_blank" rel="noopener">Маршрут</a>' : '') + '</div></footer>';
+  box.innerHTML = h;
+  nrFilters(); nrBasket(false); nrObserve();
+}
+function nrFilters() {
+  const el = $('nr-flts'); if (!el) return;
+  const hasHits = items.some(i => i.is_popular);
+  const cats = categories.filter(c => items.some(i => i.category_id === c.id));
+  if (nrTab === 'hits' && !hasHits) nrTab = (cats[0] || {}).id;
+  const tabs = (hasHits ? [['hits', 'Хиты']] : []).concat(cats.map(c => [c.id, c.name]));
+  el.innerHTML = tabs.map(t => '<button class="nr-flt' + (t[0] === nrTab ? ' on' : '') + '" onclick="nrPick(\'' + t[0] + '\', this)">' + esc(t[1]) + '</button>').join('');
+  nrGrid();
+}
+function nrPick(id, btn) {
+  nrTab = id; nrOpen = false; haptic('light');
+  document.querySelectorAll('#nr-flts .nr-flt').forEach(b => b.classList.toggle('on', b === btn));
+  if (btn) { const p = btn.parentNode; p.scrollTo({ left: btn.offsetLeft - p.clientWidth / 2 + btn.clientWidth / 2, behavior: 'smooth' }); }
+  nrGrid();
+}
+function nrGrid() {
+  const g = $('nr-grid'); if (!g) return;
+  const list = (nrTab === 'hits' ? items.filter(i => i.is_popular) : items.filter(i => i.category_id === nrTab))
+    .slice().sort((a, b) => (b.is_available - a.is_available) || (!!b.photo_url - !!a.photo_url));
+  const show = nrOpen ? list : list.slice(0, 6);
+  g.innerHTML = show.map((i, k) => pcard(i).replace('class="pcard', 'style="--i:' + (k % 6) + '" class="pcard')).join('');
+  const m = $('nr-more'); if (m) { m.hidden = list.length <= 6; m.textContent = nrOpen ? 'Свернуть' : 'Показать всё (' + list.length + ')'; }
+}
+function nrMore() { nrOpen = !nrOpen; haptic('light'); nrGrid(); }
+let nrIO = null;
+function nrObserve() {
+  const els = document.querySelectorAll('#noir .nr-rv:not(.in)');
+  if (!('IntersectionObserver' in window)) { els.forEach(x => x.classList.add('in')); return; }
+  if (nrIO) nrIO.disconnect();
+  nrIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); nrIO.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  els.forEach(x => nrIO.observe(x));
+}
+
 setInterval(() => { if (current === 'home') gardenTimer(); }, 1000);
 function plural(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
 function promoClick(i) { const p = venue.promos[i]; const it = p.item && itemsByName[p.item]; if (it) openSheet(it.id); else nav('menu'); }
@@ -1544,8 +1770,9 @@ function scrollToCat(id) {
 function addItem(id, n) {
   const i = itemsById[id]; if (!i || !i.is_available) return;
   cart[id] = Math.min((cart[id] || 0) + (n || 1), 50); store.set(LS_CART, cart); haptic('light');
-  if ((UI().skin === 'chalk' || UI().skin === 'market') && current !== 'cart') { try { chFly(id, window.event && window.event.target); } catch (e) {} }
+  if ((UI().skin === 'chalk' || UI().skin === 'market' || UI().skin === 'noir') && current !== 'cart') { try { chFly(id, window.event && window.event.target); } catch (e) {} }
   if (UI().skin === 'market') setTimeout(() => mkCartBadge(true), 0);
+  if (UI().skin === 'noir') setTimeout(() => nrBasket(true), 0);
   refreshCtl(id); renderChrome(); if (current === 'cart') renderCart();
 }
 function decItem(id) {
@@ -1606,11 +1833,11 @@ const UI = () => (venue && venue.ui) || {};
 const CONTACTS = { phone: ['f-phone', 'Телефон', 'tel'], whatsapp: ['f-wa', 'WhatsApp', 'tel'], zalo: ['f-zalo', 'Zalo', 'tel'] };
 function applyUi() {
   const ui = UI();
-  const skin = ui.skin === 'garden' || ui.skin === 'chalk' || ui.skin === 'market' ? ui.skin : '';
+  const skin = ui.skin === 'garden' || ui.skin === 'chalk' || ui.skin === 'market' || ui.skin === 'noir' ? ui.skin : '';
   mkColors();
   if (skin) { document.documentElement.dataset.skin = skin; delete document.documentElement.dataset.theme;
-    const sc = skin === 'chalk' ? '#24292b' : skin === 'market' ? (mkHex(ui.accent, -0.3) || '#143a7a') : '#fbf5e9';
-    try { if (tg && tgv('6.1')) { tg.setHeaderColor(sc); tg.setBackgroundColor(sc); } if (skin === 'chalk' && tg && tgv('7.10') && tg.setBottomBarColor) tg.setBottomBarColor(sc); } catch (e) {} }
+    const sc = skin === 'chalk' ? '#24292b' : skin === 'noir' ? '#0b1411' : skin === 'market' ? (mkHex(ui.accent, -0.3) || '#143a7a') : '#fbf5e9';
+    try { if (tg && tgv('6.1')) { tg.setHeaderColor(sc); tg.setBackgroundColor(sc); } if ((skin === 'chalk' || skin === 'noir') && tg && tgv('7.10') && tg.setBottomBarColor) tg.setBottomBarColor(sc); } catch (e) {} }
   else delete document.documentElement.dataset.skin;
   // 1) delivery time block
   const slotsCard = $('slots') ? $('slots').closest('.card') : null;
