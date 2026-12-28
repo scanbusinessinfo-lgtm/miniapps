@@ -911,6 +911,21 @@ html[data-skin="noir"] .closed-card { background: rgba(201,165,92,.1); color: va
 .nr-gal figure { position: relative; flex: 0 0 78%; aspect-ratio: 3/2; margin: 0; overflow: hidden; border: 1px solid var(--line); scroll-snap-align: start; }
 .nr-gal img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .nr-gal figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 10px; background: linear-gradient(0deg, rgba(7,13,11,.85), transparent); font-family: var(--nr-serif); font-size: 1.15rem; color: #f3ead7; }
+#city-pick { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: flex-end; justify-content: center; background: rgba(4,8,7,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+#city-pick[hidden] { display: none; }
+#city-pick .cp-box { width: 100%; max-width: 520px; background: var(--card, #fff); color: var(--text, #111); border-radius: 22px 22px 0 0; padding: 26px 18px calc(22px + env(safe-area-inset-bottom)); animation: cpUp .35s cubic-bezier(.2,.8,.2,1); }
+#city-pick .cp-k { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+#city-pick h2 { font-size: 1.45rem; margin: 6px 0 6px; line-height: 1.2; }
+#city-pick p { font-size: .85rem; opacity: .7; margin: 0 0 16px; }
+#city-pick .cp-b { display: block; width: 100%; text-align: left; padding: 15px 16px; margin-top: 10px; border-radius: 14px; border: 1px solid var(--line, #ddd); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+#city-pick .cp-b b { display: block; font-size: 1.12rem; }
+#city-pick .cp-b span { display: block; font-size: .78rem; opacity: .65; margin-top: 3px; }
+#city-pick .cp-b:active { transform: scale(.98); }
+@keyframes cpUp { from { transform: translateY(40px); opacity: 0; } }
+html[data-skin="noir"] #city-pick .cp-box, html[data-skin="noir"] #city-pick .cp-box { background: #0f1d18; color: #efe6d2; border: 1px solid rgba(201,165,92,.3); border-bottom: 0; border-radius: 0; }
+html[data-skin="noir"] #city-pick h2, html[data-skin="noir"] #city-pick h2 { font-family: 'Cormorant Garamond', serif; color: #e7cb8f; font-size: 1.9rem; font-weight: 600; }
+html[data-skin="noir"] #city-pick .cp-b, html[data-skin="noir"] #city-pick .cp-b { border-color: rgba(201,165,92,.35); border-radius: 0; }
+html[data-skin="noir"] #city-pick .cp-b b, html[data-skin="noir"] #city-pick .cp-b b { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #e7cb8f; }
 .nr-foot { margin: 26px 0 0; padding: 18px; background: var(--nr-panel); border: 1px solid var(--line); }
 .nr-foot h3 { font-family: var(--nr-serif); font-size: 1.6rem; color: var(--nr-gold2); font-weight: 600; margin-bottom: 8px; }
 .nr-foot .r { display: flex; gap: 10px; padding: 8px 0; font-size: .8rem; border-bottom: 1px dashed var(--line); }
@@ -1168,6 +1183,7 @@ async function loadMenu() {
     form.type = venue.delivery_enabled ? 'delivery' : 'pickup';
     applyUi();
     renderHome(); if (current === 'menu') renderMenu(); renderChrome();
+    cityPick(false);
     if (!me) loadMe();
   } catch (e) {
     $('promos').innerHTML = '';
@@ -1620,7 +1636,8 @@ function nrBasket(pop) {
 function renderNoir() {
   const box = $('noir'); if (!box) return;
   if (UI().skin !== 'noir') { box.innerHTML = ''; document.documentElement.style.removeProperty('--nr-orn'); return; }
-  const v = venue, ui = UI(), d = ui.decor || {};
+  const ui = UI(), d = ui.decor || {}, br = branch();
+  const v = br ? Object.assign({}, venue, { address: br.address || venue.address, phone: br.phone || venue.phone, map_url: br.map_url || venue.map_url }) : venue;
   if (d.ornament) document.documentElement.style.setProperty('--nr-orn', 'url("' + String(d.ornament).replace(/"/g, '') + '")');
   const ph = v.phone ? v.phone.replace(/[^0-9+]/g, '') : '';
   const hrs = (v.open_time && v.close_time) ? v.open_time.slice(0, 5) + '–' + v.close_time.slice(0, 5) : (v.work_hours || '');
@@ -1634,6 +1651,7 @@ function renderNoir() {
     '<p>' + esc(ui.hero_text || '') + '</p>' +
     (!v.is_open || v.open_now === false ? '<div class="closed-card" style="margin:0 0 12px">' + (!v.is_open ? '⛔ Сейчас не принимаем заказы' : '🌙 Сейчас закрыто. Заказы с ' + esc((v.open_time || '').slice(0, 5)) + ' до ' + esc((v.close_time || '').slice(0, 5))) + '</div>' : '') +
     '<div class="nr-btns"><button class="nr-btn fill" onclick="nav(\'menu\')">Смотреть меню</button><button class="nr-btn" onclick="document.getElementById(\'nr-fav\').scrollIntoView({behavior:\'smooth\'})">Хиты</button></div>' +
+    (br ? '<button class="nr-addr" onclick="cityPick(true)">' + NR_IC.pin + '<span>Город: <b>' + esc(br.city) + '</b> · сменить</span></button>' : '') +
     (v.delivery_enabled ? '<button class="nr-addr" onclick="nav(\'profile\')">' + NR_IC.pin + '<span>Доставка: <b>' + esc(profile.address || 'указать адрес') + '</b></span></button>' : '') + '</section>';
   h += '<div class="nr-band"></div>';
   // categories
@@ -1651,9 +1669,9 @@ function renderNoir() {
   if (Array.isArray(ui.gallery) && ui.gallery.length) h += '<section class="nr-sec"><div class="nr-sh nr-rv"><h2>' + esc(ui.gallery_title || 'Наш ресторан') + '</h2></div><div class="nr-gal">' +
     ui.gallery.slice(0, 8).map(g => '<figure><img src="' + esc(g[0]) + '" alt="' + esc(g[1] || '') + '" loading="lazy">' + (g[1] ? '<figcaption>' + esc(g[1]) + '</figcaption>' : '') + '</figure>').join('') + '</div></section>';
   // contacts
-  h += '<footer class="nr-foot nr-rv"><h3>' + esc(v.name) + '</h3>' +
+  h += '<footer class="nr-foot nr-rv"><h3>' + esc(v.name) + (br ? ' · ' + esc(br.city) : '') + '</h3>' +
     (v.address ? '<div class="r">' + NR_IC.pin + '<span>' + esc(v.address) + '</span></div>' : '') +
-    (hrs ? '<div class="r">' + NR_IC.clock + '<span>Ежедневно ' + esc(hrs) + '</span></div>' : '') +
+    ((br && br.hours) || hrs ? '<div class="r">' + NR_IC.clock + '<span>' + esc(br && br.hours ? br.hours : 'Ежедневно ' + hrs) + '</span></div>' : '') +
     (v.phone ? '<div class="r">' + NR_IC.phone + '<span>' + esc(v.phone) + '</span></div>' : '') +
     '<div class="bt">' + (ph ? '<a class="main" href="tel:' + esc(ph) + '">Позвонить</a>' : '') + (v.map_url ? '<a href="' + esc(v.map_url) + '" target="_blank" rel="noopener">Маршрут</a>' : '') + '</div></footer>';
   box.innerHTML = h;
@@ -1821,6 +1839,7 @@ function renderCart() {
   if (!t.count) { $('cart').innerHTML = '<div class="empty"><div class="big">🛒</div>В корзине пока пусто<br><button class="btn primary" onclick="nav(\'menu\')">Перейти в меню</button></div>'; renderChrome(); return; }
   const rows = Object.keys(cart).map(id => { const i = itemsById[id]; return '<div class="crow"><div class="crow-img">' + imgOr(i) + '</div><div class="crow-info"><div class="crow-name">' + esc(i.name) + '</div><div class="crow-price">' + money(i.price * cart[id]) + '</div></div><span class="stepper"><button onclick="decItem(\'' + id + '\')" aria-label="Меньше">−</button><span>' + cart[id] + '</span><button onclick="addItem(\'' + id + '\')" aria-label="Больше">+</button></span></div>'; }).join('');
   let hints = '';
+  const brc = branch(); if (brc) hints += '<div class="hint ok" style="display:flex;align-items:center;gap:8px"><span style="flex:1">📍 Заказ в ресторан: <b>' + esc(brc.city) + '</b></span><button class="btn ghost" style="padding:6px 12px;min-height:0" onclick="cityPick(true)">Сменить</button></div>';
   if (!venue.is_open) hints += '<div class="hint warn">Сейчас кафе не принимает заказы. Загляните позже 🙏</div>';
   else if (venue.open_now === false) hints += '<div class="hint warn">🌙 Сейчас закрыто. Принимаем заказы с ' + esc(venue.open_time) + ' до ' + esc(venue.close_time) + ' — корзина сохранится.</div>';
   if (t.freeUsed) hints += '<div class="hint ok">🎁 Доставка бесплатно — бонус за приглашённого друга</div>';
@@ -1838,6 +1857,26 @@ function clearCart() { const ids = Object.keys(cart); cart = {}; store.set(LS_CA
 
 // ---------- per-venue UI switches (cafe_venues.ui) ----------
 const UI = () => (venue && venue.ui) || {};
+// ---------- branches: ui.branches = [{city, address, phone, map_url, hours}] — the guest picks a city first ----------
+const LS_CITY = 'cafe_city_' + VENUE;
+const BRANCHES = () => Array.isArray(UI().branches) ? UI().branches.filter(b => b && b.city) : [];
+function branch() { const bs = BRANCHES(); if (bs.length < 2) return null; const c = store.get(LS_CITY, null); return bs.find(b => b.city === c) || null; }
+function cityPick(force) {
+  const bs = BRANCHES(); if (bs.length < 2) return;
+  if (!force && branch()) return;
+  let el = document.getElementById('city-pick');
+  if (!el) { el = document.createElement('div'); el.id = 'city-pick'; document.body.appendChild(el); }
+  el.innerHTML = '<div class="cp-box"><div class="cp-k">' + esc(venue.name) + '</div><h2>В каком городе заказать еду?</h2><p>Меню и цены одинаковые. Заказ приготовит ресторан в выбранном городе.</p>' +
+    bs.map((b, i) => '<button class="cp-b" onclick="setCity(' + i + ')"><b>' + esc(b.city) + '</b>' + (b.address ? '<span>' + esc(b.address) + '</span>' : '') + '</button>').join('') + '</div>';
+  el.hidden = false;
+}
+function setCity(i) {
+  const b = BRANCHES()[i]; if (!b) return;
+  store.set(LS_CITY, b.city);
+  const el = document.getElementById('city-pick'); if (el) el.hidden = true;
+  try { tg && tgv('6.1') && tg.HapticFeedback.selectionChanged(); } catch (e) {}
+  renderHome(); if (current === 'cart') renderCart(); toast('📍 ' + b.city);
+}
 const CONTACTS = { phone: ['f-phone', 'Телефон', 'tel'], whatsapp: ['f-wa', 'WhatsApp', 'tel'], zalo: ['f-zalo', 'Zalo', 'tel'] };
 function applyUi() {
   const ui = UI();
@@ -1984,12 +2023,14 @@ async function submitOrder() {
   if (name.length < 2) { $('f-name').classList.add('err'); return showErr(ERRORS.name_required); }
   const cx = contactsData();
   if (cx.main.replace(/[^0-9]/g, '').length < 8) { ['f-phone', 'f-wa', 'f-zalo'].forEach(id => $(id) && $(id).classList.add('err')); return showErr($('contacts-box') ? 'Укажите WhatsApp, телефон или Zalo — хотя бы один номер.' : ERRORS.phone_required); }
-  const userComment = $('f-comment').value.trim();
+  if (BRANCHES().length > 1 && !branch()) { cityPick(true); return showErr('Выберите город: ' + BRANCHES().map(b => b.city).join(' или ') + '.'); }
+  const brs = branch();
+  const userComment = (brs ? '🏙 Город: ' + brs.city + ($('f-comment').value.trim() ? '\n' : '') : '') + $('f-comment').value.trim();
   const change = parseInt(($('f-change').value || '').replace(/\D/g, ''), 10);
   const payload = {
     p_venue: VENUE, p_items: Object.keys(cart).map(id => ({ id, qty: cart[id] })),
     p_order_type: form.type, p_customer_name: name, p_phone: cx.main, p_payment_method: form.pay,
-    p_address: form.type === 'delivery' ? address : null, p_address_note: form.type === 'delivery' ? $('f-note').value.trim() : null,
+    p_address: form.type === 'delivery' ? (brs ? brs.city + ': ' : '') + address : null, p_address_note: form.type === 'delivery' ? $('f-note').value.trim() : null,
     p_lat: form.type === 'delivery' ? form.lat : null, p_lng: form.type === 'delivery' ? form.lng : null,
     p_change_from: (form.pay === 'cash' && change) ? change : null,
     p_comment: (cx.note ? '📱 ' + cx.note + (userComment ? '\n' + userComment : '') : userComment) || null,
