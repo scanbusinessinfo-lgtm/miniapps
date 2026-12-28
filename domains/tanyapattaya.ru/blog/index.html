@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Блог о Таиланде — Tanya Pattaya</title>
+<meta name="description" content="Блог Тани Паттайя о настоящем Таиланде: пляжи и острова, природа, еда, Бангкок, полезные советы туристам и новости.">
+<meta property="og:title" content="Блог о Таиланде — Tanya Pattaya">
+<meta property="og:description" content="Полезные статьи о путешествиях по Таиланду: острова, культура, еда, лайфхаки и личные наблюдения.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../img/blog/blog-intro.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Блог Tanya Pattaya — тот же язык, что у главной: лазурь, глубокий океан, коралл, стекло поверх фото */
+:root{--sky:#1f7ae0;--sky2:#4aa8ff;--deep:#0a2a4a;--deep2:#0f3b66;--coral:#ff6b4a;--wa:#25d366;--bg:#f3f7fc;--card:#fff;--ink:#0d1b2a;--mut:#5b6b7d;--line:#e3ebf5;--r:20px;--sh:0 10px 30px rgba(10,42,74,.10)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(56px,7vw,96px) 0}
+.kick{display:block;color:var(--sky);font-weight:700;font-size:14px;margin-bottom:6px}
+h1,h2{line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}
+.b-sky{background:linear-gradient(135deg,var(--sky),#3b8ff0);color:#fff;box-shadow:0 8px 20px rgba(31,122,224,.35)}
+.b-wa{background:var(--wa);color:#fff}
+.b-tg{background:#2aa3e0;color:#fff}
+.b-glass{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.b-line{background:#fff;color:var(--sky);border:1.5px solid #cfe0f5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:50;background:rgba(10,42,74,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo b{font:700 30px/1 Caveat,cursive}
+.logo span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ffb347,var(--coral));font-size:20px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:10px;opacity:.9}
+.nav a:hover,.nav a[aria-current]{background:rgba(255,255,255,.14);opacity:1}
+.top .btn{min-height:42px;padding:0 16px;font-size:14px}
+.burger{display:none;margin-left:auto;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:12px;width:44px;height:44px;cursor:pointer;font-size:20px}
+@media(max-width:1020px){.nav{display:none;position:absolute;top:68px;left:12px;right:12px;flex-direction:column;background:var(--deep);border-radius:16px;padding:10px}.nav.open{display:flex}.burger{display:grid;place-items:center}.top .b-wa{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Tanya Pattaya — на главную"><span aria-hidden="true">🌴</span><b>Tanya Pattaya</b></a>
+    <nav class="nav" id="nav">
+      <a href="../#about">Обо мне</a><a href="../#author">Авторские туры</a><a href="../#packs">Пакеты</a><a href="../#catalog">Экскурсии</a><a href="../#abroad">Соседние страны</a><a href="../#shows">Шоу</a><a href="../#transfer">Трансфер</a><a href="./" aria-current="page">Блог</a>
+    </nav>
+    <a class="btn b-wa" href="https://wa.me/79247289727" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<style>
+.bhero{position:relative;color:#fff;overflow:hidden;background:var(--deep) url('../img/blog/blog-intro.webp') center 35%/cover}
+.bhero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,30,58,.88) 0%,rgba(6,30,58,.55) 55%,rgba(6,30,58,.2))}
+.bhero .wrap{position:relative;z-index:2;padding-top:clamp(60px,9vw,120px);padding-bottom:clamp(60px,9vw,120px)}
+.bhero h1{font-size:clamp(36px,5.5vw,60px);margin:0 0 16px;max-width:760px}
+.bhero p{font-size:clamp(16px,1.6vw,19px);max-width:600px;margin:0 0 12px;color:#e3eef9}
+.bhero .sig{font:700 28px/1 Caveat,cursive;color:#ffc09f;margin-top:18px}
+</style>
+<section class="bhero" id="bhero">
+  <div class="wrap">
+    <span class="kick" style="color:#8fc8ff">Блог Тани</span>
+    <h1>Настоящий Таиланд — живой, яркий, вкусный</h1>
+    <p>Этот блог — место, где мы делимся реальным Таиландом. Не тем, который показывают в рекламных буклетах, а настоящим — живым, ярким, вкусным и иногда неожиданным.</p>
+    <p>Здесь вы найдёте полезные статьи о путешествиях по Таиланду, экскурсиях, островах, культуре, еде, лайфхаках для туристов и личных наблюдениях из жизни в стране. Мы пишем просто и честно — так, как рассказали бы друзьям.</p>
+    <div class="sig">— Таня ♡</div>
+  </div>
+</section>
+
+<style>
+.rub{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 18px;scrollbar-width:thin}
+.rub button{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:0 18px;height:44px;font:600 14px Manrope,sans-serif;cursor:pointer;white-space:nowrap}
+.rub button[aria-pressed=true]{background:var(--sky);color:#fff;border-color:var(--sky)}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pc{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid #edf2f8;box-shadow:0 6px 18px rgba(10,42,74,.07);text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.pc .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#1f7ae0,#0a2a4a)}
+.pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc .ph .ph0{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.25),transparent 55%)}
+.pc .rb{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:var(--deep);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.pc .bd{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc h2{font-size:20px;line-height:1.2;margin:0}
+.pc p{margin:0;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pc .more{margin-top:auto;padding-top:6px;color:var(--sky);font-weight:700;font-size:14px}
+.pc.big{grid-column:span 2;flex-direction:row}
+.pc.big .ph{aspect-ratio:auto;flex:1.2;min-height:320px}
+.pc.big .bd{flex:1;justify-content:center;padding:28px}
+.pc.big h2{font-size:clamp(24px,2.4vw,32px)}
+@media(max-width:980px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.pc.big{grid-column:1/-1}}
+@media(max-width:620px){.posts{grid-template-columns:1fr}.pc.big{flex-direction:column}.pc.big .ph{min-height:0;aspect-ratio:16/10}.pc.big .bd{padding:16px 18px 20px}}
+.empty{padding:40px;text-align:center;color:var(--mut);background:#fff;border-radius:20px}
+</style>
+<main id="list" class="band">
+  <div class="wrap">
+    <div class="rub" id="rub" aria-label="Рубрики"></div>
+    <div class="posts" id="posts"><a class="pc" href="?p=pervye-shagi-v-tailande"><div class="ph"><img src="../img/blog/blog-intro.webp" alt="Вы уже в Таиланде? Первые шаги после прилёта" loading="lazy"><span class="rb">Полезное</span></div><div class="bd"><h2>Вы уже в Таиланде? Первые шаги после прилёта</h2><p>Где поменять деньги, как подключить местную SIM-карту и как добраться из аэропорта до отеля.</p><span class="more">Читать →</span></div></a><a class="pc" href="?p=plyazhi-samui"><div class="ph"><span class="rb">Острова и пляжи</span></div><div class="bd"><h2>Пляжи Самуи: какой выбрать</h2><p>На Самуи больше десятка пляжей, и у каждого свой характер. Короткий разбор популярных пляжей острова — что это за место и кому подойдёт.</p><span class="more">Читать →</span></div></a><a class="pc" href="?p=zakaty-v-tailande"><div class="ph"><img src="../img/blog/sunset-1.webp" alt="Закаты в Таиланде" loading="lazy"><span class="rb">Впечатления</span></div><div class="bd"><h2>Закаты в Таиланде</h2><p>Закаты в Таиланде — это не просто красивое завершение дня. Это отдельный ритуал, ради которого хочется замедлиться, выключить телефон и просто дышать.</p><span class="more">Читать →</span></div></a><a class="pc" href="?p=krabi-tolko-po-vode"><div class="ph"><span class="rb">Острова и пляжи</span></div><div class="bd"><h2>Четыре места Краби, куда можно добраться только по воде</h2><p>Есть несколько точек, куда не ведут дороги: скалы или море отрезают их от материка, поэтому попасть туда можно только на лодке.</p><span class="more">Читать →</span></div></a><a class="pc" href="?p=kao-sok"><div class="ph"><span class="rb">Природа</span></div><div class="bd"><h2>Национальный парк Као Сок</h2><p>Плавучие бунгало на озере Чео Лан, джунгли старше амазонских, дикие слоны, гиббоны, пещеры и водопады.</p><span class="more">Читать →</span></div></a><a class="pc" href="?p=fruktovye-rynki"><div class="ph"><span class="rb">Еда</span></div><div class="bd"><h2>Тайские фруктовые рынки: плоды, о которых туристы почти не знают</h2><p>Манго, папайю и драконий фрукт найти легко. Но если пройти чуть дальше по рядам, попадаются плоды, о которых туристы почти не знают.</p><span class="more">Читать →</span></div></a><a class="pc" href="?p=vecherniy-bangkok"><div class="ph"><span class="rb">Бангкок</span></div><div class="bd"><h2>Вечерний Бангкок с высоты: Hanuman Cinema</h2><p>Ресторан на крыше Akara Sky Hanuman с тайской кухней, шоу и огромной статуей Ханумана.</p><span class="more">Читать →</span></div></a><a class="pc" href="?p=leopard-kaeng-krachan"><div class="ph"><img src="../img/blog/leopard.webp" alt="В национальном парке Каенг Крачан замечен леопард 🐆" loading="lazy"><span class="rb">Новости</span></div><div class="bd"><h2>В национальном парке Каенг Крачан замечен леопард 🐆</h2><p>Директор парка подтвердил: фотографии сделаны 15 марта недалеко от лагеря Бан Кранг.</p><span class="more">Читать →</span></div></a><a class="pc" href="?p=sup-iz-krasnyh-muravev"><div class="ph"><span class="rb">Еда</span></div><div class="bd"><h2>А вы знали? Суп из красных муравьёв</h2><p>Для тайцев это не экзотика, а обычное деревенское угощение — питательное, лёгкое и с характерным кисловатым вкусом.</p><span class="more">Читать →</span></div></a><a class="pc" href="?p=zagranpasport-nyuansy"><div class="ph"><img src="../img/blog/passport.webp" alt="Подача заявления на загранпаспорт: важные нюансы" loading="lazy"><span class="rb">Документы</span></div><div class="bd"><h2>Подача заявления на загранпаспорт: важные нюансы</h2><p>Где подавать документы, сколько ждать, как проверить статус и что делать, если заявление вернули или приостановили.</p><span class="more">Читать →</span></div></a><a class="pc" href="?p=antikrizisnye-mery-turizm"><div class="ph"><img src="../img/blog/tourism.webp" alt="Власти Таиланда готовят антикризисные меры для туризма" loading="lazy"><span class="rb">Новости</span></div><div class="bd"><h2>Власти Таиланда готовят антикризисные меры для туризма</h2><p>Субсидии чартерам, стимулы для дальних рейсов и возможные бесплатные внутренние перелёты для иностранных туристов.</p><span class="more">Читать →</span></div></a></div>
+  </div>
+</main>
+
+<style>
+.art{display:none}
+body.reading .art{display:block}body.reading #list,body.reading #bhero{display:none}
+.ahead{position:relative;color:#fff;background:var(--deep);overflow:hidden}
+.ahead .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55}
+.ahead::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,30,58,.35),rgba(6,30,58,.9))}
+.ahead .wrap{position:relative;z-index:2;padding-top:clamp(56px,8vw,110px);padding-bottom:clamp(36px,5vw,60px);max-width:900px}
+.ahead a.back{color:#cfe3ff;font-weight:700;font-size:14px;text-decoration:none}
+.ahead .rb{display:inline-block;margin:22px 0 10px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.ahead h1{font-size:clamp(30px,4.6vw,50px);margin:0}
+.ahead .dt{margin-top:12px;color:#cfe3ff;font-size:14px}
+.abody{max-width:760px;margin:0 auto;padding:clamp(32px,5vw,56px) max(4vw,16px) 0;font-size:17px;line-height:1.7;color:#22364a}
+.abody h2{font-size:clamp(22px,2.6vw,28px);color:var(--ink);margin:36px 0 10px}
+.abody p{margin:0 0 16px}
+.abody ul{margin:0 0 18px;padding-left:22px}.abody li{margin:6px 0}
+.abody a{color:var(--sky);font-weight:600}
+.abody figure{margin:24px 0}.abody figure img{width:100%;max-height:78vh;object-fit:cover;border-radius:18px;box-shadow:var(--sh);cursor:zoom-in}
+.agal{max-width:1000px;margin:24px auto 0;padding:0 max(4vw,16px);display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.agal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;cursor:zoom-in}
+.acta{max-width:760px;margin:40px auto 0;padding:0 max(4vw,16px)}
+.acta .box{border-radius:22px;padding:24px;background:linear-gradient(135deg,var(--deep),var(--deep2));color:#fff;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.acta h3{margin:0;font-size:22px}.acta p{margin:4px 0 0;color:#c9dbee;font-size:15px}
+.acta .bt{display:flex;gap:10px;flex-wrap:wrap}
+.other{padding-top:clamp(48px,6vw,80px)}
+.other h2{font-size:clamp(26px,3vw,36px);margin:0 0 20px}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(5,15,30,.9);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.open{display:flex}.lb img{max-width:100%;max-height:92svh;border-radius:12px}
+.lb button{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:24px;cursor:pointer}
+</style>
+<article class="art" id="art" aria-live="polite">
+  <header class="ahead"><div class="bg" id="aBg"></div><div class="wrap"><a class="back" href="./">← Все статьи блога</a><div><span class="rb" id="aRub"></span></div><h1 id="aTitle"></h1><div class="dt" id="aDate"></div></div></header>
+  <div class="abody" id="aBody"></div>
+  <div class="agal" id="aGal"></div>
+  <div class="acta"><div class="box"><div><h3>Хотите увидеть это своими глазами?</h3><p>Подберу экскурсию или авторский тур — напишите Тане.</p></div><div class="bt"><a class="btn b-wa" id="aWa" href="https://wa.me/79247289727" target="_blank" rel="noopener">WhatsApp</a><a class="btn b-glass" href="../#author">Авторские туры</a></div></div></div>
+  <section class="other wrap band" style="padding-bottom:0"><h2>Ещё в блоге</h2><div class="posts" id="aOther"></div></section>
+</article>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Фото"><button type="button" id="lbX" aria-label="Закрыть">×</button><img id="lbImg" alt=""></div>
+
+<style>
+.cta{margin-top:clamp(56px,7vw,96px);background:linear-gradient(135deg,var(--deep),#12497c);color:#fff}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.cta h2{font-size:clamp(26px,3.6vw,40px);margin:0}
+.cta p{margin:8px 0 0;color:#dbe7f3}
+.cta .bt{display:flex;gap:12px;flex-wrap:wrap}
+footer{background:#071d33;color:#9fb4c9;font-size:14px;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer a{color:#cfe0f2;text-decoration:none}
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.45);color:#fff;font-size:26px;text-decoration:none}
+</style>
+<section class="band cta">
+  <div class="wrap">
+    <div><h2>Ваш Таиланд уже ждёт</h2><p>WhatsApp: +7 (924) 728-97-27 · Telegram: @Tasha26merculova</p></div>
+    <div class="bt"><a class="btn b-wa" href="https://wa.me/79247289727" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn b-tg" href="https://t.me/Tasha26merculova" target="_blank" rel="noopener">Telegram</a><a class="btn b-glass" href="https://t.me/tanyapattaya" target="_blank" rel="noopener">Канал в Telegram</a></div>
+  </div>
+</section>
+<footer><div class="wrap"><a class="logo" href="../"><b style="color:#fff;font:700 26px/1 Caveat,cursive">Tanya Pattaya</b></a><span>Экскурсии и авторские туры по Таиланду из Паттайи</span><span><a href="../">Главная</a> · <a href="./">Блог</a> · <a href="https://wa.me/79247289727">WhatsApp</a></span><span>© <span id="yr">2026</span> Tanya Pattaya</span></div></footer>
+<a class="fab" href="https://wa.me/79247289727" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">✆</a>
+
+<script id="data" type="application/json">[{"slug":"pervye-shagi-v-tailande","title":"Вы уже в Таиланде? Первые шаги после прилёта","rubric":"Полезное","excerpt":"Где поменять деньги, как подключить местную SIM-карту и как добраться из аэропорта до отеля.","body":"Начните с решения базовых потребностей.\n\n## Разменяйте деньги — тайский бат\nПрямо в аэропорту есть обменники: разменяйте небольшую сумму, чтобы заплатить за такси или автобус. В основном наши туристы меняют деньги у соотечественников, которые живут в Паттайе, — такие обменники обычно находятся в Telegram-группах.\n\nОсторожно, есть мошенники! Поэтому ищите обменник, который рекламируется в основных Telegram-каналах Паттайи или других курортных зон (например, Пхукета).\n\n## Зарегистрируйте SIM-карту\nВ аэропорту есть стойки подключения SIM-карт местных операторов — для оформления понадобится паспорт. Если не хотите переплачивать, купите SIM-карту в самой известной сети супермаркетов 7-Eleven («севен элевен»). Средняя стоимость — от 199 тайских бат.\n\n## Как добраться до отеля\nЕсть 2 варианта:\n- Автобус — самый бюджетный: билет до 200 бат.\n- Такси — можно вызвать самим через приложение Bolt, это местный агрегатор такси. Просто скачайте его из магазина приложений. Средняя цена, например, до Паттайи — 1400–2000 бат.\n\nА если хочется, чтобы вас встретили с табличкой и довезли без хлопот, — закажите [трансфер из аэропорта](../#transfer).","images":["img/blog/blog-intro.webp"],"published_at":null},{"slug":"plyazhi-samui","title":"Пляжи Самуи: какой выбрать","rubric":"Острова и пляжи","excerpt":"На Самуи больше десятка пляжей, и у каждого свой характер. Короткий разбор популярных пляжей острова — что это за место и кому подойдёт.","body":"На Самуи больше десятка пляжей — и каждый со своим характером. Где-то шумно и активно, где-то почти никого и слышно только море, а где-то красиво, но не всегда удобно для купания.\n\nЭто короткий разбор популярных пляжей острова — что это за место и кому подойдёт.\n\n## Бан Тай (Ban Tai)\nСпокойный пляж с белым песком и чистой водой, где глубина нарастает постепенно и хорошо подходит для купания. Пляж тише, чем Чавенг или Ламай: здесь меньше туристов и больше места для прогулок.\n\n📍 [Бан Тай на карте](https://maps.app.goo.gl/xJQg1WFUX9rJRNEFA)\n\n## Чавенг (Chaweng Beach)\nСамый известный и протяжённый пляж Самуи — широкая береговая линия белого песка и тёплая вода. Это центр пляжной жизни: масса кафе, баров, водных развлечений и ночных клубов. Сюда едут за активным отдыхом и развлечениями, но из-за большого наплыва людей может быть многолюдно.\n\n📍 [Чавенг на карте](https://maps.app.goo.gl/jnoXn6qiNsbR9rZv6)\n\n## Лаем Яй (Laem Yai)\nМеньше известен по привычным туристическим спискам, но это менее застроенный район с более спокойной атмосферой и видами на открытое море и закаты. Многие путешественники называют такие места идеальными для пикников и тишины вдали от тусовки.\n\n📍 [Лаем Яй на карте](https://maps.app.goo.gl/thcJJt4N3ZoMrLaC9)\n\n## Ко Мадсум — Pig Island\nНебольшой остров рядом с Самуи, куда часто организуют прогулки на лодке. Он известен пляжами с поросятами, которые гуляют прямо у воды, — необычное зрелище для туристов. Инфраструктуры на острове мало, приезжать стоит утром, чтобы избежать толп.\n\n📍 [Ко Мадсум на карте](https://maps.app.goo.gl/CfaWQRg4Ur1k4Nbh7)\n\n## W Beach\nУчасток береговой линии при отеле, где песок и вода выглядят очень ухоженно. Пляж ощущается более приватным и спокойным по сравнению с большими публичными пляжами. Часто сюда приходят гости отеля, но можно приехать и просто на день.\n\n📍 [W Beach на карте](https://maps.app.goo.gl/eGSEufZyZ8j7uG2m6)\n\n## Чавенг Ной (Chaweng Noi)\nБолее тихий и спокойный сосед Чавенга: узкая береговая линия, прозрачная вода и менее развитая инфраструктура. Удобный вариант, если хочется классического пляжного дня без громкой музыки и толп отдыхающих.\n\n📍 [Чавенг Ной на карте](https://maps.app.goo.gl/EV3736fFR2SRJTgdA)\n\n## Crystal Bay / Silver Beach\nНебольшая живописная бухта между Чавенгом и Ламаем с белым песком, чистым морем и зелёными холмами вокруг. Место хорошо подходит для плавания, снорклинга и фото с природой как на открытке. Благодаря компактности здесь обычно тише, чем на крупных пляжах.\n\n📍 [Crystal Bay на карте](https://maps.app.goo.gl/9pNzBt1VisgdsvNE6)\n\n## Ламай (Lamai Beach)\nВторой по известности пляж после Чавенга: длинная линия песка с кафе, ресторанами и водными развлечениями. Ближе к центру вода глубокая, вокруг массажные лавки, бары и ночные заведения — хороший выбор для туристов, которые хотят сочетать пляжный день с вечерней жизнью.\n\n📍 [Ламай на карте](https://maps.app.goo.gl/y4RYtJc2WNtmUKtd6)","images":[],"published_at":null},{"slug":"zakaty-v-tailande","title":"Закаты в Таиланде","rubric":"Впечатления","excerpt":"Закаты в Таиланде — это не просто красивое завершение дня. Это отдельный ритуал, ради которого хочется замедлиться, выключить телефон и просто дышать.","body":"Закаты в Таиланде — это не просто красивое завершение дня. Это отдельный ритуал, почти священное действо, ради которого хочется замедлиться, выключить телефон и просто дышать.\n\nТайские закаты — не пафосные. Они искренние.\n\nТы можешь сидеть на песке с бутылкой воды из 7-Eleven, в шортах и с растрёпанными волосами — и чувствовать себя самым богатым человеком на земле.\n\nСолнце медленно уходит за горизонт, небо темнеет, появляются первые огни лодок, и мир будто делает глубокий вдох.\n\nИ каждый вечер кажется, что этот — самый красивый. А потом наступает следующий… и он ещё прекраснее.\n\n![](img/blog/sunset-2.webp)\n\n![](img/blog/sunset-5.webp)\n\n![](img/blog/sunset-7.webp)","images":["img/blog/sunset-1.webp","img/blog/sunset-2.webp","img/blog/sunset-3.webp","img/blog/sunset-4.webp","img/blog/sunset-5.webp","img/blog/sunset-6.webp","img/blog/sunset-7.webp","img/blog/sunset-8.webp"],"published_at":null},{"slug":"krabi-tolko-po-vode","title":"Четыре места Краби, куда можно добраться только по воде","rubric":"Острова и пляжи","excerpt":"Есть несколько точек, куда не ведут дороги: скалы или море отрезают их от материка, поэтому попасть туда можно только на лодке.","body":"Есть несколько точек, куда не ведут дороги. Скалы или море отрезают их от материка, поэтому попасть туда можно только на лодке.\n\n## Phra Nang Beach (полуостров Рейли)\nПляж на полуострове Рейли. По суше сюда дороги нет: полуостров окружён известняковыми скалами и морем.\n\n📍 [Phra Nang Beach на карте](https://maps.app.goo.gl/uPyPL1MxN4qbhVDo6)\n\n## Koh Tup (остров Туб)\nВо время отлива появляется песчаная коса, по которой можно пройти к соседним островам. Место известно прозрачной водой и мелкими лагунами.\n\n📍 [Koh Tup на карте](https://maps.app.goo.gl/6f3XJiGW4aitBBBp9)\n\n## Koh Poda\nОстров с длинным песчаным пляжем и высокой известняковой скалой у берега.\n\n📍 [Koh Poda на карте](https://maps.app.goo.gl/LcNYvZQXX9Yo3ZqL8)\n\n## Chicken Island (Koh Kai)\nНазвание получил из-за скалы, напоминающей голову курицы. Вокруг острова прозрачная вода и хорошие места для снорклинга.\n\n📍 [Chicken Island на карте](https://maps.app.goo.gl/9fDTJmbEfpF4mvWg8)\n\nВсе эти места считаются одними из самых красивых уголков побережья Краби.","images":[],"published_at":null},{"slug":"kao-sok","title":"Национальный парк Као Сок","rubric":"Природа","excerpt":"Плавучие бунгало на озере Чео Лан, джунгли старше амазонских, дикие слоны, гиббоны, пещеры и водопады.","body":"## Основные достопримечательности\n\n**Озеро Чео Лан (Cheow Lan Lake).** Искусственное водохранилище, окружённое отвесными карстовыми горами. Главная «фишка» — проживание в плавучих бунгало (рафтхаусах), где можно проснуться под звуки джунглей и сразу прыгнуть в воду.\n\n**Древние джунгли.** Считается, что лес Као Сока старше амазонских джунглей. Здесь можно увидеть редкую раффлезию — самый большой цветок в мире (цветёт с декабря по март).\n\n**Дикая природа.** В парке обитают дикие слоны, гиббоны, макаки, лангуры и множество экзотических птиц.\n\n**Пещеры и водопады.** Популярны экскурсии в пещеры со сталактитами (например, Коралловая пещера или пещера Нам Талу) и трекинг к многочисленным водопадам.","images":[],"published_at":null},{"slug":"fruktovye-rynki","title":"Тайские фруктовые рынки: плоды, о которых туристы почти не знают","rubric":"Еда","excerpt":"Манго, папайю и драконий фрукт найти легко. Но если пройти чуть дальше по рядам, попадаются плоды, о которых туристы почти не знают.","body":"На тайских рынках легко найти манго, папайю и драконий фрукт. Но если пройти чуть дальше по рядам, иногда попадаются плоды, о которых туристы почти не знают. Многие из них появляются лишь на короткий сезон или используются в местной кухне, поэтому на прилавках встречаются не так часто.\n\n## 🥭 Мапранг (maprang, marian plum)\nНебольшие жёлтые плоды, похожие на мини-манго. Мякоть сочная, сладко-кислая. В Таиланде их часто едят с солью, сахаром и чили. Сезон короткий — обычно конец зимы и начало весны.\n\n## ⭐️ Карамбола (star fruit)\nЕсли разрезать плод поперёк, получается аккуратная звезда. Вкус освежающий, сладко-кислый. Карамболу едят свежей или добавляют в салаты и напитки.\n\n## 🟡 Сантол (santol)\nКруглый плод с толстой кожурой и мягкими дольками внутри. Мякоть слегка сладкая, с кислинкой. Его едят свежим или используют в тайских салатах.\n\n## 🟤 Салак (snake fruit)\nПлод с чешуйчатой кожурой, напоминающей змеиную. Внутри плотные дольки с кисло-сладким вкусом и лёгкой терпкостью.\n\n## 🥭 Амбарелла (makok farang, hog plum)\nЗелёный плод с плотной косточкой внутри. Молодые плоды довольно кислые, поэтому их режут ломтиками и едят с солью и чили.\n\n## 🍠 Хлебное дерево (breadfruit)\nКрупный плод, который чаще используют как овощ: его жарят, запекают или добавляют в блюда. После приготовления вкус напоминает картофель.\n\n## 🥛 Звёздное яблоко (star apple)\nЕсли разрезать плод поперёк, внутри появляется рисунок в форме звезды. Мякоть мягкая, сладкая и слегка желеобразная. Обычно его просто едят ложкой.\n\n## ❤️ Гак (gac)\nЯрко-оранжевый плод с мягкими шипами. Как обычный фрукт его почти не едят — мякоть используют для окраски блюд, например красного клейкого риса.\n\n## 🍮 Саподилла (lamut)\nСнаружи плод похож на небольшую картофелину. Внутри мягкая сладкая мякоть со вкусом карамели и груши.\n\n## 🟢 Восковое яблоко (chomphu)\nПлод в форме маленького колокольчика. Мякоть очень сочная и хрустящая, вкус лёгкий и освежающий. Его часто едят охлаждённым.\n\nТакие плоды встречаются не на каждом рынке и обычно появляются лишь на короткий сезон. Поэтому прогулка по фруктовым рядам в Таиланде иногда превращается в маленькое приключение.","images":[],"published_at":null},{"slug":"vecherniy-bangkok","title":"Вечерний Бангкок с высоты: Hanuman Cinema","rubric":"Бангкок","excerpt":"Ресторан на крыше Akara Sky Hanuman с тайской кухней, шоу и огромной статуей Ханумана.","body":"Если хочется посмотреть на вечерний Бангкок с высоты, стоит заглянуть в Hanuman Cinema.\n\nЭто ресторан на крыше комплекса Akara Sky Hanuman с тайской кухней, шоу и огромной статуей Ханумана в центре пространства.\n\n📍 [Ресторан Hanuman Cinema на карте](https://maps.app.goo.gl/s8TafQoMR3Egt3vP9)\n\nА познакомиться с вечерней столицей вместе с гидом можно на [экскурсии «Вечерний Бангкок»](../#catalog).","images":[],"published_at":null},{"slug":"leopard-kaeng-krachan","title":"В национальном парке Каенг Крачан замечен леопард 🐆","rubric":"Новости","excerpt":"Директор парка подтвердил: фотографии сделаны 15 марта недалеко от лагеря Бан Кранг.","body":"В национальном парке Каенг Крачан замечен леопард 🐆\n\nДиректор парка, господин Монгкол Чайяпхакди, подтвердил, что фотографии сделаны около 14:00 15 марта недалеко от лагеря Бан Кранг 📷\n\nЛеопард мог охотиться неподалёку на обитающих в этой местности южных очковых лангуров 🐒\n\nПри виде диких животных держитесь на безопасном расстоянии. Водителям — останавливаться подальше от животного, не шуметь и ни в коем случае не пытаться его кормить!","images":["img/blog/leopard.webp"],"published_at":null},{"slug":"sup-iz-krasnyh-muravev","title":"А вы знали? Суп из красных муравьёв","rubric":"Еда","excerpt":"Для тайцев это не экзотика, а обычное деревенское угощение — питательное, лёгкое и с характерным кисловатым вкусом.","body":"В Таиланде можно встретить весьма необычные кулинарные традиции. Например, целое гнездо красных муравьёв вместе с яйцами добавляют в суп.\n\nДля тайцев это не экзотика, а обычное деревенское угощение. Суп из красных муравьёв считается питательным: в нём много белка и микроэлементов, он остаётся лёгким по калорийности и имеет характерный кисловатый вкус. Такое блюдо едят как источник энергии и полезных веществ, особенно в сельских районах.\n\nБольше таких историй — в [Telegram-канале Тани](https://t.me/tanyapattaya).","images":[],"published_at":null},{"slug":"zagranpasport-nyuansy","title":"Подача заявления на загранпаспорт: важные нюансы","rubric":"Документы","excerpt":"Где подавать документы, сколько ждать, как проверить статус и что делать, если заявление вернули или приостановили.","body":"При оформлении загранпаспорта есть несколько деталей, о которых многие узнают уже в процессе подачи заявления. Разобрали основные моменты: где подавать документы, как проверить статус и что делать, если заявление вернули или приостановили.\n\n## Где подавать заявление\nПодать заявление можно в любом подразделении МВД по вопросам миграции. Но правила зависят от регистрации и типа паспорта.\n\n- Загранпаспорт старого образца удобно оформлять через «Госуслуги». При подаче нужно выбрать регион получения и конкретное подразделение МВД из списка.\n- Если нужного отделения в списке нет, стоит обратиться в территориальный орган МВД своего региона.\n- Загранпаспорт нового образца (биометрический) оформляется иначе: при наличии постоянной регистрации — в подразделении по месту прописки; если вы живёте не по месту регистрации и временной регистрации нет — по фактическому адресу пребывания.\n\n## Сроки изготовления\nСрок зависит от того, совпадает ли место подачи заявления с регионом постоянной регистрации.\n\n- до 1 месяца — если оформляете по месту прописки;\n- до 3 месяцев — если регион подачи отличается, нет постоянной регистрации или есть доступ к гостайне.\n\nОтсчёт срока начинается с момента, когда заявление получает статус «Принято».\n\n## Можно ли изменить уже поданное заявление\nИсправить или дополнить уже отправленное заявление нельзя. Если обнаружена ошибка, нужно:\n\n- отменить текущее заявление в личном кабинете «Госуслуг»;\n- подать новое с корректными данными.\n\nЕсли кнопка отмены недоступна (это зависит от стадии рассмотрения), необходимо обратиться в подразделение МВД, куда было направлено заявление.\n\n## Как проверить статус заявления\nЕсли документы подавались через «Госуслуги», статус можно увидеть в разделе «Заявления» личного кабинета. Там отображается текущий этап рассмотрения и история изменений. Для биометрических паспортов в этом же разделе доступна переписка с ведомством.\n\nЕсли документы подавались лично, узнать статус можно в том подразделении МВД, куда подавалось заявление, либо через сервис проверки готовности на сайте МВД.\n\n## Почему заявление могут вернуть\nЧаще всего заявление возвращают из-за:\n\n- неподходящего фото;\n- ошибок или неполных данных в анкете;\n- неточностей в трудовой деятельности за последние 10 лет;\n- указания недействительных документов;\n- технических ошибок при отправке.\n\nВ таком случае нужно исправить замечания и подать новое заявление. Если вы считаете возврат необоснованным, решение можно обжаловать через «Госуслуги» или в подразделении МВД.\n\n## Если оформление приостановили\nПосле подачи заявления МВД может пригласить заявителя для личной явки. Если не прийти в течение 15 дней, рассмотрение заявления приостанавливается.\n\nОднако процедуру не придётся начинать заново сразу: прийти в подразделение можно в течение 6 месяцев после подачи заявления — без повторной оплаты пошлины.\n\nЕсли этот срок пропущен, заявление прекращают рассматривать, документы отправляют в архив — и процедуру придётся проходить заново.","images":["img/blog/passport.webp"],"published_at":null},{"slug":"antikrizisnye-mery-turizm","title":"Власти Таиланда готовят антикризисные меры для туризма","rubric":"Новости","excerpt":"Субсидии чартерам, стимулы для дальних рейсов и возможные бесплатные внутренние перелёты для иностранных туристов.","body":"По информации Tourism Authority of Thailand, в правительство в ближайшее время могут внести пакет мер поддержки туриндустрии на фоне напряжённости на Ближнем Востоке. В ведомстве не исключают создание специального «war room» — оперативного штаба с участием частного сектора для мониторинга ситуации.\n\nГлава ТАТ Thapanee Kiatphaibool сообщила, что власти уже анализируют ключевые показатели: загрузку рейсов, количество авиаперевозок, цены на топливо и общие расходы на путешествия.\n\n## Среди обсуждаемых инициатив\n- расширение программы субсидирования чартерных рейсов (ранее действовала для китайского рынка);\n- стимулы для дальнемагистральных маршрутов;\n- возможные бесплатные внутренние перелёты для иностранных туристов, прилетающих международными рейсами;\n- новая программа софинансирования внутреннего туризма.\n\nОтдельная задача — привлечь больше прямых рейсов из Европы, усилив роль Таиланда как транзитного авиационного узла между Европой, Азией и Австралией. В этом направлении страна конкурирует с Китаем, который уже активно привлекает европейские рейсы.\n\nВ отрасли отмечают, что в низкий сезон Пхукет по-прежнему рассчитывает на стабильный поток туристов из Азии и Австралии, однако рынок Ближнего Востока может временно просесть.\n\nЕсли кризис затянется, власти рассматривают и финансовую поддержку бизнеса — включая льготные кредиты для туроператоров и отелей.","images":["img/blog/tourism.webp"],"published_at":null}]</script>
+<script>
+{
+let P=JSON.parse(document.getElementById('data').textContent);
+const SB='https://roqmejclibyyjlnxshzu.supabase.co/rest/v1/',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvcW1lamNsaWJ5eWpsbnhzaHp1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxMzQ5OTcsImV4cCI6MjEwMTcxMDk5N30.Y4FhKvSa8b515buVumv3UTzX6mLti1aEmbrL38Jnvuc';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=u=>!u?'':/^https?:/.test(u)?u:'../'+u;
+const ICON={'Полезное':'🧭','Острова и пляжи':'🏝️','Впечатления':'🌅','Природа':'🌿','Еда':'🥭','Бангкок':'🏙️','Новости':'📰','Документы':'🛂'};
+const fmtD=d=>d?new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'';
+const $=id=>document.getElementById(id);
+$('yr').textContent=new Date().getFullYear();
+/* body: blank line = paragraph, "## " heading, "- " list, ![](img), [text](url), **bold** */
+function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\.\.\/|#|\.\/)[^)\s]*)\)/g,(m,t,u)=>`<a href="${u}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}>${t}</a>`)}
+function render(body){let out='',para=[],list=[];
+ const fp=()=>{if(para.length){out+=`<p>${para.map(inline).join('<br>')}</p>`;para=[]}},fl=()=>{if(list.length){out+=`<ul>${list.map(x=>`<li>${inline(x)}</li>`).join('')}</ul>`;list=[]}};
+ for(const raw of String(body||'').split('\n')){const l=raw.trim();const im=l.match(/^!\[[^\]]*\]\(([^)\s]+)\)$/);
+  if(!l){fp();fl()}else if(l.startsWith('## ')){fp();fl();out+=`<h2>${inline(l.slice(3))}</h2>`}else if(/^[-•]\s+/.test(l)){fp();list.push(l.replace(/^[-•]\s+/,''))}else if(im){fp();fl();out+=`<figure><img src="${esc(src(im[1]))}" alt="" loading="lazy"></figure>`}else{fl();para.push(l)}}
+ fp();fl();return out}
+const card=(p,big)=>`<a class="pc${big?' big':''}" href="?p=${encodeURIComponent(p.slug)}"><div class="ph">${p.images&&p.images[0]?`<img src="${esc(src(p.images[0]))}" alt="${esc(p.title)}" loading="lazy">`:`<span class="ph0" aria-hidden="true">${ICON[p.rubric]||'🌴'}</span>`}${p.rubric?`<span class="rb">${esc(p.rubric)}</span>`:''}</div><div class="bd"><h2>${esc(p.title)}</h2><p>${esc(p.excerpt)}</p><span class="more">Читать →</span></div></a>`;
+let cur='';
+function list(){const rubs=[...new Set(P.map(p=>p.rubric).filter(Boolean))];
+ $('rub').innerHTML=[['','Все статьи'],...rubs.map(r=>[r,(ICON[r]||'')+' '+r])].map(([k,n])=>`<button type="button" data-r="${esc(k)}" aria-pressed="${k===cur}">${esc(n)}</button>`).join('');
+ const L=P.filter(p=>!cur||p.rubric===cur);$('posts').innerHTML=L.length?L.map((p,i)=>card(p,i===0&&!cur)).join(''):'<div class="empty">Статей пока нет</div>'}
+$('rub').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;cur=b.dataset.r;list()};
+function article(slug,keep){const p=P.find(x=>x.slug===slug);if(!p){document.body.classList.remove('reading');list();return false}
+ document.body.classList.add('reading');document.title=p.title+' — блог Tanya Pattaya';
+ const md=document.querySelector('meta[name=description]');if(md)md.content=p.excerpt||p.title;
+ $('aRub').textContent=p.rubric||'Блог';$('aTitle').textContent=p.title;$('aDate').textContent=fmtD(p.published_at);
+ $('aBg').style.backgroundImage=p.images[0]?`url('${src(p.images[0])}')`:'linear-gradient(135deg,#1f7ae0,#0a2a4a)';
+ $('aBody').innerHTML=render(p.body);
+ const inBody=new Set([...String(p.body).matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map(m=>m[1]));
+ const extra=p.images.slice(1).filter(u=>!inBody.has(u));$('aGal').innerHTML=extra.map(u=>`<img src="${esc(src(u))}" alt="${esc(p.title)}" loading="lazy">`).join('');
+ $('aWa').href='https://wa.me/79247289727?text='+encodeURIComponent('Здравствуйте, Таня! Прочитал(а) в блоге «'+p.title+'». Хочу подобрать экскурсию.');
+ $('aOther').innerHTML=P.filter(x=>x.slug!==slug).slice(0,3).map(x=>card(x)).join('');if(!keep)window.scrollTo(0,0);return true}
+function route(keep){const s=new URLSearchParams(location.search).get('p');if(!s||!article(s,keep)){document.body.classList.remove('reading');document.title='Блог о Таиланде — Tanya Pattaya';list()}}
+route();
+/* lightbox */
+document.addEventListener('click',e=>{const i=e.target.closest('.agal img,.abody figure img');if(!i)return;$('lbImg').src=i.src;$('lb').classList.add('open')});
+$('lbX').onclick=()=>$('lb').classList.remove('open');$('lb').onclick=e=>{if(e.target.id==='lb')$('lb').classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('open')});
+/* menu */
+$('burger').onclick=()=>{const o=$('nav').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};
+/* live posts from the admin */
+fetch(SB+'tanya_posts?select=slug,title,rubric,excerpt,body,images,published_at&order=published_at.desc.nullslast,sort.asc,created_at.desc',{headers:{apikey:SK,Authorization:'Bearer '+SK}})
+ .then(r=>r.ok?r.json():Promise.reject()).then(v=>{if(!Array.isArray(v)||JSON.stringify(v)===JSON.stringify(P))return;P=v;route(true)}).catch(()=>{});
+}
+</script>
+</body>
+</html>
