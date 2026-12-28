@@ -31,14 +31,21 @@ a{color:inherit}
 h2{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0 0 12px;text-wrap:balance;letter-spacing:-.01em}
 .sub{color:var(--mut);max-width:640px;margin:0 0 32px}
 .center{text-align:center}.center .sub{margin-inline:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
-.btn:hover{transform:translateY(-2px)}
-.btn:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}
-.b-sky{background:linear-gradient(135deg,var(--sky),#3b8ff0);color:#fff;box-shadow:0 8px 20px rgba(31,122,224,.35)}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,filter .25s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.10),0 4px 10px rgba(10,42,74,.12)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.10),0 10px 22px rgba(10,42,74,.18)}
+.btn:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 2px 4px rgba(0,0,0,.12),0 2px 6px rgba(10,42,74,.12)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-120%)}
+.btn:hover::after{transition:transform .8s ease;transform:translateX(120%)}
+.hbtn .btn::after,.top .btn::after,.cta .btn::after,.acta .btn::after{animation:shine 7s ease-in-out 2s infinite}
+@keyframes shine{0%,82%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.b-sky{background:linear-gradient(180deg,#3f97f3,#1f7ae0 70%,#1a6dcc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.14),0 6px 16px rgba(31,122,224,.32)}
+.b-wa{background:linear-gradient(180deg,#3be27c,#22c35e 70%,#1db155);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.12),0 6px 16px rgba(37,211,102,.32)}
+.b-tg{background:linear-gradient(180deg,#45b4ea,#2aa3e0 70%,#2293cc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.12),0 6px 16px rgba(42,163,224,.30)}
+.b-line{background:linear-gradient(180deg,#fff,#f2f7fd);color:var(--sky);border:1.5px solid #cfe0f5}
 .b-glass{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.b-wa{background:var(--wa);color:#fff}
-.b-tg{background:#2aa3e0;color:#fff}
-.b-line{background:#fff;color:var(--sky);border:1.5px solid #cfe0f5}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .glass{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 20px 50px rgba(0,30,60,.25)}
 svg.i{width:20px;height:20px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -79,6 +86,7 @@ svg.i{width:20px;height:20px;flex:none}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,30,58,.55) 0%,rgba(6,30,58,.15) 38%,rgba(6,30,58,.25) 62%,rgba(243,247,252,1) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-top:120px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:32px;align-items:end}
+.hero h1,.hero p.lead,.hero .hbtn,.hero .sig,.next,.hero .stats{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.hero p.lead{animation-delay:.12s}.hero .hbtn{animation-delay:.22s}.hero .sig{animation-delay:.3s}.next{animation-delay:.35s}.hero .stats{animation-delay:.45s}
 .hero h1{font-size:clamp(36px,6vw,68px);line-height:1.02;margin:0 0 16px;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,20,50,.35)}
 .hero p.lead{font-size:clamp(16px,1.6vw,19px);max-width:540px;margin:0 0 26px;text-shadow:0 1px 12px rgba(0,20,50,.4)}
 .hbtn{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
@@ -144,7 +152,7 @@ svg.i{width:20px;height:20px;flex:none}
         <p class="hi">Таиланд — мой дом и моя любовь.</p>
         <p>За плечами более 20 стран, но именно Таиланд покорил моё сердце. Уже несколько лет я живу здесь, знаю страну изнутри и показываю путешественникам не открытки из путеводителей, а настоящий Таиланд — живой, тёплый и искренний.</p>
         <p>Я создаю не просто экскурсии, а впечатления: продуманные маршруты, скрытые места, комфорт и заботу о каждом госте. Беру на себя все детали — от логистики до советов, чтобы вы просто наслаждались отдыхом и влюблялись в эту страну так же, как когда-то влюбилась я 💛</p>
-        <div class="hbtn" style="margin:20px 0 0"><a class="btn b-wa" href="https://wa.me/79247289727" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+        <div class="hbtn" style="margin:20px 0 0"><a class="btn b-wa" href="https://wa.me/79247289727" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn b-line" href="blog/">📖 Читать блог</a></div>
       </div>
     </div>
   </div>
@@ -458,8 +466,10 @@ footer{background:#071d33;color:#9fb4c9;font-size:14px;padding:28px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
 footer a{color:#cfe0f2;text-decoration:none}
 footer .logo b{font-size:26px}
-.fab{position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.45);color:#fff}
+.fab{animation:fabin .6s ease 1s both,fabpulse 3.2s ease-in-out 2.5s infinite;position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.45);color:#fff}
 .fab svg{width:30px;height:30px}
+@keyframes fabin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes fabpulse{0%,100%{box-shadow:0 10px 26px rgba(37,211,102,.45),0 0 0 0 rgba(37,211,102,.35)}50%{box-shadow:0 10px 26px rgba(37,211,102,.45),0 0 0 12px rgba(37,211,102,0)}}
 </style>
 <section class="band cta" id="contacts">
   <div class="bg" id="ctaBg"></div>
@@ -646,6 +656,13 @@ Promise.all([get('tanya_tours?select=section,title,tag,price,excerpt,description
  .then(([tt,pp,xx])=>{const v={tours:tt.map(toTour),packs:pp.map(p=>({name:p.name,list:p.items||[],price:p.price,old:p.old_price})),transfers:xx};
   const s=JSON.stringify(v);if(!cached||JSON.stringify(cached.v)!==s)applyLive(v);try{localStorage.setItem('tp_live',JSON.stringify({at:Date.now(),v}))}catch(e){}})
  .catch(()=>{});
+
+/* soft reveal on scroll */
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+ const SEL='.band h2,.band .kick,.band .sub,.dcard,.card,.acard,.pk,.cbtn,.about .ph,.about>div>p,.about .hbtn,.pbox,.xlist,#transfer table,.tr ul,.gal,.faq details,.cta .wrap>*,.ahead>div';
+ const io=new IntersectionObserver(es=>{let k=0;for(const e of es){if(!e.isIntersecting)continue;const el=e.target;el.style.transitionDelay=Math.min(k++*70,350)+'ms';el.classList.add('in');io.unobserve(el);setTimeout(()=>{el.style.transitionDelay='';el.classList.remove('rv','in')},1400)}},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ const scan=()=>{for(const el of document.querySelectorAll(SEL)){if(el.dataset.rv||!el.offsetParent)continue;el.dataset.rv=1;const r=el.getBoundingClientRect();if(r.top<innerHeight*.92&&r.bottom>0)continue;el.classList.add('rv');io.observe(el)}};
+ scan();new MutationObserver(()=>requestAnimationFrame(scan)).observe(document.body,{childList:true,subtree:true})})();
 }
 </script>
 </body>
