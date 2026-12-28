@@ -18,7 +18,7 @@ h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 .alt{background:var(--soft);border-radius:12px;padding:10px 16px;font-weight:500}
 input{background:var(--soft);border:1px solid var(--line);border-radius:12px;height:46px;padding:0 14px;width:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><script src="menu.js?v=1"></script></head><body>
+</style><script src="menu.js?v=2"></script></head><body>
 
 <style>
 .screen{height:100%;display:flex;flex-direction:column}
@@ -61,6 +61,7 @@ input{background:var(--soft);border:1px solid var(--line);border-radius:12px;hei
 #list h3{font-size:20px;padding:16px 0 10px}
 .dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
 .d{position:relative;border-radius:16px;background:var(--soft);display:flex;flex-direction:column;overflow:hidden}
+.dishes{grid-auto-flow:dense}.dishes:has(.plain) .d:not(.plain){grid-row:span 2}
 .d.has{box-shadow:0 0 0 3px var(--c)}
 .d .tap{flex:1;text-align:left;padding:0;display:flex;flex-direction:column;width:100%}
 .d .tap:active{opacity:.7}
@@ -71,10 +72,10 @@ input{background:var(--soft);border:1px solid var(--line);border-radius:12px;hei
 .n{position:absolute;top:8px;right:8px;min-width:36px;height:36px;border-radius:18px;padding:0 9px;background:var(--c);color:#200a10;font-weight:700;display:grid;place-items:center;font-size:18px;pointer-events:none}
 .less{position:absolute;top:4px;left:4px;width:44px;height:44px;display:grid;place-items:center;padding:0}
 .less i{width:36px;height:36px;border-radius:50%;background:#fff;color:#260d15;display:grid;place-items:center;font:700 24px/1 Onest,sans-serif}
-.d.plain{align-self:start}.d.plain .t{padding:14px 58px 4px 12px}.d.plain .less{left:auto;right:4px;top:auto;bottom:2px}
+.d.plain .t{padding:14px 58px 4px 12px}.d.plain .less{left:auto;right:4px;top:auto;bottom:2px}
 .d.off{opacity:.45}.d.off .p::after{content:" · нет";font-weight:500}
 #cart{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px;min-height:58px;box-shadow:0 6px 20px #0005}
-#menu{position:relative}
+#menu{position:relative}#cart:disabled{display:none}
 #order{background:var(--bg);display:flex;flex-direction:column;height:100%}
 .oh{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex:none}.oh h2{font-size:22px;flex:1}
 .x{width:44px;padding:0;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
@@ -163,7 +164,7 @@ function menu(){
  for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.b==S.bar);
  for(const m of MENU){if(!q&&!!m.bar!=!!+S.bar)continue;const it=m.items.filter(d=>!q||norm(d.n+' '+(d.d||'')+' '+(d.s||'')).includes(q));if(!it.length)continue;
   c+=`<button data-c="${m.id}">${m.n}</button>`;
-  h+=`<h3 id="c-${m.id}">${m.n}</h3><div class="dishes">`+it.map(d=>`<div class="d ${d.img?'':'plain'}" data-d="${d.id}"><button class="tap">${d.img?`<img loading="lazy" alt="" src="img/${d.img===1?d.id:d.img}.jpg">`:''}<span class="t">${d.n}</span>${d.w?`<span class="w">${d.w}</span>`:''}<span class="p">${d.v&&d.v.some(v=>v[1]!=d.p)?'от ':''}${d.p?money(d.p):'По просьбе'}</span></button></div>`).join('')+'</div>'}
+  h+=`<h3 id="c-${m.id}">${m.n}</h3><div class="dishes">`+it.map(d=>`<div class="d ${d.img?'':'plain'}" data-d="${d.id}"><button class="tap">${d.img?`<img loading="lazy" alt="" src="img/${d.img===1?d.id:d.img}.jpg?v=2">`:''}<span class="t">${d.n}</span>${d.w?`<span class="w">${d.w}</span>`:''}<span class="p">${d.v&&d.v.some(v=>v[1]!=d.p)?'от ':''}${d.p?money(d.p):'По просьбе'}</span></button></div>`).join('')+'</div>'}
  $('cats').innerHTML=c;$('cats').hidden=$('tabs').hidden=!!q;$('list').innerHTML=h||'<p class="empty"><b>Ничего не нашлось</b>Попробуйте другое слово</p>';spy();
 }
 function spy(){const top=$('list').scrollTop+60;let cur;for(const h of $('list').querySelectorAll('h3'))if(!cur||h.offsetTop<=top)cur=h;if(!cur)return;
