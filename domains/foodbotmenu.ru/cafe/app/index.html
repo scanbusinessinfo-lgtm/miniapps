@@ -906,6 +906,11 @@ html[data-skin="noir"] .closed-card { background: rgba(201,165,92,.1); color: va
 .nr-stats div:last-child { border: 0; }
 .nr-stats b { display: block; font-family: var(--nr-serif); font-size: 2rem; font-weight: 600; color: var(--nr-gold2); line-height: 1; }
 .nr-stats span { font-size: .66rem; color: var(--muted); }
+.nr-gal { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+.nr-gal::-webkit-scrollbar { display: none; }
+.nr-gal figure { position: relative; flex: 0 0 78%; aspect-ratio: 3/2; margin: 0; overflow: hidden; border: 1px solid var(--line); scroll-snap-align: start; }
+.nr-gal img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nr-gal figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 10px; background: linear-gradient(0deg, rgba(7,13,11,.85), transparent); font-family: var(--nr-serif); font-size: 1.15rem; color: #f3ead7; }
 .nr-foot { margin: 26px 0 0; padding: 18px; background: var(--nr-panel); border: 1px solid var(--line); }
 .nr-foot h3 { font-family: var(--nr-serif); font-size: 1.6rem; color: var(--nr-gold2); font-weight: 600; margin-bottom: 8px; }
 .nr-foot .r { display: flex; gap: 10px; padding: 8px 0; font-size: .8rem; border-bottom: 1px dashed var(--line); }
@@ -1642,6 +1647,9 @@ function renderNoir() {
     (ui.tea_cat && categories.find(c => c.name === ui.tea_cat) ? '<button class="nr-btn" onclick="openCat(\'' + categories.find(c => c.name === ui.tea_cat).id + '\')">Смотреть чай</button>' : '') + '</section>';
   // stats
   if (Array.isArray(ui.stats) && ui.stats.length) h += '<div class="nr-stats">' + ui.stats.slice(0, 3).map(s => '<div><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>').join('') + '</div>';
+  // real photos of the venue: ui.gallery = [[url, caption], ...]
+  if (Array.isArray(ui.gallery) && ui.gallery.length) h += '<section class="nr-sec"><div class="nr-sh nr-rv"><h2>' + esc(ui.gallery_title || 'Наш ресторан') + '</h2></div><div class="nr-gal">' +
+    ui.gallery.slice(0, 8).map(g => '<figure><img src="' + esc(g[0]) + '" alt="' + esc(g[1] || '') + '" loading="lazy">' + (g[1] ? '<figcaption>' + esc(g[1]) + '</figcaption>' : '') + '</figure>').join('') + '</div></section>';
   // contacts
   h += '<footer class="nr-foot nr-rv"><h3>' + esc(v.name) + '</h3>' +
     (v.address ? '<div class="r">' + NR_IC.pin + '<span>' + esc(v.address) + '</span></div>' : '') +
