@@ -1,0 +1,3 @@
+three.js r170 — MIT, © three.js authors
+qrcode-generator 1.4.4 — MIT, © Kazuhiko Arase
+Rubik, Russo One — SIL Open Font License 1.1
