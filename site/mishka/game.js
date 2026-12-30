@@ -857,7 +857,7 @@ async function enter(code, make, n = 0) { save.nick = cleanNick($('mNick').value
     leaveRoom(); Object.assign(net, { room, code, j: Date.now(), st: 'lobby', go: 0, time: 0, fresh: performance.now() }); net.seen.clear();
     const lost = () => { if (net.room !== room) return; leaveRoom(); if (G.race) reset('menu'); openMulti(); mNote('Связь прервалась. Попробуй войти ещё раз.'); };
     net.off = [room.onPeers(ch => onPeers(ch, room), lost)]; await send(); lobby(); mNote(''); setTimeout(() => { if (net.room !== room) return; if (!people().some(isMine)) { leaveRoom(); lobby(); mNote('В этой игре уже три игрока.'); } else if (!make && people().length < 2) mNote('Пока здесь только ты. Проверь код у друга.'); }, 2500);
-  } catch (e) { const c = e?.code; mNote(c === 'not_granted' || c === 'not_permitted' || c === 'revoked' ? 'Здесь нет доступа к совместной игре. Открой игру в Claude под своим аккаунтом: владелец должен добавить тебя через «Поделиться».' : 'Не получилось соединиться. Проверь интернет и попробуй снова.'); }
+  } catch (e) { const c = e?.code; mNote(c === 'not_granted' || c === 'not_permitted' || c === 'revoked' ? 'Здесь совместная игра открыта только приглашённым. Без приглашения играйте вместе на app.scanbusiness.info/mishka' : 'Не получилось соединиться. Проверь интернет и попробуй снова.'); }
   for (const b of ['mMake', 'mJoin']) $(b).disabled = false; }
 function leaveRoom() { const rm = net.room; net.room = null; net.solo = 0; net.off.forEach(f => f()); net.off = []; for (const id of [...net.av.keys()]) dropAvatar(id); net.st = 'lobby'; net.go = 0; net.hit = 0; if (rm) rm.leave().catch(() => {}); }
 function onPeers(ch, room) { if (net.room !== room) return; const list = people(), lead = list[0];
