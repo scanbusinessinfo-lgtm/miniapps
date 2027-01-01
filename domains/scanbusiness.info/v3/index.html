@@ -916,5 +916,12 @@ addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight,false);bg
 }
 addEventListener('load',()=>ScrollTrigger.refresh());
 </script>
+<script>
+/* WhatsApp: на Android открываем обычный WhatsApp (com.whatsapp), а не WhatsApp Business; если его нет — обычная ссылка wa.me */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(!a||!/Android/i.test(navigator.userAgent))return;
+ try{var u=new URL(a.href),ph=u.pathname.replace(/\D/g,''),tx=u.searchParams.get('text');
+  var q='phone='+ph+(tx?'&text='+encodeURIComponent(tx):'');
+  e.preventDefault();location.href='intent://send?'+q+'#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url='+encodeURIComponent(a.href)+';end';}catch(_){}},true);
+</script>
 </body>
 </html>
