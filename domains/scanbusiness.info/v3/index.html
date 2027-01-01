@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#07070a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;700&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;700&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07070a;--ink:#f2efe8;--mute:#8d8b93;--line:rgba(255,255,255,.1);
@@ -27,7 +27,7 @@ body{font:400 16px/1.6 var(--body);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:var(--or);color:#000}
-em.s{font-family:var(--ser);font-style:italic;font-weight:500;letter-spacing:0;color:var(--or)}
+em.s{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit;color:var(--or)}
 
 /* GL + overlays */
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
@@ -84,7 +84,6 @@ section{position:relative}
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 34px}
 .hero .who{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#bdb9c3;margin-bottom:22px;max-width:520px}
 .hero h1{font:400 clamp(44px,9.4vw,168px)/.9 var(--disp);letter-spacing:-.055em;max-width:12ch}
-.hero h1 .s{font-size:1.08em}
 .hero-b{display:grid;grid-template-columns:1.2fr 1fr auto;gap:30px;align-items:end;margin-top:42px;padding-top:22px;border-top:1px solid var(--line)}
 .hero-b p{max-width:460px;color:#c9c6cf;font-size:16.5px}
 .hero-b .st{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);line-height:1.9}
@@ -102,7 +101,7 @@ section{position:relative}
 .mq-t{display:flex;width:max-content;will-change:transform}
 .mq-t span{font:400 clamp(40px,6.5vw,98px)/1 var(--disp);letter-spacing:-.04em;padding:0 .35em;white-space:nowrap;display:flex;align-items:center;gap:.35em}
 .mq-t span:nth-child(even){-webkit-text-stroke:1px rgba(242,239,232,.55);color:transparent}
-.mq-t span i{font-style:normal;color:var(--or);font-size:.45em}
+.mq-t span i{display:block;flex:0 0 auto;width:.34em;height:.34em;border-radius:50%;border:2px solid var(--or);box-shadow:0 0 18px rgba(158,240,138,.55),inset 0 0 0 .07em var(--bg),inset 0 0 0 1em var(--or)}
 
 /* MANIFESTO pinned */
 #manifesto{height:100svh;display:flex;align-items:center}
@@ -549,7 +548,7 @@ const why=[['layers','Команда экспертов','Разработчик
 /* ============ RENDER DOM ============ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const mqW=['Сайты','Telegram-боты','Mini Apps','AI-ассистенты','n8n','SEO','GEO','Google Maps','Яндекс Карты','Реклама','Дизайн','API'];
-$('#mq').innerHTML=(mqW.map(t=>`<span>${t}<i>✦</i></span>`).join('')).repeat(2);
+$('#mq').innerHTML=(mqW.map(t=>`<span>${t}<i></i></span>`).join('')).repeat(2);
 $('#dbar').innerHTML=dirs.map((d,i)=>`<div><i></i>${pad(i+1)} <span>· ${d[0]}</span></div>`).join('');
 $('#track').innerHTML=services.map((s,i)=>`<article class="sc"><div class="top"><div class="ic">${ico(s[0])}</div><span class="n">${pad(i+1)} / 14</span></div><h3>${s[1]}</h3><p>${s[2]}</p><div class="use"><b>Польза для бизнеса</b>${s[3]}</div></article>`).join('')
  +`<article class="sc end"><div class="n" style="color:#000">15 / ∞</div><h3>Соберём систему под вашу задачу</h3><a href="#contact" data-l>Обсудить →</a></article>`;
