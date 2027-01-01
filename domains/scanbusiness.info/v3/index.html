@@ -23,7 +23,8 @@
 html{background:linear-gradient(160deg,#25252a,#0c0c0f 70%) fixed #111114;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-body{font:400 16px/1.6 var(--body);overflow-x:hidden}
+html,body{overflow-x:clip}
+body{font:400 16px/1.6 var(--body)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:var(--or);color:#000}
@@ -295,6 +296,23 @@ section{position:relative}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:12vh;padding-top:24px;border-top:1px solid var(--line);font:500 12px var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
 @media (max-width:980px){.cg{grid-template-columns:1fr}}
 
+.cta{position:fixed;left:50%;bottom:22px;z-index:68;transform:translate(-50%,160%);transition:transform .8s cubic-bezier(.2,.9,.2,1),opacity .5s;opacity:0;width:min(640px,calc(100% - 24px))}
+.cta.on{transform:translate(-50%,0);opacity:1}
+.cta .in{display:flex;align-items:center;gap:16px;padding:10px 10px 10px 20px;border-radius:99px;background:rgba(22,22,27,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 24px 70px -20px rgba(0,0,0,.8),0 0 0 1px rgba(158,240,138,.08) inset;position:relative;overflow:hidden}
+.cta .in::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(158,240,138,.16) 50%,transparent 70%);transform:translateX(-100%);animation:ctash 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes ctash{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.cta .pd{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--or);box-shadow:0 0 0 0 rgba(158,240,138,.6);animation:ctap 2s infinite}
+@keyframes ctap{70%{box-shadow:0 0 0 12px rgba(158,240,138,0)}100%{box-shadow:0 0 0 0 rgba(158,240,138,0)}}
+.cta .tx{flex:1;min-width:0;line-height:1.3;transition:opacity .35s,transform .35s}
+.cta .tx b{display:block;font:500 15px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta .tx small{display:block;font:400 13px var(--body);color:#aaa7b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta .bt{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:99px;background:var(--or);color:#0b0b0d;font:600 14.5px var(--body);white-space:nowrap;transition:background .3s,transform .3s}
+.cta .bt:hover{background:var(--ink);transform:translateY(-1px)}
+.cta .x{flex:0 0 auto;width:34px;height:34px;border-radius:50%;color:#8d8b93;font-size:18px;line-height:1;margin-left:-6px}
+.cta .x:hover{color:#fff;background:rgba(255,255,255,.08)}
+.cta.sw .tx,.cta.sw .bt{opacity:0;transform:translateY(8px)}
+.cta .bt{transition:background .3s,transform .35s,opacity .35s}
+@media (max-width:560px){.cta{bottom:12px}.cta .in{padding:8px 8px 8px 16px;gap:10px}.cta .tx small{display:none}.cta .tx b{font-size:13.5px;white-space:normal;line-height:1.2}.cta .bt{padding:13px 16px;font-size:13.5px}}
 .rv{opacity:0;transform:translateY(40px)}
 .js-off .rv{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.grain{animation:none}}
@@ -327,6 +345,8 @@ section{position:relative}
 <!-- трекинг-подписи, привязанные к 3D-объектам -->
 <svg id="tline" aria-hidden="true"><line id="tlL" x1="0" y1="0" x2="0" y2="0"/><circle id="tlC" r="4" cx="0" cy="0"/></svg>
 <div class="tl" id="tl"><div class="in"><div class="sw" id="tlSw"><div class="k"><span id="tlK">01 / 06</span><span>●</span></div><h3 id="tlH"></h3><p id="tlP"></p><ul id="tlU"></ul></div></div></div>
+
+<div class="cta" id="cta" role="complementary" aria-label="Заявка"><div class="in"><span class="pd"></span><div class="tx"><b id="ctaB">Обсудим ваш проект?</b><small id="ctaS">Отвечу в течение дня, первая консультация бесплатно</small></div><a class="bt" id="ctaBt" href="#contact" data-l>Оставить заявку →</a><button class="x" id="ctaX" aria-label="Скрыть">×</button></div></div>
 <div class="mtag" id="mtag">ШАГ 01</div>
 
 <main>
@@ -572,6 +592,22 @@ $$('.ir').forEach(r=>r.addEventListener('click',()=>{r.classList.toggle('open');
 const oEl=$('#opts'),ta=$('#briefText'),wa=$('#waBtn');
 function briefUpd(){const sel=[...oEl.querySelectorAll('.on')].map(b=>b.textContent);let t='Здравствуйте, Андрей! ';if(sel.length)t+='Интересует: '+sel.join(', ')+'. ';if(ta.value.trim())t+='\n'+ta.value.trim();wa.href='https://wa.me/79638333129?text='+encodeURIComponent(t)}
 oEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){b.classList.toggle('on');briefUpd()}});ta.addEventListener('input',briefUpd);briefUpd();
+
+/* floating CTA: after 1/3 — «Оставить заявку», after 2/3 — «Получить бесплатный аудит» */
+(()=>{const el=$('#cta'),b=$('#ctaB'),sm=$('#ctaS'),bt=$('#ctaBt');let mode=-1,closed=false;
+ const AUD='https://wa.me/79638333129?text='+encodeURIComponent('Здравствуйте, Андрей! Хочу получить бесплатный аудит: сайт, карточки на картах, реклама. Мой бизнес: ');
+ const M=[null,['Обсудим ваш проект?','Отвечу в течение дня, первая консультация бесплатно','Оставить заявку →','#contact','','Оставить заявку'],
+  ['Бесплатный аудит вашего digital','Сайт, карты, реклама и боты: где теряются клиенты','Получить бесплатный аудит →',AUD,'_blank','Получить аудит']];
+ function set(m){if(m===mode)return;const first=mode<1;mode=m;if(!m){el.classList.remove('on');return}
+  const apply=()=>{const d=M[m];b.textContent=d[0];sm.textContent=d[1];bt.textContent=matchMedia('(max-width:560px)').matches?d[5]:d[2];bt.href=d[3];d[4]?(bt.target='_blank',bt.rel='noopener'):(bt.removeAttribute('target'));el.classList.remove('sw')};
+  if(first){apply();el.classList.add('on')}else{el.classList.add('sw');setTimeout(apply,350)}}
+ function upd(){if(closed)return set(0);const h=document.documentElement.scrollHeight-innerHeight;const p=h>0?scrollY/h:0;
+  const c=document.getElementById('contact').getBoundingClientRect().top<innerHeight*.75;
+  set(c?0:p>=2/3?2:p>=1/3?1:0)}
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+ $('#ctaX').addEventListener('click',()=>{closed=true;set(0);setTimeout(()=>{closed=false;mode=-1;upd()},45000)});
+ bt.addEventListener('click',e=>{if(bt.getAttribute('href')==='#contact'){e.preventDefault();window.__scrollTo?window.__scrollTo('#contact'):$('#contact').scrollIntoView({behavior:'smooth'})}});
+})();
 /* card glow follow */
 $$('.sc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')}));
 </script>
@@ -596,7 +632,8 @@ if(!reduce && window.Lenis){
   gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   lenis.stop();
 }
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id==='#top'?0:$(id);if(t===null)return;e.preventDefault();$('#nl').classList.remove('show');lenis?lenis.scrollTo(t,{duration:1.6}):(t===0?scrollTo(0,0):t.scrollIntoView({behavior:'smooth'}))}));
+window.__scrollTo=id=>{const t=$(id);lenis?lenis.scrollTo(t,{duration:1.6}):t.scrollIntoView({behavior:'smooth'})};
+$$('a[href^="#"]:not(#ctaBt)').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id==='#top'?0:$(id);if(t===null)return;e.preventDefault();$('#nl').classList.remove('show');lenis?lenis.scrollTo(t,{duration:1.6}):(t===0?scrollTo(0,0):t.scrollIntoView({behavior:'smooth'}))}));
 if(mobile)document.body.appendChild($('#nl'));
 $('#burger').addEventListener('click',()=>{$('#nl').classList.toggle('show');$('#nav').classList.remove('hide')});
 
