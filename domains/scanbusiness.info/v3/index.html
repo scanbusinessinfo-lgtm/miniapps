@@ -20,7 +20,7 @@
   --pad:clamp(20px,4vw,64px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{background:linear-gradient(160deg,#25252a,#0c0c0f 70%) fixed #111114;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font:400 16px/1.6 var(--body);overflow-x:hidden}
@@ -35,7 +35,7 @@ em.s{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:in
 .no-gl body{background:radial-gradient(60% 50% at 75% 30%,rgba(158,240,138,.18),transparent 70%),radial-gradient(50% 40% at 20% 80%,rgba(91,124,255,.16),transparent 70%),var(--bg)}
 .grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
-.vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.65))}
+.vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(0,0,0,.4))}
 
 /* loader */
 #loader{position:fixed;inset:0;z-index:100;background:#050507;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad);will-change:clip-path}
@@ -680,7 +680,28 @@ const {RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeome
 const DPR=Math.min(devicePixelRatio,mobile?1.5:1.75);
 renderer.setPixelRatio(DPR);renderer.setSize(innerWidth,innerHeight,false);
 renderer.setClearColor(0x07070a,1);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x07070a,.045);
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x111114,.035);
+/* background: dark-gray gradient + flag-like glow that flows with scroll */
+const bgU={uTime:{value:0},uScroll:{value:0},uVel:{value:0},uAsp:{value:innerWidth/innerHeight}};
+const bgScene=new THREE.Scene(),bgCam=new THREE.Camera();
+const bgMesh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:bgU,depthTest:false,depthWrite:false,
+vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+fragmentShader:`uniform float uTime,uScroll,uVel,uAsp;varying vec2 vUv;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 uv=vUv;vec2 p=vec2(uv.x*uAsp,uv.y);float t=uTime;float s=uScroll*14.;
+ float g=clamp(uv.y*.75+(1.-uv.x)*.35,0.,1.);
+ vec3 col=mix(vec3(.047,.047,.055),vec3(.15,.15,.165),g);
+ float w1=sin(p.x*2.2+p.y*1.1-s*.9+t*.35+sin(p.y*2.6+t*.22+s*.3)*1.6);
+ float w2=sin(p.x*3.7-p.y*1.8-s*1.3+t*.27+sin(p.x*1.7-t*.18)*1.2);
+ float fold=w1*.6+w2*.4;
+ float sheen=pow(.5+.5*fold,5.);float shade=(.5+.5*w1)*.035;
+ vec3 tint=mix(vec3(.62,.94,.54),vec3(.36,.49,1.),.5+.5*sin(p.y*1.5+s*.4+t*.1));
+ col+=vec3(shade);
+ col+=tint*sheen*(.07+uVel*.2);
+ col+=vec3(1.)*pow(.5+.5*fold,14.)*(.025+uVel*.06);
+ col+=(h(uv*vec2(913.,577.)+fract(t))-.5)*.012;
+ gl_FragColor=vec4(col,1.);}`}));bgMesh.frustumCulled=false;bgScene.add(bgMesh);
+renderer.autoClear=false;
 const camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,100);camera.position.set(0,0,9);
 const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
 const lo=new THREE.PointLight(0xff6a2b,30,20,1.6);lo.position.set(4,2,4);scene.add(lo);
@@ -830,7 +851,8 @@ gsap.ticker.add(()=>{
   camera.position.x=lerp(camera.position.x,c.cx+mouse.nx*.35,e);camera.position.y=lerp(camera.position.y,c.cy+mouse.ny*.22,e);camera.position.z=c.cz;
   camera.lookAt(c.cx*.6,c.cy*.6,0);
   lo.position.set(c.sx+4,c.sy+2.5,4);lb.position.set(c.sx-4.5,c.sy-2,3);
-  renderer.render(scene,camera);
+  bgU.uTime.value=t;bgU.uVel.value=vSm;{const hh=document.documentElement.scrollHeight-innerHeight;bgU.uScroll.value=lerp(bgU.uScroll.value,hh>0?y/hh:0,.08)}
+  renderer.clear();renderer.render(bgScene,bgCam);renderer.clearDepth();renderer.render(scene,camera);
 
   /* product tracking label (dirs) */
   const vis=clamp(c.lock*1.6-.6)*(1-clamp((P.servicesIn||0)*4));
@@ -853,7 +875,7 @@ gsap.ticker.add(()=>{
   /* cursor */
   cpos.x=lerp(cpos.x,mouse.x,.2);cpos.y=lerp(cpos.y,mouse.y,.2);cur.style.transform=`translate(${cpos.x}px,${cpos.y}px)`;
 });
-addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()});
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight,false);bgU.uAsp.value=innerWidth/innerHeight;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()});
 }
 addEventListener('load',()=>ScrollTrigger.refresh());
 </script>
