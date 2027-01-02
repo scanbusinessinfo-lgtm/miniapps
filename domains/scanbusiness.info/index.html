@@ -89,6 +89,7 @@ section{position:relative}
 .hero-b p{max-width:460px;color:#c9c6cf;font-size:16.5px}
 .hero-b .st{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);line-height:1.9}
 .hero-b .st b{color:var(--ink);font-weight:500}
+.stbtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 20px;border-radius:99px;background:var(--or);color:#0b0b0d;font:600 13px var(--body);letter-spacing:0;text-transform:none;transition:background .3s,transform .3s}.stbtn:hover{background:var(--ink);transform:translateY(-1px)}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#35e38a;box-shadow:0 0 10px #35e38a;margin-right:8px;animation:pl 1.6s infinite}
 @keyframes pl{50%{opacity:.35}}
 .circ{width:118px;height:118px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;position:relative;font:500 11px var(--mono);letter-spacing:.14em}
@@ -355,7 +356,7 @@ section{position:relative}
   <h1><span class="mask"><span>Десятки</span></span><span class="mask"><span>сервисов.</span></span><span class="mask"><span><em class="s">Одна</em> система</span></span><span class="mask"><span>для бизнеса.</span></span></h1>
   <div class="hero-b">
     <p>Сайты, Telegram-боты, AI-ассистенты, автоматизация, SEO и реклама, связанные в одну систему привлечения клиентов. Глубокая экспертиза и полный стек в одних руках.</p>
-    <div class="st"><span class="dot"></span><b>Принимаю новые проекты</b><br>Нячанг, Вьетнам → Паттайя, Таиланд<br>150+ клиентов · 4 страны</div>
+    <div class="st"><span class="dot"></span><b>Принимаю новые проекты</b><br>Заполните короткий бриф, отвечу в течение дня<br><a class="stbtn" href="#brief" data-l>Заполнить бриф →</a></div>
     <a class="circ" href="#manifesto" data-l aria-label="Листать вниз">
       <svg viewBox="0 0 118 118"><defs><path id="cp" d="M59,59 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text font-family="JetBrains Mono" font-size="9.5" letter-spacing="3.2" fill="#bdb9c3"><textPath href="#cp">ЛИСТАЙТЕ · SCROLL · ЛИСТАЙТЕ · SCROLL ·</textPath></text></svg>
       <span>↓</span>
@@ -465,7 +466,7 @@ section{position:relative}
       <a class="clink rv" href="https://wa.me/79638333129" target="_blank" rel="noopener" data-l><div><small>WhatsApp</small><b>+7 963 833-31-29</b></div><span class="ar">↗</span></a>
       <div class="cnote rv">Отвечаю в течение дня. Первая консультация бесплатно. Работаю удалённо с бизнесом во Вьетнаме, Таиланде, Узбекистане и России.</div>
     </div>
-    <div class="brief rv">
+    <div class="brief rv" id="brief">
       <div class="eye">Бриф за минуту</div>
       <h3>Что нужно вашему бизнесу?</h3>
       <p class="sub">Отметьте услуги, опишите задачу и отправьте в WhatsApp.</p>
