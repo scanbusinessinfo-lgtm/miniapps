@@ -992,7 +992,10 @@ window.tileRoute=function(){
  if(typeof reveal==='function')setTimeout(reveal,30);
 };
 setInterval(()=>{const home=document.getElementById('home');if(home&&!home.hidden)paintTiles()},4000);
-if(TOKEN)load();else{showLogin('');if(location.hash==='#register')showForm('rform')}
+const _mk=(location.hash.match(/^#key=([A-Za-z0-9_-]{20,})/)||[])[1];
+if(_mk){history.replaceState(null,'',location.pathname+location.search+'#home');
+ rpc('oasis_magic_login',{p_key:_mk}).then(r=>{TOKEN=r.token;try{localStorage.setItem('oasis_t',TOKEN)}catch(_){}load()}).catch(e=>{if(TOKEN)load();else showLogin(/bad_link/.test(e.message)?'Ссылка недействительна. Войдите по паролю.':'Нет связи с сервером. Обновите страницу.')})}
+else if(TOKEN)load();else{showLogin('');if(location.hash==='#register')showForm('rform')}
 }
 </script>
 <style id="tiles-css">
